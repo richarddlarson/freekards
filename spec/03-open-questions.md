@@ -8,6 +8,15 @@ question is removed from this list.
   the options researched: Microsoft Store MSIX, Azure Artifact Signing, SignPath Foundation, Certum).
   The Store is the only route that removes the SmartScreen warning at once. SignPath needs an
   existing public release first.
+- Q21. Android (R-011): which tablet will it run on (model, screen size, Android version)? Small
+  tablets (about 8") may be too tight for the touch-target rules in spec 11 §4.
+- Q22. Android (R-011): distribution and install route. The APK would go on GitHub Releases and be
+  installed by hand. Once Google's developer verification reaches our region, which route: install
+  and update over ADB, the tablet's "advanced flow", or a free limited-distribution developer
+  account? Updates are where an unregistered app runs into trouble.
+- Q23. Android (R-011): approve the Android SDK as a build-only tool? It is under Google's own SDK
+  license (not open source). It would not be shipped; the shipped parts (Capacitor, AndroidX) are
+  MIT and Apache-2.0.
 
 ## Games and rules
 - Q7. Solitaire: which variants? Klondike only, or also FreeCell, Spider, and others? Draw 1 or draw 3?

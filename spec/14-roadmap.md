@@ -10,6 +10,11 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
+**2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
+pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
+sideloaded as an APK would take. The findings are recorded as **R-011** (recommended: a new Capacitor
+runtime around the existing renderer), with open questions Q21–Q23. The owner said not to start it yet.
+
 **2026-11-27/28 (sixth session):** Branch `session/2026-11-27-poker`, pushed for review as a PR. The owner
 asked for Five-Card Draw poker played for KardCoins, with chips, chip sounds and animations, and the
 computer characters as casino "regulars" with their own coins (R-010), and asked the assistant to
@@ -177,6 +182,99 @@ pre-release on 2026-11-27.** Waiting on the owner:
   reusable for this, go ahead and do so.  I'll eventually be adding blackjack too.  You did a great job
   on the rules for all the other games without having to ask. Feel free to just do that same process
   this time, and just list your decisions at the end."
+
+## R-011 — An Android version for tablets, sideloaded as an APK
+- **Status:** Idea (investigated 2026-11-28; the owner said to record it and not start yet). Open
+  questions Q21–Q23 must be answered before work starts.
+- **Requested:** 2026-11-28, by the owner
+- **Request (original wording):** "let's investigate what it would take to generate an android version
+  of the app for android tablets.  I know that android allows installs via apk sideloading, so I think
+  we may be able to build an android version without having to register it with the Google Play Store.
+  Is that correct?  What would it take to do this?" Then: "yes, record it in the roadmap with all this
+  detail for now, but let's not start it yet."
+
+### Sideloading without the Play Store (as researched 2026-11-28)
+- Yes, an APK can be installed without a Play Store listing. Google is phasing in **developer
+  verification** for apps installed on certified Android devices: it began **2026-09-30** in a few
+  regions and with participating stores only, and a **global expansion is planned for 2027**. In the
+  US, plain sideloading (download the APK, allow "Install unknown apps", install) still works today.
+- Once verification applies in our region, an app from an unregistered developer can still be
+  installed in three ways:
+  1. **Over ADB** from a computer. Every phase announced so far exempts this.
+  2. **The "advanced flow"** on the tablet, which lets an experienced user install unverified apps.
+  3. **A free "limited distribution" developer account**, meant for students and hobbyists (early
+     access from June 2026). It needs a Google sign-up but no Play Store listing or fee; some
+     reports say the users must accept an invitation.
+- **Updates are the catch:** once the rules apply, an update to an unregistered app may fail unless
+  it goes through ADB or the advanced flow.
+- Secondary sources disagree on some dates. Check Google's official pages
+  (developer.android.com/developer-verification) again before relying on details. Sources read:
+  the Android Developers Blog post "Android developer verification: Rolling out to all developers on
+  Play Console and Android Developer Console", and Android Authority's sideloading timeline and
+  workaround articles.
+
+### Recommended approach: a new runtime, Capacitor for Android
+Electron does not run on Android, so this is a new runtime (spec 05, D-004), with its own
+`spec/runtimes/capacitor-android.md` and the core spec unchanged.
+- **Capacitor** (MIT) wraps the existing renderer (`dist/renderer`) in an Android app that draws with
+  the tablet's built-in **Android System WebView**, the same Chromium family Electron bundles.
+- **Why it fits:** the renderer already runs the whole game (logic, layout, Web Animations, Web Audio,
+  Pointer Events). The only Electron-specific pieces are the `window.freekards` preload bridge's two
+  uses:
+  - `store` (profiles and stats, D-051): profiles already fall back to localStorage, but Android
+    should get a file store with the same atomic write and `.bak` behaviour (Capacitor's Filesystem
+    plugin or a small native plugin).
+  - `credits.openNotice` (D-066): the Electron and Chromium notices are replaced by Capacitor and
+    AndroidX notices on Android.
+- **One universal APK:** no native code of our own, so one APK covers every tablet's processor. About
+  40 MB, mostly audio and voices (the renderer build is about 37 MB). The browser engine is the
+  system's, so it is not bundled.
+- **Alternatives considered:** Tauri 2 mobile (adds a Rust toolchain for no gain); Godot (a full
+  rewrite); a web app installed from freekards.org (needs hosting and an offline cache, and goes
+  against the no-remote-content rule).
+
+### Work list
+1. **Toolchain:** JDK 21 (the dev machine has only Java 8), the Android SDK command-line tools
+   (platform, build-tools), and the Gradle wrapper. GitHub's Ubuntu CI runners already include the
+   Android SDK.
+2. **Project setup:** Capacitor config and an `android/` project, using the app ID
+   `io.github.richarddlarson.cardtable` (D-034, never change).
+3. **Android behaviour:**
+   - Landscape-locked (spec 11 §5), full screen with the system bars hidden.
+   - The Back gesture opens the pause menu or goes back a screen, instead of quitting the app.
+   - Audio (the `AudioContext`) suspends when the app goes to the background and resumes after.
+   - Quit calls the Android exit.
+   - Check the WebView's autoplay setting; the renderer already resumes audio on the first press.
+4. **Signing:** create our own signing key (free, self-made). Every future update must be signed
+   with the same key, or the app has to be uninstalled first, which wipes the player's profiles and
+   KardCoins. The key needs a safe backup, plus a GitHub secret for CI signing.
+5. **Licensing and SBOM (spec 09):**
+   - Shipped parts: Capacitor (MIT) and AndroidX libraries (Apache-2.0), added to the SBOM.
+   - The Android SDK is a build tool under Google's own SDK license, not an open-source license. It
+     is not shipped, but the owner must approve it before it goes in `sbom/build-tools.json` (Q23).
+   - A CycloneDX Gradle plugin (Apache-2.0) to list the Java dependencies.
+6. **CI:** the tag release workflow builds and signs the APK and attaches it next to the Windows and
+   Linux installers, named `FreeKards-<version>-android.apk`.
+7. **Spec:**
+   - New `spec/runtimes/capacitor-android.md`.
+   - Decision entries for each choice.
+   - Android tablets added to the target devices in spec 11 §1.
+   - Android added to the platforms in spec 01.
+   - Install instructions in the README.
+8. **Testing:** an Android emulator on the dev machine, then the real tablet over wireless ADB.
+
+### Things to check during the port
+- **Screen size:** many Android tablets are 16:10 at about 1280×800 logical units, inside the
+  supported range (spec 11 §1, which covers 16:9 to 3:2). Smaller tablets (about 8") may be too tight
+  for the touch-target and card-overlap rules (spec 11 §4).
+- **WebView version:** the system WebView updates on its own and may lag or differ from Electron's
+  Chromium; set a minimum Android version and WebView version.
+- **Performance:** Android tablets may be slower than the Surface Pro 9; watch card animation
+  smoothness (the Electron runtime notes already name PixiJS as a fallback).
+- **Opus audio:** Android's WebView decodes Opus; confirm music crossfades and voice clips play.
+
+### Size
+About one session for a working APK, and another for polish, CI, and the spec.
 
 ## R-002 — Remaining games
 - **Status:** In progress. **Spades** built 2026-11-25 (spec 17, D-070 to D-074). **Gin Rummy** and
