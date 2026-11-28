@@ -46,6 +46,11 @@ Statistics per profile and game; only **finished** games count (abandoned games 
   sessions (chips taken away minus chips brought), and best session. A profile also stores the
   **poker preferences**: stakes (Low), difficulty (Medium), and opponents for West, North, East
   (Random).
+- **Solitaire** (D-106, spec 20 §9): for each variant (Klondike Draw 1 and Draw 3, FreeCell, Spider
+  1, 2, and 4 suits, Pyramid, Golf), games played, games won, current and best win streak, best time
+  and fewest moves in a win, and KardCoins earned. A profile also stores the **solitaire choices**:
+  game (Klondike), Klondike draw (1), Spider suits (1), and who watches (Random). Profiles saved
+  before Solitaire get empty statistics and these defaults; an unknown value is repaired on its own.
 - A profile also stores the **Gin Rummy and Rummy 500 preferences** (each: difficulty and the
   opponent's character id, or Random). Profiles saved before these games get empty statistics and
   the defaults (Medium, Random) when loaded.
@@ -70,6 +75,11 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 - **Gin Rummy and Rummy 500 payout** (D-079): **80** for a win or **10** for a loss, × the
   difficulty multiplier, as in Spades. Gin adds **+25 per gin the player went** (not multiplied):
   "Won: 80 × 2 (Hard) · Gin bonus +25".
+- **Solitaire payout** (D-106): a win pays by variant (Klondike Draw 1 **60**, Draw 3 **100**,
+  FreeCell **50**, Spider 1 suit **40**, 2 suits **90**, 4 suits **150**, Pyramid **60**, Golf **100**).
+  A game not won pays round(win × 0.25 × cards cleared ÷ cards to clear), with no entry when that is
+  0. No difficulty multiplier. The breakdown reads "Win: Klondike (draw 3)" or "Good try: 14 of 35
+  cards cleared".
 - Every change to the balance adds a history entry (time, amount, reason such as
   "Hearts: 2nd place (Medium) + 1 moon", "Spades: won (Medium) + 1 Nil", "Gin Rummy: won (Hard) + 1 gin",
   or "Rummy 500: lost (Easy)").
@@ -88,9 +98,10 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 ## 4. Stats page ("My stats")
 Header: initial, name, and a **Rename** button (inline field; Enter or leaving the field saves).
 Below that is the balance in large type. Two columns follow. On the left, one game's statistics, with
-a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Poker** (D-081, D-092; the last
+a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Poker | Solitaire** (D-081, D-092, D-106; the last
 tab shown is remembered while the app runs, starting with Hearts). Poker shows sessions, hands won (of
-hands played), biggest pot won, best hand, best session, and KardCoins won or lost (signed). On the
+hands played), biggest pot won, best hand, best session, and KardCoins won or lost (signed). Solitaire
+shows a row per variant ("won 3 of 7 · best 4:12", or "—") and the KardCoins earned in all of them. On the
 right, two tabs (the last one shown is remembered while the app runs): **Recent KardCoins** (the 6
 latest history entries: date, reason, signed amount in green or red) and **Casino regulars** (D-090):
 everyone ranked by KardCoins, richest first: place, colored initial, name (the player as "<name>
@@ -125,7 +136,8 @@ their own coins, and they are shown on the stats page (§4) and the poker setup 
 1. **Regulars who played with her** are paid like the player for their own result, at the same
    difficulty, without the special bonuses (moons, Nils, gins), which are not tracked for them:
    Hearts by their place; Spades by their team's result (the partner shares the player's); Gin Rummy and
-   Rummy 500 by the other result from the player's. Poker players settle at the table (§6.3).
+   Rummy 500 by the other result from the player's. Poker players settle at the table (§6.3). In
+   solitaire nobody plays with her (the commentator only watches).
 2. **Everyone else plays one background game**, in roster order, with a generator seeded from the
    profile id (FNV-1a, 32-bit) XOR (round number + 1) × 0x9E3779B1 (32-bit):
    - A regular with **200 or more** plays a **betting game** with chance 0.35: the stake is

@@ -1245,3 +1245,67 @@ Template:
   have to wait around on the main thread while that happens." A CI run with all four installers takes
   about 4–5 minutes. The work is mechanical, so a small, fast model is enough, and the hook turns the
   rule from a habit into a guard.
+
+## D-102 — Solitaire: five games, Klondike draw by choice, KardCoins, and an optional commentator
+- Date: 2026-11-28
+- Status: Accepted (owner's choices)
+- Decision: Solitaire comes as five games: **Klondike, FreeCell, Spider, Pyramid, and Golf** (answering
+  Q7). Klondike's draw (1 or 3 cards) is the **player's choice** on the setup screen. Solitaire earns
+  **KardCoins** and keeps statistics. A character can **watch and comment**, and a setting turns the
+  commentator off. Spec 20.
+- Why: Owner's answers on 2026-11-28 (variants: all four offered, read as Pyramid and Golf both;
+  draw: player's choice; "Coins and a commentator, but make the commentator optional via a setting").
+
+## D-103 — Solitaire rules: one engine for all five games
+- Date: 2026-11-28
+- Status: Proposed
+- Decision: All five games share one state model of fixed piles, moves, and events (spec 20 §1).
+  Rule choices where versions differ:
+  - **Klondike:** unlimited redeals in Draw 1 and Draw 3; a foundation card may come back to a
+    column; cards never move between foundations.
+  - **FreeCell:** the standard move limit (free cells + 1) × 2^(empty columns); no moves off the
+    foundations or between free cells.
+  - **Spider:** 1, 2, or 4 suits; a full King-to-Ace run of one suit clears by itself; no deal while
+    a column is empty.
+  - **Pyramid:** only the top of the waste is available (not the stock's top card); 2 redeals
+    (three passes); a card can't pair with one covering it; the game is won when the pyramid is
+    cleared.
+  - **Golf:** one rank up or down with no wrap (a Queen may go on a King); one pass through the stock.
+  - Spider's 104 cards are named `<card>:<copy>` so every card is unique.
+- Why: These are the most common rules in today's solitaire collections. Unlimited Klondike redeals
+  and Undo keep it relaxed for a family tablet.
+
+## D-104 — Solitaire help: Hint, No more moves, Finish, and Undo
+- Date: 2026-11-28
+- Status: Proposed
+- Decision: A move-scoring table (spec 20 §7.1) drives the **Hint** button (avoiding positions already
+  seen), the "**No more moves**" check, where a tapped card goes, and the self-playing demo. **Finish**
+  plays out a Klondike game once everything is face up and the stock is empty, and a FreeCell game once
+  every column is in order. **Undo** is unlimited. The hint is a simple guide, not a solver.
+- Why: The player should never be left wondering whether a move exists. A full solver (especially for
+  FreeCell) is much more work and can come later if the hints feel weak (R-003).
+
+## D-105 — The solitaire table and setup screen
+- Date: 2026-11-28
+- Status: Proposed
+- Decision: One **Play Solitaire** button opens a setup panel (game, Draw or Suits, who's watching).
+  The table draws every card at scale 0.8 with a bar at the bottom (game, moves, time, Undo, Hint,
+  Finish); taps send a card to its best place, drags choose the place; Pyramid pairs by two taps or a
+  drag. Layout, timings, and sounds are in spec 20 §8. Leaving without **Give up** isn't recorded.
+- Why: One button keeps the main menu tidy. Smaller cards fit Klondike's long columns and Spider's ten
+  columns on the 3:2 tablet without scrolling. Tap-to-move suits a touch screen; dragging is there for
+  players who want to choose.
+
+## D-106 — Solitaire KardCoins, statistics, and the commentator
+- Date: 2026-11-28
+- Status: Proposed
+- Decision: A win pays by variant (Klondike Draw 1 60, Draw 3 100, FreeCell 50, Spider 40 / 90 / 150,
+  Pyramid 60, Golf 100); a game not won pays a quarter of that for the share of cards cleared.
+  Statistics are kept per variant (played, won, streaks, best time, fewest moves, coins). The
+  commentator is a character from the roster (chosen or random) with 8 solitaire triggers and 19 lines
+  each (114 voiced lines), idle comments after 45 s then every 90 s. The setting is **Commentator**
+  (On by default) in the player's Settings. Spec 15, 16, 20.
+- Why: Payouts follow how hard each variant is for a person to win (a 4-suit Spider win is rare, a
+  1-suit one is common), and the "good try" share rewards progress without paying for dealing and
+  quitting. Solitaire players think longer than in other games, so the commentator waits longer before
+  an idle comment.

@@ -712,6 +712,98 @@
         "id": "bernie.poker.sit_down.self.2",
         "text": "Scoot over, sugar! Bernie's in!"
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "bernie.solitaire.start.1",
+        "text": "Mind if I take my break here, hon? I love watching solitaire."
+      },
+      {
+        "id": "bernie.solitaire.start.2",
+        "text": "My cousin Darlene plays this every night. Cheats, too, bless her."
+      },
+      {
+        "id": "bernie.solitaire.start.3",
+        "text": "Go on, hon. I'll top up your coffee while you think."
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "bernie.solitaire.milestone.1",
+        "text": "Ooh, look at you go, hon! That's a nice one."
+      },
+      {
+        "id": "bernie.solitaire.milestone.2",
+        "text": "Darlene never gets that far. Don't tell her I said so."
+      },
+      {
+        "id": "bernie.solitaire.milestone.3",
+        "text": "Now that's what I call service! Order up!"
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "bernie.solitaire.undo.1",
+        "text": "Sending it back to the kitchen? That's allowed, hon."
+      },
+      {
+        "id": "bernie.solitaire.undo.2",
+        "text": "Take-backs are fine. Darlene takes back everything. Even casseroles."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "bernie.solitaire.hint.1",
+        "text": "Need a little help, hon? Happens to the best of us."
+      },
+      {
+        "id": "bernie.solitaire.hint.2",
+        "text": "Psst, hon. There's a move right there. Don't tell the manager."
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "bernie.solitaire.almost.1",
+        "text": "Almost there, hon! I'm holding the coffee pot real still."
+      },
+      {
+        "id": "bernie.solitaire.almost.2",
+        "text": "Ooh, just a few more! This is better than the lunch rush!"
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "bernie.solitaire.stuck.1",
+        "text": "Aw, hon, the cards are all jammed up like the drive-through."
+      },
+      {
+        "id": "bernie.solitaire.stuck.2",
+        "text": "No moves left. Darlene says that's when you shuffle and pretend."
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "bernie.solitaire.won.1",
+        "text": "You won, hon! Pie's on the house! Well, on Darlene."
+      },
+      {
+        "id": "bernie.solitaire.won.2",
+        "text": "Look at that! Every card home. I'm telling the whole diner."
+      },
+      {
+        "id": "bernie.solitaire.won.3",
+        "text": "A winner! Hon, that deserves a slice of the good pie."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "bernie.solitaire.gave_up.1",
+        "text": "Fresh start, hon? Like a clean table. I'll wipe it down."
+      },
+      {
+        "id": "bernie.solitaire.gave_up.2",
+        "text": "That's okay, hon. That deal was colder than yesterday's coffee."
+      }
     ]
   }
 }

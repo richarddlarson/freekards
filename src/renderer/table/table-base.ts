@@ -142,6 +142,11 @@ export abstract class TableBase {
     this.root.remove();
   }
 
+  /** True while the pause menu or a Rules panel opened from the table is up. */
+  protected get isPaused(): boolean {
+    return this.paused;
+  }
+
   protected guard(): void {
     if (!this.alive) throw new Cancelled();
   }

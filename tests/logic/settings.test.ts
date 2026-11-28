@@ -33,17 +33,20 @@ describe('player settings', () => {
       gameSpeed: 'normal',
       cardDeck: 'classic',
       tableFelt: 'green',
+      solitaireCommentator: 'on',
     });
   });
   it('repairs each field on its own', () => {
     expect(normalizePlayerSettings(undefined)).toEqual(DEFAULT_PLAYER_SETTINGS);
-    expect(normalizePlayerSettings({ cardOrder: 'low-right', cardResponse: 'warp', gameSpeed: 3, cardDeck: 'tarot', tableFelt: 'plaid' })).toEqual({
+    expect(normalizePlayerSettings({ cardOrder: 'low-right', cardResponse: 'warp', gameSpeed: 3, cardDeck: 'tarot', tableFelt: 'plaid', solitaireCommentator: 'loud' })).toEqual({
       cardOrder: 'low-right',
       cardResponse: 'standard',
       gameSpeed: 'normal',
       cardDeck: 'classic',
       tableFelt: 'green',
+      solitaireCommentator: 'on',
     });
+    expect(normalizePlayerSettings({ solitaireCommentator: 'off' }).solitaireCommentator).toBe('off');
     expect(normalizePlayerSettings({ cardDeck: 'rounded' }).cardDeck).toBe('rounded');
     for (const felt of TABLE_FELTS) expect(normalizePlayerSettings({ tableFelt: felt }).tableFelt).toBe(felt);
   });

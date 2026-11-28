@@ -1,5 +1,5 @@
 /** Main menu and game setup screens (spec 12 §1). */
-import { poker, type Difficulty, type dialogue, type hearts, type rules } from '../logic/index.js';
+import { poker, solitaire, type Difficulty, type dialogue, type hearts, type rules } from '../logic/index.js';
 import { CHARACTERS, portraitColors } from './content.js';
 import type { Settings } from './settings.js';
 import { soundSettingsPanel } from './sound-settings.js';
@@ -13,7 +13,7 @@ type CharacterDef = dialogue.CharacterDef;
 
 export function showMainMenu(
   stage: Stage,
-  actions: { playHearts(): void; playSpades(): void; playRummy500(): void; playGin(): void; playPoker(): void; quit(): void; stats(): void; switchPlayer(): void; about(): void },
+  actions: { playHearts(): void; playSpades(): void; playRummy500(): void; playGin(): void; playPoker(): void; playSolitaire(): void; quit(): void; stats(): void; switchPlayer(): void; about(): void },
   player: profile.Profile | null,
 ): void {
   stage.clear();
@@ -42,8 +42,10 @@ export function showMainMenu(
   onTap(ginBtn, actions.playGin);
   const pokerBtn = h('button', 'big-button play', 'Play Poker');
   onTap(pokerBtn, actions.playPoker);
-  list.append(hearts, spadesBtn, rummy500Btn, ginBtn, pokerBtn);
-  for (const name of ['Blackjack', 'Solitaire']) {
+  const solitaireBtn = h('button', 'big-button play', 'Play Solitaire');
+  onTap(solitaireBtn, actions.playSolitaire);
+  list.append(hearts, spadesBtn, rummy500Btn, ginBtn, pokerBtn, solitaireBtn);
+  for (const name of ['Blackjack']) {
     const b = h('button', 'big-button secondary soon');
     b.append(h('span', 'soon-name', name), h('span', 'soon-note', 'coming soon'));
     b.disabled = true;
@@ -397,6 +399,103 @@ export function showPokerSetup(
     const able = CHARACTERS.filter((c) => can(c.id)).length;
     hint.textContent = able === 0 ? 'Nobody can afford these stakes' : s.opponents === null ? `${Math.min(3, able)} random regulars` : chosen.length === 3 ? 'Ready!' : `${chosen.length} chosen · pick up to ${3 - chosen.length} more`;
     start.disabled = short || able === 0;
+  }
+  refresh();
+  screen.append(panel);
+  stage.el.append(screen);
+}
+
+const SOLITAIRE_GAME_TEXT: Record<solitaire.SolitaireGame, [string, string]> = {
+  klondike: ['Klondike', 'The classic. Build each suit up from Ace to King.'],
+  freecell: ['FreeCell', 'Every card face up, and four free cells. Almost every deal can be won.'],
+  spider: ['Spider', 'Two decks, ten columns. Build runs of one suit from King down to Ace.'],
+  pyramid: ['Pyramid', 'Remove pairs of cards that add up to 13.'],
+  golf: ['Golf', 'Clear the columns one card higher or lower at a time.'],
+};
+
+/**
+ * Solitaire setup (spec 20 §8.1): the game, its option (Klondike draw, Spider suits), and who
+ * watches. The commentator picker shows only when the Solitaire commentator setting is on.
+ */
+export function showSolitaireSetup(
+  stage: Stage,
+  initial: profile.SolitairePrefs,
+  commentatorOn: boolean,
+  actions: { start(s: profile.SolitairePrefs): void; back(): void },
+): void {
+  stage.clear();
+  const s: profile.SolitairePrefs = { ...initial };
+  const screen = h('div', 'screen setup-screen');
+  const panel = h('div', 'setup-panel solitaire-setup');
+  panel.append(h('h2', 'setup-title', 'Solitaire'));
+  const gameNote = h('div', 'setup-note');
+  const optionSlot = h('div', 'setup-option');
+  const rules = h('div', 'rules-slot');
+  panel.append(
+    choiceRow<solitaire.SolitaireGame>('Game', solitaire.SOLITAIRE_GAMES.map((g) => [g, SOLITAIRE_GAME_TEXT[g][0]] as [solitaire.SolitaireGame, string]), s.game, (v) => {
+      s.game = v;
+      refresh();
+    }),
+    gameNote,
+    optionSlot,
+  );
+
+  if (commentatorOn) {
+    const row = h('div', 'setup-row');
+    const random = h('button', 'choice', 'Random');
+    const hint = h('span', 'setup-hint', '');
+    const head = h('div', 'opponents-head');
+    head.append(h('div', 'setup-label', 'Keeping you company'), random, hint);
+    const grid = h('div', 'opponent-grid');
+    const tiles = new Map<string, HTMLElement>();
+    for (const c of CHARACTERS) {
+      const tile = h('button', 'opponent-tile');
+      const text = h('div', 'opponent-text');
+      text.append(h('div', 'opponent-name', c.nickname), h('div', 'opponent-full', c.name), h('div', 'opponent-tagline', c.tagline));
+      tile.append(portraitBadge(c, 'portrait-face small'), text, h('div', 'seat-badge'));
+      onTap(tile, () => {
+        s.commentator = s.commentator === c.id ? null : c.id;
+        refreshCompany();
+      });
+      tiles.set(c.id, tile);
+      grid.append(tile);
+    }
+    onTap(random, () => {
+      s.commentator = null;
+      refreshCompany();
+    });
+    const refreshCompany = () => {
+      random.classList.toggle('selected', s.commentator === null);
+      for (const [id, tile] of tiles) {
+        tile.classList.toggle('selected', id === s.commentator);
+        tile.querySelector('.seat-badge')!.textContent = id === s.commentator ? 'Watching' : '';
+      }
+      hint.textContent = s.commentator === null ? 'Someone from the card room' : 'Ready!';
+    };
+    refreshCompany();
+    row.append(head, grid);
+    panel.append(row);
+  } else {
+    panel.append(h('div', 'setup-note', 'You\'re playing alone. Turn on the Solitaire commentator in Settings for some company.'));
+  }
+
+  const buttons = h('div', 'dialog-buttons');
+  const back = h('button', 'big-button secondary', 'Back');
+  const start = h('button', 'big-button', 'Deal!');
+  onTap(back, actions.back);
+  onTap(start, () => actions.start(s));
+  buttons.append(back, rules, start);
+  panel.append(buttons);
+
+  function refresh(): void {
+    gameNote.textContent = SOLITAIRE_GAME_TEXT[s.game][1];
+    optionSlot.replaceChildren();
+    if (s.game === 'klondike') {
+      optionSlot.append(choiceRow<'1' | '3'>('Draw', [['1', '1 card'], ['3', '3 cards']], String(s.klondikeDraw) as '1' | '3', (v) => (s.klondikeDraw = v === '3' ? 3 : 1)));
+    } else if (s.game === 'spider') {
+      optionSlot.append(choiceRow<'1' | '2' | '4'>('Suits', [['1', '1 suit'], ['2', '2 suits'], ['4', '4 suits']], String(s.spiderSuits) as '1' | '2' | '4', (v) => (s.spiderSuits = v === '4' ? 4 : v === '2' ? 2 : 1)));
+    }
+    rules.replaceChildren(rulesButton(screen, s.game));
   }
   refresh();
   screen.append(panel);

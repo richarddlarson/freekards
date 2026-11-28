@@ -12,7 +12,12 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 ## Where we left off (updated at the end of each working session)
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
-`04-process.md` §CI hand-off). Next: a Solitaire game (R-002, Q7).
+`04-process.md` §CI hand-off). Then **Solitaire** (R-002): the owner chose Klondike, FreeCell, Spider,
+Pyramid, and Golf, Klondike draw 1 or 3 as the player's choice, KardCoins, and a commentator that a
+setting can turn off (D-102, answering Q7). The assistant made the other choices (D-103 to D-106,
+Proposed): one engine for all five games, Hint / No more moves / Finish / unlimited Undo, a table with
+a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commentator lines (spec 20).
+Waiting on the owner: play-test, and confirm or change D-103 to D-106.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
@@ -282,9 +287,13 @@ About one session for a working APK, and another for polish, CI, and the spec.
 
 ## R-002 — Remaining games
 - **Status:** In progress. **Spades** built 2026-11-25 (spec 17, D-070 to D-074). **Gin Rummy** and
-  **Rummy 500** built 2026-11-25 (spec 18, D-076 to D-081), approved by the owner.
+  **Rummy 500** built 2026-11-25 (spec 18, D-076 to D-081), approved by the owner. **Solitaire**
+  (Klondike, FreeCell, Spider, Pyramid, Golf) built 2026-11-28 (spec 20, D-102 to D-106).
+- **Request for Solitaire (original wording, 2026-11-28):** "We're going to add a solitaire game", then,
+  asked which games, draw rule, and coins: all five offered; Klondike draw "Player's choice"; "Coins and
+  a commentator, but make the commentator optional via a setting."
 - **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, Blackjack, Poker (Five-Card Draw started,
-  R-010; Stud and Hold'em later), Solitaire. Open questions Q7–Q8 cover rules and variants.
+  R-010; Stud and Hold'em later), ~~Solitaire~~. Open question Q8 covers house rules.
 - **Request for the rummy games (original wording, 2026-11-25):** "Let's try adding something
   different. I want to add 500 Rummy and Gin (both 2 player only) to the list of available games.
   They are very similar games, so it may make sense to try and add them in a single session. You did a
@@ -325,4 +334,8 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - Optional sound stingers (hearts broken, Queen of Spades, moon shot, win/lose); `table.*` and
   `game.*` cues exist but have no files.
 - Characters replying to each other (Q20).
-- Save and resume a game in progress (Q13).
+- Save and resume a game in progress (Q13). Solitaire especially: a deal left half-played is lost.
+- Solitaire: a real solver behind Hint (FreeCell above all), and perhaps a "winnable deals only" option
+  for Klondike (D-104).
+- Solitaire: a celebration when a game is won (cards bouncing off the foundations), instead of going
+  straight to the dialog.

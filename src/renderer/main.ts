@@ -13,12 +13,14 @@
  *   #gin-setup / #rummy500-setup   the Gin Rummy / Rummy 500 setup screen
  *   #gin&seed=7&autoplay&speed=3 / #rummy500&seed=7&autoplay&speed=3  a game (same options as #hearts)
  *   #poker-setup / #poker&seed=7&autoplay&speed=3[&stakes=medium]  Five-Card Draw setup / a self-playing table
+ *   #solitaire-setup / #solitaire&game=klondike&option=3&seed=7[&autoplay&speed=3]  Solitaire setup / a game
+ *                                  (game: klondike, freecell, spider, pyramid, golf; option: Klondike draw or Spider suits)
  *   &felt=blue                     with any of the above: show that table felt instead of the player's
  */
 import type { dialogue } from '../logic/index.js';
 import { Rng } from '../logic/index.js';
 import { CHARACTERS, characterById } from './content.js';
-import { showHeartsSetup, showMainMenu, showPokerSetup, showSpadesSetup, showTwoPlayerSetup } from './screens.js';
+import { showHeartsSetup, showMainMenu, showPokerSetup, showSolitaireSetup, showSpadesSetup, showTwoPlayerSetup } from './screens.js';
 import { loadSettings, saveSettings, type Settings } from './settings.js';
 import { Stage } from './stage.js';
 import { audio } from './audio.js';
@@ -27,7 +29,8 @@ import { SpadesTable, type SpadesGameResult } from './table/spades-table.js';
 import { GinTable, type GinGameResult } from './table/gin-table.js';
 import { Rummy500Table, type Rummy500GameResult } from './table/rummy500-table.js';
 import { PokerTable, type PokerBank } from './table/poker-table.js';
-import { casino, poker, profile } from '../logic/index.js';
+import { SolitaireTable, type SolitaireGameResult, type SolitaireRecord } from './table/solitaire-table.js';
+import { casino, poker, profile, solitaire } from '../logic/index.js';
 import { activeProfile, activeSettings, allProfiles, loadProfiles, onProfilesChanged, REGULARS, replaceProfile, settleRegulars } from './profiles.js';
 import { showNameEntry, showProfilePage, showWhoIsPlaying } from './profile-screens.js';
 import { showAbout } from './credits.js';
@@ -41,7 +44,7 @@ audio.setVolumes(loadSettings().volumes);
 audio.setMusicChoice(loadSettings().musicTrack);
 void audio.preloadCues();
 audio.startMusic();
-let table: HeartsTable | SpadesTable | GinTable | Rummy500Table | PokerTable | null = null;
+let table: HeartsTable | SpadesTable | GinTable | Rummy500Table | PokerTable | SolitaireTable | null = null;
 /** Spades choices when no profile is active (browser preview); profiles keep their own (spec 15 §2). */
 let guestSpadesPrefs: profile.SpadesPrefs = { ...profile.DEFAULT_SPADES_PREFS };
 const guestTwoPlayerPrefs: Record<TwoPlayerGame, profile.TwoPlayerPrefs> = {
@@ -62,7 +65,7 @@ function menu(): void {
   table = null;
   showMainMenu(
     stage,
-    { playHearts: setup, playSpades: spadesSetup, playRummy500: () => twoPlayerSetup('rummy500'), playGin: () => twoPlayerSetup('gin'), playPoker: pokerSetup, quit: () => window.close(), stats: statsPage, switchPlayer: whoIsPlaying, about: aboutPage },
+    { playHearts: setup, playSpades: spadesSetup, playRummy500: () => twoPlayerSetup('rummy500'), playGin: () => twoPlayerSetup('gin'), playPoker: pokerSetup, playSolitaire: solitaireSetup, quit: () => window.close(), stats: statsPage, switchPlayer: whoIsPlaying, about: aboutPage },
     activeProfile(),
   );
 }
@@ -320,6 +323,59 @@ function playPoker(prefs: profile.PokerPrefs, demo: Demo = {}): void {
   void t.run();
 }
 
+// ------------------------------------------------------------------ solitaire (spec 20)
+
+let guestSolitairePrefs: profile.SolitairePrefs = { ...profile.DEFAULT_SOLITAIRE_PREFS };
+
+function solitairePrefs(): profile.SolitairePrefs {
+  return activeProfile()?.prefs.solitaire ?? guestSolitairePrefs;
+}
+
+function solitaireSetup(): void {
+  showSolitaireSetup(stage, solitairePrefs(), activeSettings().solitaireCommentator === 'on', {
+    back: menu,
+    start: (s) => {
+      const cur = activeProfile();
+      if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, solitaire: s } });
+      else guestSolitairePrefs = s;
+      playSolitaire(s);
+    },
+  });
+}
+
+/** Record a finished solitaire game: stats, KardCoins, and the regulars' background round (spec 15 §6.2). */
+function recordSolitaire(g: SolitaireGameResult): SolitaireRecord | null {
+  const p = activeProfile();
+  if (!p) return null;
+  const r = profile.recordSolitaireGame(p, g, new Date().toISOString());
+  replaceProfile(r.profile);
+  settleRegulars([]);
+  const name = profile.SOLITAIRE_NAMES[g.variant];
+  const detail = g.won ? `Win: ${name}` : `Good try: ${g.done} of ${g.total} cards cleared`;
+  return { award: { total: r.payout.coins, detail, balance: activeProfile()!.coins }, newBestTime: r.newBestTime };
+}
+
+function playSolitaire(prefs: profile.SolitairePrefs, demo: Demo = {}): void {
+  table?.destroy();
+  stage.clear();
+  const seed = demo.seed ?? (Date.now() >>> 0);
+  const option = prefs.game === 'klondike' ? prefs.klondikeDraw : prefs.game === 'spider' ? prefs.spiderSuits : 1;
+  const on = activeSettings().solitaireCommentator === 'on';
+  const commentator = on ? ((prefs.commentator ? characterById(prefs.commentator) : undefined) ?? new Rng(seed ^ 0x501).pick(CHARACTERS)) : null;
+  const t = new SolitaireTable(stage, {
+    variant: solitaire.variantOf(prefs.game, option),
+    commentator,
+    seed,
+    autoplay: demo.autoplay,
+    speed: demo.speed,
+    getSettings: activeSettings,
+    onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordSolitaire(g)),
+    onExit: (next) => (next === 'again' ? playSolitaire(prefs) : menu()),
+  });
+  table = t;
+  void t.run();
+}
+
 /** Record a finished game for the active player and return the award to show (D-050). */
 function recordResult(settings: Settings, opponents: readonly dialogue.CharacterDef[], g: HeartsGameResult): ReturnType<typeof profile.recordHeartsGame> | null {
   const p = activeProfile();
@@ -382,6 +438,18 @@ async function start(): Promise<void> {
         record: hash.has('record'),
       });
     }
+  }
+  if (hash.has('solitaire-setup')) return solitaireSetup();
+  if (hash.has('solitaire')) {
+    const game = hash.get('game') as solitaire.SolitaireGame | null;
+    const option = Number(hash.get('option') ?? 1);
+    const prefs: profile.SolitairePrefs = {
+      ...solitairePrefs(),
+      ...(game && solitaire.SOLITAIRE_GAMES.includes(game) ? { game } : {}),
+      klondikeDraw: option === 3 ? 3 : 1,
+      spiderSuits: option === 4 ? 4 : option === 2 ? 2 : 1,
+    };
+    return playSolitaire(prefs, { seed: Number(hash.get('seed') ?? 1), autoplay: hash.has('autoplay'), speed: Number(hash.get('speed') ?? 1), record: hash.has('record') });
   }
   if (hash.has('poker-setup')) return pokerSetup();
   if (hash.has('poker')) {

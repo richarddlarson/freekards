@@ -708,6 +708,98 @@
         "id": "reginald.poker.sit_down.self.2",
         "text": "I shall grace this table with my presence."
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "reginald.solitaire.start.1",
+        "text": "Solitaire. A gentleman's game. Do proceed, I shall supervise."
+      },
+      {
+        "id": "reginald.solitaire.start.2",
+        "text": "My great-grandfather played solitaire. His butler held the cards."
+      },
+      {
+        "id": "reginald.solitaire.start.3",
+        "text": "I shall observe. Quietly. With considerable judgment."
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "reginald.solitaire.milestone.1",
+        "text": "Hmm. Acceptable. Rather well done, actually. Don't let it go to your head."
+      },
+      {
+        "id": "reginald.solitaire.milestone.2",
+        "text": "Splendid. My ancestors would have nodded. Slightly."
+      },
+      {
+        "id": "reginald.solitaire.milestone.3",
+        "text": "Bravo. That had a certain aristocratic flair."
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "reginald.solitaire.undo.1",
+        "text": "Taking it back? In polite society we call that reconsidering."
+      },
+      {
+        "id": "reginald.solitaire.undo.2",
+        "text": "An undo. My family has undone many things. Mostly fortunes."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "reginald.solitaire.hint.1",
+        "text": "A hint? Very well. A true gentleman accepts good counsel."
+      },
+      {
+        "id": "reginald.solitaire.hint.2",
+        "text": "Allow me to point out the obvious. With my monocle."
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "reginald.solitaire.almost.1",
+        "text": "Nearly finished! I'm polishing my monocle for the occasion."
+      },
+      {
+        "id": "reginald.solitaire.almost.2",
+        "text": "Almost there. Do try not to fumble it at the end. Some of us do."
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "reginald.solitaire.stuck.1",
+        "text": "No moves? Clearly the deck was shuffled by a commoner."
+      },
+      {
+        "id": "reginald.solitaire.stuck.2",
+        "text": "Stuck. How vexing. I blame the cards. I always blame the cards."
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "reginald.solitaire.won.1",
+        "text": "Victory! I shall have it announced at the club."
+      },
+      {
+        "id": "reginald.solitaire.won.2",
+        "text": "Magnificent! Even my ancestors never managed that."
+      },
+      {
+        "id": "reginald.solitaire.won.3",
+        "text": "A triumph! I may have to raise my monocle in salute."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "reginald.solitaire.gave_up.1",
+        "text": "A dignified retreat. My family has made many of those."
+      },
+      {
+        "id": "reginald.solitaire.gave_up.2",
+        "text": "Quite right. A gentleman knows when a deal is beneath him."
+      }
     ]
   }
 }

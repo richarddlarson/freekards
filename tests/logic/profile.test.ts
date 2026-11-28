@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SOLITAIRE_WIN_COINS } from '../../src/logic/solitaire/coins.js';
 import {
   LEDGER_MAX,
   NAME_MAX,
@@ -10,6 +11,7 @@ import {
   normalizeProfilesFile,
   recordHeartsGame,
   winRate,
+  recordSolitaireGame,
 } from '../../src/logic/profile/profile.js';
 
 const NOW = '2026-11-24T12:00:00.000Z';
@@ -161,5 +163,41 @@ describe('Gin Rummy and Rummy 500 stats and payout (D-079)', () => {
     expect(f.profiles[0]!.stats.rummy500.bestHand).toBeNull();
     expect(f.profiles[0]!.prefs.gin).toEqual({ difficulty: 'medium', opponent: null });
     expect(f.profiles[0]!.prefs.rummy500).toEqual({ difficulty: 'medium', opponent: null });
+  });
+});
+
+describe('Solitaire stats and payout (spec 20 §9)', () => {
+  const NOW2 = '2026-11-28T12:00:00.000Z';
+  it('records a win per variant: streak, best time, fewest moves, and the win coins', () => {
+    const p0 = createProfile('Sol', 's', NOW2);
+    const a = recordSolitaireGame(p0, { variant: 'klondike-3', won: true, done: 52, total: 52, seconds: 300, moves: 140 }, NOW2);
+    expect(a.payout.coins).toBe(SOLITAIRE_WIN_COINS['klondike-3']);
+    expect(a.profile.coins).toBe(p0.coins + SOLITAIRE_WIN_COINS['klondike-3']);
+    expect(a.profile.ledger[0]!.reason).toBe('Klondike (draw 3): won');
+    expect(a.newBestTime).toBe(false); // the first win sets a time but isn't announced as a record
+    const b = recordSolitaireGame(a.profile, { variant: 'klondike-3', won: true, done: 52, total: 52, seconds: 250, moves: 160 }, NOW2);
+    expect(b.newBestTime).toBe(true);
+    const k = b.profile.stats.solitaire['klondike-3'];
+    expect(k).toMatchObject({ gamesPlayed: 2, gamesWon: 2, currentWinStreak: 2, bestWinStreak: 2, bestTime: 250, fewestMoves: 140 });
+    expect(b.profile.stats.solitaire['klondike-1'].gamesPlayed).toBe(0);
+  });
+
+  it('a game not won pays a share for the cards cleared, ends the streak, and pays nothing for none', () => {
+    const p0 = createProfile('Sol', 's', NOW2);
+    const won = recordSolitaireGame(p0, { variant: 'golf', won: true, done: 35, total: 35, seconds: 90, moves: 40 }, NOW2).profile;
+    const lost = recordSolitaireGame(won, { variant: 'golf', won: false, done: 14, total: 35, seconds: 60, moves: 20 }, NOW2);
+    expect(lost.payout.coins).toBe(Math.round(SOLITAIRE_WIN_COINS.golf * 0.25 * 0.4));
+    expect(lost.profile.ledger[0]!.reason).toBe('Golf: 14 of 35 cards cleared');
+    expect(lost.profile.stats.solitaire.golf).toMatchObject({ gamesPlayed: 2, gamesWon: 1, currentWinStreak: 0, bestWinStreak: 1, bestTime: 90 });
+    const none = recordSolitaireGame(won, { variant: 'golf', won: false, done: 0, total: 35, seconds: 5, moves: 0 }, NOW2);
+    expect(none.profile.coins).toBe(won.coins);
+    expect(none.profile.ledger).toEqual(won.ledger);
+  });
+
+  it('older profiles load with empty solitaire stats and the default choices; bad choices are repaired', () => {
+    const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { game: 'mahjong', klondikeDraw: 2, spiderSuits: 4, commentator: 'dot' } } }] });
+    const p = f.profiles[0]!;
+    expect(p.stats.solitaire.freecell.gamesPlayed).toBe(0);
+    expect(p.prefs.solitaire).toEqual({ game: 'klondike', klondikeDraw: 1, spiderSuits: 4, commentator: 'dot' });
   });
 });

@@ -435,6 +435,82 @@
   "key": "346d632a1ef5b781a5d8fc667b09ab3d4855786dc92dbeb62bd32358d09c441c",
   "text": "Out! Clockin' out early, sweetie."
  },
+ "bernie.solitaire.almost.1": {
+  "key": "d85449e4bb829a66b99807791a852cfa0fa5c0ba34354f57b55a4b5ebcddfa84",
+  "text": "Almost there, hon! I'm holding the coffee pot real still."
+ },
+ "bernie.solitaire.almost.2": {
+  "key": "3426b45e85c7486d9fc5556205d658717922df3a5bec5f0812ceb3a9892d0353",
+  "text": "Ooh, just a few more! This is better than the lunch rush!"
+ },
+ "bernie.solitaire.gave_up.1": {
+  "key": "665d6d139b098e0ed3667eab1fb4a78367e4a2b1030b43b3c8c1cec404879129",
+  "text": "Fresh start, hon? Like a clean table. I'll wipe it down."
+ },
+ "bernie.solitaire.gave_up.2": {
+  "key": "e1f6b87730fb5b566d8feae6b8c6ea00a66d92bdca9e7d7b77d44fd7043e6432",
+  "text": "That's okay, hon. That deal was colder than yesterday's coffee."
+ },
+ "bernie.solitaire.hint.1": {
+  "key": "ab318e2e153b8033adf4ef9a5e16765b901b1fd196d2c2cb380175bc3913b265",
+  "text": "Need a little help, hon? Happens to the best of us."
+ },
+ "bernie.solitaire.hint.2": {
+  "key": "87e07d386b23d10b1d805b7b509e1680a365fc16ec036940d62142aa3349d0fb",
+  "text": "Psst, hon. There's a move right there. Don't tell the manager."
+ },
+ "bernie.solitaire.milestone.1": {
+  "key": "4684311438549d2bcce7ffaac46d384c8372c58eff3097aae4f3e7502b182cca",
+  "text": "Ooh, look at you go, hon! That's a nice one."
+ },
+ "bernie.solitaire.milestone.2": {
+  "key": "a71357132f794e2258129c749d11e032aa246a2302dd54098103e271fe73fe52",
+  "text": "Darlene never gets that far. Don't tell her I said so."
+ },
+ "bernie.solitaire.milestone.3": {
+  "key": "9774bd08fb9a7dfb2c591dbdec6a29a465d6755e2216504a053a9b47b38af609",
+  "text": "Now that's what I call service! Order up!"
+ },
+ "bernie.solitaire.start.1": {
+  "key": "b02202930969f71cc9c96573f37fd33ea6440b26cefecfbc3a435957dea69a26",
+  "text": "Mind if I take my break here, hon? I love watching solitaire."
+ },
+ "bernie.solitaire.start.2": {
+  "key": "3dd6b62b1d0148ac28fa1f8986b20dec66d39aa14c0717a8b795f5d637ad592c",
+  "text": "My cousin Darlene plays this every night. Cheats, too, bless her."
+ },
+ "bernie.solitaire.start.3": {
+  "key": "bd5c84d4b2ffcf0fd15bf0caf9c3ac306778f327add8217649b58551be5e98d5",
+  "text": "Go on, hon. I'll top up your coffee while you think."
+ },
+ "bernie.solitaire.stuck.1": {
+  "key": "761a5c8fc4d8218dfe27d5c2dc7ee0e8e7b1ba976079c83cd3db881cf6d1132c",
+  "text": "Aw, hon, the cards are all jammed up like the drive-through."
+ },
+ "bernie.solitaire.stuck.2": {
+  "key": "2520b1f8f597d3fd2423f8a5444b6cbfd454e218b25f023c606a73ec4d6a285d",
+  "text": "No moves left. Darlene says that's when you shuffle and pretend."
+ },
+ "bernie.solitaire.undo.1": {
+  "key": "80424cee4522e1fbb2fa9348391bfc49225c6891815d2b78c6e6ddf225175a3c",
+  "text": "Sending it back to the kitchen? That's allowed, hon."
+ },
+ "bernie.solitaire.undo.2": {
+  "key": "7dec50a4af22a0d861ba8cfd5447a05fb172b32930af9bd3eec431dbda3b17cc",
+  "text": "Take-backs are fine. Darlene takes back everything. Even casseroles."
+ },
+ "bernie.solitaire.won.1": {
+  "key": "a5484ea2ea8a715b9ff6a766fcf7cb6562a53ce8811b0457b79a2b3ccd80399f",
+  "text": "You won, hon! Pie's on the house! Well, on Darlene."
+ },
+ "bernie.solitaire.won.2": {
+  "key": "44a204cc5b26a27946cb50571cb39a04084adc5958201b30778a878a3c96522a",
+  "text": "Look at that! Every card home. I'm telling the whole diner."
+ },
+ "bernie.solitaire.won.3": {
+  "key": "734813bf88e08b702c37b56d950709b03d83fc0fbbdbfbd784a0e6d693c944c2",
+  "text": "A winner! Hon, that deserves a slice of the good pie."
+ },
  "bernie.spades.bags.them.1": {
   "key": "022af8e57c19f10ed5e69ebde6628095969d6c1233ad453f92f9427598adf4ea",
   "text": "Ooh, too many bags, sugar. That'll cost ya."
@@ -982,6 +1058,82 @@
  "chad.rummy.went_out.self.2": {
   "key": "cc1f0e0360a49cfbaca650501c0198db081055f27d26caa645185606c4ac60b9",
   "text": "Out! Clock management, baby!"
+ },
+ "chad.solitaire.almost.1": {
+  "key": "c7ec44d49fd7ad74c707dca534d26deb7f6659355a1c9d6cd63d5997ad5ee6da",
+  "text": "We're in the final stretch! Bring it home, champ!"
+ },
+ "chad.solitaire.almost.2": {
+  "key": "d936bc6d4c2d69d9dd9802bc94b72b3b12ebc2cf1c19ebcc2979cfd809018aa7",
+  "text": "So close I can taste it! It tastes like victory and pretzels!"
+ },
+ "chad.solitaire.gave_up.1": {
+  "key": "947cb503fb9dc6fe23c772c89118905bcc25c4afe4d8c5c29152aad48d28d624",
+  "text": "Calling it! Smart. Live to shuffle another day."
+ },
+ "chad.solitaire.gave_up.2": {
+  "key": "a60af5a4afd8f9cef176f26aec2458283cf02b4266c7c369df0d32b6744218cc",
+  "text": "No shame, champ. Even I lose sometimes. Mostly always."
+ },
+ "chad.solitaire.hint.1": {
+  "key": "a5eca7354ec65abdb4cfe31828eae41ebdb4f6b1f12f3cc039be9b1cc6cd1536",
+  "text": "Taking coaching! That's the mindset of a winner, my friend."
+ },
+ "chad.solitaire.hint.2": {
+  "key": "fe65be227220ba50d210b195f9e777f085c4e4323ef15ebfbaa11129da19c4b8",
+  "text": "Even champions need a playbook. Here's page one!"
+ },
+ "chad.solitaire.milestone.1": {
+  "key": "8862bf079a91680be3f3fc59d1d3c9e13df3c01c10cbcf10608a69ee10dc9c1d",
+  "text": "OH! What a play! Somebody get this player a highlight reel!"
+ },
+ "chad.solitaire.milestone.2": {
+  "key": "b674c8a6a34301953864115e5971e3b8ed43bb03dcea58d38209566f7e4c648b",
+  "text": "That's what I call momentum! Feel the momentum!"
+ },
+ "chad.solitaire.milestone.3": {
+  "key": "2991093066e299ddf37fdceab60de3ab1457defa13b4025abd64675dbb552396",
+  "text": "Big move! I'd high-five you, but you need both hands."
+ },
+ "chad.solitaire.start.1": {
+  "key": "a12c91e005573c138d9f8f93e05a6cfd5af426caf11b5d57bb2e71f03bfbed8d",
+  "text": "And the solo athlete steps up to the table! The crowd goes mild!"
+ },
+ "chad.solitaire.start.2": {
+  "key": "a3727280134d01b534ca4875eca0e31b332ebab2855c0b83f1f657f5ea01e7ba",
+  "text": "This is YOUR game, champ. I'm just here for the motivation."
+ },
+ "chad.solitaire.start.3": {
+  "key": "2ee4c0ad393f90ac950d6a96f93bce52786e23b91e5ef066de25625870de0b2c",
+  "text": "Solitaire: one player, zero excuses. I love it. Let's go!"
+ },
+ "chad.solitaire.stuck.1": {
+  "key": "90c161a3cef4c532c9e5d57b818c0956884dc67a194c930dd3c330f1fc903bf8",
+  "text": "We've hit the wall! But walls are just doors with bad attitudes!"
+ },
+ "chad.solitaire.stuck.2": {
+  "key": "de549bed37b63bbcc242c6bf43bc34c0f9d20ed137795347a0a8e7706964c052",
+  "text": "No moves? That's not a setback, it's a setup! For a new deal!"
+ },
+ "chad.solitaire.undo.1": {
+  "key": "24f0fe08e97f256f4f8cca9ee3830eb199c7d46eb903849a0534e525ae73c45b",
+  "text": "A strategic retreat! The great ones regroup. I regroup a lot."
+ },
+ "chad.solitaire.undo.2": {
+  "key": "4e5a46491e812977bc098e34b9772ae68e4519bdcdfeebba9b01dc14b324d03f",
+  "text": "Rewind the tape! Coach approves the do-over."
+ },
+ "chad.solitaire.won.1": {
+  "key": "ece53f7688067e261c58fb7127eca63293065d8b7eb431baa275570d06df35a5",
+  "text": "And the crowd goes wild! Champion! Champion!"
+ },
+ "chad.solitaire.won.2": {
+  "key": "8f1a1496950bfcf032064b8e652129bb74eb5e7e0f051a039cec41d0741d9ecf",
+  "text": "You did it! That's going straight into my next seminar."
+ },
+ "chad.solitaire.won.3": {
+  "key": "1c17544ef05a75efef6b2925f6af159b6e39475e759214c60f2da918e95c4906",
+  "text": "Gold medal performance! I'm not crying, it's sweat."
  },
  "chad.spades.bags.them.1": {
   "key": "01fd5f914841f5d0a7a51079966c7ef2e98d5f945ad32f31312cfa5b9e8649a6",
@@ -1538,6 +1690,82 @@
  "dot.rummy.went_out.self.2": {
   "key": "66fe5e93e5a0490f4f3296349524cc78c2c3d6b95ba0426314d8d4d12be1982f",
   "text": "Out! Sorry, sweetheart. Not very sorry."
+ },
+ "dot.solitaire.almost.1": {
+  "key": "037a2833ff9ef2a03f6003afa54ac73681f3b45e9e44a06a205f0e6051567914",
+  "text": "Oh my, nearly finished! Don't drop a stitch now, dear."
+ },
+ "dot.solitaire.almost.2": {
+  "key": "ed5087cbf83b1f017ddcfeadb13c9861bc35e798d5ab32c85c6e1ad072b2df63",
+  "text": "Just a few more. I'll hold my needles very still."
+ },
+ "dot.solitaire.gave_up.1": {
+  "key": "f9ce7551a991cec630becb6a66a4ae88e9ca557ade696b1b316bc843c46d51c3",
+  "text": "Quite right, dear. No sense fussing over a knotted skein."
+ },
+ "dot.solitaire.gave_up.2": {
+  "key": "c0d9a5fb6678c722ad6d9d4b53e3de0a7a850c9eb177fe69cb1609e6c65b485b",
+  "text": "A fresh deal, then. The next one will be kinder."
+ },
+ "dot.solitaire.hint.1": {
+  "key": "bd7c7daecce6c41f077c4c7277508ce88682c0b62805a9ae42ccb372c519ffc4",
+  "text": "Need a little nudge? Nothing wrong with that, dear."
+ },
+ "dot.solitaire.hint.2": {
+  "key": "7f5c1d540b118585c0225356720cc910eb8ee3cee956b1e605a6089535e8c767",
+  "text": "There's a move there. I saw it ages ago, but I didn't like to say."
+ },
+ "dot.solitaire.milestone.1": {
+  "key": "80d534da483de596c77f02f177994707bbbb9f3a81cd2763ff727520586fca60",
+  "text": "Oh, lovely! That's a nice neat row, like a good stitch."
+ },
+ "dot.solitaire.milestone.2": {
+  "key": "c31e4c6dfa8fb3ee1ef73aeedef456ca0e324dd6983dcac8e78e8ea471c2edf8",
+  "text": "Well done, dear. You're making that deck behave."
+ },
+ "dot.solitaire.milestone.3": {
+  "key": "348593d32e548374b35f6c74adddb5b5c65f2b871c72bd4d5b3bcca6101f966d",
+  "text": "Very tidy. I do like a player who keeps things in order."
+ },
+ "dot.solitaire.start.1": {
+  "key": "0cd3772cbb7285841041d13c0fe69ebe893047dbeab4ddfa31e1665868e19230",
+  "text": "Oh, I'll just sit here with my knitting, dear. Don't mind me."
+ },
+ "dot.solitaire.start.2": {
+  "key": "56fb9db550ad10f214d38634d08066e813e6bb873d918f94364a519a4173aff1",
+  "text": "Solitaire! My late husband played it every evening. Badly, bless him."
+ },
+ "dot.solitaire.start.3": {
+  "key": "b83a60b016cea88a196355f6811bc511e872070557fbb26e8aef3b6a657acdf3",
+  "text": "Take your time, sweetheart. I've got a whole scarf to finish."
+ },
+ "dot.solitaire.stuck.1": {
+  "key": "87dcb7f567de1adc53eb1eca997a301fec8296d05e2444c575f0afdc12af4634",
+  "text": "Oh dear. The cards have tangled up like old yarn."
+ },
+ "dot.solitaire.stuck.2": {
+  "key": "87655a2bd3b19ad5718025c8fd56adae2a32c679b9c69bb813ddd8d2e2a7f8c0",
+  "text": "No moves left, sweetheart. Sometimes you just start a fresh ball."
+ },
+ "dot.solitaire.undo.1": {
+  "key": "d6bc2cdc6520191baada36017fb12720a3b57341559c21b0e9f38f82cf39842a",
+  "text": "Unpicking a stitch is no shame, dear. I do it all the time."
+ },
+ "dot.solitaire.undo.2": {
+  "key": "0045147a5e0402f0330d875f4e3554bdc5226481e10b3bf7183dad5464b54c0b",
+  "text": "Changed your mind? Wise. Mistakes are for other people."
+ },
+ "dot.solitaire.won.1": {
+  "key": "5d6b8649ca258aa198e8dad293c47c515a72bb8319fcb8de16cc41ddd0f7532a",
+  "text": "You did it! I'd knit you a trophy if I had the wool."
+ },
+ "dot.solitaire.won.2": {
+  "key": "869a917be949d6dbfcd8d4860611d07675b3509cbd71287f55298e8578eabc5c",
+  "text": "Marvelous, dear! Every last card. I knew you could."
+ },
+ "dot.solitaire.won.3": {
+  "key": "0951df7358eff0a26ae23011e661a990427ec10d7acaef15b350a6609da95da3",
+  "text": "A win! Now that's what I call a finished project."
  },
  "dot.spades.bags.them.1": {
   "key": "f2ff1d70757c2320e7c18299b7b54489056f10aea73f23f00a7ad37df8382eb9",
@@ -2123,6 +2351,82 @@
   "key": "3f479b7934cce772ddac6260ab989f0c552b1af4124f2b5ad0235a66a292256e",
   "text": "Out! Thirty-one years and I still finish my route early."
  },
+ "gus.solitaire.almost.1": {
+  "key": "3cfc737e68827a9608b545aff45b9768b498b60f4e86c10a1b4bdecc95fedcd7",
+  "text": "You're nearly there. I can't look. I'm looking."
+ },
+ "gus.solitaire.almost.2": {
+  "key": "6a7afbfc5a9d0308d51fa04920a84e6fc534e6ff07f868790097281aeb7a471c",
+  "text": "Almost done! Don't rush it. Rushing is how the goose got me."
+ },
+ "gus.solitaire.gave_up.1": {
+  "key": "cf1a12dc071bfc7460fc2c7b6b9921fb6eecb06f10208f3a44b15e3d0200ca07",
+  "text": "Packing it in? Smart. Never argue with a rigged deck."
+ },
+ "gus.solitaire.gave_up.2": {
+  "key": "7fe9f5196148dcc9788d3531ac80eefa6bee6369befd4b4b54ee40fdf8e8be13",
+  "text": "Fair enough. Some days the cards just won't cooperate."
+ },
+ "gus.solitaire.hint.1": {
+  "key": "4b9404d4687eee7e0e61afea1b63297642b9ecf23a26759f198b74b35d36032c",
+  "text": "A hint? Fine. But I'd have seen that one. Eventually."
+ },
+ "gus.solitaire.hint.2": {
+  "key": "c82a4d35f5bbe990cd7c882e46eae6268fe09409b79db85167202cfa90defd3d",
+  "text": "Asking for directions. Smartest thing a person can do. I never did."
+ },
+ "gus.solitaire.milestone.1": {
+  "key": "375937d5e271ed43a0bd6e37f7efb90ad786b34f16f20234d4731b3ebc88d023",
+  "text": "Huh. That actually worked. Don't tell anyone I said so."
+ },
+ "gus.solitaire.milestone.2": {
+  "key": "6433566a4c16337e06cc704dc7b74e4e75d5695868e5d93eb85aa1d7ccc1cccc",
+  "text": "Look at that. Even the goose would've been impressed. Briefly."
+ },
+ "gus.solitaire.milestone.3": {
+  "key": "e1bf4badb59cc33c93672d1cdc862264332dd786cbf9f4135b29d6cb69b33819",
+  "text": "Not bad. Not bad at all. Keep going before the deck notices."
+ },
+ "gus.solitaire.start.1": {
+  "key": "071446c6015da9504469405fbad0662ad3ffa3825f5cb50973c3849162721b03",
+  "text": "Mind if I watch? I'll just sit here and point out the card you missed."
+ },
+ "gus.solitaire.start.2": {
+  "key": "f6c0983d5e137dbd78d9977a02cc29eba4a49dc2cd4451b811eb9ad8a056136d",
+  "text": "Solitaire. Finally, a game where the deck can only cheat one of us."
+ },
+ "gus.solitaire.start.3": {
+  "key": "b75e93a5754d88c81537de5368c2cb28a7a4ce6ce362cee37621dfecf0b4fbb7",
+  "text": "Go on. I brought peppermints. This could take a while."
+ },
+ "gus.solitaire.stuck.1": {
+  "key": "f759b16f884622cc58f8c0b056573a73156bacd76e0b77c54b7a24173d0469a5",
+  "text": "Stuck. See? Rigged. I've been saying it for thirty years."
+ },
+ "gus.solitaire.stuck.2": {
+  "key": "41e718c6da3e72ea9202c9c800efe2cd4cb55512dd9ef9d18b9048a06a32c88c",
+  "text": "No moves left. The deck's got it in for you too, now."
+ },
+ "gus.solitaire.undo.1": {
+  "key": "2e906dba4c79a8e41ab59228d1e700989105e5de8a016912e5758f8c90caff0a",
+  "text": "Taking it back? In my day, a letter mailed stayed mailed."
+ },
+ "gus.solitaire.undo.2": {
+  "key": "e9d90984b362b2c39ef394a09314bcb79816a21970443a4d4b26a55ba8a21c02",
+  "text": "Go ahead, undo it. I won't say a word. Much."
+ },
+ "gus.solitaire.won.1": {
+  "key": "6424a9894d7665561c4234f428d502ae42f874db1fef1e254fc000128f31d2f7",
+  "text": "You won! Well, I'll be. Have a peppermint. Have two."
+ },
+ "gus.solitaire.won.2": {
+  "key": "ceaf9961fa7603eb2e409623d71c2017ce429033ffa823a071cd2dd4da8af703",
+  "text": "Every card home. Like a perfect delivery route. Beautiful."
+ },
+ "gus.solitaire.won.3": {
+  "key": "c23ed4120a304645e8444b83a7fe5a976cbbd5be2094b4509c432fed44d2c6a7",
+  "text": "You beat it! The deck's going to be sulking for a week."
+ },
  "gus.spades.bags.them.1": {
   "key": "221a38fd0dec65c8d445aa1dda5dedd60e302d0a870b0a09d773e0807c6c0e62",
   "text": "Too many bags. I know the feeling."
@@ -2654,6 +2958,82 @@
  "marguerite.rummy.went_out.self.2": {
   "key": "75fb80ef08199606f8fdf7855c7e97835d5a89cc22076c735dfed57ec2d4d6fd",
   "text": "Out! Quod erat demonstrandum."
+ },
+ "marguerite.solitaire.almost.1": {
+  "key": "48d52a888007bd79730086745bd8ab0ae1db6fd384bc0e4946b269fd436b8f95",
+  "text": "You're nearly there! The probability of winning is now delightful."
+ },
+ "marguerite.solitaire.almost.2": {
+  "key": "a3da5a12dc993933a18424be0f9408dd086e70c6c93b81729e32f1e41e5d04c6",
+  "text": "Only a few cards left! I'm calculating... no, just watching. Go on!"
+ },
+ "marguerite.solitaire.gave_up.1": {
+  "key": "ad69c6a50dbb01452534c8bbd94490f667c2caacecd504d088d204a360771e07",
+  "text": "Quite reasonable. Not every deal can be solved, you know."
+ },
+ "marguerite.solitaire.gave_up.2": {
+  "key": "86b7207578e6732a3b127e48c691105305c2f0fab5b517e50e1890d3f1d63c98",
+  "text": "A new sample, then! Fresh data is always welcome."
+ },
+ "marguerite.solitaire.hint.1": {
+  "key": "eb1c1d15de635aa1a414e09a2401c7c9b0a3acebe342a235b664379aa22686fb",
+  "text": "A hint! I believe the expected value of that move is quite good."
+ },
+ "marguerite.solitaire.hint.2": {
+  "key": "1a4919845bf87817d53c0604b76c3099a2ccb3c6a4af7879bd4c2b9943cbf3c3",
+  "text": "Let me see... yes, that one. Or possibly that one. Glasses?"
+ },
+ "marguerite.solitaire.milestone.1": {
+  "key": "dbdeda64fdd6fe5677208436120193f1b94c3bc27c87b4de5cd560c107c6a344",
+  "text": "Splendid! That improves your chances considerably."
+ },
+ "marguerite.solitaire.milestone.2": {
+  "key": "2804ce4ba8eb8cfd4cec215d6bbc8d2c4e0157e70bd93f69b6b713a46bd2c684",
+  "text": "Oh, very elegant. I'd write that down if I could find my pen."
+ },
+ "marguerite.solitaire.milestone.3": {
+  "key": "595b662c9431bbad7ef30e2544f82f22dea08375fdc25a0db8dc45d2542ef2ef",
+  "text": "Excellent! The variance is finally on your side."
+ },
+ "marguerite.solitaire.start.1": {
+  "key": "03032f1ef8d771627cc27b24a8d0e1e234251165a6d9747a7208750a4899efe5",
+  "text": "Ah, solitaire. A lovely little probability experiment. Proceed!"
+ },
+ "marguerite.solitaire.start.2": {
+  "key": "cdaab1c9f03df98947298c53be4d91fdfa7c56282cf71d8842c2099bf8bea34c",
+  "text": "Do go ahead. I'll observe. Now, where did I put my glasses?"
+ },
+ "marguerite.solitaire.start.3": {
+  "key": "7ed195966e676c04303c900ea405f917c7e4bac7a4cce7692cc4b989d784e7cd",
+  "text": "The odds of a win depend on the deal. And on you, of course."
+ },
+ "marguerite.solitaire.stuck.1": {
+  "key": "34523505195b1f4e57748c58911346da5fadf2e66fc807f701e153bb3103e636",
+  "text": "Hmm. I believe we've reached what we call a dead end."
+ },
+ "marguerite.solitaire.stuck.2": {
+  "key": "b20eb5cd495551101ee3776b367abb6dda8d1838db43f83df9150975d925c4df",
+  "text": "No moves left. Statistically, some deals simply can't be won."
+ },
+ "marguerite.solitaire.undo.1": {
+  "key": "2780b5c1660d5a7fd0f295875af0e3ddbbb92eb7ee4fc6ef94dee02d8bb3e2ab",
+  "text": "Undo? Perfectly sensible. Science is mostly trying things twice."
+ },
+ "marguerite.solitaire.undo.2": {
+  "key": "87d37d743096530e5b9cb535d60ea3ff4a45017800f27c79d794eefb2ec3cc05",
+  "text": "Revising the hypothesis. A fine scientific tradition."
+ },
+ "marguerite.solitaire.won.1": {
+  "key": "d2df55d58fbfc9f81fafa3be9e5e57029734664c0542e17b099ef4cb5fe6d0a8",
+  "text": "A win! Statistically improbable and absolutely wonderful!"
+ },
+ "marguerite.solitaire.won.2": {
+  "key": "4de0baeb4564c77b38c7477e47b60cb916bb61555ec3ba9a4fc972a28ea9aa25",
+  "text": "Marvelous! Oh, and I found my glasses. They were on my head."
+ },
+ "marguerite.solitaire.won.3": {
+  "key": "b1c1de67f10577f78ba26b48b2fbb3586ac8c2dd6ac61b61ba8a0408daeaec20",
+  "text": "Bravo! I shall cite this game in my next lecture."
  },
  "marguerite.spades.bags.them.1": {
   "key": "ac0adc073afaf2de4fe5e69833f9ec47bae139fdf6ea785402e4aea48bb3d6fe",
@@ -3190,6 +3570,82 @@
  "reginald.rummy.went_out.self.2": {
   "key": "1b0f53ba288a6da73f2c3f66f782d86f37bab5d45fb383d2f33b9d3cd721a61f",
   "text": "Out! The Fairweathers always leave early."
+ },
+ "reginald.solitaire.almost.1": {
+  "key": "f0f2240c9160ad85ce3888d865d19afed22f22655454fb51f338153a0e50a40d",
+  "text": "Nearly finished! I'm polishing my monocle for the occasion."
+ },
+ "reginald.solitaire.almost.2": {
+  "key": "994d60d6821706127452694d6f31b5bacfc0b68a4ad28467e6b6ee9503ec90be",
+  "text": "Almost there. Do try not to fumble it at the end. Some of us do."
+ },
+ "reginald.solitaire.gave_up.1": {
+  "key": "712b553dcfac4f76502ab4d48fab7eb95c93a0202dee1d0afd26d1ac5ee43fb5",
+  "text": "A dignified retreat. My family has made many of those."
+ },
+ "reginald.solitaire.gave_up.2": {
+  "key": "0f69ea7f95415346c8d7f387612cfad1252c0dffe8a5ffc8493a0e774bc0aec3",
+  "text": "Quite right. A gentleman knows when a deal is beneath him."
+ },
+ "reginald.solitaire.hint.1": {
+  "key": "72dfb34265d5175294ca526f7640577948a8d414606c2a924d5a99b805466eb8",
+  "text": "A hint? Very well. A true gentleman accepts good counsel."
+ },
+ "reginald.solitaire.hint.2": {
+  "key": "ce1e85e0ad20351a57a1db80c85ebe135657bebad158a02a727c0696848e8eea",
+  "text": "Allow me to point out the obvious. With my monocle."
+ },
+ "reginald.solitaire.milestone.1": {
+  "key": "4faa9ca478f26fc46812f2d3287325e6907d546af0fcd03a65a6830bb6a7facf",
+  "text": "Hmm. Acceptable. Rather well done, actually. Don't let it go to your head."
+ },
+ "reginald.solitaire.milestone.2": {
+  "key": "99d6d5f89765db61f2e54cf932f31cc96faf52df951f0fcc21ab7533b8f9f13a",
+  "text": "Splendid. My ancestors would have nodded. Slightly."
+ },
+ "reginald.solitaire.milestone.3": {
+  "key": "89d0dc518715a221aaa8e6206fde863039dd44a87813b03c180faeba7a568033",
+  "text": "Bravo. That had a certain aristocratic flair."
+ },
+ "reginald.solitaire.start.1": {
+  "key": "99ef854a76d207ab962f0a3fbd8dc86cb2d24d62baf8a189339f32104aaf46f5",
+  "text": "Solitaire. A gentleman's game. Do proceed, I shall supervise."
+ },
+ "reginald.solitaire.start.2": {
+  "key": "cee27ef305cdec2f6dbf8f0cbf842f59ad5f31ffd756b33f47048d3ca9d9b978",
+  "text": "My great-grandfather played solitaire. His butler held the cards."
+ },
+ "reginald.solitaire.start.3": {
+  "key": "88e4fbff350d985fa4741c7874c5a512084238d8b64374ca2dd4e649b066c7c2",
+  "text": "I shall observe. Quietly. With considerable judgment."
+ },
+ "reginald.solitaire.stuck.1": {
+  "key": "1c37cfdd5de3af110d097dc62a9f59279a156123d0b640d59ed280dff066890e",
+  "text": "No moves? Clearly the deck was shuffled by a commoner."
+ },
+ "reginald.solitaire.stuck.2": {
+  "key": "081b1d13bc0592e746bd224e824162eb0e2b0a3f0d36f89846f4b703ddaa332f",
+  "text": "Stuck. How vexing. I blame the cards. I always blame the cards."
+ },
+ "reginald.solitaire.undo.1": {
+  "key": "124eddc98d9754e6b8e105afd72790bb73a773ecdaf36a502c30ef7b799775f0",
+  "text": "Taking it back? In polite society we call that reconsidering."
+ },
+ "reginald.solitaire.undo.2": {
+  "key": "a019928f391f6afd301e2775ed0b07140fcba8ea3d6d99b1882bc8dd39104fe7",
+  "text": "An undo. My family has undone many things. Mostly fortunes."
+ },
+ "reginald.solitaire.won.1": {
+  "key": "6ce8f7eb38a5a96ce044366235241ed1b199cb41613405c18f64fd1ba6cef739",
+  "text": "Victory! I shall have it announced at the club."
+ },
+ "reginald.solitaire.won.2": {
+  "key": "8b482904ccb8fef13db1a494164551b23b62835aa62ae8415233752ac87031b6",
+  "text": "Magnificent! Even my ancestors never managed that."
+ },
+ "reginald.solitaire.won.3": {
+  "key": "6d057793ca922fbe681e7bb626edadb6cfac80e6844dc5218cc5f3c55eacff8b",
+  "text": "A triumph! I may have to raise my monocle in salute."
  },
  "reginald.spades.bags.them.1": {
   "key": "9657ee24f87c3c26d20610c8015edd95de8fcc53324ed8eb34e4b07a736cecb7",

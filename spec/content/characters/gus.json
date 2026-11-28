@@ -755,6 +755,98 @@
         "id": "gus.poker.sit_down.self.2",
         "text": "I'm sitting in. Don't get any ideas."
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "gus.solitaire.start.1",
+        "text": "Mind if I watch? I'll just sit here and point out the card you missed."
+      },
+      {
+        "id": "gus.solitaire.start.2",
+        "text": "Solitaire. Finally, a game where the deck can only cheat one of us."
+      },
+      {
+        "id": "gus.solitaire.start.3",
+        "text": "Go on. I brought peppermints. This could take a while."
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "gus.solitaire.milestone.1",
+        "text": "Huh. That actually worked. Don't tell anyone I said so."
+      },
+      {
+        "id": "gus.solitaire.milestone.2",
+        "text": "Look at that. Even the goose would've been impressed. Briefly."
+      },
+      {
+        "id": "gus.solitaire.milestone.3",
+        "text": "Not bad. Not bad at all. Keep going before the deck notices."
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "gus.solitaire.undo.1",
+        "text": "Taking it back? In my day, a letter mailed stayed mailed."
+      },
+      {
+        "id": "gus.solitaire.undo.2",
+        "text": "Go ahead, undo it. I won't say a word. Much."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "gus.solitaire.hint.1",
+        "text": "A hint? Fine. But I'd have seen that one. Eventually."
+      },
+      {
+        "id": "gus.solitaire.hint.2",
+        "text": "Asking for directions. Smartest thing a person can do. I never did."
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "gus.solitaire.almost.1",
+        "text": "You're nearly there. I can't look. I'm looking."
+      },
+      {
+        "id": "gus.solitaire.almost.2",
+        "text": "Almost done! Don't rush it. Rushing is how the goose got me."
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "gus.solitaire.stuck.1",
+        "text": "Stuck. See? Rigged. I've been saying it for thirty years."
+      },
+      {
+        "id": "gus.solitaire.stuck.2",
+        "text": "No moves left. The deck's got it in for you too, now."
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "gus.solitaire.won.1",
+        "text": "You won! Well, I'll be. Have a peppermint. Have two."
+      },
+      {
+        "id": "gus.solitaire.won.2",
+        "text": "Every card home. Like a perfect delivery route. Beautiful."
+      },
+      {
+        "id": "gus.solitaire.won.3",
+        "text": "You beat it! The deck's going to be sulking for a week."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "gus.solitaire.gave_up.1",
+        "text": "Packing it in? Smart. Never argue with a rigged deck."
+      },
+      {
+        "id": "gus.solitaire.gave_up.2",
+        "text": "Fair enough. Some days the cards just won't cooperate."
+      }
     ]
   }
 }
