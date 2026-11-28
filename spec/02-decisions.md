@@ -1224,3 +1224,24 @@ Template:
 - Why: The owner saw the Professor at 106 with the game still going and reported it as a bug. The
   engine was right (Coach and Grumbles were tied at 60, and the tie rule is in the Rules screen), but
   nothing at the table explained it.
+
+## D-101 — Pushes, merges, and CI waits run in a background agent
+- Date: 2026-11-28
+- Status: Accepted (owner request)
+- Decision: Any push, pull-request merge, tag push, or wait on a GitHub Actions run that the owner asks
+  for is handed to a background agent, `ci-shipper` (`.claude/agents/ci-shipper.md`, Haiku model,
+  Bash only). The main session keeps working with the owner meanwhile and relays the agent's report
+  when it finishes. Details are in `04-process.md` §CI hand-off.
+  - The agent never edits files, commits, switches branches, force-pushes, pushes to `main`, or
+    publishes a release. It merges only when the owner asked for a merge, only with a merge commit,
+    and only after every check has passed. If a check fails, it stops and reports the failing job's log.
+  - A project hook (`.claude/settings.json`, `.claude/hooks/ci-guard.py`) enforces this. In the main
+    session it blocks `git push`, `gh pr merge`, `gh pr checks --watch`, and `gh run watch` with a
+    message naming the agent. The agent prefixes those commands with `FREEKARDS_CI_AGENT=1`, which
+    the hook lets through.
+  - `04-process.md` §Git step 4 now says what has been the practice: the owner merges, or asks the
+    assistant to merge (D-059 is otherwise unchanged).
+- Why: The owner asked not to wait in the main session while GitHub builds and tests: "I'd like to not
+  have to wait around on the main thread while that happens." A CI run with all four installers takes
+  about 4–5 minutes. The work is mechanical, so a small, fast model is enough, and the hook turns the
+  rule from a habit into a guard.

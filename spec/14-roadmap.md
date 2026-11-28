@@ -10,6 +10,10 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
+**2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
+merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
+`04-process.md` §CI hand-off). Next: a Solitaire game (R-002, Q7).
+
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
 sideloaded as an APK would take. The findings are recorded as **R-011** (recommended: a new Capacitor
