@@ -727,6 +727,98 @@
         "id": "dot.poker.sit_down.self.2",
         "text": "Hello, dears. I brought my lucky cardigan."
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "dot.solitaire.start.1",
+        "text": "Oh, I'll just sit here with my knitting, dear. Don't mind me."
+      },
+      {
+        "id": "dot.solitaire.start.2",
+        "text": "Solitaire! My late husband played it every evening. Badly, bless him."
+      },
+      {
+        "id": "dot.solitaire.start.3",
+        "text": "Take your time, sweetheart. I've got a whole scarf to finish."
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "dot.solitaire.milestone.1",
+        "text": "Oh, lovely! That's a nice neat row, like a good stitch."
+      },
+      {
+        "id": "dot.solitaire.milestone.2",
+        "text": "Well done, dear. You're making that deck behave."
+      },
+      {
+        "id": "dot.solitaire.milestone.3",
+        "text": "Very tidy. I do like a player who keeps things in order."
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "dot.solitaire.undo.1",
+        "text": "Unpicking a stitch is no shame, dear. I do it all the time."
+      },
+      {
+        "id": "dot.solitaire.undo.2",
+        "text": "Changed your mind? Wise. Mistakes are for other people."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "dot.solitaire.hint.1",
+        "text": "Need a little nudge? Nothing wrong with that, dear."
+      },
+      {
+        "id": "dot.solitaire.hint.2",
+        "text": "There's a move there. I saw it ages ago, but I didn't like to say."
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "dot.solitaire.almost.1",
+        "text": "Oh my, nearly finished! Don't drop a stitch now, dear."
+      },
+      {
+        "id": "dot.solitaire.almost.2",
+        "text": "Just a few more. I'll hold my needles very still."
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "dot.solitaire.stuck.1",
+        "text": "Oh dear. The cards have tangled up like old yarn."
+      },
+      {
+        "id": "dot.solitaire.stuck.2",
+        "text": "No moves left, sweetheart. Sometimes you just start a fresh ball."
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "dot.solitaire.won.1",
+        "text": "You did it! I'd knit you a trophy if I had the wool."
+      },
+      {
+        "id": "dot.solitaire.won.2",
+        "text": "Marvelous, dear! Every last card. I knew you could."
+      },
+      {
+        "id": "dot.solitaire.won.3",
+        "text": "A win! Now that's what I call a finished project."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "dot.solitaire.gave_up.1",
+        "text": "Quite right, dear. No sense fussing over a knotted skein."
+      },
+      {
+        "id": "dot.solitaire.gave_up.2",
+        "text": "A fresh deal, then. The next one will be kinder."
+      }
     ]
   }
 }

@@ -12,6 +12,7 @@ type CardResponse = settings.CardResponse;
 type GameSpeed = settings.GameSpeed;
 type CardDeck = settings.CardDeck;
 type TableFelt = settings.TableFelt;
+type SolitaireCommentator = settings.SolitaireCommentator;
 
 const PREVIEW_HAND: Card[] = ['2C', '9C', 'KC', '4D', 'JD', '5S', 'QS', 'AS', '3H', 'TH'];
 const DECK_PREVIEW: Card[] = ['AS', 'KH', 'QC', 'TD', '7S', '2H'];
@@ -27,6 +28,11 @@ const FELT_TEXT: Record<TableFelt, string> = {
   burgundy: 'A dark wine red.',
   gold: 'A soft, antique gold.',
   amber: 'A warm, burnt orange.',
+};
+
+const COMMENTATOR_TEXT: Record<SolitaireCommentator, string> = {
+  on: 'In solitaire, someone from the card room watches and chats now and then.',
+  off: 'In solitaire, it\'s just you and the cards.',
 };
 
 const RESPONSE_TEXT: Record<CardResponse, string> = {
@@ -166,6 +172,16 @@ export function settingsPanel(onDone: () => void): HTMLElement {
       s.gameSpeed,
       (v) => SPEED_TEXT[v],
       (v) => updateActiveSettings({ gameSpeed: v }),
+    ).block,
+    settingRow<SolitaireCommentator>(
+      'Commentator',
+      [
+        ['on', 'On'],
+        ['off', 'Off'],
+      ],
+      s.solitaireCommentator,
+      (v) => COMMENTATOR_TEXT[v],
+      (v) => updateActiveSettings({ solitaireCommentator: v }),
     ).block,
   );
 

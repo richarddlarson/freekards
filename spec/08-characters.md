@@ -122,6 +122,24 @@ Only regulars sitting at the table speak, including one who just sat down.
 Every character has 2 lines per poker trigger (3 for `poker.won_pot.self`): 222 lines, voiced like the
 others. At the start of a session the shared `game.start` lines are used.
 
+### Solitaire triggers [Proposed] (implemented, D-106)
+In solitaire one character watches from dialogue seat 1 (spec 20 §10); nobody else is at the table,
+so there are no perspectives. One move speaks at most one trigger (won, else almost, else milestone).
+
+| Trigger | Fires when | Weight |
+|---------|-----------|--------|
+| `solitaire.start` | After the deal | 0.8 |
+| `solitaire.milestone` | A `milestone` event (a suit finished, a Spider run, a Pyramid row, a Golf column) | 0.5 |
+| `solitaire.almost` | The move that first takes progress to 75% or more (once a game) | 0.8 |
+| `solitaire.undo` | The player undoes a move | 0.3 |
+| `solitaire.hint` | The player asks for a hint and one is shown | 0.3 |
+| `solitaire.stuck` | The No more moves dialog opens | 1.0 |
+| `solitaire.won` | The game is won | 1.0 |
+| `solitaire.gave_up` | The player gives up | 1.0 |
+
+Every character has 3 lines for `start`, `milestone`, and `won`, and 2 for the others: 114 lines,
+voiced like the others. The shared `idle.human` lines play after 45 s without a move, then every 90 s.
+
 ### Who speaks [Confirmed] (implemented, D-036)
 1. When a logic event happens, collect every computer character with lines for the matching
    trigger. A character with a `self` trigger is preferred over the others.

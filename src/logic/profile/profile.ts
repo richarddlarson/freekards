@@ -5,6 +5,8 @@
 import type { Difficulty } from '../core/skill.js';
 import type { StakesId } from '../poker/betting.js';
 import { DEFAULT_PLAYER_SETTINGS, normalizePlayerSettings, type PlayerSettings } from '../settings/player-settings.js';
+import { SOLITAIRE_GAMES, SOLITAIRE_VARIANTS, type SolitaireGame, type SolitaireVariant } from '../solitaire/types.js';
+import { solitairePayout, type SolitairePayout } from '../solitaire/coins.js';
 
 export const PROFILE_SCHEMA = 1;
 export const WELCOME_COINS = 500;
@@ -139,6 +141,28 @@ export interface CasinoState {
   pokerTable: PokerTableSave | null;
 }
 
+/** Solitaire statistics, kept for each variant (spec 15 §2, spec 20 §9). */
+export interface SolitaireStats {
+  gamesPlayed: number;
+  gamesWon: number;
+  currentWinStreak: number;
+  bestWinStreak: number;
+  /** Fastest win in seconds, and fewest moves in a win, or null before the first win. */
+  bestTime: number | null;
+  fewestMoves: number | null;
+  coinsEarned: number;
+}
+
+/** Solitaire choices (spec 20 §8.1): the game, its options, and who watches (a character id, or null for Random). */
+export interface SolitairePrefs {
+  game: SolitaireGame;
+  klondikeDraw: 1 | 3;
+  spiderSuits: 1 | 2 | 4;
+  commentator: string | null;
+}
+
+export const DEFAULT_SOLITAIRE_PREFS: SolitairePrefs = { game: 'klondike', klondikeDraw: 1, spiderSuits: 1, commentator: null };
+
 /** Preferences for a 2-player game: difficulty and the opponent's character id (or null for Random). */
 export interface TwoPlayerPrefs {
   difficulty: Difficulty;
@@ -166,8 +190,8 @@ export interface Profile {
   createdAt: string;
   coins: number;
   ledger: CoinEntry[];
-  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats };
-  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs };
+  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats; solitaire: Record<SolitaireVariant, SolitaireStats> };
+  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs; solitaire: SolitairePrefs };
   casino: CasinoState;
   /** The player's settings (spec 16). */
   settings: PlayerSettings;
@@ -230,6 +254,29 @@ export function emptyPokerStats(): PokerStats {
 }
 
 export const DEFAULT_POKER_PREFS: PokerPrefs = { difficulty: 'medium', stakes: 'low', opponents: null };
+
+export function emptySolitaireStats(): SolitaireStats {
+  return { gamesPlayed: 0, gamesWon: 0, currentWinStreak: 0, bestWinStreak: 0, bestTime: null, fewestMoves: null, coinsEarned: 0 };
+}
+
+export function emptySolitaireRecord(): Record<SolitaireVariant, SolitaireStats> {
+  return Object.fromEntries(SOLITAIRE_VARIANTS.map((v) => [v, emptySolitaireStats()])) as Record<SolitaireVariant, SolitaireStats>;
+}
+
+function normalizeSolitaireRecord(raw: unknown): Record<SolitaireVariant, SolitaireStats> {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<SolitaireVariant, Partial<SolitaireStats>>>;
+  return Object.fromEntries(SOLITAIRE_VARIANTS.map((v) => [v, { ...emptySolitaireStats(), ...(r[v] ?? {}) }])) as Record<SolitaireVariant, SolitaireStats>;
+}
+
+function normalizeSolitairePrefs(raw: unknown): SolitairePrefs {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<SolitairePrefs>;
+  return {
+    game: SOLITAIRE_GAMES.includes(r.game as SolitaireGame) ? (r.game as SolitaireGame) : 'klondike',
+    klondikeDraw: r.klondikeDraw === 3 ? 3 : 1,
+    spiderSuits: r.spiderSuits === 2 || r.spiderSuits === 4 ? r.spiderSuits : 1,
+    commentator: typeof r.commentator === 'string' ? r.commentator : null,
+  };
+}
 
 export function emptyCasino(): CasinoState {
   return { regulars: {}, rounds: 0, catchUp: 0, pokerTable: null };
@@ -310,13 +357,14 @@ export function createProfile(name: string, id: string, now: string, prefs: Hear
     createdAt: now,
     coins: 0,
     ledger: [],
-    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats() },
+    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats(), solitaire: emptySolitaireRecord() },
     prefs: {
       hearts: { ...prefs, opponents: prefs.opponents ? [...prefs.opponents] : null },
       spades: { ...DEFAULT_SPADES_PREFS },
       gin: { ...DEFAULT_TWO_PLAYER_PREFS },
       rummy500: { ...DEFAULT_TWO_PLAYER_PREFS },
       poker: { ...DEFAULT_POKER_PREFS },
+      solitaire: { ...DEFAULT_SOLITAIRE_PREFS },
     },
     settings: { ...DEFAULT_PLAYER_SETTINGS },
     casino: emptyCasino(),
@@ -518,6 +566,54 @@ export function recordRummy500Game(p: Profile, g: Rummy500GameSummary, now: stri
   return { profile: addCoins({ ...p, stats: { ...p.stats, rummy500 } }, payout.total, reason, now), payout };
 }
 
+/** The names used in coin history and on the stats page (spec 20 §9). */
+export const SOLITAIRE_NAMES: Readonly<Record<SolitaireVariant, string>> = {
+  'klondike-1': 'Klondike (draw 1)',
+  'klondike-3': 'Klondike (draw 3)',
+  freecell: 'FreeCell',
+  'spider-1': 'Spider (1 suit)',
+  'spider-2': 'Spider (2 suits)',
+  'spider-4': 'Spider (4 suits)',
+  pyramid: 'Pyramid',
+  golf: 'Golf',
+};
+
+export interface SolitaireGameSummary {
+  variant: SolitaireVariant;
+  won: boolean;
+  /** Cards cleared and cards to clear (spec 20 §7: progress). */
+  done: number;
+  total: number;
+  /** Play time in seconds and moves made. */
+  seconds: number;
+  moves: number;
+}
+
+/**
+ * Record a finished solitaire game: a win, or a game the player gave up or got stuck in (spec 20 §9).
+ * A game left without giving up is never recorded.
+ */
+export function recordSolitaireGame(p: Profile, g: SolitaireGameSummary, now: string): { profile: Profile; payout: SolitairePayout; newBestTime: boolean } {
+  const payout = solitairePayout(g.variant, g.won, g.done, g.total);
+  const s = p.stats.solitaire[g.variant];
+  const streak = g.won ? s.currentWinStreak + 1 : 0;
+  const newBestTime = g.won && s.bestTime !== null && g.seconds < s.bestTime;
+  const next: SolitaireStats = {
+    gamesPlayed: s.gamesPlayed + 1,
+    gamesWon: s.gamesWon + (g.won ? 1 : 0),
+    currentWinStreak: streak,
+    bestWinStreak: Math.max(s.bestWinStreak, streak),
+    bestTime: g.won ? Math.min(s.bestTime ?? Infinity, g.seconds) : s.bestTime,
+    fewestMoves: g.won ? Math.min(s.fewestMoves ?? Infinity, g.moves) : s.fewestMoves,
+    coinsEarned: s.coinsEarned + payout.coins,
+  };
+  const name = SOLITAIRE_NAMES[g.variant];
+  const reason = g.won ? `${name}: won` : `${name}: ${g.done} of ${g.total} cards cleared`;
+  const stats = { ...p.stats, solitaire: { ...p.stats.solitaire, [g.variant]: next } };
+  const withStats = { ...p, stats };
+  return { profile: payout.coins > 0 ? addCoins(withStats, payout.coins, reason, now) : withStats, payout, newBestTime };
+}
+
 export function winRate(s: { gamesPlayed: number; gamesWon: number }): number | null {
   return s.gamesPlayed === 0 ? null : s.gamesWon / s.gamesPlayed;
 }
@@ -542,7 +638,8 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
     const gs = { ...emptyGinStats(), ...(p.stats?.gin ?? {}) };
     const rs = { ...emptyRummy500Stats(), ...(p.stats?.rummy500 ?? {}) };
     const ps = { ...emptyPokerStats(), ...(p.stats?.fiveCardDraw ?? {}) };
-    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions;
+    const sol = normalizeSolitaireRecord(p.stats?.solitaire);
+    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions + Object.values(sol).reduce((n, x) => n + x.gamesPlayed, 0);
     profiles.push({
       schemaVersion: 1,
       id: p.id,
@@ -550,13 +647,14 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
       createdAt: typeof p.createdAt === 'string' ? p.createdAt : new Date(0).toISOString(),
       coins: Number.isFinite(p.coins) ? Math.max(0, Math.floor(p.coins as number)) : 0,
       ledger: Array.isArray(p.ledger) ? p.ledger.slice(0, LEDGER_MAX) : [],
-      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps },
+      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps, solitaire: sol },
       prefs: {
         hearts: hp,
         spades: sp,
         gin: normalizeTwoPlayerPrefs(p.prefs?.gin),
         rummy500: normalizeTwoPlayerPrefs(p.prefs?.rummy500),
         poker: normalizePokerPrefs(p.prefs?.poker),
+        solitaire: normalizeSolitairePrefs(p.prefs?.solitaire),
       },
       settings: normalizePlayerSettings(p.settings),
       casino: normalizeCasino(p.casino, finished),

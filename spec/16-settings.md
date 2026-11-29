@@ -1,7 +1,7 @@
 # 16 — Player Settings (core spec, engine-neutral)
 
 Status: **[Confirmed]** first version (D-053 to D-056), from roadmap R-005. Card deck added by
-D-062 (R-007). Table color added by D-086 (R-009). More settings will be
+D-062 (R-007). Table color added by D-086 (R-009). Commentator added by D-102 and D-106 (spec 20). More settings will be
 added here as play-testing turns them up. Each new setting gets a decision entry, a section below,
 a default, and a repair rule.
 
@@ -18,7 +18,7 @@ a default, and a repair rule.
   when the panel closes. Every card on the table switches to the chosen deck, the player's hand
   re-sorts, and new timings apply to the next card. The table color is the exception: it changes
   the moment it is chosen, so the player sees it around the open panel.
-- Rows, top to bottom: Card deck, Table color, Card order, Card response, Game speed.
+- Rows, top to bottom: Card deck, Table color, Card order, Card response, Game speed, Commentator.
 - With no active profile (only in development demo screens), the panel shows the defaults with
   the note "Not saved: no player is selected", and changes are not kept.
 
@@ -29,6 +29,7 @@ a default, and a repair rule.
 | Card order | Low cards on the left (`low-left`) · Low cards on the right (`low-right`) | `low-left` |
 | Card response | Standard (`standard`) · Quick (`quick`) · Instant (`instant`) | `standard` |
 | Game speed | Relaxed (`relaxed`) · Normal (`normal`) · Fast (`fast`) | `normal` |
+| Commentator | On (`on`) · Off (`off`) (stored as `solitaireCommentator`) | `on` |
 
 **Repair rule:** on load, each field is checked on its own; a missing or unknown value becomes that
 field's default. Profiles saved before settings existed simply get all the defaults.
@@ -112,3 +113,14 @@ felt follows them: it changes when another player is picked.
 | | Green | Blue | Burgundy | Gold | Amber |
 |---|---|---|---|---|---|
 | Description shown | "The classic card-room green." | "A deep, calm blue." | "A dark wine red." | "A soft, antique gold." | "A warm, burnt orange." |
+
+## 7. Commentator (D-102, D-106)
+Whether a character watches and comments during **solitaire** (spec 20 §10). Other games always have
+their players at the table, so the setting only affects solitaire.
+
+| | On | Off |
+|---|---|---|
+| Description shown | "In solitaire, someone from the card room watches and chats now and then." | "In solitaire, it's just you and the cards." |
+
+With it Off, the solitaire setup screen hides the "Keeping you company" picker and says how to turn
+it back on. The setting takes effect from the next deal.

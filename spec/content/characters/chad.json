@@ -720,6 +720,98 @@
         "id": "chad.poker.sit_down.self.2",
         "text": "Chad here! Ready to crush it! Respectfully!"
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "chad.solitaire.start.1",
+        "text": "And the solo athlete steps up to the table! The crowd goes mild!"
+      },
+      {
+        "id": "chad.solitaire.start.2",
+        "text": "This is YOUR game, champ. I'm just here for the motivation."
+      },
+      {
+        "id": "chad.solitaire.start.3",
+        "text": "Solitaire: one player, zero excuses. I love it. Let's go!"
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "chad.solitaire.milestone.1",
+        "text": "OH! What a play! Somebody get this player a highlight reel!"
+      },
+      {
+        "id": "chad.solitaire.milestone.2",
+        "text": "That's what I call momentum! Feel the momentum!"
+      },
+      {
+        "id": "chad.solitaire.milestone.3",
+        "text": "Big move! I'd high-five you, but you need both hands."
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "chad.solitaire.undo.1",
+        "text": "A strategic retreat! The great ones regroup. I regroup a lot."
+      },
+      {
+        "id": "chad.solitaire.undo.2",
+        "text": "Rewind the tape! Coach approves the do-over."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "chad.solitaire.hint.1",
+        "text": "Taking coaching! That's the mindset of a winner, my friend."
+      },
+      {
+        "id": "chad.solitaire.hint.2",
+        "text": "Even champions need a playbook. Here's page one!"
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "chad.solitaire.almost.1",
+        "text": "We're in the final stretch! Bring it home, champ!"
+      },
+      {
+        "id": "chad.solitaire.almost.2",
+        "text": "So close I can taste it! It tastes like victory and pretzels!"
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "chad.solitaire.stuck.1",
+        "text": "We've hit the wall! But walls are just doors with bad attitudes!"
+      },
+      {
+        "id": "chad.solitaire.stuck.2",
+        "text": "No moves? That's not a setback, it's a setup! For a new deal!"
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "chad.solitaire.won.1",
+        "text": "And the crowd goes wild! Champion! Champion!"
+      },
+      {
+        "id": "chad.solitaire.won.2",
+        "text": "You did it! That's going straight into my next seminar."
+      },
+      {
+        "id": "chad.solitaire.won.3",
+        "text": "Gold medal performance! I'm not crying, it's sweat."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "chad.solitaire.gave_up.1",
+        "text": "Calling it! Smart. Live to shuffle another day."
+      },
+      {
+        "id": "chad.solitaire.gave_up.2",
+        "text": "No shame, champ. Even I lose sometimes. Mostly always."
+      }
     ]
   }
 }

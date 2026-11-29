@@ -245,3 +245,19 @@ describe('Gin Rummy and Rummy 500 triggers', () => {
     ]);
   });
 });
+
+describe('Solitaire commentator triggers (spec 08, spec 20 §10)', () => {
+  it('every character has lines for every solitaire trigger', async () => {
+    const { SOLITAIRE_TRIGGERS } = await import('../../src/logic/dialogue/index.js');
+    for (const c of await loadRoster()) for (const t of SOLITAIRE_TRIGGERS) expect(c.lines[t]?.length ?? 0, `${c.id} ${t}`).toBeGreaterThanOrEqual(2);
+  });
+
+  it('a win beats "almost there", which beats a milestone; ordinary moves say nothing', async () => {
+    const { solitaireCandidates } = await import('../../src/logic/dialogue/index.js');
+    const t = (...a: Parameters<typeof solitaireCandidates>) => solitaireCandidates(...a).map((x) => `${x.seat}:${x.trigger}:${x.weight}`);
+    expect(t([{ type: 'milestone', pile: 'f0' }, { type: 'won' }], true)).toEqual(['1:solitaire.won:1']);
+    expect(t([{ type: 'milestone', pile: 'f0' }], true)).toEqual(['1:solitaire.almost:0.8']);
+    expect(t([{ type: 'milestone', pile: 'f0' }], false)).toEqual(['1:solitaire.milestone:0.5']);
+    expect(t([{ type: 'moved', from: 't0', to: 't1', cards: ['5H'] }], false)).toEqual([]);
+  });
+});

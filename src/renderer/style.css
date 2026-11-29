@@ -722,14 +722,14 @@ button:disabled {
 }
 
 .settings-for {
-  margin: 0 0 30px;
+  margin: 0 0 20px;
   text-align: center;
   font-size: 26px;
   opacity: 0.8;
 }
 
 .setting-block {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .setting-block .setup-row {
@@ -1960,4 +1960,140 @@ button:disabled {
 
 .meter-delta.minus {
   color: #ffb3a8;
+}
+
+/* ------------------------------------------------------------ solitaire (spec 20 §8) */
+
+.solitaire-table .score-panel {
+  display: none;
+}
+
+/* Empty piles: a faint outline the size of a solitaire card (0.8 × 183 × 256). */
+.pile-slot {
+  position: absolute;
+  width: 146px;
+  height: 205px;
+  transform: translate(-50%, -50%);
+  border-radius: 9px;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.12);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.pile-slot.foundation,
+.pile-slot.cell {
+  border-style: dashed;
+}
+
+.pile-slot.stock.redeal {
+  cursor: pointer;
+  color: rgba(255, 236, 150, 0.85);
+}
+
+.card.hint,
+.pile-slot.hint {
+  box-shadow: 0 0 0 6px rgba(255, 236, 150, 0.95), 0 0 36px rgba(255, 220, 100, 0.9);
+}
+
+.card.selected {
+  box-shadow: 0 0 0 6px rgba(140, 220, 255, 0.95), 0 0 30px rgba(120, 200, 255, 0.85);
+}
+
+.solitaire-bar {
+  position: absolute;
+  z-index: 500;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 76px;
+  padding: 0 14px 0 28px;
+  border-radius: 38px;
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  white-space: nowrap;
+}
+
+.solitaire-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--brass);
+  margin-right: 8px;
+}
+
+.solitaire-stat {
+  font-size: 26px;
+  min-width: 140px;
+  font-variant-numeric: tabular-nums;
+}
+
+.solitaire-bar .action-button {
+  position: static;
+  transform: none;
+  min-width: 140px;
+  min-height: 60px;
+  padding: 0 22px;
+  font-size: 26px;
+}
+
+.solitaire-bar .action-button.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 2px solid var(--panel-border);
+  box-shadow: none;
+}
+
+.solitaire-bar .action-button:disabled {
+  opacity: 0.45;
+}
+
+.solitaire-result {
+  margin: 4px 0 12px;
+  text-align: center;
+}
+
+.solitaire-result-line {
+  font-size: 30px;
+  margin: 6px 0;
+}
+
+.solitaire-result-line.best {
+  color: #ffe98a;
+  font-weight: bold;
+}
+
+.solitaire-setup .rules-slot {
+  display: contents;
+}
+
+/* ------------------------------------------------------------ win fireworks (spec 20 §8.5, D-107) */
+
+/* Over the cards, under dialogs (.overlay, 800) and speech bubbles. */
+.fireworks-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 695;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 10, 30, 0.45), rgba(0, 0, 10, 0.72));
+}
+
+.fireworks-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 700;
+  pointer-events: none;
+}
+
+/* Catches the tap that skips the show. */
+.fireworks-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 790;
+  cursor: pointer;
 }

@@ -15,9 +15,9 @@ Main menu ──Play <game>──▶ <game> setup ──Deal!──▶ <game> ta
 ```
 - **Main menu:** the "FreeKards" title, tagline "Classic card games with friendly faces", the large
   gold play buttons in rows of two, **Play Hearts** | **Play Spades**, **Play Rummy 500** |
-  **Play Gin Rummy** (D-072, D-081), and **Play Poker** (D-092, spec 19), then the games still to come
-  (Blackjack, Solitaire) marked *coming soon* (disabled), in the same 2-column grid with the odd last
-  button centered,
+  **Play Gin Rummy** (D-072, D-081), **Play Poker** (D-092, spec 19) | **Play Solitaire** (D-105, spec 20),
+  then the game still to come (Blackjack) marked *coming soon* (disabled), in the same 2-column grid
+  with the odd last button centered,
   and, along the bottom, **Sound** (opens the Sound panel, spec 13), **Settings** (the player's
   Settings panel, spec 16), **About** (the About & Credits screen, below), and **Quit** (closes the app).
 - **About & Credits** (D-066, spec 09 §5), one panel that fills most of the screen:
@@ -159,7 +159,8 @@ differences:
 
 ## 9. The Gin Rummy and Rummy 500 tables
 These 2-player tables share the chrome above (score panel, menu, bubbles, dialogs, pause menu) but have
-their own layout and play: see spec 18 §4.
+their own layout and play: see spec 18 §4. The solitaire table shares the menu, rules button, bubbles,
+dialogs, and pause menu, with a bar at the bottom instead of the score panel: see spec 20 §8.
 
 ## 10. Rules screens (D-082)
 Every game has a **Rules** panel that explains how to play it.
@@ -169,7 +170,9 @@ Every game has a **Rules** panel that explains how to play it.
     (Hand results, the pause menu), Rules opens on top of it, and closing Rules returns to that dialog.
   - **Done** or **Esc** closes it.
 - **Content:** one Markdown file per game in `spec/content/rules/` (`hearts.md`, `spades.md`,
-  `gin.md`, `rummy500.md`), bundled into the app. Each has a one-line introduction and these sections,
+  `gin.md`, `rummy500.md`, `five-card-draw.md`, and the solitaire games `klondike.md`, `freecell.md`,
+  `spider.md`, `pyramid.md`, `golf.md`), bundled into the app. Solitaire's setup screen opens the
+  rules of the game chosen there. Each has a one-line introduction and these sections,
   in a sensible order for that game: the goal or the melds, the deal, the **Order of play** (a numbered
   list), the game's special rules, Scoring, **Winning**, the rules FreeKards chose where versions
   differ (**Special rules**, an **Optional rule**, or **FreeKards choices**), **KardCoins**, and, last,

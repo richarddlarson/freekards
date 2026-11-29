@@ -17,3 +17,5 @@ export * as pokerLayout from './layout/poker-table.js';
 export * as profile from './profile/profile.js';
 export * as settings from './settings/index.js';
 export * as rules from './rules/rules-text.js';
+export * as solitaire from './solitaire/index.js';
+export * as solitaireLayout from './layout/solitaire-table.js';

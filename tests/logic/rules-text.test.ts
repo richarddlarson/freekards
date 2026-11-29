@@ -7,6 +7,7 @@ import * as rummy500 from '../../src/logic/rummy500/index.js';
 import * as spades from '../../src/logic/spades/index.js';
 import { twoPlayerPayout } from '../../src/logic/profile/profile.js';
 import * as poker from '../../src/logic/poker/index.js';
+import * as sol from '../../src/logic/solitaire/index.js';
 
 function load(game: RulesGame): { src: string; doc: RulesDoc } {
   const src = readFileSync(new URL(`../../spec/content/rules/${game}.md`, import.meta.url), 'utf8');
@@ -112,5 +113,28 @@ describe('rules content (spec/content/rules)', () => {
     expect(twoPlayerPayout(true, 'easy', 0).total).toBe(80);
     expect(twoPlayerPayout(false, 'easy', 0).total).toBe(10);
     expect(twoPlayerPayout(true, 'easy', 1).total).toBe(105);
+  });
+
+  it('match the numbers the solitaire games use', () => {
+    const c = sol.SOLITAIRE_WIN_COINS;
+    const k = plain(load('klondike').src);
+    expect(k).toContain(`A win earns ${c['klondike-1']} KardCoins in Draw 1 and ${c['klondike-3']} in Draw 3`);
+    expect(k).toContain(`26 of 52 cards in Draw 1 earns ${sol.solitairePayout('klondike-1', false, 26, 52).coins}`);
+    expect(k).toContain('24 cards are the face-down stock');
+    expect(sol.pile(sol.deal('klondike-1', 1), 'stock').cards).toHaveLength(24);
+    expect(plain(load('freecell').src)).toContain(`A win earns ${c.freecell} KardCoins`);
+    expect(plain(load('freecell').src)).toContain('With 4 empty free cells and no empty columns that\'s 5 cards; with one empty column it\'s 10');
+    const sp = plain(load('spider').src);
+    expect(sp).toContain(`A win earns ${c['spider-1']} KardCoins with 1 suit, ${c['spider-2']} with 2 suits, and ${c['spider-4']} with 4 suits`);
+    expect(sp).toContain(`all ${sol.SPIDER_RUNS} runs are cleared`);
+    const py = plain(load('pyramid').src);
+    expect(py).toContain(`A win earns ${c.pyramid} KardCoins`);
+    expect(py).toContain(`You can do this ${sol.PYRAMID_REDEALS} times`);
+    expect(py).toContain(`add up to ${sol.PAIR_TOTAL}`);
+    const g = plain(load('golf').src);
+    expect(g).toContain(`A win earns ${c.golf} KardCoins`);
+    expect(g).toContain(`all ${sol.GOLF_COLUMNS * sol.GOLF_DEPTH} cards in the columns`);
+    for (const game of ['klondike', 'freecell', 'spider', 'pyramid', 'golf'] as const) expect(plain(load(game).src)).toContain('a quarter of that');
+    expect(sol.GOOD_TRY_SHARE).toBe(0.25);
   });
 });

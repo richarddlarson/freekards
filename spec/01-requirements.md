@@ -29,7 +29,7 @@ Status key: **[Confirmed]** = stated by the owner or settled in `02-decisions.md
 - **[Confirmed]** Poker: Five-Card Draw first (D-088, spec 19), played for KardCoins; Stud and Hold'em later
 - **[Confirmed]** Rummy 500
 - **[Confirmed]** Gin Rummy
-- **[Confirmed]** Solitaire (variants to be decided; see open questions)
+- **[Confirmed]** Solitaire: Klondike (draw 1 or 3), FreeCell, Spider (1, 2, or 4 suits), Pyramid, and Golf (D-102, spec 20)
 
 ## 4. Presentation and feel
 

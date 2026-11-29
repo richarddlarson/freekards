@@ -703,6 +703,98 @@
         "id": "marguerite.poker.sit_down.self.2",
         "text": "Hello! Has anyone seen my glasses? Oh. Head. Thank you."
       }
+    ],
+    "solitaire.start": [
+      {
+        "id": "marguerite.solitaire.start.1",
+        "text": "Ah, solitaire. A lovely little probability experiment. Proceed!"
+      },
+      {
+        "id": "marguerite.solitaire.start.2",
+        "text": "Do go ahead. I'll observe. Now, where did I put my glasses?"
+      },
+      {
+        "id": "marguerite.solitaire.start.3",
+        "text": "The odds of a win depend on the deal. And on you, of course."
+      }
+    ],
+    "solitaire.milestone": [
+      {
+        "id": "marguerite.solitaire.milestone.1",
+        "text": "Splendid! That improves your chances considerably."
+      },
+      {
+        "id": "marguerite.solitaire.milestone.2",
+        "text": "Oh, very elegant. I'd write that down if I could find my pen."
+      },
+      {
+        "id": "marguerite.solitaire.milestone.3",
+        "text": "Excellent! The variance is finally on your side."
+      }
+    ],
+    "solitaire.undo": [
+      {
+        "id": "marguerite.solitaire.undo.1",
+        "text": "Undo? Perfectly sensible. Science is mostly trying things twice."
+      },
+      {
+        "id": "marguerite.solitaire.undo.2",
+        "text": "Revising the hypothesis. A fine scientific tradition."
+      }
+    ],
+    "solitaire.hint": [
+      {
+        "id": "marguerite.solitaire.hint.1",
+        "text": "A hint! I believe the expected value of that move is quite good."
+      },
+      {
+        "id": "marguerite.solitaire.hint.2",
+        "text": "Let me see... yes, that one. Or possibly that one. Glasses?"
+      }
+    ],
+    "solitaire.almost": [
+      {
+        "id": "marguerite.solitaire.almost.1",
+        "text": "You're nearly there! The probability of winning is now delightful."
+      },
+      {
+        "id": "marguerite.solitaire.almost.2",
+        "text": "Only a few cards left! I'm calculating... no, just watching. Go on!"
+      }
+    ],
+    "solitaire.stuck": [
+      {
+        "id": "marguerite.solitaire.stuck.1",
+        "text": "Hmm. I believe we've reached what we call a dead end."
+      },
+      {
+        "id": "marguerite.solitaire.stuck.2",
+        "text": "No moves left. Statistically, some deals simply can't be won."
+      }
+    ],
+    "solitaire.won": [
+      {
+        "id": "marguerite.solitaire.won.1",
+        "text": "A win! Statistically improbable and absolutely wonderful!"
+      },
+      {
+        "id": "marguerite.solitaire.won.2",
+        "text": "Marvelous! Oh, and I found my glasses. They were on my head."
+      },
+      {
+        "id": "marguerite.solitaire.won.3",
+        "text": "Bravo! I shall cite this game in my next lecture."
+      }
+    ],
+    "solitaire.gave_up": [
+      {
+        "id": "marguerite.solitaire.gave_up.1",
+        "text": "Quite reasonable. Not every deal can be solved, you know."
+      },
+      {
+        "id": "marguerite.solitaire.gave_up.2",
+        "text": "A new sample, then! Fresh data is always welcome."
+      }
     ]
   }
 }

@@ -1,5 +1,5 @@
 /** Profile screens (spec 15 §4): welcome / add player, "Who's playing?", and the player's stats page. */
-import { casino, profile, type dialogue } from '../logic/index.js';
+import { casino, profile, solitaire, type dialogue } from '../logic/index.js';
 import { CHARACTERS, portraitColors } from './content.js';
 import {
   activeProfile,
@@ -138,7 +138,7 @@ function confirmDialog(parent: HTMLElement, title: string, text: string, yes: st
 }
 
 /** The player's page: name, balance, Hearts statistics, recent coin history (spec 15 §4). */
-type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'poker';
+type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'poker' | 'solitaire';
 /** The game tab last shown on My stats (for this run of the app). */
 let lastStatsTab: StatsTab = 'hearts';
 /** The right-hand list last shown: Recent KardCoins or the regulars' leaderboard. */
@@ -234,6 +234,15 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
       ['Best hand', pk.bestHand?.name ?? '—'],
       ['Best session', pk.bestSession === null ? '—' : signed(pk.bestSession)],
       ['KardCoins won or lost', pk.sessions === 0 ? '—' : signed(pk.netCoins)],
+    ]],
+    ['solitaire', 'Solitaire', [
+      ...solitaire.SOLITAIRE_VARIANTS.map((v): [string, string] => {
+        const x = p.stats.solitaire[v];
+        if (x.gamesPlayed === 0) return [profile.SOLITAIRE_NAMES[v], '—'];
+        const best = x.bestTime === null ? '' : ` · best ${Math.floor(x.bestTime / 60)}:${String(x.bestTime % 60).padStart(2, '0')}`;
+        return [profile.SOLITAIRE_NAMES[v], `won ${ratio(x.gamesWon, x.gamesPlayed)}${best}`];
+      }),
+      ['KardCoins earned in Solitaire', coinText(solitaire.SOLITAIRE_VARIANTS.reduce((n, v) => n + p.stats.solitaire[v].coinsEarned, 0))],
     ]],
   ];
   const stats = h('div', 'stats-section');
