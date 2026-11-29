@@ -1,7 +1,7 @@
 # 20 — Solitaire (core spec, engine-neutral)
 
-Status: games and options **[Confirmed]** by the owner (D-102); everything else **[Proposed]**
-(D-103 to D-106), built 2026-11-28. The owner asked for Klondike, FreeCell, Spider, Pyramid, and
+Status: games and options **[Confirmed]** by the owner (D-102), and the win fireworks (D-107);
+everything else **[Proposed]** (D-103 to D-106), built 2026-11-28. The owner asked for Klondike, FreeCell, Spider, Pyramid, and
 Golf; Klondike draw 1 or 3 as the player's choice; KardCoins; and a commentator that can be turned
 off in Settings. Shared conventions (card ids, random numbers, state-machine shape) are in
 `10-core-logic.md`.
@@ -216,7 +216,7 @@ Logical units on the reference table (spec 11). Every card is drawn at **scale 0
   Spider only, where "stuck" is a judgment), and **End game**.
 - **Pause menu** (spec 12 §6): Resume, Rules, Sound, Settings, **Give up** (once a move has been
   made), New game, Main menu. Give up ends the game as not won.
-- **Game over:** "You win!" or "Game over", then "Time m:ss · N moves", "*d* of *t* cards cleared"
+- **Game over:** after a win, the fireworks first (§8.5). Then "You win!" or "Game over", then "Time m:ss · N moves", "*d* of *t* cards cleared"
   (not won), "New best time!" (a win faster than the previous best), the KardCoins award, and
   **Play again** (same choices, new deal) / **Main menu**.
 
@@ -234,6 +234,28 @@ Logical units on the reference table (spec 11). Every card is drawn at **scale 0
 **Sounds:** a card onto a foundation, a completed run, or a pair: `card.collect`; a draw or deal:
 `card.deal`; a redeal: `card.pass`; any other move: `card.place`; Undo and selecting a Pyramid card:
 `card.select`; the deal: `card.shuffle`.
+
+### 8.5 Win fireworks (D-107) [Confirmed]
+A win is celebrated before the game-over dialog: 0.5 s after the last card lands, the table dims and
+fireworks go off over it. The design is FreeKards' own (the owner chose it over a bouncing-card cascade
+because it copies no other game).
+- **Dimming:** a dark blue-black shade fades in over the table (0.6 s), lighter in the middle; the
+  cards and the commentator's speech stay visible through it.
+- **Rockets:** for 5.5 s, rockets rise from random places along the bottom edge (15–85% of the
+  width), each leaving a short glowing trail, and burst between 15% and 42% of the table's height.
+  The next rocket follows 0.55–0.9 s later, except that every third one comes right behind the one
+  before (0.25 s).
+- **Bursts:** the rockets take turns through the suits: ♥ red, ♦ gold, ♠ silver-blue, ♣ mint, each in
+  three shades. Every other burst is **shaped like its suit**: its 90 sparks fly out along the suit's
+  outline, so the burst draws a heart, diamond, spade, or club in the sky. The others are round bursts
+  of 70 sparks. Sparks slow down, drift down a little, twinkle near the end, and fade over 1.2–1.8 s.
+  Ten large suit symbols tumble out of every burst and fade over about 2 s.
+- **End:** when the last sparks have faded (about 8.5 s in all), the shade and the fireworks fade
+  away (0.7 s) as the game-over dialog opens.
+- **Skip:** a tap or click anywhere, Space, Enter, or Esc ends the show at once and opens the dialog
+  (Esc here does not open the pause menu).
+- The fireworks are silent; the commentator's win line plays over them. A game that is not won has no
+  fireworks.
 
 ## 9. KardCoins and statistics (D-106)
 - **A win** pays by variant: Klondike Draw 1 **60**, Draw 3 **100**, FreeCell **50**, Spider 1 suit

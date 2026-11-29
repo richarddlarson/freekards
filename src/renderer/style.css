@@ -2070,3 +2070,30 @@ button:disabled {
 .solitaire-setup .rules-slot {
   display: contents;
 }
+
+/* ------------------------------------------------------------ win fireworks (spec 20 §8.5, D-107) */
+
+/* Over the cards, under dialogs (.overlay, 800) and speech bubbles. */
+.fireworks-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 695;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 10, 30, 0.45), rgba(0, 0, 10, 0.72));
+}
+
+.fireworks-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 700;
+  pointer-events: none;
+}
+
+/* Catches the tap that skips the show. */
+.fireworks-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 790;
+  cursor: pointer;
+}

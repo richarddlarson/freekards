@@ -10,6 +10,7 @@ import { preloadCardImages } from '../content.js';
 import { audio } from '../audio.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
+import { playFireworks } from './fireworks.js';
 import { Cancelled, TableBase, type AwardView, type TableOptions } from './table-base.js';
 
 type State = solitaire.SolitaireState;
@@ -408,7 +409,10 @@ export class SolitaireTable extends TableBase {
     const p = solitaire.progress(this.state);
     const result: SolitaireGameResult = { variant: this.opts.variant, won, done: p.done, total: p.total, seconds: Math.floor(this.elapsedMs / 1000), moves: this.state.moves };
     const rec = this.opts.onGameFinished(result);
-    await this.sleep(won ? 900 : 300).catch(() => undefined);
+    await this.sleep(won ? 500 : 300).catch(() => undefined);
+    if (!this.alive) return;
+    // A win is celebrated with fireworks before the dialog (spec 20 §8.5, D-107).
+    if (won) await playFireworks({ root: this.root, width: this.stage.vp.width, height: this.stage.vp.height, scale: this.stage.vp.scale, alive: () => this.alive });
     if (!this.alive) return;
     const box = h('div', 'solitaire-result');
     box.append(h('div', 'solitaire-result-line', `Time ${formatTime(result.seconds)} · ${result.moves} moves`));

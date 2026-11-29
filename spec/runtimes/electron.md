@@ -116,6 +116,7 @@ src/renderer/               Presentation (DOM + CSS):
                             flights, showdown, regulars coming and going (PokerBank, implemented in main.ts over
                             the profile, or a guest profile in memory for demos), out of chips, leaving
   table/chips.ts            Chip piles (stacks of chip images with an amount) and flying chips
+  table/fireworks.ts        Suit fireworks over the table when a solitaire game is won (spec 20 §8.5): a canvas, a dimmer, and a tap catcher
   table/solitaire-table.ts  Solitaire table (spec 20 §8), extends TableBase with no opponents and an optional commentator:
                             sprites keyed by card key (Spider's `QS:3`), empty-pile outlines, tap / drag / Pyramid pairing,
                             bottom bar (moves, clock, Undo, Hint, Finish), No more moves dialog, Give up, game over

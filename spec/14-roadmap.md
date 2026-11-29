@@ -17,7 +17,9 @@ Pyramid, and Golf, Klondike draw 1 or 3 as the player's choice, KardCoins, and a
 setting can turn off (D-102, answering Q7). The assistant made the other choices (D-103 to D-106,
 Proposed): one engine for all five games, Hint / No more moves / Finish / unlimited Undo, a table with
 a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commentator lines (spec 20).
-Waiting on the owner: play-test, and confirm or change D-103 to D-106.
+Then a win celebration: five were tried, and the owner chose **suit fireworks** as the most
+FreeKards' own (D-107, spec 20 §8.5). Waiting on the owner: play-test, and confirm or change D-103 to
+D-106.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
@@ -337,5 +339,3 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - Save and resume a game in progress (Q13). Solitaire especially: a deal left half-played is lost.
 - Solitaire: a real solver behind Hint (FreeCell above all), and perhaps a "winnable deals only" option
   for Klondike (D-104).
-- Solitaire: a celebration when a game is won (cards bouncing off the foundations), instead of going
-  straight to the dialog.

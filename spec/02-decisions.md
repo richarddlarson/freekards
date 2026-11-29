@@ -1309,3 +1309,16 @@ Template:
   1-suit one is common), and the "good try" share rewards progress without paying for dealing and
   quitting. Solitaire players think longer than in other games, so the commentator waits longer before
   an idle comment.
+
+## D-107 — Solitaire win: suit fireworks
+- Date: 2026-11-28
+- Status: Accepted
+- Decision: A solitaire win is celebrated with **suit fireworks** before the game-over dialog: the
+  table dims, rockets burst over it, every other burst drawing a heart, diamond, spade, or club, and
+  suit symbols tumble out. About 8.5 s; a tap or key skips it. Spec 20 §8.5.
+- Why: Researched win celebrations, then built and recorded five (bouncing card cascade, card
+  fountain, suit fireworks, a spinning card ring, and confetti cannons), and showed the owner the best
+  three. Players love a celebration but dislike one that is cut off or can't be skipped, so it plays
+  to the end and skips on a tap. The owner chose the fireworks because they are the most FreeKards'
+  own: the owner wants to copy what other games have done as little as possible, and the bouncing
+  cascade is the classic Windows Solitaire win.
