@@ -3,11 +3,12 @@
 Free, open-source classic card games with friendly computer opponents, for Windows and Linux on
 both x64 and ARM64.
 
-Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, and **Five-Card Draw poker** are
-playable. Coming later: more poker games, Blackjack, and Solitaire.
+Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Five-Card Draw poker**, and
+**Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming later: more poker
+games and Blackjack.
 
-> **Status:** early pre-release; the current release is **v0.3.0**. Hearts, Spades, Rummy 500, Gin
-> Rummy, and Five-Card Draw are fully playable. The other games are coming.
+> **Status:** early pre-release; the current release is **v0.4.0**. Hearts, Spades, Rummy 500, Gin
+> Rummy, Five-Card Draw, and five kinds of Solitaire are fully playable. The other games are coming.
 
 ## Download and install
 Get the installer for your computer from the
@@ -20,19 +21,24 @@ file to download.
   `.AppImage` (mark it executable, then run it).
 
 ## Features
-- **Five games:**
+- **Six games:**
   - **Hearts**, with an optional Jack of Diamonds rule.
   - **Spades**, played with a partner, to 300 or 500 points.
   - **Rummy 500** and **Gin Rummy**, for two players.
   - **Five-Card Draw poker**, played with your KardCoins as chips, at three stakes from very casual
     (1-coin antes) up. Chips stack, slide, and pay out on the table.
+  - **Solitaire:** Klondike (draw 1 or 3), FreeCell, Spider (1, 2, or 4 suits), Pyramid, and Golf,
+    with unlimited Undo, Hint, and Finish. An optional **Highlight matches** setting makes the card
+    you can drop on glow while you drag. Win and the table lights up with suit fireworks.
 - **A small casino of regulars:** the six computer characters have their own KardCoins, which they
   win and lose as you play, whether or not they're at your table. See who's richest on your stats
   page.
 - **Made for touch screens** such as the Surface Pro: tap or drag cards, with animated dealing and
   play. A mouse works too.
 - **Six computer opponents with personalities.** They comment on the game in speech bubbles and out
-  loud, and play at Easy, Medium, or Hard.
+  loud, and play at Easy, Medium, or Hard. Each has an original cartoon portrait whose face reacts
+  as the game goes: happy, annoyed, smug, surprised, sad, or deep in thought, with a blink now and
+  then.
 - **A rules screen for every game**, one tap away on the table (the **?** button).
 - **Player profiles:** each player has their own statistics and KardCoins, earned by playing and
   won or lost at the poker table.
@@ -43,7 +49,7 @@ file to download.
 - **100% offline.** No accounts, no ads, no tracking.
 
 ### Planned
-- More poker games (Five- and Seven-Card Stud, Texas Hold'em), Blackjack, and Solitaire.
+- More poker games (Five- and Seven-Card Stud, Texas Hold'em) and Blackjack.
 - Ways to spend KardCoins, and player avatars.
 - More visual themes and card decks.
 

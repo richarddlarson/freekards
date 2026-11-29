@@ -27,7 +27,11 @@ out as letters, so vowel-less words are now respelled for the speech engine (D-1
 portraits**: drawn in code as original art; Gus was drawn in three styles and the owner chose the
 inked one (D-110, spec 07 §Character portraits); the other five followed in the same style (D-111,
 Proposed). Then **faces in play** (D-112, Proposed): surprised, sad, thinking, and a blink were added,
-and the characters react to every game moment, think on their turn, and blink. Waiting on the owner: play-test, and confirm or change D-103 to D-106 and D-108.
+and the characters react to every game moment, think on their turn, and blink. The owner approved
+the graphics and asked for a release: the version is bumped to **0.4.0** and the README updated on
+this branch. After the merge, the merge commit is tagged `v0.4.0`, CI builds the draft pre-release,
+and its notes get a "What's new in v0.4.0" section; the owner publishes it. Waiting on the owner:
+publish, play-test, and confirm or change D-103 to D-106, D-108, and D-111 to D-112.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
