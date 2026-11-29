@@ -107,8 +107,9 @@ All card images are loaded and decoded before the first deal, so flips never sho
 - **Score panel:** title (with "J♦ −10" when that rule set is used), then for each player: name,
   points taken this hand, and game total. A footer shows "Hand N · Pass ←" during passing, else
   "Hand N · to 100".
-- **Placeholder portraits** (until portrait art exists): a circle with a two-color radial gradient
-  unique to each character and the first letter of their nickname (ignoring a leading "The").
+- **Portraits:** a character with portrait art shows it (spec 07 §Character portraits, D-110). Any
+  other character shows a **placeholder**: a circle with a two-color radial gradient unique to each
+  character and the first letter of their nickname (ignoring a leading "The").
 
 ## 5. Remembered preferences
 The player's settings (spec 16) live in the profile too. Rule set, difficulty, and the opponent choice (three ids, or Random) are saved **in the active

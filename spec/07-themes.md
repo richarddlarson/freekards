@@ -2,7 +2,7 @@
 
 Status: architecture **[Confirmed]** (D-009). Manifest **[Proposed]**, not implemented yet: the renderer
 currently uses the Classic Casino paths directly. Card decks are implemented (D-027, D-035, D-062), and
-so are table felts (D-086).
+so are table felts (D-086) and character portraits, for Gus so far (D-110).
 
 ## Concept
 A **theme** is a self-contained bundle of visual (and optionally audio) assets plus a JSON manifest.
@@ -19,7 +19,8 @@ chooses a theme in Settings, and the change takes effect immediately.
   platform looks the same. Classic Casino uses **Fira Sans** (Medium and Bold, OFL-1.1) for all
   interface text (D-060).
 - Character portraits: one per roster character, with a few expressions (neutral, happy, annoyed, smug).
-  If a theme has no portrait for a character, the default theme's portrait is used.
+  If a theme has no portrait for a character, the default theme's portrait is used, and if there is
+  none at all, the placeholder circle (spec 12 §4).
 - Optional: theme-specific music and sound effects. Without them the default audio set is used.
 
 ## Manifest (draft schema)
@@ -36,14 +37,15 @@ chooses a theme in Settings, and the change takes effect immediately.
   "table": { "felts": [{ "id": "green", "name": "Green", "center": "#0d6a31", "middle": "#0a5527", "edge": "#063d1b" }], "texture": "generated", "trim": "table/trim.png" },
   "palette": { "primary": "#…", "accent": "#…", "text": "#…", "bubble": "#…" },
   "fonts": { "ui": "fonts/…", "score": "fonts/…" },
-  "portraits": "portraits/{characterId}/{expression}.png",
+  "portraits": "portraits/{characterId}/{expression}.svg",
   "audio": { "music": null, "sfx": null }
 }
 ```
 `{rank}` is one of `A 2–9 T J Q K`. `{suit}` is one of `S H D C`.
 
 ## Planned themes
-1. **Classic Casino** (first): green felt, traditional card faces, wood and brass trim, realistic portraits.
+1. **Classic Casino** (first): green felt, traditional card faces, wood and brass trim, and cartoon
+   portraits in an inked style (D-110; this replaces the earlier plan of realistic portraits).
 2. **Bright Illustrated** (after basic gameplay works): cheerful, flat, cartoon style.
    Kenney's "Playing Cards Pack" (CC0, https://kenney.nl/assets/playing-cards-pack) is a possible
    source for it. Its file formats have not been checked yet.
@@ -79,6 +81,29 @@ Every screen, table or menu, is drawn on the felt. The player picks its color in
 
 Felt ids are stable, because profiles store them. The window's own background, shown for a moment
 before the first screen draws, stays green.
+
+## Character portraits (D-110)
+A theme provides `assets/themes/<theme>/portraits/<characterId>/<expression>.svg`, for the expressions
+`neutral`, `happy`, `annoyed`, and `smug`. Classic Casino's are written by
+`scripts/generate-portraits.mjs` from geometry in that file (original work, MIT; nothing traced or
+copied). Every character shown without a portrait keeps the placeholder circle. Characters drawn so
+far: **Gus**.
+- **Frame:** a 512 × 512 canvas clipped to a circle, filled with a radial gradient (centered at 50%
+  across and 40% down, radius 65%) in the character's two background colors. A head-and-shoulders
+  view, so props at the elbow (such as Gus's thermos) are left out.
+- **Inked style:** every main shape is outlined in `#2e1d12`, 5 units wide, with round joins; skin,
+  hair, and clothes have one darker shade for shadows; wrinkles and folds are thin lines in the skin
+  shade, not outlines.
+- **Where they show:** on the table (140 across), on the opponent pickers (104), and on the stats and
+  leaderboard pages (40), all inside the same brass ring as the placeholder. Only `neutral` is shown
+  for now; the others are drawn so that a later change can show a reaction.
+- **Gus** (`gus`): background `#e8d9bd` to `#a88a62`. Bushy white eyebrows (a chain of seven circles
+  along a curve, with three wisps) do most of the talking; a low, wide gray flat cap with tweed
+  flecks; a big bulbous nose, ruddy at the tip; white hair at the temples; jowls; a brown cardigan
+  over a pale blue open-collared shirt. Expressions: **neutral** is his unimpressed squint (heavy lids,
+  a flat mouth); **happy** has the brows up, eyes closed in a smile, and a grin; **annoyed** has the
+  inner brow ends pulled down hard and a frown; **smug** has one brow up, eyes half-lidded and looking
+  aside, and a lopsided half-smile.
 
 ## Poker chips (D-091)
 A theme provides one image per chip value: `assets/themes/<theme>/chips/<value>.svg` for 1, 5, 25,

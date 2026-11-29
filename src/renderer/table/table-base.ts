@@ -6,7 +6,8 @@
  * (RummyTable) extend it. Game state is only changed through engine actions.
  */
 import { dialogue, effectiveSkill, layout, settings, type Difficulty, type rules } from '../../logic/index.js';
-import { portraitColors, preloadCardImages } from '../content.js';
+import { preloadCardImages } from '../content.js';
+import { characterFace } from '../portrait.js';
 import { h, onTap, type Stage } from '../stage.js';
 import { audio } from '../audio.js';
 import { soundSettingsPanel } from '../sound-settings.js';
@@ -225,10 +226,7 @@ export abstract class TableBase {
   private buildSeat(seat: number): void {
     const c = this.seatsDef[seat]!;
     const p = h('div', 'portrait');
-    const face = h('div', 'portrait-face', c.nickname.replace(/^The /, '').charAt(0));
-    const [light, dark] = portraitColors(c.id);
-    face.style.background = `radial-gradient(circle at 35% 30%, ${light}, ${dark})`;
-    p.append(face, h('div', 'nameplate', c.nickname));
+    p.append(characterFace(c), h('div', 'nameplate', c.nickname));
     p.title = `${c.name} — ${c.tagline}`;
     this.portraits[seat] = p;
     const b = h('div', `bubble ${this.portraitSpot(seat).bubbleSide}`);

@@ -67,6 +67,19 @@
       "tool": "scripts/generate-chips.mjs (in-repo, original geometry; D-091). The values are outlined from Fira Sans Condensed Bold, registered under assets/fonts"
     },
     {
+      "path": "assets/themes/classic-casino/portraits/*/*.svg",
+      "title": "Classic Casino character portraits (inked cartoon style): Gus in four expressions",
+      "kind": "image",
+      "origin": "generated",
+      "author": "The FreeKards Contributors",
+      "source": "https://github.com/richarddlarson/freekards/blob/main/scripts/generate-portraits.mjs",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "attribution": null,
+      "modified": null,
+      "tool": "scripts/generate-portraits.mjs (in-repo, original geometry drawn by the assistant; nothing traced or copied; D-110)"
+    },
+    {
       "path": "spec/content/audio.json",
       "title": "Audio cue map and music playlist",
       "kind": "other",

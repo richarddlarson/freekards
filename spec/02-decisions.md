@@ -1323,18 +1323,6 @@ Template:
   own: the owner wants to copy what other games have done as little as possible, and the bouncing
   cascade is the classic Windows Solitaire win.
 
-## D-109 — Voice clips: respell words the speech engine would spell out
-- Date: 2026-11-28
-- Status: Accepted
-- Decision: Words with no vowels are respelled for the text-to-speech engine only, from a list in
-  `spec/content/voice-respellings.json`: Hm → Hmm, Hmph (or Hmpf) → Humph, Tsk → Tisk. Speech bubbles
-  keep the original spelling. The voice build regenerates a clip whenever its respelled text changes,
-  and a test fails if a line has a vowel-less word that is neither respelled nor known to be said
-  well. Extends D-047's ALL-CAPS rule. Spec 08 §Dialogue.
-- Why: The owner heard "hm" and "hmph" read out as letters. espeak-ng (inside Piper) spells out any
-  word it can't pronounce; "Hmm" and "Humph" are words it knows. Ten clips changed (Gus 1, Dot 1,
-  Marguerite 1, Reginald 7). "Tsk" was said as "tusk", so it became "tisk".
-
 ## D-108 — Solitaire: Highlight matches when dragging
 - Date: 2026-11-28
 - Status: Proposed (the option itself was asked for by the owner; where it lives, its default, and its
@@ -1348,3 +1336,31 @@ Template:
   and the option is only for solitaire. Off by default because the owner described it as an option to
   turn on. White, pulsing, so it isn't mistaken for Hint (gold) or a Pyramid choice (blue); each
   glow starts at its brightest, because starting dim made it seem to lag (owner's play-test).
+
+## D-109 — Voice clips: respell words the speech engine would spell out
+- Date: 2026-11-28
+- Status: Accepted
+- Decision: Words with no vowels are respelled for the text-to-speech engine only, from a list in
+  `spec/content/voice-respellings.json`: Hm → Hmm, Hmph (or Hmpf) → Humph, Tsk → Tisk. Speech bubbles
+  keep the original spelling. The voice build regenerates a clip whenever its respelled text changes,
+  and a test fails if a line has a vowel-less word that is neither respelled nor known to be said
+  well. Extends D-047's ALL-CAPS rule. Spec 08 §Dialogue.
+- Why: The owner heard "hm" and "hmph" read out as letters. espeak-ng (inside Piper) spells out any
+  word it can't pronounce; "Hmm" and "Humph" are words it knows. Ten clips changed (Gus 1, Dot 1,
+  Marguerite 1, Reginald 7). "Tsk" was said as "tusk", so it became "tisk".
+
+## D-110 — Character portraits: drawn in code, inked cartoon style
+- Date: 2026-11-28
+- Status: Accepted (style chosen by the owner); the details are Proposed
+- Decision: Characters get cartoon portraits, drawn from geometry by `scripts/generate-portraits.mjs`
+  as original MIT work, one SVG per expression (neutral, happy, annoyed, smug), in the **inked** style:
+  bold dark outlines and one shade. They replace the placeholder circle wherever a character's face
+  is shown; a character without art keeps the circle. Gus is the first; only his neutral face is shown
+  so far. Classic Casino's portraits are cartoons, not the realistic ones spec 07 first planned.
+  Spec 07 §Character portraits, spec 12 §4.
+- Why: The owner wanted real cartoon faces without any risk of infringing anyone's art. Drawing them
+  in code means nothing is copied or traced, the faces stay sharp at any size, and a new expression
+  costs a few lines. The assistant drew Gus in three styles (flat shading, inked outlines, and a
+  chunky big-eyed style) with four expressions each, shown at full, table, and picker size; the owner
+  chose inked. Portraits are SVG rather than the PNG the draft manifest said, like the cards and
+  chips.
