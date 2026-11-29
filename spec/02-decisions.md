@@ -1364,3 +1364,16 @@ Template:
   chunky big-eyed style) with four expressions each, shown at full, table, and picker size; the owner
   chose inked. Portraits are SVG rather than the PNG the draft manifest said, like the cards and
   chips.
+
+## D-111 — Portraits for Dot, Coach, The Professor, Bernie, and Reggie
+- Date: 2026-11-29
+- Status: Proposed (the owner asked for all five in Gus's style; how each looks was chosen by the
+  assistant)
+- Decision: The other five roster characters are drawn in the inked style, each from the look in
+  their character file, with all four expressions. Spec 07 §Character portraits lists the details.
+  Props that sit on the table or in a lap (Dot's knitting, Coach's shaker bottle) are left out of the
+  head-and-shoulders view; Coach's double thumbs-up shows on his neutral and happy faces.
+- Why: The owner liked Gus and asked for the rest in the same style. Each keeps the placeholder's
+  background color family, so players who know the circles still find them. Hair is the hardest part
+  at small sizes, so each character's hair has a distinct outline: a bun, spikes and a headband, a
+  cloud of curls, a teased bouffant, a widow's peak.

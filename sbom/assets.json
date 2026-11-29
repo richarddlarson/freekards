@@ -68,7 +68,7 @@
     },
     {
       "path": "assets/themes/classic-casino/portraits/*/*.svg",
-      "title": "Classic Casino character portraits (inked cartoon style): Gus in four expressions",
+      "title": "Classic Casino character portraits (inked cartoon style): all six roster characters, four expressions each",
       "kind": "image",
       "origin": "generated",
       "author": "The FreeKards Contributors",
@@ -77,7 +77,7 @@
       "licenseUrl": "https://opensource.org/license/mit",
       "attribution": null,
       "modified": null,
-      "tool": "scripts/generate-portraits.mjs (in-repo, original geometry drawn by the assistant; nothing traced or copied; D-110)"
+      "tool": "scripts/generate-portraits.mjs (in-repo, original geometry drawn by the assistant; nothing traced or copied; D-110, D-111). Bernie's name tag is outlined from Fira Sans Condensed Bold, registered under assets/fonts"
     },
     {
       "path": "spec/content/audio.json",
@@ -363,7 +363,7 @@
       "licenseUrl": "https://openfontlicense.org/open-font-license-official-text/",
       "attribution": "Fira Sans Condensed, Copyright (c) 2012-2015, The Mozilla Foundation and Telefonica S.A. Licensed under the SIL Open Font License 1.1 (OFL.txt, shipped beside the font).",
       "modified": null,
-      "tool": "Downloaded 2026-11-24 from the Google Fonts repository; file copied unmodified (sha256 b9371052e58ec5b709153dd0fffc60b5205b4d3435cf957c2522705b31b0dbcc). Build input only: scripts/generate-cards.mjs and scripts/generate-chips.mjs convert its glyphs to vector outlines in the card faces and chips; the font file itself is not shipped"
+      "tool": "Downloaded 2026-11-24 from the Google Fonts repository; file copied unmodified (sha256 b9371052e58ec5b709153dd0fffc60b5205b4d3435cf957c2522705b31b0dbcc). Build input only: scripts/generate-cards.mjs, scripts/generate-chips.mjs, and scripts/generate-portraits.mjs convert its glyphs to vector outlines in the card faces, chips, and a name tag; the font file itself is not shipped"
     },
     {
       "path": "assets/fonts/nunito/*",

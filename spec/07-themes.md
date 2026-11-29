@@ -2,7 +2,7 @@
 
 Status: architecture **[Confirmed]** (D-009). Manifest **[Proposed]**, not implemented yet: the renderer
 currently uses the Classic Casino paths directly. Card decks are implemented (D-027, D-035, D-062), and
-so are table felts (D-086) and character portraits, for Gus so far (D-110).
+so are table felts (D-086) and character portraits for all six characters (D-110, D-111).
 
 ## Concept
 A **theme** is a self-contained bundle of visual (and optionally audio) assets plus a JSON manifest.
@@ -86,8 +86,8 @@ before the first screen draws, stays green.
 A theme provides `assets/themes/<theme>/portraits/<characterId>/<expression>.svg`, for the expressions
 `neutral`, `happy`, `annoyed`, and `smug`. Classic Casino's are written by
 `scripts/generate-portraits.mjs` from geometry in that file (original work, MIT; nothing traced or
-copied). Every character shown without a portrait keeps the placeholder circle. Characters drawn so
-far: **Gus**.
+copied). A character without a portrait keeps the placeholder circle. All six roster characters are
+drawn (D-111).
 - **Frame:** a 512 × 512 canvas clipped to a circle, filled with a radial gradient (centered at 50%
   across and 40% down, radius 65%) in the character's two background colors. A head-and-shoulders
   view, so props at the elbow (such as Gus's thermos) are left out.
@@ -104,6 +104,28 @@ far: **Gus**.
   a flat mouth); **happy** has the brows up, eyes closed in a smile, and a grin; **annoyed** has the
   inner brow ends pulled down hard and a frown; **smug** has one brow up, eyes half-lidded and looking
   aside, and a lopsided half-smile.
+- **The others** (D-111) share Gus's frame, outline, and expressions. Their default look is
+  `neutral`, and `happy` closes the eyes in a smile, `annoyed` lowers and tilts the lids under
+  scowling brows, and `smug` raises one brow over half-lidded eyes looking aside, unless noted:
+  - **Dot** (`dot`): lavender background. A silver bun, pearl earrings, half-moon reading glasses worn
+    low on a chain of gold and lavender beads, and a lavender cardigan over a white Peter Pan collar.
+    Neutral is her angelic smile with a gleam in both eyes and a sparkle; smug is the ruthless side.
+  - **Coach** (`chad`): orange background. Spiky light-brown hair, a lime headband, a square jaw, and
+    a neon-orange zip-up. Neutral is a huge grin with a sparkle on the teeth and a double thumbs-up
+    (lime wristbands), happy keeps the thumbs; annoyed is a clenched-teeth grimace; smug is a wink.
+  - **The Professor** (`marguerite`): teal background. A cloud of auburn curls with two gray ones, a
+    pencil stuck in them, a red-framed spare pair of glasses pushed up on her head, round tortoiseshell
+    glasses on her nose, and a tweed blazer with chalk dust on the shoulder. Neutral looks up and
+    aside, one brow raised, thinking.
+  - **Bernie** (`bernie`): pink background. Big teased red hair, turquoise cat-eye glasses, freckles,
+    a pencil behind her ear, red lipstick, and a pink diner uniform with a white collar and a name tag
+    reading BERNIE (lettered from Fira Sans Condensed Bold). Neutral is a wide grin; smug blows a pink
+    bubble-gum bubble.
+  - **Reggie** (`reginald`): purple background. A long narrow face, slicked-back dark hair with a
+    widow's peak and gray temples, a waxed mustache with curled ends, a gold monocle on a chain, a
+    burgundy smoking jacket with dark shawl lapels, and a gold ascot. His nose is in the air: the
+    nostrils show and his eyes are half-lidded, looking down it. Neutral is mild disdain; happy is a
+    small pleased smile with closed eyes.
 
 ## Poker chips (D-091)
 A theme provides one image per chip value: `assets/themes/<theme>/chips/<value>.svg` for 1, 5, 25,

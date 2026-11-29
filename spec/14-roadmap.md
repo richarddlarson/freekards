@@ -25,8 +25,8 @@ for a **Highlight matches** option: while dragging, the card a dragged card can 
 Proposed details: setup screen, Off by default, pulsing white). The owner heard "hm" and "hmph" read
 out as letters, so vowel-less words are now respelled for the speech engine (D-109). Then **cartoon
 portraits**: drawn in code as original art; Gus was drawn in three styles and the owner chose the
-inked one (D-110, spec 07 §Character portraits). Next: the other five characters, then showing
-reactions. Waiting on the owner: play-test, and confirm or change D-103 to D-106 and D-108.
+inked one (D-110, spec 07 §Character portraits); the other five followed in the same style (D-111,
+Proposed). Next: showing reactions. Waiting on the owner: play-test, and confirm or change D-103 to D-106 and D-108.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
@@ -336,8 +336,8 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - ~~App icon (all platforms)~~ **Done** 2026-11-25 (D-067). Still open: Linux `desktopName` for window grouping.
 - ~~About & Credits screen showing the SBOM, licenses, and attributions (spec 09 §5).~~ **Done**
   2026-11-25 (D-066).
-- Character portrait art for the Classic Casino theme (spec 07, 08): **started** 2026-11-28 with Gus
-  (D-110, inked style); the other five characters still to draw.
+- ~~Character portrait art for the Classic Casino theme (spec 07, 08).~~ **Done** 2026-11-29: all six
+  in the inked style (D-110, D-111). Still open: showing the happy, annoyed, and smug faces in play.
 - Phase 2 court-card art from public-domain 19th-century designs (D-027).
 - Bright Illustrated theme (D-009).
 - Code signing for Windows installers: deferred for the first releases (D-068); route still open (Q3).
