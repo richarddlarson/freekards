@@ -49,8 +49,9 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 - **Solitaire** (D-106, spec 20 §9): for each variant (Klondike Draw 1 and Draw 3, FreeCell, Spider
   1, 2, and 4 suits, Pyramid, Golf), games played, games won, current and best win streak, best time
   and fewest moves in a win, and KardCoins earned. A profile also stores the **solitaire choices**:
-  game (Klondike), Klondike draw (1), Spider suits (1), and who watches (Random). Profiles saved
-  before Solitaire get empty statistics and these defaults; an unknown value is repaired on its own.
+  game (Klondike), Klondike draw (1), Spider suits (1), who watches (Random), and Highlight matches
+  (Off, D-108). Profiles saved before Solitaire get empty statistics and these defaults; an unknown
+  value is repaired on its own.
 - A profile also stores the **Gin Rummy and Rummy 500 preferences** (each: difficulty and the
   opponent's character id, or Random). Profiles saved before these games get empty statistics and
   the defaults (Medium, Random) when loaded.

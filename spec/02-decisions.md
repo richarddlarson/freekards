@@ -1322,3 +1322,16 @@ Template:
   to the end and skips on a tap. The owner chose the fireworks because they are the most FreeKards'
   own: the owner wants to copy what other games have done as little as possible, and the bouncing
   cascade is the classic Windows Solitaire win.
+
+## D-108 — Solitaire: Highlight matches when dragging
+- Date: 2026-11-28
+- Status: Proposed (the option itself was asked for by the owner; where it lives, its default, and its
+  look were chosen by the assistant)
+- Decision: A **Highlight matches** option (On | Off, default Off) on the Solitaire setup screen, saved
+  with the other solitaire choices. With it On, while cards are dragged, the card or empty place they
+  would go onto if let go there pulses white. Spec 20 §8.1 and §8.3, spec 15.
+- Why: The owner asked for it to make very casual play easier: you see a card is a match before you let
+  go. The glow comes from the same rule that decides where a dropped card lands, so it never promises a
+  move that won't happen. It's on the setup screen because the Settings panel is full on a 3:2 screen
+  and the option is only for solitaire. Off by default because the owner described it as an option to
+  turn on. White, pulsing, so it isn't mistaken for Hint (gold) or a Pyramid choice (blue).

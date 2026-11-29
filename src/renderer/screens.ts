@@ -440,6 +440,18 @@ export function showSolitaireSetup(
     optionSlot,
   );
 
+  // Help for casual play (D-108): the place a dragged card can go glows.
+  const matchNote = h('div', 'setup-note');
+  const showMatchNote = () => (matchNote.textContent = s.highlightMatches ? 'While you drag a card, the card or place it can go on glows.' : 'Dragged cards get no help finding their place.');
+  panel.append(
+    choiceRow<'on' | 'off'>('Highlight matches', [['on', 'On'], ['off', 'Off']], s.highlightMatches ? 'on' : 'off', (v) => {
+      s.highlightMatches = v === 'on';
+      showMatchNote();
+    }),
+    matchNote,
+  );
+  showMatchNote();
+
   if (commentatorOn) {
     const row = h('div', 'setup-row');
     const random = h('button', 'choice', 'Random');

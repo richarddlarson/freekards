@@ -18,8 +18,12 @@ setting can turn off (D-102, answering Q7). The assistant made the other choices
 Proposed): one engine for all five games, Hint / No more moves / Finish / unlimited Undo, a table with
 a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commentator lines (spec 20).
 Then a win celebration: five were tried, and the owner chose **suit fireworks** as the most
-FreeKards' own (D-107, spec 20 §8.5). Waiting on the owner: play-test, and confirm or change D-103 to
-D-106.
+FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
+
+**2026-11-28 (ninth session):** Branch `session/2026-11-28-solitaire-drag-highlight`. The owner asked
+for a **Highlight matches** option: while dragging, the card a dragged card can go on glows (D-108,
+Proposed details: setup screen, Off by default, pulsing white). Waiting on the owner: play-test, and
+confirm or change D-103 to D-106 and D-108.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version

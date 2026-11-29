@@ -85,7 +85,7 @@ src/renderer/               Presentation (DOM + CSS):
                             #spades-setup, #spades&seed=N&autoplay&speed=N[&target=500], #gin-setup, #rummy500-setup,
                             #gin&seed=N&autoplay&speed=N, #rummy500&seed=N&autoplay&speed=N, #poker-setup,
                             #poker&seed=N&autoplay&speed=N[&stakes=medium|high], #solitaire-setup,
-                            #solitaire&game=<klondike|freecell|spider|pyramid|golf>&option=N&seed=N[&autoplay&speed=N],
+                            #solitaire&game=<klondike|freecell|spider|pyramid|golf>&option=N&seed=N[&autoplay&speed=N][&highlight],
                             #stats&regulars; &felt=<id> with any)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
