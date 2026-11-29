@@ -3,7 +3,7 @@
  * Character portrait generator for the Classic Casino theme (spec 07 §Character portraits, D-110).
  *
  * Writes assets/themes/classic-casino/portraits/<characterId>/<expression>.svg for each expression
- * (neutral, happy, annoyed, smug): a head-and-shoulders cartoon on a round background, in the inked
+ * (neutral, happy, annoyed, smug, surprised, sad, thinking, and a blink frame): a head-and-shoulders cartoon on a round background, in the inked
  * style (bold dark outlines, two-tone shading). All artwork is drawn from geometry in this file and is
  * original work of The FreeKards Contributors (MIT); nothing was traced or copied from other art.
  * Bernie's name tag is lettered from Fira Sans Condensed Bold (OFL-1.1) with opentype.js, as on the chips.
@@ -18,7 +18,11 @@ import opentype from 'opentype.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'assets', 'themes', 'classic-casino', 'portraits');
 
-export const EXPRESSIONS = ['neutral', 'happy', 'annoyed', 'smug'];
+/**
+ * The faces drawn for every character (spec 07 §Character portraits). `blink` is the neutral face with
+ * the eyes shut, shown for a moment now and then so the characters look alive (D-112).
+ */
+export const EXPRESSIONS = ['neutral', 'happy', 'annoyed', 'smug', 'surprised', 'sad', 'thinking', 'blink'];
 
 /** The inked style: every shape outlined in dark brown, LW units wide. */
 const LINE = '#2e1d12';
@@ -69,13 +73,13 @@ const GUS = {
 /** A bushy brow: a chain of overlapping circles along a curve, with wisps on top. side −1 = our left. */
 function gusBrow(side, e) {
   const C = GUS;
-  const lift = { neutral: 0, happy: 12, annoyed: -6, smug: side === 1 ? 18 : -2 }[e];
+  const lift = { neutral: 0, happy: 12, annoyed: -6, smug: side === 1 ? 18 : -2, surprised: 22, sad: 2, thinking: side === 1 ? 14 : -4, blink: 0 }[e];
   // How far the inner end sits below the outer: annoyed pulls the inner ends down hard.
-  const innerDrop = { neutral: 8, happy: -4, annoyed: 22, smug: side === 1 ? -6 : 10 }[e];
+  const innerDrop = { neutral: 8, happy: -4, annoyed: 22, smug: side === 1 ? -6 : 10, surprised: -4, sad: -12, thinking: side === 1 ? 0 : 14, blink: 8 }[e];
   const y0 = 256 - lift;
   const outer = { x: 256 + side * 84, y: y0 + 6 };
   const inner = { x: 256 + side * 22, y: y0 + innerDrop };
-  const arch = { x: (outer.x + inner.x) / 2, y: Math.min(outer.y, inner.y) - (e === 'happy' ? 20 : 12) };
+  const arch = { x: (outer.x + inner.x) / 2, y: Math.min(outer.y, inner.y) - (e === 'happy' || e === 'surprised' ? 20 : 12) };
   const radii = [10, 13.5, 16, 17, 16.5, 14, 11];
   const pts = radii.map((r, i) => {
     const t = i / (radii.length - 1);
@@ -102,14 +106,26 @@ function gusEye(side, e) {
   const x = 256 + side * 42;
   const y = 291;
   const bag = `<path d="M${x - 15} ${y + 13} Q ${x} ${y + 21} ${x + 15} ${y + 12}" fill="none" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
+  if (e === 'blink') return `<path d="M${x - 14} ${y + 1} Q ${x} ${y + 7} ${x + 14} ${y + 1}" fill="none" stroke="${C.eye}" stroke-width="5" stroke-linecap="round"/>${bag}`;
+  if (e === 'surprised') {
+    // Eyes wide open, for once.
+    return `<ellipse cx="${x}" cy="${y}" rx="9.5" ry="12.5" fill="${C.eye}"/><circle cx="${x + 3}" cy="${y - 5}" r="3" fill="#fff"/>
+<path d="M${x - 15} ${y - 16} Q ${x} ${y - 25} ${x + 15} ${y - 16}" fill="none" stroke="${C.skinShade}" stroke-width="3.5" stroke-linecap="round"/>${bag}`;
+  }
+  if (e === 'thinking') {
+    // Half-lidded, looking up and aside.
+    return `<ellipse cx="${x + 5}" cy="${y - 2}" rx="8.5" ry="8" fill="${C.eye}"/>
+<rect x="${x - 16}" y="${y - 18}" width="32" height="11" fill="${C.skin}"/>
+<path d="M${x - 16} ${y - 7} L ${x + 16} ${y - 7}" stroke="${C.skinShade}" stroke-width="5" stroke-linecap="round"/>${bag}`;
+  }
   if (e === 'happy') {
     const crowsFeet = `<path d="M${x + side * 20} ${y - 2} l ${side * 9} -5 M${x + side * 21} ${y + 5} l ${side * 10} 2" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
     return `<path d="M${x - 14} ${y + 4} Q ${x} ${y - 10} ${x + 14} ${y + 4}" fill="none" stroke="${C.eye}" stroke-width="5.5" stroke-linecap="round"/>${crowsFeet}${bag}`;
   }
-  if (e === 'neutral' || e === 'annoyed') {
-    // A narrow almond under a heavy upper lid.
-    const h = e === 'annoyed' ? 4 : 6;
-    const tilt = e === 'annoyed' ? side * -5 : side * -1;
+  if (e === 'neutral' || e === 'annoyed' || e === 'sad') {
+    // A narrow almond under a heavy upper lid (drooping at the outer corners when sad).
+    const h = e === 'annoyed' ? 4 : e === 'sad' ? 5 : 6;
+    const tilt = e === 'annoyed' ? side * -5 : e === 'sad' ? side * -6 : side * -1;
     return `<path d="M${x - 14} ${y + tilt} Q ${x} ${y - h} ${x + 14} ${y - tilt} Q ${x} ${y + h + 2} ${x - 14} ${y + tilt} Z" fill="${C.eye}"/>
 <path d="M${x - 17} ${y - 3 + tilt} Q ${x} ${y - h - 6} ${x + 17} ${y - 3 - tilt}" fill="none" stroke="${C.skinShade}" stroke-width="4" stroke-linecap="round"/>${bag}`;
   }
@@ -123,6 +139,15 @@ function gusMouth(e) {
   const C = GUS;
   const y = 377;
   switch (e) {
+    case 'surprised':
+      return `<ellipse cx="256" cy="${y + 6}" rx="13" ry="17" fill="${C.mouth}"${stroke(0.8)}/>`;
+    case 'sad':
+      return `<path d="M226 ${y + 12} Q 256 ${y - 8} 286 ${y + 12}" fill="none" stroke="${LINE}" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M244 ${y + 15} Q 256 ${y + 20} 268 ${y + 15}" fill="none" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
+    case 'thinking':
+      return `<path d="M236 ${y + 3} Q 260 ${y + 2} 282 ${y - 6}" fill="none" stroke="${LINE}" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M248 ${y + 14} Q 258 ${y + 16} 266 ${y + 13}" fill="none" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
+    case 'blink':
     case 'neutral':
       return `<path d="M226 ${y + 2} Q 256 ${y - 3} 286 ${y + 4}" fill="none" stroke="${LINE}" stroke-width="5.5" stroke-linecap="round"/>
 <path d="M244 ${y + 12} Q 256 ${y + 15} 268 ${y + 12}" fill="none" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
@@ -206,6 +231,10 @@ const BROW_POSE = {
   happy: () => ({ lift: 10, drop: -4 }),
   annoyed: () => ({ lift: -6, drop: 16 }),
   smug: (side) => (side === 1 ? { lift: 16, drop: -6 } : { lift: -2, drop: 8 }),
+  surprised: () => ({ lift: 18, drop: -4 }),
+  sad: () => ({ lift: 0, drop: -12 }),
+  thinking: (side) => (side === 1 ? { lift: 12, drop: 0 } : { lift: -3, drop: 10 }),
+  blink: () => ({ lift: 0, drop: 4 }),
 };
 
 /** A plain brow: a stroke arching from its outer end to its inner end. */
@@ -226,13 +255,16 @@ const brows = (e, o, pose = BROW_POSE[e]) => brow(-1, pose(-1), o) + brow(1, pos
 function eye(side, kind, o, opt = {}) {
   const x = 256 + side * o.dx;
   const y = o.y;
-  const rx = o.rx ?? 8.5;
-  const ry = o.ry ?? 10.5;
+  const rx0 = o.rx ?? 8.5;
+  const ry0 = o.ry ?? 10.5;
   const lashes = o.lashes
-    ? line(`M${f(x + side * (rx - 2))} ${f(y - ry + 3)} l ${side * 8} -6 M${f(x + side * rx)} ${f(y - ry + 8)} l ${side * 9} -2`, INK, 3)
+    ? line(`M${f(x + side * (rx0 - 2))} ${f(y - ry0 + 3)} l ${side * 8} -6 M${f(x + side * rx0)} ${f(y - ry0 + 8)} l ${side * 9} -2`, INK, 3)
     : '';
   if (kind === 'closed') return line(`M${x - 14} ${y + 3} Q ${x} ${y - 11} ${x + 14} ${y + 3}`, INK, 5.5) + lashes;
+  if (kind === 'blink') return line(`M${x - 13} ${y + 1} Q ${x} ${y + 6} ${x + 13} ${y + 1}`, INK, 5) + lashes;
   const [lx, ly] = opt.look ?? [0, 0];
+  const rx = opt.wide ? rx0 + 1 : rx0;
+  const ry = opt.wide ? ry0 + 2.5 : ry0;
   let s = `<ellipse cx="${x + lx}" cy="${y + ly}" rx="${rx}" ry="${ry}" fill="${INK}"/>`;
   s += `<circle cx="${x + lx + 3}" cy="${y + ly - 4}" r="${opt.gleam ? 3.8 : 2.8}" fill="#fff"/>`;
   if (opt.gleam) s += `<circle cx="${x + lx - 3}" cy="${y + ly + 4}" r="1.6" fill="#fff"/>`;
@@ -264,6 +296,8 @@ const mouth = {
 <ellipse cx="256" cy="${y + h}" rx="${f(w * 0.45)}" ry="${f(h * 0.35)}" fill="#d9707a"/></g>
 <path d="${d}" fill="none" stroke="${o.lips ?? LINE}" stroke-width="${o.lips ? 6 : 4.5}" stroke-linejoin="round"/>`;
   },
+  /** An open "O" of surprise. */
+  o: (y, rx, ry, o = {}) => `<ellipse cx="256" cy="${y}" rx="${rx}" ry="${ry}" fill="${o.mouth ?? '#6b2a22'}" stroke="${o.lips ?? LINE}" stroke-width="${o.lips ? 6 : 4.5}"/>`,
   frown: (y, w, d, color = LINE) => line(`M${256 - w} ${y + d} Q 256 ${y - d} ${256 + w} ${y + d}`, color, 5.5),
   smirk: (y, w, up, color = LINE) =>
     line(`M${256 - w} ${y + 2} Q ${256 + w * 0.2} ${y + 6} ${256 + w} ${y - up}`, color, 5.5) +
@@ -365,8 +399,12 @@ ${line('M196 206 Q 222 192 250 200 M266 194 Q 296 190 322 206 M184 232 Q 196 216
     happy: () => eyes(eo, 'closed') + mouth.grin(356, 26, 20, 'm'),
     annoyed: () => eyes(eo, 'open', { lid: 0.42, tilt: 3 }) + mouth.frown(366, 14, 4) + line('M250 376 l 0 4 M262 376 l 0 4', C.skinShade, 2.5),
     smug: () => eyes(eo, 'open', { lid: 0.5, look: [5, 1] }) + mouth.smirk(362, 22, 9),
+    surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(368, 9, 12),
+    sad: () => eyes(eo, 'open', { lid: 0.3, tilt: -3, look: [0, 2] }) + mouth.frown(366, 16, 5),
+    thinking: () => eyes(eo, 'open', { look: [5, -5] }) + line('M244 366 Q 258 362 270 368', LINE, 5),
+    blink: () => eyes(eo, 'blink') + mouth.smile(360, 22, 14),
   }[e]();
-  const pose = e === 'neutral' ? () => ({ lift: 6, drop: -2 }) : BROW_POSE[e];
+  const pose = e === 'neutral' || e === 'blink' ? () => ({ lift: 6, drop: -2 }) : BROW_POSE[e];
   return frame(C.bg, [neck, body, hairBack, ears, head, pearls, hairFront, face, lines, ex, brows(e, bo, pose), glasses].join('\n'));
 }
 
@@ -422,9 +460,13 @@ ${line(`M${x - 18} 398 L ${x + 14} 398 M${x - 18} 410 L ${x + 14} 410`, C.skinSh
       `<path d="M218 364 Q 256 356 294 364 L 290 388 Q 256 396 222 388 Z" fill="#fffdf8"${stroke(0.9)}/>` +
       line('M220 376 Q 256 378 292 376 M238 362 L 238 392 M256 360 L 256 394 M274 362 L 274 392', '#b9b2a8', 2.5),
     smug: () => eye(-1, 'closed', eo) + eye(1, 'open', eo) + mouth.smirk(368, 34, 12),
+    surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(374, 16, 20),
+    sad: () => eyes(eo, 'open', { lid: 0.3, tilt: -3, look: [0, 2] }) + mouth.frown(372, 22, 7),
+    thinking: () => eyes(eo, 'open', { look: [5, -5] }) + line('M236 372 Q 260 372 282 364', LINE, 5.5),
+    blink: () => eyes(eo, 'blink') + mouth.grin(358, 48, 36, 'm') + sparkle(304, 354, 10),
   }[e]();
   const pose = e === 'annoyed' ? () => ({ lift: 4, drop: 14 }) : BROW_POSE[e];
-  const withThumbs = e === 'neutral' || e === 'happy';
+  const withThumbs = e === 'neutral' || e === 'happy' || e === 'blink';
   return frame(C.bg, [neck, body, ears, head, hair, nose, ex, brows(e, bo, pose), withThumbs ? thumbs : ''].join('\n'));
 }
 
@@ -492,8 +534,12 @@ ${line(flecks, C.fleck, 3)}
     happy: () => eyes(eo, 'closed') + mouth.grin(362, 30, 26, 'm'),
     annoyed: () => eyes(eo, 'open', { lid: 0.38, tilt: 3 }) + mouth.frown(368, 20, 6),
     smug: () => eyes(eo, 'open', { lid: 0.5, look: [5, 1] }) + mouth.smirk(366, 22, 9),
+    surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(372, 10, 13),
+    sad: () => eyes(eo, 'open', { lid: 0.3, tilt: -3, look: [0, 2] }) + mouth.frown(370, 18, 6),
+    thinking: () => eyes(eo, 'open', { look: [6, -6] }) + mouth.o(370, 5, 6),
+    blink: () => eyes(eo, 'blink') + line('M244 370 Q 258 364 272 370', LINE, 5) + line('M256 380 q 5 2 10 0', C.skinShade, 3),
   }[e]();
-  const pose = e === 'neutral' ? (side) => (side === 1 ? { lift: 8, drop: -2 } : { lift: 0, drop: 4 }) : BROW_POSE[e];
+  const pose = e === 'neutral' || e === 'blink' ? (side) => (side === 1 ? { lift: 8, drop: -2 } : { lift: 0, drop: 4 }) : BROW_POSE[e];
   return frame(C.bg, [neck, body, cloud, stuck, head, face, fringe, topGlasses, ex, brows(e, bo, pose), glasses].join('\n'));
 }
 
@@ -559,6 +605,10 @@ ${line('M196 226 Q 236 196 300 198 M214 186 Q 262 172 316 190', C.hairShade, 3.5
       eyes(eo, 'open', { lid: 0.48, look: [4, 0] }) +
       `<circle cx="270" cy="380" r="36" fill="${C.gum}"${stroke(0.8)}/>` +
       line('M252 362 q 8 -8 18 -6', 'rgba(255,255,255,0.85)', 4),
+    surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(372, 12, 16, lip),
+    sad: () => eyes(eo, 'open', { lid: 0.3, tilt: -3, look: [0, 2] }) + mouth.frown(370, 20, 6, C.lips),
+    thinking: () => eyes(eo, 'open', { look: [5, -5] }) + line('M240 370 Q 258 364 276 368', C.lips, 6),
+    blink: () => eyes(eo, 'blink') + mouth.grin(358, 40, 30, 'm', lip),
   }[e]();
   return frame(C.bg, [neck, body, hairBack, behindEar, ears, head, fringe, face, ex, brows(e, bo), glasses].join('\n'));
 }
@@ -608,18 +658,29 @@ ${pair('M176 254 C176 230 182 216 192 210 C188 228 186 244 188 262 Z', C.gray, 0
   const nose = `<path d="M252 288 C250 310 242 328 236 340 C240 350 252 352 258 348 C264 352 274 350 278 342 C270 330 262 310 260 288" fill="${C.skin}"${stroke(0.8)}/>
 <ellipse cx="248" cy="344" rx="4" ry="2.5" fill="#8a4a3a"/><ellipse cx="266" cy="344" rx="4" ry="2.5" fill="#8a4a3a"/>`;
   const stache = pair('M256 356 C238 350 216 354 206 366 C200 372 192 370 192 362 C192 354 200 352 204 358 C212 366 236 366 256 368 Z', C.stache, 0.6);
-  const monocle = `${line('M308 302 C330 360 344 400 334 446', C.gold, 3, ' stroke-dasharray="5 3"')}${rim(circlePath(294, 286, 21), C.gold)}${line('M284 274 q 6 -5 14 -3', 'rgba(255,255,255,0.9)', 3)}`;
+  const monocle =
+    e === 'surprised'
+      ? `${line('M330 444 C344 420 346 400 336 386', C.gold, 3, ' stroke-dasharray="5 3"')}${rim(circlePath(330, 410, 19), C.gold)}`
+      : `${line('M308 302 C330 360 344 400 334 446', C.gold, 3, ' stroke-dasharray="5 3"')}${rim(circlePath(294, 286, 21), C.gold)}${line('M284 274 q 6 -5 14 -3', 'rgba(255,255,255,0.9)', 3)}`;
   const ex = {
     neutral: () => eyes(eo, 'open', { lid: 0.5, look: [0, 3] }) + line('M242 384 Q 256 381 272 388', LINE, 5),
     happy: () => eyes(eo, 'closed') + mouth.smile(382, 20, 9),
     annoyed: () => eyes(eo, 'open', { lid: 0.45, tilt: 4 }) + mouth.frown(386, 18, 6),
     smug: () => eyes(eo, 'open', { lid: 0.55, look: [3, 2] }) + mouth.smirk(384, 20, 8),
+    surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(392, 9, 12),
+    sad: () => eyes(eo, 'open', { lid: 0.45, tilt: -3, look: [0, 2] }) + mouth.frown(386, 16, 5),
+    thinking: () => eyes(eo, 'open', { lid: 0.3, look: [4, -4] }) + line('M244 386 Q 258 384 272 380', LINE, 5),
+    blink: () => eyes(eo, 'blink') + line('M242 384 Q 256 381 272 388', LINE, 5),
   }[e]();
   const pose = {
     neutral: () => ({ lift: 8, drop: 0 }),
+    blink: () => ({ lift: 8, drop: 0 }),
     happy: () => ({ lift: 12, drop: -2 }),
     annoyed: BROW_POSE.annoyed,
     smug: (side) => (side === 1 ? { lift: 24, drop: -6 } : { lift: 2, drop: 6 }),
+    surprised: () => ({ lift: 24, drop: -4 }),
+    sad: BROW_POSE.sad,
+    thinking: BROW_POSE.thinking,
   }[e];
   return frame(C.bg, [neck, body, ears, head, hair, ex, brows(e, bo, pose), nose, stache, monocle].join('\n'));
 }

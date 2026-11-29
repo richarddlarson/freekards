@@ -1377,3 +1377,21 @@ Template:
   background color family, so players who know the circles still find them. Hair is the hardest part
   at small sizes, so each character's hair has a distinct outline: a bun, spikes and a headband, a
   cloud of curls, a teased bouffant, a widow's peak.
+
+## D-112 — Faces that react during play
+- Date: 2026-11-29
+- Status: Proposed (the owner asked for the expressions to be used to semi-animate the characters by
+  situation; which face for what, and the timing, were chosen by the assistant)
+- Decision: Three more expressions (surprised, sad, thinking) and a blink frame are drawn for every
+  character. At the table each computer player shows a reaction face for 2.6 s whenever a game moment
+  concerns them, keeps the face for their line while speaking, shows thinking during their turn, and
+  otherwise blinks every few seconds. The face for each trigger is content, in
+  `spec/content/expressions.json`, with per-character exceptions. Spec 08 §Faces, spec 07 §Character
+  portraits.
+- Why: The dialogue triggers already say what each moment means to every computer player, so the
+  faces follow the same events, and every player reacts, not only the one who speaks: three faces
+  reacting to the Queen of Spades at once is what makes a table feel alive. Swapping whole pictures
+  (rather than moving parts) keeps it simple and identical on every engine; blinking and thinking fill
+  the time between events. All faces are loaded up front so a swap never flashes blank. Reactions use
+  only what everyone at the table can see, so a face never gives away a hidden card; a regular who
+  wins a pot with a bluff looks just as happy as one who won honestly.

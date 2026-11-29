@@ -18,7 +18,7 @@ chooses a theme in Settings, and the change takes effect immediately.
 - Fonts and a color palette. Fonts are bundled with the app, never taken from the system, so every
   platform looks the same. Classic Casino uses **Fira Sans** (Medium and Bold, OFL-1.1) for all
   interface text (D-060).
-- Character portraits: one per roster character, with a few expressions (neutral, happy, annoyed, smug).
+- Character portraits: one per roster character, with seven expressions and a blink frame (D-112).
   If a theme has no portrait for a character, the default theme's portrait is used, and if there is
   none at all, the placeholder circle (spec 12 §4).
 - Optional: theme-specific music and sound effects. Without them the default audio set is used.
@@ -84,7 +84,8 @@ before the first screen draws, stays green.
 
 ## Character portraits (D-110)
 A theme provides `assets/themes/<theme>/portraits/<characterId>/<expression>.svg`, for the expressions
-`neutral`, `happy`, `annoyed`, and `smug`. Classic Casino's are written by
+`neutral`, `happy`, `annoyed`, `smug`, `surprised`, `sad`, and `thinking`, and `blink` (the neutral face
+with the eyes shut). Which face shows when is spec 08 §Faces. Classic Casino's are written by
 `scripts/generate-portraits.mjs` from geometry in that file (original work, MIT; nothing traced or
 copied). A character without a portrait keeps the placeholder circle. All six roster characters are
 drawn (D-111).
@@ -95,18 +96,22 @@ drawn (D-111).
   hair, and clothes have one darker shade for shadows; wrinkles and folds are thin lines in the skin
   shade, not outlines.
 - **Where they show:** on the table (140 across), on the opponent pickers (104), and on the stats and
-  leaderboard pages (40), all inside the same brass ring as the placeholder. Only `neutral` is shown
-  for now; the others are drawn so that a later change can show a reaction.
+  leaderboard pages (40), all inside the same brass ring as the placeholder. Tables change the face
+  as the game goes (spec 08 §Faces); the pickers and stats pages show `neutral`.
 - **Gus** (`gus`): background `#e8d9bd` to `#a88a62`. Bushy white eyebrows (a chain of seven circles
   along a curve, with three wisps) do most of the talking; a low, wide gray flat cap with tweed
   flecks; a big bulbous nose, ruddy at the tip; white hair at the temples; jowls; a brown cardigan
   over a pale blue open-collared shirt. Expressions: **neutral** is his unimpressed squint (heavy lids,
   a flat mouth); **happy** has the brows up, eyes closed in a smile, and a grin; **annoyed** has the
   inner brow ends pulled down hard and a frown; **smug** has one brow up, eyes half-lidded and looking
-  aside, and a lopsided half-smile.
+  aside, and a lopsided half-smile; **surprised** opens his eyes wide for once, under high brows, with
+  an O of a mouth; **sad** droops the lids and lifts the inner brow ends over a frown; **thinking**
+  looks up and aside under one raised brow, mouth pushed to one side (D-112).
 - **The others** (D-111) share Gus's frame, outline, and expressions. Their default look is
   `neutral`, and `happy` closes the eyes in a smile, `annoyed` lowers and tilts the lids under
-  scowling brows, and `smug` raises one brow over half-lidded eyes looking aside, unless noted:
+  scowling brows, `smug` raises one brow over half-lidded eyes looking aside, `surprised` widens the
+  eyes under high brows with an O of a mouth, `sad` lifts the inner brow ends over drooping lids and a
+  frown, and `thinking` looks up and aside under one raised brow (D-112), unless noted:
   - **Dot** (`dot`): lavender background. A silver bun, pearl earrings, half-moon reading glasses worn
     low on a chain of gold and lavender beads, and a lavender cardigan over a white Peter Pan collar.
     Neutral is her angelic smile with a gleam in both eyes and a sparkle; smug is the ruthless side.
@@ -125,7 +130,7 @@ drawn (D-111).
     widow's peak and gray temples, a waxed mustache with curled ends, a gold monocle on a chain, a
     burgundy smoking jacket with dark shawl lapels, and a gold ascot. His nose is in the air: the
     nostrils show and his eyes are half-lidded, looking down it. Neutral is mild disdain; happy is a
-    small pleased smile with closed eyes.
+    small pleased smile with closed eyes; surprised pops the monocle out, to dangle on its chain.
 
 ## Poker chips (D-091)
 A theme provides one image per chip value: `assets/themes/<theme>/chips/<value>.svg` for 1, 5, 25,

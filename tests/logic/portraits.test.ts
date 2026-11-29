@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const PORTRAITS = join(__dirname, '../../assets/themes/classic-casino/portraits');
 const CHARACTERS = join(__dirname, '../../spec/content/characters');
-const EXPRESSIONS = ['annoyed', 'happy', 'neutral', 'smug'];
+const EXPRESSIONS = ['annoyed', 'blink', 'happy', 'neutral', 'sad', 'smug', 'surprised', 'thinking'];
 
 describe('character portraits (spec 07 §Character portraits, D-110)', () => {
   it('cover every roster character, each with every expression and no broken numbers', () => {

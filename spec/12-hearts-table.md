@@ -107,7 +107,8 @@ All card images are loaded and decoded before the first deal, so flips never sho
 - **Score panel:** title (with "J♦ −10" when that rule set is used), then for each player: name,
   points taken this hand, and game total. A footer shows "Hand N · Pass ←" during passing, else
   "Hand N · to 100".
-- **Portraits:** a character with portrait art shows it (spec 07 §Character portraits, D-110). Any
+- **Portraits:** a character with portrait art shows it (spec 07 §Character portraits, D-110), with
+  a face that changes as the game goes (spec 08 §Faces, D-112). Any
   other character shows a **placeholder**: a circle with a two-color radial gradient unique to each
   character and the first letter of their nickname (ignoring a leading "The").
 

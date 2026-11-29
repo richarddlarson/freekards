@@ -6,8 +6,8 @@
  * (RummyTable) extend it. Game state is only changed through engine actions.
  */
 import { dialogue, effectiveSkill, layout, settings, type Difficulty, type rules } from '../../logic/index.js';
-import { preloadCardImages } from '../content.js';
-import { characterFace } from '../portrait.js';
+import { EXPRESSIONS, preloadCardImages } from '../content.js';
+import { characterFace, FACE_TIMING, FaceAnimator } from '../portrait.js';
 import { h, onTap, type Stage } from '../stage.js';
 import { audio } from '../audio.js';
 import { soundSettingsPanel } from '../sound-settings.js';
@@ -55,6 +55,8 @@ export abstract class TableBase {
   protected readonly cardLayer = h('div', 'card-layer');
   protected readonly portraits: HTMLDivElement[] = [];
   protected readonly bubbles: HTMLDivElement[] = [];
+  /** Each computer seat's changing face (spec 08 §Faces); missing for a placeholder portrait. */
+  private readonly faces: (FaceAnimator | undefined)[] = [];
   protected readonly youPlate = h('div', 'nameplate you', 'You');
   protected readonly scorePanel = h('div', 'score-panel');
   protected readonly menuBtn = h('button', 'menu-button', '☰');
@@ -136,6 +138,7 @@ export abstract class TableBase {
     this.waiting.clear();
     for (const w of this.resumeWaiters) w();
     this.director.reset();
+    for (const f of this.faces) f?.destroy();
     audio.stopSpeaking();
     this.unsubscribeResize();
     window.removeEventListener('keydown', this.onKey);
@@ -226,7 +229,11 @@ export abstract class TableBase {
   private buildSeat(seat: number): void {
     const c = this.seatsDef[seat]!;
     const p = h('div', 'portrait');
-    p.append(characterFace(c), h('div', 'nameplate', c.nickname));
+    const face = characterFace(c);
+    const img = face.querySelector('img');
+    this.faces[seat]?.destroy();
+    this.faces[seat] = img ? new FaceAnimator(img, c.id) : undefined;
+    p.append(face, h('div', 'nameplate', c.nickname));
     p.title = `${c.name} — ${c.tagline}`;
     this.portraits[seat] = p;
     const b = h('div', `bubble ${this.portraitSpot(seat).bubbleSide}`);
@@ -243,8 +250,10 @@ export abstract class TableBase {
   protected setSeatCharacter(seat: number, c: CharacterDef | null): void {
     this.portraits[seat]?.remove();
     this.bubbles[seat]?.remove();
+    this.faces[seat]?.destroy();
     delete this.portraits[seat];
     delete this.bubbles[seat];
+    delete this.faces[seat];
     this.seatsDef[seat] = c;
     if (c) {
       this.buildSeat(seat);
@@ -299,7 +308,10 @@ export abstract class TableBase {
 
   /** Highlight whose turn it is: portrait glow, "You" plate, and the score panel (turnChanged). */
   protected setTurn(seat: number | null): void {
-    for (const s of this.computerSeats) this.portraits[s]!.classList.toggle('turn', s === seat);
+    for (const s of this.computerSeats) {
+      this.portraits[s]!.classList.toggle('turn', s === seat);
+      this.faces[s]?.setTurn(s === seat);
+    }
     this.youPlate.classList.toggle('turn', seat === 0);
     this.turnChanged(seat);
   }
@@ -320,6 +332,8 @@ export abstract class TableBase {
 
   protected say(candidates: readonly dialogue.DialogueCandidate[]): void {
     if (this.paused) return; // nobody talks while the game is paused (spec 12 §6)
+    // Everyone the moment concerns reacts with a face, whether or not they speak (spec 08 §Faces).
+    for (const [seat, face] of dialogue.reactionFaces(EXPRESSIONS, this.seatsDef, candidates)) this.faces[seat]?.react(face, FACE_TIMING.reactMs);
     const u = this.director.react(candidates, performance.now());
     if (u) this.showBubble(u);
   }
@@ -332,7 +346,11 @@ export abstract class TableBase {
     b.classList.add('show');
     const clipMs = audio.speak(u.characterId, u.line.id);
     clearTimeout(this.bubbleTimer);
-    this.bubbleTimer = window.setTimeout(() => this.endBubble(), dialogue.bubbleDurationMs(u.line.text, clipMs));
+    const ms = dialogue.bubbleDurationMs(u.line.text, clipMs);
+    // The speaker wears the face for what they're saying until the bubble closes.
+    const face = dialogue.faceFor(EXPRESSIONS, u.characterId, u.trigger);
+    if (face !== 'neutral') this.faces[u.seat]?.react(face, ms);
+    this.bubbleTimer = window.setTimeout(() => this.endBubble(), ms);
   }
 
   /** Close any speech bubble and forget queued comments: the game is pausing (spec 12 §6, D-099). */

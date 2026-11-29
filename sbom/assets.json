@@ -68,7 +68,7 @@
     },
     {
       "path": "assets/themes/classic-casino/portraits/*/*.svg",
-      "title": "Classic Casino character portraits (inked cartoon style): all six roster characters, four expressions each",
+      "title": "Classic Casino character portraits (inked cartoon style): all six roster characters, seven expressions and a blink frame each",
       "kind": "image",
       "origin": "generated",
       "author": "The FreeKards Contributors",
@@ -77,7 +77,7 @@
       "licenseUrl": "https://opensource.org/license/mit",
       "attribution": null,
       "modified": null,
-      "tool": "scripts/generate-portraits.mjs (in-repo, original geometry drawn by the assistant; nothing traced or copied; D-110, D-111). Bernie's name tag is outlined from Fira Sans Condensed Bold, registered under assets/fonts"
+      "tool": "scripts/generate-portraits.mjs (in-repo, original geometry drawn by the assistant; nothing traced or copied; D-110, D-111, D-112). Bernie's name tag is outlined from Fira Sans Condensed Bold, registered under assets/fonts"
     },
     {
       "path": "spec/content/audio.json",
@@ -104,6 +104,19 @@
       "attribution": null,
       "modified": null,
       "tool": "Written with Claude (Anthropic) for this project, at the owner's request (D-109)"
+    },
+    {
+      "path": "spec/content/expressions.json",
+      "title": "Which face each character shows for each game moment (D-112)",
+      "kind": "other",
+      "origin": "ai-assisted",
+      "author": "The FreeKards Contributors",
+      "source": "https://github.com/richarddlarson/freekards",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "attribution": null,
+      "modified": null,
+      "tool": "Written with Claude (Anthropic) for this project, at the owner's request (D-112)"
     },
     {
       "path": "assets/audio/sfx/kenney-casino-audio/*",

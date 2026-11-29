@@ -89,7 +89,8 @@ src/renderer/               Presentation (DOM + CSS):
                             #stats&regulars; &felt=<id> with any)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
-  portrait.ts               A character's face in its round frame: portrait art (D-110), or the placeholder circle
+  portrait.ts               A character's face in its round frame: portrait art (D-110), or the placeholder circle;
+                            FaceAnimator swaps the face for reactions, thinking, and blinks (spec 08 §Faces, D-112)
   settings.ts               Device-wide preferences in localStorage (sound levels, music choice)
   profiles.ts               Profile store over the preload bridge (localStorage fallback) (spec 15, D-051)
   profile-screens.ts        Welcome / Add player, Who's playing?, My stats, coin and player badges
