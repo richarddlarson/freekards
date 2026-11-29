@@ -1334,4 +1334,5 @@ Template:
   go. The glow comes from the same rule that decides where a dropped card lands, so it never promises a
   move that won't happen. It's on the setup screen because the Settings panel is full on a 3:2 screen
   and the option is only for solitaire. Off by default because the owner described it as an option to
-  turn on. White, pulsing, so it isn't mistaken for Hint (gold) or a Pyramid choice (blue).
+  turn on. White, pulsing, so it isn't mistaken for Hint (gold) or a Pyramid choice (blue); each
+  glow starts at its brightest, because starting dim made it seem to lag (owner's play-test).

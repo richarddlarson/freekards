@@ -208,8 +208,8 @@ Logical units on the reference table (spec 11). Every card is drawn at **scale 0
   follow the finger, and on release go to the nearest pile within 0.8 card heights (measured from the
   pile's top card, or its place if empty) that takes them, else settle back.
   - **Highlight matches** (setup option, D-108): while cards are dragged, whatever they would go onto
-    if let go there glows with a pulsing white ring (0.45 s each way, unlike Hint's steady gold and
-    the Pyramid choice's blue). It is the top card of that pile, or its empty place (an empty
+    if let go there glows with a pulsing white ring (0.45 s each way, starting at its brightest so it
+    shows at once; unlike Hint's steady gold and the Pyramid choice's blue). It is the top card of that pile, or its empty place (an empty
     column, free cell, or foundation). In Pyramid, it is the partner card that makes 13, or for a
     King, the discard pile. The glow moves as the cards move, goes away when they are over nothing
     that takes them, and ends when they are let go.

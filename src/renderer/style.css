@@ -2005,7 +2005,7 @@ button:disabled {
 }
 
 /* Highlight matches (spec 20 §8.3, D-108): what a dragged card would go onto pulses white, unlike
-   Hint's steady gold and the Pyramid choice's blue. */
+   Hint's steady gold and the Pyramid choice's blue. It starts at its brightest, so it shows at once. */
 .card.match,
 .pile-slot.match {
   animation: match-pulse 0.45s ease-in-out infinite alternate;
@@ -2013,10 +2013,10 @@ button:disabled {
 
 @keyframes match-pulse {
   from {
-    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.9), 0 0 30px 6px rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 11px #fff, 0 0 60px 16px rgba(255, 255, 255, 0.95);
   }
   to {
-    box-shadow: 0 0 0 11px #fff, 0 0 60px 16px rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.9), 0 0 30px 6px rgba(255, 255, 255, 0.6);
   }
 }
 
