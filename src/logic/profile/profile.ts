@@ -153,15 +153,19 @@ export interface SolitaireStats {
   coinsEarned: number;
 }
 
-/** Solitaire choices (spec 20 §8.1): the game, its options, and who watches (a character id, or null for Random). */
+/**
+ * Solitaire choices (spec 20 §8.1): the game, its options, who watches (a character id, or null for
+ * Random), and whether the place a dragged card can go glows (D-108).
+ */
 export interface SolitairePrefs {
   game: SolitaireGame;
   klondikeDraw: 1 | 3;
   spiderSuits: 1 | 2 | 4;
   commentator: string | null;
+  highlightMatches: boolean;
 }
 
-export const DEFAULT_SOLITAIRE_PREFS: SolitairePrefs = { game: 'klondike', klondikeDraw: 1, spiderSuits: 1, commentator: null };
+export const DEFAULT_SOLITAIRE_PREFS: SolitairePrefs = { game: 'klondike', klondikeDraw: 1, spiderSuits: 1, commentator: null, highlightMatches: false };
 
 /** Preferences for a 2-player game: difficulty and the opponent's character id (or null for Random). */
 export interface TwoPlayerPrefs {
@@ -275,6 +279,7 @@ function normalizeSolitairePrefs(raw: unknown): SolitairePrefs {
     klondikeDraw: r.klondikeDraw === 3 ? 3 : 1,
     spiderSuits: r.spiderSuits === 2 || r.spiderSuits === 4 ? r.spiderSuits : 1,
     commentator: typeof r.commentator === 'string' ? r.commentator : null,
+    highlightMatches: r.highlightMatches === true,
   };
 }
 

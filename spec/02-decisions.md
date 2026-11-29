@@ -1322,3 +1322,76 @@ Template:
   to the end and skips on a tap. The owner chose the fireworks because they are the most FreeKards'
   own: the owner wants to copy what other games have done as little as possible, and the bouncing
   cascade is the classic Windows Solitaire win.
+
+## D-108 — Solitaire: Highlight matches when dragging
+- Date: 2026-11-28
+- Status: Proposed (the option itself was asked for by the owner; where it lives, its default, and its
+  look were chosen by the assistant)
+- Decision: A **Highlight matches** option (On | Off, default Off) on the Solitaire setup screen, saved
+  with the other solitaire choices. With it On, while cards are dragged, the card or empty place they
+  would go onto if let go there pulses white. Spec 20 §8.1 and §8.3, spec 15.
+- Why: The owner asked for it to make very casual play easier: you see a card is a match before you let
+  go. The glow comes from the same rule that decides where a dropped card lands, so it never promises a
+  move that won't happen. It's on the setup screen because the Settings panel is full on a 3:2 screen
+  and the option is only for solitaire. Off by default because the owner described it as an option to
+  turn on. White, pulsing, so it isn't mistaken for Hint (gold) or a Pyramid choice (blue); each
+  glow starts at its brightest, because starting dim made it seem to lag (owner's play-test).
+
+## D-109 — Voice clips: respell words the speech engine would spell out
+- Date: 2026-11-28
+- Status: Accepted
+- Decision: Words with no vowels are respelled for the text-to-speech engine only, from a list in
+  `spec/content/voice-respellings.json`: Hm → Hmm, Hmph (or Hmpf) → Humph, Tsk → Tisk. Speech bubbles
+  keep the original spelling. The voice build regenerates a clip whenever its respelled text changes,
+  and a test fails if a line has a vowel-less word that is neither respelled nor known to be said
+  well. Extends D-047's ALL-CAPS rule. Spec 08 §Dialogue.
+- Why: The owner heard "hm" and "hmph" read out as letters. espeak-ng (inside Piper) spells out any
+  word it can't pronounce; "Hmm" and "Humph" are words it knows. Ten clips changed (Gus 1, Dot 1,
+  Marguerite 1, Reginald 7). "Tsk" was said as "tusk", so it became "tisk".
+
+## D-110 — Character portraits: drawn in code, inked cartoon style
+- Date: 2026-11-28
+- Status: Accepted (style chosen by the owner); the details are Proposed
+- Decision: Characters get cartoon portraits, drawn from geometry by `scripts/generate-portraits.mjs`
+  as original MIT work, one SVG per expression (neutral, happy, annoyed, smug), in the **inked** style:
+  bold dark outlines and one shade. They replace the placeholder circle wherever a character's face
+  is shown; a character without art keeps the circle. Gus is the first; only his neutral face is shown
+  so far. Classic Casino's portraits are cartoons, not the realistic ones spec 07 first planned.
+  Spec 07 §Character portraits, spec 12 §4.
+- Why: The owner wanted real cartoon faces without any risk of infringing anyone's art. Drawing them
+  in code means nothing is copied or traced, the faces stay sharp at any size, and a new expression
+  costs a few lines. The assistant drew Gus in three styles (flat shading, inked outlines, and a
+  chunky big-eyed style) with four expressions each, shown at full, table, and picker size; the owner
+  chose inked. Portraits are SVG rather than the PNG the draft manifest said, like the cards and
+  chips.
+
+## D-111 — Portraits for Dot, Coach, The Professor, Bernie, and Reggie
+- Date: 2026-11-29
+- Status: Proposed (the owner asked for all five in Gus's style; how each looks was chosen by the
+  assistant)
+- Decision: The other five roster characters are drawn in the inked style, each from the look in
+  their character file, with all four expressions. Spec 07 §Character portraits lists the details.
+  Props that sit on the table or in a lap (Dot's knitting, Coach's shaker bottle) are left out of the
+  head-and-shoulders view; Coach's double thumbs-up shows on his neutral and happy faces.
+- Why: The owner liked Gus and asked for the rest in the same style. Each keeps the placeholder's
+  background color family, so players who know the circles still find them. Hair is the hardest part
+  at small sizes, so each character's hair has a distinct outline: a bun, spikes and a headband, a
+  cloud of curls, a teased bouffant, a widow's peak.
+
+## D-112 — Faces that react during play
+- Date: 2026-11-29
+- Status: Proposed (the owner asked for the expressions to be used to semi-animate the characters by
+  situation; which face for what, and the timing, were chosen by the assistant)
+- Decision: Three more expressions (surprised, sad, thinking) and a blink frame are drawn for every
+  character. At the table each computer player shows a reaction face for 2.6 s whenever a game moment
+  concerns them, keeps the face for their line while speaking, shows thinking during their turn, and
+  otherwise blinks every few seconds. The face for each trigger is content, in
+  `spec/content/expressions.json`, with per-character exceptions. Spec 08 §Faces, spec 07 §Character
+  portraits.
+- Why: The dialogue triggers already say what each moment means to every computer player, so the
+  faces follow the same events, and every player reacts, not only the one who speaks: three faces
+  reacting to the Queen of Spades at once is what makes a table feel alive. Swapping whole pictures
+  (rather than moving parts) keeps it simple and identical on every engine; blinking and thinking fill
+  the time between events. All faces are loaded up front so a swap never flashes blank. Reactions use
+  only what everyone at the table can see, so a face never gives away a hidden card; a regular who
+  wins a pot with a bluff looks just as happy as one who won honestly.

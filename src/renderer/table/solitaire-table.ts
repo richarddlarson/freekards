@@ -38,6 +38,8 @@ export interface SolitaireTableOptions extends Omit<TableOptions, 'opponents' | 
   commentator: dialogue.CharacterDef | null;
   /** Record a finished game; returns the award to show, or null (no player, or a demo). */
   onGameFinished(g: SolitaireGameResult): SolitaireRecord | null;
+  /** While a card is dragged, the card or place it would go on glows (spec 20 §8.3, D-108). */
+  highlightMatches?: boolean;
 }
 
 /** Spec 20 §8.4 timings (ms). */
@@ -101,6 +103,8 @@ export class SolitaireTable extends TableBase {
   private readonly slots = new Map<string, HTMLDivElement>();
   private where = new Map<CardKey, { pile: string; index: number }>();
   private gesture: Gesture | null = null;
+  /** The card or empty place glowing as the dragged cards' match (D-108). */
+  private matchEl: HTMLElement | null = null;
   /** Pyramid: the card chosen first for a pair. */
   private selected: string | null = null;
   private over = false;
@@ -545,12 +549,32 @@ export class SolitaireTable extends TableBase {
       const sp = this.sprites.get(c.key)!;
       sp.jumpTo({ ...sp.place, x: at.x + c.dx, y: at.y + c.dy });
     }
+    if (this.opts.highlightMatches) this.showMatch(this.dropMove(g, this.sprites.get(g.grab[0]!.key)!.place));
+  }
+
+  /**
+   * Glow on what the dragged cards would go onto if let go now: the top card of that pile, or its
+   * empty place; a Pyramid partner card; for a Pyramid King, the discard pile. Null clears it.
+   */
+  private showMatch(m: Move | null): void {
+    let el: HTMLElement | null = null;
+    const id = m?.kind === 'move' ? m.to : m?.kind === 'pair' ? (m.b ?? solitaire.pilesOf(this.state, 'foundation')[0]?.id ?? null) : null;
+    if (id) {
+      const p = solitaire.pile(this.state, id);
+      const k = p.cards[p.cards.length - 1];
+      el = (k ? this.sprites.get(k)?.el : this.slots.get(id)) ?? null;
+    }
+    if (el === this.matchEl) return;
+    this.matchEl?.classList.remove('match');
+    el?.classList.add('match');
+    this.matchEl = el;
   }
 
   private onPointerUp(e: PointerEvent): void {
     const g = this.gesture;
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
+    this.showMatch(null);
     if (g.handled) return;
     if (!g.dragging) {
       this.tapped(g.pile, g.index, g.key);
@@ -563,6 +587,7 @@ export class SolitaireTable extends TableBase {
 
   private cancelGesture(): void {
     this.gesture = null;
+    this.showMatch(null);
     void this.sync(this.response().resort);
   }
 

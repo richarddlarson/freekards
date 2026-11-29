@@ -2,7 +2,7 @@
 
 Status: architecture **[Confirmed]** (D-009). Manifest **[Proposed]**, not implemented yet: the renderer
 currently uses the Classic Casino paths directly. Card decks are implemented (D-027, D-035, D-062), and
-so are table felts (D-086).
+so are table felts (D-086) and character portraits for all six characters (D-110, D-111).
 
 ## Concept
 A **theme** is a self-contained bundle of visual (and optionally audio) assets plus a JSON manifest.
@@ -18,8 +18,9 @@ chooses a theme in Settings, and the change takes effect immediately.
 - Fonts and a color palette. Fonts are bundled with the app, never taken from the system, so every
   platform looks the same. Classic Casino uses **Fira Sans** (Medium and Bold, OFL-1.1) for all
   interface text (D-060).
-- Character portraits: one per roster character, with a few expressions (neutral, happy, annoyed, smug).
-  If a theme has no portrait for a character, the default theme's portrait is used.
+- Character portraits: one per roster character, with seven expressions and a blink frame (D-112).
+  If a theme has no portrait for a character, the default theme's portrait is used, and if there is
+  none at all, the placeholder circle (spec 12 §4).
 - Optional: theme-specific music and sound effects. Without them the default audio set is used.
 
 ## Manifest (draft schema)
@@ -36,14 +37,15 @@ chooses a theme in Settings, and the change takes effect immediately.
   "table": { "felts": [{ "id": "green", "name": "Green", "center": "#0d6a31", "middle": "#0a5527", "edge": "#063d1b" }], "texture": "generated", "trim": "table/trim.png" },
   "palette": { "primary": "#…", "accent": "#…", "text": "#…", "bubble": "#…" },
   "fonts": { "ui": "fonts/…", "score": "fonts/…" },
-  "portraits": "portraits/{characterId}/{expression}.png",
+  "portraits": "portraits/{characterId}/{expression}.svg",
   "audio": { "music": null, "sfx": null }
 }
 ```
 `{rank}` is one of `A 2–9 T J Q K`. `{suit}` is one of `S H D C`.
 
 ## Planned themes
-1. **Classic Casino** (first): green felt, traditional card faces, wood and brass trim, realistic portraits.
+1. **Classic Casino** (first): green felt, traditional card faces, wood and brass trim, and cartoon
+   portraits in an inked style (D-110; this replaces the earlier plan of realistic portraits).
 2. **Bright Illustrated** (after basic gameplay works): cheerful, flat, cartoon style.
    Kenney's "Playing Cards Pack" (CC0, https://kenney.nl/assets/playing-cards-pack) is a possible
    source for it. Its file formats have not been checked yet.
@@ -79,6 +81,56 @@ Every screen, table or menu, is drawn on the felt. The player picks its color in
 
 Felt ids are stable, because profiles store them. The window's own background, shown for a moment
 before the first screen draws, stays green.
+
+## Character portraits (D-110)
+A theme provides `assets/themes/<theme>/portraits/<characterId>/<expression>.svg`, for the expressions
+`neutral`, `happy`, `annoyed`, `smug`, `surprised`, `sad`, and `thinking`, and `blink` (the neutral face
+with the eyes shut). Which face shows when is spec 08 §Faces. Classic Casino's are written by
+`scripts/generate-portraits.mjs` from geometry in that file (original work, MIT; nothing traced or
+copied). A character without a portrait keeps the placeholder circle. All six roster characters are
+drawn (D-111).
+- **Frame:** a 512 × 512 canvas clipped to a circle, filled with a radial gradient (centered at 50%
+  across and 40% down, radius 65%) in the character's two background colors. A head-and-shoulders
+  view, so props at the elbow (such as Gus's thermos) are left out.
+- **Inked style:** every main shape is outlined in `#2e1d12`, 5 units wide, with round joins; skin,
+  hair, and clothes have one darker shade for shadows; wrinkles and folds are thin lines in the skin
+  shade, not outlines.
+- **Where they show:** on the table (140 across), on the opponent pickers (104), and on the stats and
+  leaderboard pages (40), all inside the same brass ring as the placeholder. Tables change the face
+  as the game goes (spec 08 §Faces); the pickers and stats pages show `neutral`.
+- **Gus** (`gus`): background `#e8d9bd` to `#a88a62`. Bushy white eyebrows (a chain of seven circles
+  along a curve, with three wisps) do most of the talking; a low, wide gray flat cap with tweed
+  flecks; a big bulbous nose, ruddy at the tip; white hair at the temples; jowls; a brown cardigan
+  over a pale blue open-collared shirt. Expressions: **neutral** is his unimpressed squint (heavy lids,
+  a flat mouth); **happy** has the brows up, eyes closed in a smile, and a grin; **annoyed** has the
+  inner brow ends pulled down hard and a frown; **smug** has one brow up, eyes half-lidded and looking
+  aside, and a lopsided half-smile; **surprised** opens his eyes wide for once, under high brows, with
+  an O of a mouth; **sad** droops the lids and lifts the inner brow ends over a frown; **thinking**
+  looks up and aside under one raised brow, mouth pushed to one side (D-112).
+- **The others** (D-111) share Gus's frame, outline, and expressions. Their default look is
+  `neutral`, and `happy` closes the eyes in a smile, `annoyed` lowers and tilts the lids under
+  scowling brows, `smug` raises one brow over half-lidded eyes looking aside, `surprised` widens the
+  eyes under high brows with an O of a mouth, `sad` lifts the inner brow ends over drooping lids and a
+  frown, and `thinking` looks up and aside under one raised brow (D-112), unless noted:
+  - **Dot** (`dot`): lavender background. A silver bun, pearl earrings, half-moon reading glasses worn
+    low on a chain of gold and lavender beads, and a lavender cardigan over a white Peter Pan collar.
+    Neutral is her angelic smile with a gleam in both eyes and a sparkle; smug is the ruthless side.
+  - **Coach** (`chad`): orange background. Spiky light-brown hair, a lime headband, a square jaw, and
+    a neon-orange zip-up. Neutral is a huge grin with a sparkle on the teeth and a double thumbs-up
+    (lime wristbands), happy keeps the thumbs; annoyed is a clenched-teeth grimace; smug is a wink.
+  - **The Professor** (`marguerite`): teal background. A cloud of auburn curls with two gray ones, a
+    pencil stuck in them, a red-framed spare pair of glasses pushed up on her head, round tortoiseshell
+    glasses on her nose, and a tweed blazer with chalk dust on the shoulder. Neutral looks up and
+    aside, one brow raised, thinking.
+  - **Bernie** (`bernie`): pink background. Big teased red hair, turquoise cat-eye glasses, freckles,
+    a pencil behind her ear, red lipstick, and a pink diner uniform with a white collar and a name tag
+    reading BERNIE (lettered from Fira Sans Condensed Bold). Neutral is a wide grin; smug blows a pink
+    bubble-gum bubble.
+  - **Reggie** (`reginald`): purple background. A long narrow face, slicked-back dark hair with a
+    widow's peak and gray temples, a waxed mustache with curled ends, a gold monocle on a chain, a
+    burgundy smoking jacket with dark shawl lapels, and a gold ascot. His nose is in the air: the
+    nostrils show and his eyes are half-lidded, looking down it. Neutral is mild disdain; happy is a
+    small pleased smile with closed eyes; surprised pops the monocle out, to dangle on its chain.
 
 ## Poker chips (D-091)
 A theme provides one image per chip value: `assets/themes/<theme>/chips/<value>.svg` for 1, 5, 25,

@@ -24,6 +24,12 @@ Each character has traits that affect **what they say** and, slightly, **how the
   lines. Every line has a stable id of the form `<characterId>.<trigger>.<n>`.
 - Each line id maps to one pre-generated voice clip (D-005, D-048) at
   `assets/voices/<characterId>/<lineId>.opus`. A missing clip simply means a silent bubble.
+- **How lines are said** (D-047, D-109): the text-to-speech engine spells out words in capitals and
+  words with no vowels letter by letter ("Hmph" as "H-M-P-H"). So before a line is voiced, ALL-CAPS
+  words are lowered, and words listed in `spec/content/voice-respellings.json` are respelled
+  ("Hm" → "Hmm", "Hmph" → "Humph", "Tsk" → "Tisk"); the bubble keeps the original spelling. A test
+  fails if any line has a vowel-less word that is neither respelled nor listed there as one the engine
+  says well ("Hmm", "Psst"), so new lines can't bring the problem back.
 - While a clip plays, the bubble stays up for max(2.5 s, clip + 0.6 s) and music is ducked (spec 13 §1).
   Tapping the bubble closes it and stops the clip.
 - A comment is shown in a speech bubble next to the character's portrait, and its clip plays at the
@@ -153,6 +159,28 @@ voiced like the others. The shared `idle.human` lines play after 45 s without a 
 5. **Bubble duration** = max(2.5 s, clip length + 0.6 s). With voices off it is
    2.5 s + 50 ms per character of text, at most 7 s. Tapping a bubble closes it early.
 6. Comments never pause or slow down the game logic. The presentation shows them alongside play.
+
+### Faces [Proposed] (implemented, D-112)
+Portraits (spec 07 §Character portraits) change face as the game goes, so the characters seem alive
+even when they don't speak. A table shows one face at a time per computer player, by priority:
+1. **A reaction.** Whenever a game moment offers triggers (above), every computer player it is offered
+   to shows the face for their strongest trigger (highest weight; the first listed on a tie), for
+   **2.6 s**, whether or not anyone speaks. The speaker keeps the face for their line until the bubble
+   closes. A newer reaction replaces an older one. Nobody reacts while the game is paused.
+2. **Thinking**, during that player's turn, from **0.3 s** after it starts (so quick turns don't flicker).
+3. **Neutral**, blinking (the `blink` frame for **0.15 s**) every **2.5–6.5 s** at random.
+
+Which face goes with which trigger is content: `spec/content/expressions.json` gives a face for every
+trigger, plus exceptions for a character whose personality differs (Reggie, a sore loser, is annoyed
+rather than sad when the player wins; Dot is happy for them). A test checks that every trigger has a
+face. In brief:
+- **happy:** the speaker's own good fortune (won the game, the pot, a Nil made, the moon shot), and the
+  start of a game;
+- **annoyed:** their bad luck at someone else's hands (took the Queen, the player went out, lost the pot);
+- **smug:** someone else's misfortune, or their own clever play (a bluff, standing pat, a knock);
+- **surprised:** a big play by someone else (the player shot the moon, went Gin, won a big pot);
+- **sad:** their own loss (a failed Nil, busted, the moon blocked, the player won the game);
+- **thinking:** the player taking their time, raising, or taking a hint.
 
 ## Character data
 - **Canonical location:** `spec/content/characters/` (D-031). There is one `<id>.json` per character,

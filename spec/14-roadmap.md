@@ -18,8 +18,20 @@ setting can turn off (D-102, answering Q7). The assistant made the other choices
 Proposed): one engine for all five games, Hint / No more moves / Finish / unlimited Undo, a table with
 a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commentator lines (spec 20).
 Then a win celebration: five were tried, and the owner chose **suit fireworks** as the most
-FreeKards' own (D-107, spec 20 §8.5). Waiting on the owner: play-test, and confirm or change D-103 to
-D-106.
+FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
+
+**2026-11-28 (ninth session):** Branch `session/2026-11-28-solitaire-drag-highlight`. The owner asked
+for a **Highlight matches** option: while dragging, the card a dragged card can go on glows (D-108,
+Proposed details: setup screen, Off by default, pulsing white). The owner heard "hm" and "hmph" read
+out as letters, so vowel-less words are now respelled for the speech engine (D-109). Then **cartoon
+portraits**: drawn in code as original art; Gus was drawn in three styles and the owner chose the
+inked one (D-110, spec 07 §Character portraits); the other five followed in the same style (D-111,
+Proposed). Then **faces in play** (D-112, Proposed): surprised, sad, thinking, and a blink were added,
+and the characters react to every game moment, think on their turn, and blink. The owner approved
+the graphics and asked for a release: the version is bumped to **0.4.0** and the README updated on
+this branch. After the merge, the merge commit is tagged `v0.4.0`, CI builds the draft pre-release,
+and its notes get a "What's new in v0.4.0" section; the owner publishes it. Waiting on the owner:
+publish, play-test, and confirm or change D-103 to D-106, D-108, and D-111 to D-112.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
@@ -329,7 +341,8 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - ~~App icon (all platforms)~~ **Done** 2026-11-25 (D-067). Still open: Linux `desktopName` for window grouping.
 - ~~About & Credits screen showing the SBOM, licenses, and attributions (spec 09 §5).~~ **Done**
   2026-11-25 (D-066).
-- Character portrait art for the Classic Casino theme (spec 07, 08).
+- ~~Character portrait art for the Classic Casino theme (spec 07, 08).~~ **Done** 2026-11-29: all six
+  in the inked style (D-110, D-111), with faces that react in play (D-112).
 - Phase 2 court-card art from public-domain 19th-century designs (D-027).
 - Bright Illustrated theme (D-009).
 - Code signing for Windows installers: deferred for the first releases (D-068); route still open (Q3).

@@ -85,10 +85,12 @@ src/renderer/               Presentation (DOM + CSS):
                             #spades-setup, #spades&seed=N&autoplay&speed=N[&target=500], #gin-setup, #rummy500-setup,
                             #gin&seed=N&autoplay&speed=N, #rummy500&seed=N&autoplay&speed=N, #poker-setup,
                             #poker&seed=N&autoplay&speed=N[&stakes=medium|high], #solitaire-setup,
-                            #solitaire&game=<klondike|freecell|spider|pyramid|golf>&option=N&seed=N[&autoplay&speed=N],
+                            #solitaire&game=<klondike|freecell|spider|pyramid|golf>&option=N&seed=N[&autoplay&speed=N][&highlight],
                             #stats&regulars; &felt=<id> with any)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
+  portrait.ts               A character's face in its round frame: portrait art (D-110), or the placeholder circle;
+                            FaceAnimator swaps the face for reactions, thinking, and blinks (spec 08 §Faces, D-112)
   settings.ts               Device-wide preferences in localStorage (sound levels, music choice)
   profiles.ts               Profile store over the preload bridge (localStorage fallback) (spec 15, D-051)
   profile-screens.ts        Welcome / Add player, Who's playing?, My stats, coin and player badges
@@ -137,6 +139,9 @@ scripts/generate-cards.mjs  Classic Casino deck generator → assets/themes/clas
                             --font <ttf> --out <dir> writes a trial deck for font auditions
 scripts/generate-chips.mjs  Classic Casino poker chips → assets/themes/classic-casino/chips/<value>.svg (spec 07 §Poker
                             chips, D-091); values outlined from Fira Sans Condensed Bold with opentype.js
+scripts/generate-portraits.mjs  Classic Casino character portraits → assets/themes/classic-casino/portraits/<id>/<expression>.svg
+                            (spec 07 §Character portraits, D-110); shown by src/renderer/portrait.ts, which falls back to the
+                            placeholder circle for a character without art
 scripts/capture.cjs         Offscreen screenshot tool (D-037)
 scripts/run-local.sh        Build and run this checkout without installing (Linux, D-063)
 scripts/install-local-launcher.sh  Adds the "FreeKards (local build)" desktop menu entry (D-063)

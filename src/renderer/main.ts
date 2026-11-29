@@ -13,8 +13,9 @@
  *   #gin-setup / #rummy500-setup   the Gin Rummy / Rummy 500 setup screen
  *   #gin&seed=7&autoplay&speed=3 / #rummy500&seed=7&autoplay&speed=3  a game (same options as #hearts)
  *   #poker-setup / #poker&seed=7&autoplay&speed=3[&stakes=medium]  Five-Card Draw setup / a self-playing table
- *   #solitaire-setup / #solitaire&game=klondike&option=3&seed=7[&autoplay&speed=3]  Solitaire setup / a game
- *                                  (game: klondike, freecell, spider, pyramid, golf; option: Klondike draw or Spider suits)
+ *   #solitaire-setup / #solitaire&game=klondike&option=3&seed=7[&autoplay&speed=3][&highlight]  Solitaire setup / a game
+ *                                  (game: klondike, freecell, spider, pyramid, golf; option: Klondike draw or Spider suits;
+ *                                  &highlight turns on Highlight matches)
  *   &felt=blue                     with any of the above: show that table felt instead of the player's
  */
 import type { dialogue } from '../logic/index.js';
@@ -370,6 +371,7 @@ function playSolitaire(prefs: profile.SolitairePrefs, demo: Demo = {}): void {
     speed: demo.speed,
     getSettings: activeSettings,
     onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordSolitaire(g)),
+    highlightMatches: prefs.highlightMatches,
     onExit: (next) => (next === 'again' ? playSolitaire(prefs) : menu()),
   });
   table = t;
@@ -448,6 +450,7 @@ async function start(): Promise<void> {
       ...(game && solitaire.SOLITAIRE_GAMES.includes(game) ? { game } : {}),
       klondikeDraw: option === 3 ? 3 : 1,
       spiderSuits: option === 4 ? 4 : option === 2 ? 2 : 1,
+      ...(hash.has('highlight') ? { highlightMatches: true } : {}),
     };
     return playSolitaire(prefs, { seed: Number(hash.get('seed') ?? 1), autoplay: hash.has('autoplay'), speed: Number(hash.get('speed') ?? 1), record: hash.has('record') });
   }

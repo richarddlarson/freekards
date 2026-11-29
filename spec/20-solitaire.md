@@ -1,6 +1,7 @@
 # 20 — Solitaire (core spec, engine-neutral)
 
-Status: games and options **[Confirmed]** by the owner (D-102), and the win fireworks (D-107);
+Status: games and options **[Confirmed]** by the owner (D-102), the win fireworks (D-107), and
+Highlight matches (D-108, asked for by the owner; its details are Proposed);
 everything else **[Proposed]** (D-103 to D-106), built 2026-11-28. The owner asked for Klondike, FreeCell, Spider, Pyramid, and
 Golf; Klondike draw 1 or 3 as the player's choice; KardCoins; and a commentator that can be turned
 off in Settings. Shared conventions (card ids, random numbers, state-machine shape) are in
@@ -157,13 +158,16 @@ Undo does much better.
     Ace." · "Remove pairs of cards that add up to 13." · "Clear the columns one card higher or lower at
     a time."
   - **Draw:** 1 card | 3 cards (Klondike only). **Suits:** 1 suit | 2 suits | 4 suits (Spider only).
+  - **Highlight matches:** On | Off (D-108), for all five games, with a line below: "While you drag a
+    card, the card or place it can go on glows." (On) or "Dragged cards get no help finding their
+    place." (Off). See §8.3.
   - **Keeping you company** (only when the Commentator setting is On, spec 16 §7): **Random** and a
     tile per character, as on the 2-player setup; the chosen tile's badge reads "Watching". The hint
     reads "Someone from the card room" (Random) or "Ready!". With the setting Off, a note says "You're
     playing alone. Turn on the Solitaire commentator in Settings for some company."
   - **Back** | **Rules** (the chosen game's rules) | **Deal!**
 - The choices are saved in the profile when Deal! is pressed (spec 15 §2). Defaults: Klondike, Draw 1,
-  1 suit, Random.
+  1 suit, Highlight matches Off, Random.
 
 ### 8.2 Table layout
 Logical units on the reference table (spec 11). Every card is drawn at **scale 0.8** (146 × 205).
@@ -203,6 +207,12 @@ Logical units on the reference table (spec 11). Every card is drawn at **scale 0
 - **Drag** a card (12 units of movement starts a drag) to choose the place: it and the cards on it
   follow the finger, and on release go to the nearest pile within 0.8 card heights (measured from the
   pile's top card, or its place if empty) that takes them, else settle back.
+  - **Highlight matches** (setup option, D-108): while cards are dragged, whatever they would go onto
+    if let go there glows with a pulsing white ring (0.45 s each way, starting at its brightest so it
+    shows at once; unlike Hint's steady gold and the Pyramid choice's blue). It is the top card of that pile, or its empty place (an empty
+    column, free cell, or foundation). In Pyramid, it is the partner card that makes 13, or for a
+    King, the discard pile. The glow moves as the cards move, goes away when they are over nothing
+    that takes them, and ends when they are let go.
 - **Pyramid:** tap a King to remove it; tap one card (it glows blue) and then its partner, or drag one
   onto the other. A covered card shakes.
 - **Bottom bar:** the game's name ("Klondike · Draw 3", "Spider · 2 suits"), **Moves N**,

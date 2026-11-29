@@ -5,6 +5,7 @@ export * from './spades-triggers.js';
 export * from './rummy-triggers.js';
 export * from './poker-triggers.js';
 export * from './solitaire-triggers.js';
+export * from './faces.js';
 import { KNOWN_TRIGGERS } from './hearts-triggers.js';
 import { SPADES_TRIGGERS } from './spades-triggers.js';
 import { RUMMY_TRIGGERS } from './rummy-triggers.js';

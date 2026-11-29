@@ -1,6 +1,7 @@
 /** Profile screens (spec 15 §4): welcome / add player, "Who's playing?", and the player's stats page. */
-import { casino, profile, solitaire, type dialogue } from '../logic/index.js';
-import { CHARACTERS, portraitColors } from './content.js';
+import { casino, profile, solitaire } from '../logic/index.js';
+import { CHARACTERS } from './content.js';
+import { characterFace } from './portrait.js';
 import {
   activeProfile,
   addProfile,
@@ -105,14 +106,6 @@ export function showWhoIsPlaying(stage: Stage, opts: { onPicked(): void; onAdd()
   grid.append(add);
   screen.append(grid);
   stage.el.append(screen);
-}
-
-/** A regular's colored initial (as on the table, spec 12 §4). */
-function characterFace(c: dialogue.CharacterDef): HTMLElement {
-  const face = h('div', 'portrait-face tiny', c.nickname.replace(/^The /, '').charAt(0));
-  const [light, dark] = portraitColors(c.id);
-  face.style.background = `radial-gradient(circle at 35% 30%, ${light}, ${dark})`;
-  return face;
 }
 
 function pct(n: number | null): string {
@@ -286,7 +279,7 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
     casino.leaderboard(p, REGULARS).forEach((row, i) => {
       const c = row.id ? CHARACTERS.find((x) => x.id === row.id) : undefined;
       const who = h('span', `board-name${row.id === null ? ' you' : ''}`, row.id === null ? `${p.name} (you)` : (c?.nickname ?? row.id));
-      const face = c ? characterFace(c) : playerBadge(p, 'player-face tiny');
+      const face = c ? characterFace(c, 'portrait-face tiny') : playerBadge(p, 'player-face tiny');
       list.append(h('span', 'board-place', String(i + 1)), face, who, h('span', 'board-coins', coinText(row.coins)));
     });
     return list;

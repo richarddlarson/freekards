@@ -60,7 +60,28 @@ export function cardBackUrl(deck: CardDeck): string {
   return url;
 }
 
-/** Placeholder portrait colors until portrait art exists (spec 12 §4). */
+// Character portraits (spec 07 §Character portraits, D-110):
+// assets/themes/<theme>/portraits/<characterId>/<expression>.svg.
+const PORTRAITS_DIR = '../../assets/themes/classic-casino/portraits';
+const portraits = import.meta.glob<string>('../../assets/themes/classic-casino/portraits/*/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+/** A face to show: one of the expressions (spec 08 §Faces), or the blink frame. */
+export type Expression = dialogue.Face | 'blink';
+
+// Which face each dialogue trigger calls for (spec 08 §Faces, D-112).
+const expressionFiles = import.meta.glob<dialogue.ExpressionTable>('../../spec/content/expressions.json', { eager: true, import: 'default' });
+export const EXPRESSIONS: dialogue.ExpressionTable = Object.values(expressionFiles)[0]!;
+
+/** A character's portrait image, or null when the character has no portrait art yet. */
+export function portraitUrl(id: string, expression: Expression = 'neutral'): string | null {
+  return portraits[`${PORTRAITS_DIR}/${id}/${expression}.svg`] ?? portraits[`${PORTRAITS_DIR}/${id}/neutral.svg`] ?? null;
+}
+
+/** Placeholder portrait colors for characters without portrait art (spec 12 §4). */
 const PORTRAIT_COLORS: Record<string, [string, string]> = {
   gus: ['#8a6a4a', '#4e3a26'],
   dot: ['#b28bc4', '#6f4a85'],

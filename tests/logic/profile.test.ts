@@ -198,6 +198,14 @@ describe('Solitaire stats and payout (spec 20 §9)', () => {
     const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { game: 'mahjong', klondikeDraw: 2, spiderSuits: 4, commentator: 'dot' } } }] });
     const p = f.profiles[0]!;
     expect(p.stats.solitaire.freecell.gamesPlayed).toBe(0);
-    expect(p.prefs.solitaire).toEqual({ game: 'klondike', klondikeDraw: 1, spiderSuits: 4, commentator: 'dot' });
+    expect(p.prefs.solitaire).toEqual({ game: 'klondike', klondikeDraw: 1, spiderSuits: 4, commentator: 'dot', highlightMatches: false });
+  });
+
+  it('keeps Highlight matches only when it is exactly true (D-108)', () => {
+    const load = (v: unknown) => normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { highlightMatches: v } } }] }).profiles[0]!.prefs.solitaire.highlightMatches;
+    expect(load(true)).toBe(true);
+    expect(load(false)).toBe(false);
+    expect(load('yes')).toBe(false);
+    expect(load(undefined)).toBe(false);
   });
 });

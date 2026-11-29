@@ -1,6 +1,7 @@
 /** Main menu and game setup screens (spec 12 §1). */
 import { poker, solitaire, type Difficulty, type dialogue, type hearts, type rules } from '../logic/index.js';
-import { CHARACTERS, portraitColors } from './content.js';
+import { CHARACTERS } from './content.js';
+import { characterFace } from './portrait.js';
 import type { Settings } from './settings.js';
 import { soundSettingsPanel } from './sound-settings.js';
 import { coinBadge, playerBadge } from './profile-screens.js';
@@ -75,10 +76,7 @@ export function showMainMenu(
 }
 
 export function portraitBadge(c: CharacterDef, className = 'portrait-face'): HTMLElement {
-  const face = h('div', className, c.nickname.replace(/^The /, '').charAt(0));
-  const [light, dark] = portraitColors(c.id);
-  face.style.background = `radial-gradient(circle at 35% 30%, ${light}, ${dark})`;
-  return face;
+  return characterFace(c, className);
 }
 
 /** The Rules button on a setup screen (spec 12 §10): opens that game's rules over the screen. */
@@ -439,6 +437,18 @@ export function showSolitaireSetup(
     gameNote,
     optionSlot,
   );
+
+  // Help for casual play (D-108): the place a dragged card can go glows.
+  const matchNote = h('div', 'setup-note');
+  const showMatchNote = () => (matchNote.textContent = s.highlightMatches ? 'While you drag a card, the card or place it can go on glows.' : 'Dragged cards get no help finding their place.');
+  panel.append(
+    choiceRow<'on' | 'off'>('Highlight matches', [['on', 'On'], ['off', 'Off']], s.highlightMatches ? 'on' : 'off', (v) => {
+      s.highlightMatches = v === 'on';
+      showMatchNote();
+    }),
+    matchNote,
+  );
+  showMatchNote();
 
   if (commentatorOn) {
     const row = h('div', 'setup-row');

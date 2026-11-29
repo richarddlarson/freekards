@@ -1,0 +1,11 @@
+{
+  "$comment": "How voice clips say words the text-to-speech engine would otherwise spell out letter by letter (spec 08 §Dialogue, D-109). Only the text sent to the engine changes; speech bubbles keep the original spelling. Keys are whole words, matched in any case; the first letter's case is kept. `fine` lists vowel-less words the engine already says well.",
+  "schemaVersion": 1,
+  "respell": {
+    "hm": "hmm",
+    "hmph": "humph",
+    "hmpf": "humph",
+    "tsk": "tisk"
+  },
+  "fine": ["hmm", "hmmm", "psst", "shh"]
+}
