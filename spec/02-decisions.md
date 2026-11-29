@@ -1323,6 +1323,18 @@ Template:
   own: the owner wants to copy what other games have done as little as possible, and the bouncing
   cascade is the classic Windows Solitaire win.
 
+## D-109 — Voice clips: respell words the speech engine would spell out
+- Date: 2026-11-28
+- Status: Accepted
+- Decision: Words with no vowels are respelled for the text-to-speech engine only, from a list in
+  `spec/content/voice-respellings.json`: Hm → Hmm, Hmph (or Hmpf) → Humph, Tsk → Tisk. Speech bubbles
+  keep the original spelling. The voice build regenerates a clip whenever its respelled text changes,
+  and a test fails if a line has a vowel-less word that is neither respelled nor known to be said
+  well. Extends D-047's ALL-CAPS rule. Spec 08 §Dialogue.
+- Why: The owner heard "hm" and "hmph" read out as letters. espeak-ng (inside Piper) spells out any
+  word it can't pronounce; "Hmm" and "Humph" are words it knows. Ten clips changed (Gus 1, Dot 1,
+  Marguerite 1, Reginald 7). "Tsk" was said as "tusk", so it became "tisk".
+
 ## D-108 — Solitaire: Highlight matches when dragging
 - Date: 2026-11-28
 - Status: Proposed (the option itself was asked for by the owner; where it lives, its default, and its

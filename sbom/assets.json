@@ -80,6 +80,19 @@
       "tool": null
     },
     {
+      "path": "spec/content/voice-respellings.json",
+      "title": "How voice clips say words the text-to-speech engine would spell out (D-109)",
+      "kind": "other",
+      "origin": "ai-assisted",
+      "author": "The FreeKards Contributors",
+      "source": "https://github.com/richarddlarson/freekards",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "attribution": null,
+      "modified": null,
+      "tool": "Written with Claude (Anthropic) for this project, at the owner's request (D-109)"
+    },
+    {
       "path": "assets/audio/sfx/kenney-casino-audio/*",
       "title": "Kenney Casino Audio 1.1 (19 card sounds and 19 chip sounds used, plus License.txt)",
       "kind": "sfx",

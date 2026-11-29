@@ -24,6 +24,12 @@ Each character has traits that affect **what they say** and, slightly, **how the
   lines. Every line has a stable id of the form `<characterId>.<trigger>.<n>`.
 - Each line id maps to one pre-generated voice clip (D-005, D-048) at
   `assets/voices/<characterId>/<lineId>.opus`. A missing clip simply means a silent bubble.
+- **How lines are said** (D-047, D-109): the text-to-speech engine spells out words in capitals and
+  words with no vowels letter by letter ("Hmph" as "H-M-P-H"). So before a line is voiced, ALL-CAPS
+  words are lowered, and words listed in `spec/content/voice-respellings.json` are respelled
+  ("Hm" → "Hmm", "Hmph" → "Humph", "Tsk" → "Tisk"); the bubble keeps the original spelling. A test
+  fails if any line has a vowel-less word that is neither respelled nor listed there as one the engine
+  says well ("Hmm", "Psst"), so new lines can't bring the problem back.
 - While a clip plays, the bubble stays up for max(2.5 s, clip + 0.6 s) and music is ducked (spec 13 §1).
   Tapping the bubble closes it and stops the clip.
 - A comment is shown in a speech bubble next to the character's portrait, and its clip plays at the

@@ -11,7 +11,10 @@ line with Piper and encode it to Opus at assets/voices/<characterId>/<lineId>.op
 - Only clips whose text or voice settings changed are regenerated (tracked in
   assets/voices/manifest.json). Piper samples random noise during synthesis, so a regenerated clip
   sounds the same but is not byte-identical. The committed clips are the canonical artifacts.
-- TTS text rule (D-047): ALL-CAPS words are lowered before synthesis; bubble text is unchanged.
+- TTS text rules (D-047, D-109): ALL-CAPS words are lowered, and words in
+  spec/content/voice-respellings.json are respelled ("Hmph" -> "Humph") before synthesis, so espeak-ng
+  doesn't spell them out letter by letter; bubble text is unchanged. A line's clip is regenerated
+  when its respelled text changes.
 
 Usage:  python3 scripts/build-voices.py [--force] [characterId ...]
 """
@@ -68,9 +71,23 @@ def ensure_model(name: str, cat: dict) -> Path:
     return MODELS / f'{name}.onnx'
 
 
+RESPELL = json.loads((ROOT / 'spec/content/voice-respellings.json').read_text())['respell']
+
+
+def respell(text: str) -> str:
+    """Respell words espeak-ng would spell out (D-109), keeping the first letter's case."""
+    def swap(m: re.Match) -> str:
+        word = m.group(0)
+        new = RESPELL.get(word.lower())
+        if new is None:
+            return word
+        return new[0].upper() + new[1:] if word[0].isupper() else new
+    return re.sub(r"[A-Za-z]+", swap, text)
+
+
 def tts_text(text: str) -> str:
-    """Lower ALL-CAPS words (2+ letters) so espeak-ng doesn't spell them out."""
-    return re.sub(r"\b[A-Z][A-Z']+\b", lambda m: m.group(0).lower(), text)
+    """Lower ALL-CAPS words (2+ letters) and respell vowel-less words, so espeak-ng doesn't spell them out."""
+    return respell(re.sub(r"\b[A-Z][A-Z']+\b", lambda m: m.group(0).lower(), text))
 
 
 def main() -> None:
@@ -102,7 +119,10 @@ def main() -> None:
                 lid, text = line['id'], line['text']
                 wanted.add(lid)
                 dest = out_dir / f'{lid}.opus'
-                key = hashlib.sha256(f'{voice_key}\n{text}'.encode()).hexdigest()
+                # A respelled line's key also covers how it is said, so a changed respelling regenerates it.
+                said = respell(text)
+                key_text = text if said == text else f'{text}\n{said}'
+                key = hashlib.sha256(f'{voice_key}\n{key_text}'.encode()).hexdigest()
                 if not force and dest.exists() and manifest.get(lid, {}).get('key') == key:
                     skipped += 1
                     continue

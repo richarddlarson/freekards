@@ -1768,7 +1768,7 @@
   "text": "A win! Now that's what I call a finished project."
  },
  "dot.spades.bags.them.1": {
-  "key": "f2ff1d70757c2320e7c18299b7b54489056f10aea73f23f00a7ad37df8382eb9",
+  "key": "b86ae79f10064c4cdb993bc965429a30f84526ecf46b5dab2d8244f95c379882",
   "text": "All those bags, dear. Tsk, tsk."
  },
  "dot.spades.bags.us.1": {
@@ -2256,7 +2256,7 @@
   "text": "Fine. Take it. Don't spend it all on one goose."
  },
  "gus.poker.won_pot.human.2": {
-  "key": "b56672ad3914ec065461fbb0a99be319ca88b026cc52f64a8466753568d6515c",
+  "key": "7cc535ab79e6dc53677c34934cbd5f1d426d69c7b423364c59b00cf84732b42e",
   "text": "Hmph. Your mail always arrives on time, doesn't it?"
  },
  "gus.poker.won_pot.other.1": {
@@ -2868,7 +2868,7 @@
   "text": "Splendid. I shall update my estimates of you."
  },
  "marguerite.poker.won_pot.other.1": {
-  "key": "0af757492a3cd0e2e18a0ee4440c25850173243ee9b627ae114a25816291b05c",
+  "key": "15f2219a5af34a758b015259fca27561039ce7a119e0e184290826dfbfd19a79",
   "text": "Hm. Variance. Nothing more."
  },
  "marguerite.poker.won_pot.other.2": {
@@ -3152,7 +3152,7 @@
   "text": "The Fairweathers have played cards for generations. Mostly badly. But with style."
  },
  "reginald.game.won.human.1": {
-  "key": "d186c4c064ff169b9949655b4bc8115fdeed3004f18954ecb83a4fc635611f84",
+  "key": "0d2f37120f8755d9af7f801bee3ca2d7b2bd09ab1229348dfe1fb0e13563853d",
   "text": "Hmph. Well played. I suppose. Grudgingly."
  },
  "reginald.game.won.human.2": {
@@ -3272,7 +3272,7 @@
   "text": "Hearts are broken. As was my uncle Percival, after the regatta."
  },
  "reginald.hearts.jack_taken.human.1": {
-  "key": "0e732c1f373a4fef342a85f6c3b3a0f4d6be533b1f1c3751a5acc43fa49c8f99",
+  "key": "de9cd0ab4e34f55a052007219dfb99109c57ba1599763fcc0374fc9f8a3b4214",
   "text": "Hmph. That Jack was clearly destined for me."
  },
  "reginald.hearts.jack_taken.self.1": {
@@ -3372,7 +3372,7 @@
   "text": "Good heavens. That is a hand of some quality."
  },
  "reginald.poker.big_hand.human.2": {
-  "key": "429c6fb8047d06498c7747f0fbab09f6ba2712d2ed0086a0f45b6121a7dee3b4",
+  "key": "11c4269f9163bbb5774beaa19a45c1d66872475316839b31e4896bb8afea6107",
   "text": "Hmph. Impressive. For a commoner."
  },
  "reginald.poker.big_hand.self.1": {
@@ -3472,7 +3472,7 @@
   "text": "No cards. Perfection needs no improvement."
  },
  "reginald.poker.won_pot.human.1": {
-  "key": "e014e93b676ec8bfef8265112fba74d01750a3420998ddb622a7a21f65ec4472",
+  "key": "a54fa062562f1dcac43f155ea6ed9396c1a76c58c6303047378b823352f01d7b",
   "text": "Hmph. Beginner's fortune."
  },
  "reginald.poker.won_pot.human.2": {
@@ -3504,7 +3504,7 @@
   "text": "A large meld. Rather vulgar, but effective."
  },
  "reginald.rummy.big_meld.human.2": {
-  "key": "9b4cff06c9587e4e93668d3a0d6625a0e59337bc5c040b08366a6410c0db7d98",
+  "key": "d6e04e32d5727d024c26632f92a3cde40a968438f7de97104047351cf09710f3",
   "text": "Hmph. Impressive. Don't let it go to your head."
  },
  "reginald.rummy.big_meld.self.1": {
@@ -3520,7 +3520,7 @@
   "text": "Caught holding cards. How unfortunate. For you."
  },
  "reginald.rummy.caught.human.2": {
-  "key": "46429ce0d9d42013c1d6f495d642574aac30eac189965ceefb11edc2080a7e45",
+  "key": "47e171b24b1cda9d0286b1fa3fd95c2ff08fd5e065e5991c2a2a8308c511b6dc",
   "text": "A full hand at the bell. Tsk."
  },
  "reginald.rummy.caught.self.1": {
@@ -3700,7 +3700,7 @@
   "text": "My nil, broken? My ancestors are spinning."
  },
  "reginald.spades.nil_made.opponent.1": {
-  "key": "c0b8146eea731b6741c77f16e9b70bc461f0206c5d7b2b1189cfdb16cb623782",
+  "key": "6511a4d63d0c0a5ee4db172ad6941882aec93e7c134c838ffe894c039c92a579",
   "text": "Hmph. Their nil held. Most irregular."
  },
  "reginald.spades.nil_made.partner.1": {
