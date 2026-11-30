@@ -75,8 +75,11 @@ the download list.
 - on pull requests that change them, to check that the site builds (no deploy);
 - by hand (workflow_dispatch).
 The build job needs only Node (no `npm ci`); the deploy job uses `actions/deploy-pages` with
-`pages: write` and `id-token: write` and nothing else. Pages must be set to deploy from GitHub
-Actions in the repository settings.
+`pages: write` and `id-token: write` and nothing else.
+
+Repository settings (set once, 2026-11-30): Pages deploys from **GitHub Actions**, and the
+`github-pages` environment allows deploys from the `main` branch and from `v*` tags. The tag rule is
+needed because a run started by publishing a release runs on the release's tag.
 
 ## 7. Updating the site
 - New games or features: edit `site/index.html` alongside the README (the "How to cut a release"
