@@ -130,6 +130,16 @@ function createWindow(): BrowserWindow {
   return win;
 }
 
+/** The standard macOS menus, built from Electron's roles so they follow the system's language. */
+function macMenu(): Menu {
+  return Menu.buildFromTemplate([
+    { role: 'appMenu' },
+    { role: 'editMenu' },
+    { label: 'View', submenu: [{ role: 'togglefullscreen' }] },
+    { role: 'windowMenu' },
+  ]);
+}
+
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
@@ -141,8 +151,10 @@ if (!app.requestSingleInstanceLock()) {
     mainWindow.focus();
   });
 
-  // No application menu: the game provides its own in-window menus.
-  Menu.setApplicationMenu(null);
+  // No application menu on Windows and Linux: the game provides its own in-window menus. macOS always
+  // shows a menu bar, and without one Cmd+Q, Cmd+H, and copy and paste in text boxes stop working, so
+  // the Mac gets the standard app, Edit, View, and Window menus (D-119).
+  Menu.setApplicationMenu(process.platform === 'darwin' ? macMenu() : null);
 
   registerStore();
   registerNotices();
@@ -154,7 +166,6 @@ if (!app.requestSingleInstanceLock()) {
     });
   });
 
-  app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit();
-  });
+  // Closing the window quits, on the Mac too: FreeKards is a one-window game, like most Mac games (D-119).
+  app.on('window-all-closed', () => app.quit());
 }

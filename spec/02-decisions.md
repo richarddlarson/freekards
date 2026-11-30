@@ -1419,7 +1419,7 @@ Template:
 
 ## D-114 — Kings Corners computer player
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: A greedy player (spec 21 §6): Kings to corners, then pile moves, then builds (preferring
   cards the hand can keep building on), then the best card for an empty space, then finish. Weaker
   players overlook pile moves (0.5 × (1 − skill)) and, when holding back is allowed, builds
@@ -1431,7 +1431,7 @@ Template:
 
 ## D-115 — Kings Corners screens
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: A setup screen with the player count, game length, the two rule options with a sentence
   explaining them, difficulty, and opponents. The table puts the eight piles in a 3 × 3 cross around
   the stock, each pile fanned to the right and centered on its place, with the computer players at
@@ -1446,7 +1446,7 @@ Template:
 
 ## D-116 — Kings Corners statistics, KardCoins, and dialogue
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: Stats and saved choices as in spec 15 §2. KardCoins by finishing place and player count (4:
   100/40/15/5 as in Hearts; 3: 80/25/10; 2: 60/10) × difficulty × game length (to 25 ×1, to 50 ×1.5,
   one hand ×0.5), plus 5 per hand the player went out; opponents are credited by their own place.
@@ -1485,4 +1485,23 @@ Template:
   JavaScript and never hits GitHub's per-visitor rate limit; the in-page check covers a deploy that
   did not run. Installer names carry the version, so GitHub's fixed "latest download" URLs cannot be
   used. Keeping the owner's redirect avoids DNS changes.
+
+## D-119 — macOS builds: one universal app, signed ad hoc
+- Date: 2026-11-30
+- Status: Accepted (the owner chose the assistant's recommended options; a Mac tester is being found)
+- Decision: FreeKards ships for macOS as one **universal** app (Intel and Apple Silicon) in a
+  drag-to-Applications `.dmg`, `FreeKards-<version>-mac-universal.dmg`, built on GitHub's Apple
+  Silicon runner and launch-tested in CI on Apple Silicon and Intel. It needs macOS 13 Ventura or
+  later. It is signed **ad hoc**, with no Apple Developer ID or notarization for now (Q3), so on first
+  launch users confirm it once under System Settings → Privacy & Security → Open Anyway; the website,
+  README, and release notes explain this. On the Mac the app has the standard menu bar (app, Edit,
+  View, Window), closing the window quits on every platform, and the icon is redrawn on Apple's 824 px
+  grid. The website names the Mac and offers the download only for releases that include it.
+- Why: Owner, 2026-11-30: "I would love to round out the desktop deliverables with mac versions of the
+  app if possible", for "older intel macs as well as newer ARM-based" ones. One universal app means no
+  wrong download: Safari reports every Mac as Intel, and the spec wants one simple installer. Ad-hoc
+  signing is free and matches the unsigned Windows installer (D-068); without any signature Apple
+  Silicon reports the app as damaged. Electron 45 requires macOS 13, so the oldest Intel Macs it
+  reaches are from about 2017; reaching older ones would mean an Electron without security fixes. A
+  Mac without the standard menu loses Cmd+Q and copy and paste. Most Mac games quit with their window.
 

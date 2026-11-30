@@ -1,7 +1,8 @@
 # 21 — Kings Corners (core spec, engine-neutral)
 
 Status: rules **[Confirmed]** by the owner (D-113); the computer player, screens, stats, KardCoins,
-and dialogue are **[Proposed]** (D-114 to D-116), built 2026-11-29. Shared conventions (card ids,
+and dialogue were chosen by the assistant and **[Confirmed]** by the owner after play-testing
+(D-114 to D-116, 2026-11-30). Shared conventions (card ids,
 seats, random numbers, state-machine shape) are in `10-core-logic.md`.
 
 **Name:** Kings Corners (the owner's choice, 2026-11-29; also known as Kings in the Corner or King's

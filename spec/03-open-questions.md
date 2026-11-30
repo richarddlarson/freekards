@@ -7,7 +7,8 @@ question is removed from this list.
 - Q3. Which code-signing route, and when? The first releases ship unsigned (D-068, which summarizes
   the options researched: Microsoft Store MSIX, Azure Artifact Signing, SignPath Foundation, Certum).
   The Store is the only route that removes the SmartScreen warning at once. SignPath needs an
-  existing public release first.
+  existing public release first. On macOS (D-119) the route is the Apple Developer Program ($99 a
+  year): a Developer ID certificate plus notarization removes Gatekeeper's "Open Anyway" step.
 - Q21. Android (R-011): which tablet will it run on (model, screen size, Android version)? Small
   tablets (about 8") may be too tight for the touch-target rules in spec 11 §4.
 - Q22. Android (R-011): distribution and install route. The APK would go on GitHub Releases and be

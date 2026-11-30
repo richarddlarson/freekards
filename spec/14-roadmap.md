@@ -17,7 +17,14 @@ skips pre-releases, the owner chose to make the next release **v1.0.0**, the fir
 (D-117). Plan: (1) bump to 1.0.0 on `session/2026-11-30-release-1.0.0`, merge, tag `v1.0.0`, and the
 owner publishes the draft; (2) push the website (D-118, spec 22, branch `session/2026-11-30-website`);
 (3) point the owner's redirect.pizza redirects for freekards.org at the Pages address,
-`https://richarddlarson.github.io/freekards/`.
+`https://richarddlarson.github.io/freekards/`. All three are done: v1.0.0 was published on
+2026-11-30, the website was merged as PR #18 and is live, and freekards.org and www.freekards.org now
+redirect to it. The owner then confirmed the Kings Corners choices after play-testing (D-114 to D-116
+Accepted).
+Then the owner asked for **Mac versions** (R-014) and chose the recommended options: one universal
+`.dmg`, signed ad hoc, with the Mac menu bar, quit on close, and an Apple-grid icon (D-119). Built on
+`session/2026-11-30-kings-accepted`. Waiting on the owner: a real-Mac test, then a release with the
+Mac build.
 
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
@@ -32,7 +39,7 @@ FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
 **2026-11-29 (tenth session):** Branch `session/2026-11-29-kings-corners`. The owner asked to add
 **Kings Corners**. The assistant looked up the rules (Pagat, Wikipedia, Bicycle); they agree except on
 when to draw and whether playable cards must be played, and the owner made both setup options and
-chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, Proposed): a greedy
+chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, since Accepted): a greedy
 computer player tuned to Gin Rummy's skill spread, a 3 × 3 cross of fanned piles with glowing targets,
 2 to 4 players, games to 25, 50, or one hand, KardCoins by place and table size, stats, and 144 new
 voiced lines. The other variants are noted for later (R-012, spec 21 §10). The PR's installers were
@@ -352,6 +359,15 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Details:** the variants found in the rules sources are listed in spec 21 §10 (chips and a pot,
   other scoring, drawing two, building by suit, the four-card deal, jokers, collecting corners, draw
   until playable). Each would be a setup option.
+
+## R-014 — macOS version
+- **Status:** In progress (D-119). **Origin:** the owner, 2026-11-30: "let's also look into what it
+  would take to add build targets for apple MacOS, but for older intel macs as well as newer ARM-based
+  (M1+, A1+, etc.) macs. I would love to round out the desktop deliverables with mac versions of the
+  app if possible."
+- **Details:** universal `.dmg`, ad-hoc signed, launch-tested in CI on both processors. Waiting on a
+  test on a real Mac (download, Open Anyway, play with a mouse or trackpad), which the owner is
+  arranging. Later: an Apple Developer ID and notarization to remove the first-run prompt (Q3).
 
 ## R-013 — A website for freekards.org
 - **Status:** Done (D-118, spec 22). **Origin:** the owner, 2026-11-30: "generate an HTML landing page and host

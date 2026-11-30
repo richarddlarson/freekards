@@ -34,6 +34,24 @@ nsis:
   shortcutName: FreeKards
   license: LICENSE
 
+mac:
+  # One universal app for Intel and Apple Silicon Macs, in a drag-to-Applications disk image (D-119).
+  target:
+    - target: dmg
+      arch: [universal]
+  category: public.app-category.card-games
+  # Apple-style icon: the tile on Apple's 824 px grid, made by `npm run icon` (D-119).
+  icon: build/icon-mac.png
+  # Ad-hoc signature, no Apple Developer ID yet (D-119, Q3). Apple Silicon refuses to open unsigned
+  # code ("is damaged"); an ad-hoc signature turns that into Gatekeeper's "Open Anyway" prompt.
+  # The hardened runtime is off because, with an ad-hoc signature, it rejects Electron's frameworks.
+  identity: '-'
+  hardenedRuntime: false
+  # Electron 45 needs macOS 13 Ventura or later.
+  minimumSystemVersion: '13.0'
+dmg:
+  title: FreeKards
+
 linux:
   executableName: freekards
   # Icon set 16–512 px (D-067): Debian/Mint's hicolor theme has no 1024 folder. Made by `npm run icon`.

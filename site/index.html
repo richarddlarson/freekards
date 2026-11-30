@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FreeKards: classic card games with friendly faces</title>
-  <meta name="description" content="Free, open-source card games for Windows and Linux: Hearts, Spades, Rummy 500, Gin Rummy, Kings Corners, poker, and Solitaire, against computer opponents with personalities. No ads, no accounts, works offline.">
+  <meta name="description" content="Free, open-source card games for {{platforms}}: Hearts, Spades, Rummy 500, Gin Rummy, Kings Corners, poker, and Solitaire, against computer opponents with personalities. No ads, no accounts, works offline.">
   <meta property="og:title" content="FreeKards">
-  <meta property="og:description" content="Classic card games with friendly faces. Free for Windows and Linux.">
+  <meta property="og:description" content="Classic card games with friendly faces. Free for {{platforms}}.">
   <meta property="og:image" content="{{site_url}}img/menu.webp">
   <meta property="og:url" content="{{site_url}}">
   <link rel="canonical" href="{{site_url}}">
@@ -32,7 +32,7 @@
         <h1 class="title">FreeKards</h1>
         <p class="subtitle">Classic card games with friendly faces</p>
         <p class="lede">Hearts, Spades, Rummy, Kings Corners, poker, and Solitaire against computer players
-          who chat, gloat, and grumble. Free for Windows and Linux. No ads, no accounts, no internet needed.</p>
+          who chat, gloat, and grumble. Free for <span data-release="platforms">{{platforms}}</span>. No ads, no accounts, no internet needed.</p>
         <div class="hero-actions">
           <a id="hero-download" class="big-button" href="#download">Download FreeKards</a>
           <p id="hero-note" class="hero-note">
@@ -97,7 +97,7 @@
         <li><strong>Made for touch screens</strong> like the Surface Pro. Tap or drag cards; a mouse works too.</li>
         <li><strong>They talk.</strong> Your opponents comment out loud and in speech bubbles, and play at Easy, Medium, or Hard.</li>
         <li><strong>KardCoins and stats</strong> for each player in the house, with a rules screen one tap away in every game.</li>
-        <li><strong>Runs natively</strong> on Windows and Linux, on both Intel/AMD and ARM processors.</li>
+        <li><strong>Runs natively</strong> on <span data-release="platforms">{{platforms}}</span>, on both Intel/AMD and ARM processors.</li>
       </ul>
     </section>
 
@@ -143,6 +143,14 @@
           <p class="hint">Not sure which? Open <b>Settings → System → About</b> and look at <b>System type</b>.
             The installer isn't code-signed yet, so Windows may say "Windows protected your PC": click
             <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+
+        <div class="dl-group" data-group="mac"{{hidden:mac-universal}}>
+          <h3>Mac</h3>
+          <a class="dl" data-asset="mac-universal" href="{{href:mac-universal}}"><span class="dl-name">Disk image <small>Intel and Apple Silicon</small></span><span class="dl-file"><span data-file="mac-universal">{{file:mac-universal}}</span> · <span data-size="mac-universal">{{size:mac-universal}}</span></span></a>
+          <p class="hint">Needs macOS 13 Ventura or later. Drag FreeKards into Applications. FreeKards isn't
+            notarized by Apple yet, so the first time the Mac says it can't verify it: click <b>Done</b>,
+            then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
         </div>
 
         <div class="dl-group">

@@ -28,7 +28,12 @@ export const KINDS = {
   'deb-arm64': /-linux-arm64\.deb$/,
   'appimage-x64': /-linux-x86_64\.AppImage$/,
   'appimage-arm64': /-linux-arm64\.AppImage$/,
+  'mac-universal': /-mac-universal\.dmg$/,
 };
+/** Installers a release may lack: releases before v1.1.0 have no Mac build (D-119). Their rows are hidden. */
+export const OPTIONAL = new Set(['mac-universal']);
+/** The platforms named on the page, from the installers the release has. */
+export const platformsOf = (kinds) => (kinds.has('mac-universal') ? 'Windows, Mac, and Linux' : 'Windows and Linux');
 const CARDS = ['AS', 'KH', 'QC', 'JD'];
 const CHARACTERS = ['dot', 'gus', 'bernie', 'reginald', 'marguerite', 'chad'];
 const FACES = ['neutral', 'happy', 'blink'];
@@ -61,13 +66,17 @@ async function main() {
     notes_url: release.html_url,
     site_url: SITE_URL,
   };
+  const present = new Set();
   for (const [kind, re] of Object.entries(KINDS)) {
     const asset = release.assets.find((a) => re.test(a.name));
-    if (!asset) throw new Error(`release ${release.tag_name} has no ${kind} installer`);
-    values[`href:${kind}`] = asset.browser_download_url;
-    values[`file:${kind}`] = asset.name;
-    values[`size:${kind}`] = mb(asset.size);
+    if (!asset && !OPTIONAL.has(kind)) throw new Error(`release ${release.tag_name} has no ${kind} installer`);
+    if (asset) present.add(kind);
+    values[`href:${kind}`] = asset ? asset.browser_download_url : '#download';
+    values[`file:${kind}`] = asset ? asset.name : '';
+    values[`size:${kind}`] = asset ? mb(asset.size) : '';
+    values[`hidden:${kind}`] = asset ? '' : ' hidden';
   }
+  values.platforms = platformsOf(present);
 
   rmSync(OUT, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), OUT, { recursive: true });
