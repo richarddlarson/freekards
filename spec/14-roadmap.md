@@ -10,6 +10,14 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
+**2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
+for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
+latest release's installers (R-013). A demo was built and approved. Because GitHub's "latest release"
+skips pre-releases, the owner chose to make the next release **v1.0.0**, the first full release
+(D-117). Plan: (1) bump to 1.0.0 on `session/2026-11-30-release-1.0.0`, merge, tag `v1.0.0`, and the
+owner publishes the draft; (2) push the website; (3) point the owner's redirect.pizza redirects for
+freekards.org at the Pages address.
+
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
 `04-process.md` §CI hand-off). Then **Solitaire** (R-002): the owner chose Klondike, FreeCell, Spider,
@@ -343,6 +351,14 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Details:** the variants found in the rules sources are listed in spec 21 §10 (chips and a pot,
   other scoring, drawing two, building by suit, the four-card deal, jokers, collecting corners, draw
   until playable). Each would be a setup option.
+
+## R-013 — A website for freekards.org
+- **Status:** In progress. **Origin:** the owner, 2026-11-30: "generate an HTML landing page and host
+  it using github pages from this repository so that we have something nicer than the default
+  repository link to send people to from the freekards.org domain".
+- **Details:** a page in the game's look that explains FreeKards and why it exists, with direct links
+  to the latest release's installer for each OS and processor, kept current automatically. A demo
+  was approved on 2026-11-30. It needs a full (not pre-) release to link to: v1.0.0 (D-117).
 
 ## R-004 — More natural-sounding character voices
 - **Status:** Idea

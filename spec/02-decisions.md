@@ -1457,3 +1457,14 @@ Template:
   twice as long and pays 1.5×. The going-out bonus rewards the moment the game is about. The triggers
   are the moments players react to at a real table: a King reaching a corner, a big turn, one card
   left, going out, and being caught holding a King.
+
+## D-117 — v1.0.0: the first full release
+- Date: 2026-11-30
+- Status: Accepted (owner's choice)
+- Decision: The release after v0.5.0 is **v1.0.0**, with the same games and features as v0.5.0. It
+  is a normal GitHub release, not a pre-release (D-069 already marks only `0.x` versions as
+  pre-releases, so the release workflow is unchanged). The README no longer calls FreeKards a
+  pre-release.
+- Why: Owner, 2026-11-30: "It may be time for us to release v1.0.0 and kick this [thing] off formally."
+  A full release also becomes GitHub's **latest release**, which pre-releases never are, so the
+  website (R-013) can link to it.

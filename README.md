@@ -7,9 +7,9 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming
 later: more poker games and Blackjack.
 
-> **Status:** early pre-release; the current release is **v0.5.0**. Hearts, Spades, Rummy 500, Gin
-> Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully playable. The other
-> games are coming.
+> **Status:** the current release is **v1.0.0**, the first full release. Hearts, Spades, Rummy 500,
+> Gin Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully playable. More games
+> are coming.
 
 ## Download and install
 Get the installer for your computer from the
