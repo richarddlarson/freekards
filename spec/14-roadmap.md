@@ -26,8 +26,12 @@ when to draw and whether playable cards must be played, and the owner made both 
 chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, Proposed): a greedy
 computer player tuned to Gin Rummy's skill spread, a 3 × 3 cross of fanned piles with glowing targets,
 2 to 4 players, games to 25, 50, or one hand, KardCoins by place and table size, stats, and 144 new
-voiced lines. The other variants are noted for later (R-012, spec 21 §10). Not pushed yet. Waiting on
-the owner: play-test, then push.
+voiced lines. The other variants are noted for later (R-012, spec 21 §10). The PR's installers were
+built for testing, and it was merged as PR #15 (c647f43). Then the owner asked for a release: on
+`session/2026-11-29-release-0.5.0` the version is bumped to **0.5.0** and the README updated. After
+the merge, the merge commit is tagged `v0.5.0`, CI builds the draft pre-release, and its notes get a
+"What's new in v0.5.0" section; the owner publishes it. Waiting on the owner: merge, publish, and
+confirm or change D-114 to D-116.
 
 **2026-11-28 (ninth session):** Branch `session/2026-11-28-solitaire-drag-highlight`. The owner asked
 for a **Highlight matches** option: while dragging, the card a dragged card can go on glows (D-108,
@@ -39,8 +43,8 @@ Proposed). Then **faces in play** (D-112, Proposed): surprised, sad, thinking, a
 and the characters react to every game moment, think on their turn, and blink. The owner approved
 the graphics and asked for a release: the version is bumped to **0.4.0** and the README updated on
 this branch. After the merge, the merge commit is tagged `v0.4.0`, CI builds the draft pre-release,
-and its notes get a "What's new in v0.4.0" section; the owner publishes it. Waiting on the owner:
-publish, play-test, and confirm or change D-103 to D-106, D-108, and D-111 to D-112.
+and its notes get a "What's new in v0.4.0" section; the owner publishes it. **v0.4.0 was published as
+a pre-release on 2026-11-29.** Waiting on the owner: play-test, and confirm or change D-103 to D-106, D-108, and D-111 to D-112.
 
 **2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
 pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
