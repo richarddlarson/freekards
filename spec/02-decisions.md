@@ -1419,7 +1419,7 @@ Template:
 
 ## D-114 — Kings Corners computer player
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: A greedy player (spec 21 §6): Kings to corners, then pile moves, then builds (preferring
   cards the hand can keep building on), then the best card for an empty space, then finish. Weaker
   players overlook pile moves (0.5 × (1 − skill)) and, when holding back is allowed, builds
@@ -1431,7 +1431,7 @@ Template:
 
 ## D-115 — Kings Corners screens
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: A setup screen with the player count, game length, the two rule options with a sentence
   explaining them, difficulty, and opponents. The table puts the eight piles in a 3 × 3 cross around
   the stock, each pile fanned to the right and centered on its place, with the computer players at
@@ -1446,7 +1446,7 @@ Template:
 
 ## D-116 — Kings Corners statistics, KardCoins, and dialogue
 - Date: 2026-11-29
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-11-30)
 - Decision: Stats and saved choices as in spec 15 §2. KardCoins by finishing place and player count (4:
   100/40/15/5 as in Hearts; 3: 80/25/10; 2: 60/10) × difficulty × game length (to 25 ×1, to 50 ×1.5,
   one hand ×0.5), plus 5 per hand the player went out; opponents are credited by their own place.

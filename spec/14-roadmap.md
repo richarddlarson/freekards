@@ -17,7 +17,10 @@ skips pre-releases, the owner chose to make the next release **v1.0.0**, the fir
 (D-117). Plan: (1) bump to 1.0.0 on `session/2026-11-30-release-1.0.0`, merge, tag `v1.0.0`, and the
 owner publishes the draft; (2) push the website (D-118, spec 22, branch `session/2026-11-30-website`);
 (3) point the owner's redirect.pizza redirects for freekards.org at the Pages address,
-`https://richarddlarson.github.io/freekards/`.
+`https://richarddlarson.github.io/freekards/`. All three are done: v1.0.0 was published on
+2026-11-30, the website was merged as PR #18 and is live, and freekards.org and www.freekards.org now
+redirect to it. The owner then confirmed the Kings Corners choices after play-testing (D-114 to D-116
+Accepted).
 
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
@@ -32,7 +35,7 @@ FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
 **2026-11-29 (tenth session):** Branch `session/2026-11-29-kings-corners`. The owner asked to add
 **Kings Corners**. The assistant looked up the rules (Pagat, Wikipedia, Bicycle); they agree except on
 when to draw and whether playable cards must be played, and the owner made both setup options and
-chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, Proposed): a greedy
+chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, since Accepted): a greedy
 computer player tuned to Gin Rummy's skill spread, a 3 × 3 cross of fanned piles with glowing targets,
 2 to 4 players, games to 25, 50, or one hand, KardCoins by place and table size, stats, and 144 new
 voiced lines. The other variants are noted for later (R-012, spec 21 §10). The PR's installers were

@@ -146,7 +146,7 @@ so there are no perspectives. One move speaks at most one trigger (won, else alm
 Every character has 3 lines for `start`, `milestone`, and `won`, and 2 for the others: 114 lines,
 voiced like the others. The shared `idle.human` lines play after 45 s without a move, then every 90 s.
 
-### Kings Corners triggers [Proposed] (implemented, D-116)
+### Kings Corners triggers [Confirmed] (implemented, D-116)
 Perspectives as in Hearts: `self`, `human` (the player did it), `other` (another computer player did
 it). Every computer player at the table is offered each trigger (spec 21 §9).
 
