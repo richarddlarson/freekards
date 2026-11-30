@@ -1395,3 +1395,65 @@ Template:
   the time between events. All faces are loaded up front so a swap never flashes blank. Reactions use
   only what everyone at the table can see, so a face never gives away a hidden card; a regular who
   wins a pot with a bluff looks just as happy as one who won honestly.
+
+## D-113 — Kings Corners: the rules, with the draw and must-play rules as setup options
+- Date: 2026-11-29
+- Status: Accepted (the owner chose the name and made both disputed rules options; the other rules
+  are the ones every source agrees on)
+- Decision: Add **Kings Corners** for 2 to 4 players (spec 21): 7 cards each, four foundation cards in
+  a cross, corners started only by Kings, building down in alternating colors, moving whole piles,
+  any card into an empty foundation space, 10 points per King and 1 per other card left, lowest score
+  wins. Two setup options: **Draw** (End of turn, the default, or Start of turn) and **Playable cards**
+  (Optional, the default, or Must be played). Game length: to 25 (default), to 50, or one hand. The
+  other variants in the sources are listed in spec 21 §10 for later.
+- Why: The owner asked to add the game ("Can you look up that game and see if you can get all the
+  necessary info required to build it?"). Pagat, Wikipedia, and Bicycle agree on everything except
+  when to draw and whether playable cards must be played. The owner: "You can use the more canonical
+  name of 'Kings Corners'… I think maybe we should make items 1 and 2 options for the user to select
+  at the start of the game… The item 7 variants can be left for later." The assistant chose the
+  details the sources leave open: a foundation pile with a King at the bottom may move into an empty
+  corner (so a King dealt into the cross can reach a corner at any time, which covers Pagat's setup
+  rule); a pile never moves into an empty space (it would only relocate it); a hand is blocked when the
+  stock is empty and everyone in turn passes without playing; and the computer on the player's right
+  deals first, so the player plays first.
+
+## D-114 — Kings Corners computer player
+- Date: 2026-11-29
+- Status: Proposed (chosen by the assistant)
+- Decision: A greedy player (spec 21 §6): Kings to corners, then pile moves, then builds (preferring
+  cards the hand can keep building on), then the best card for an empty space, then finish. Weaker
+  players overlook pile moves (0.5 × (1 − skill)) and, when holding back is allowed, builds
+  (0.2 × (1 − skill)), and fill spaces with a random card on an unskilled turn.
+- Why: Shedding cards is almost always right in Kings Corners, so a greedy order plays well; the skill
+  model makes weaker players miss the less obvious moves, as people do. The first tuning (overlooking
+  every move at 1 − skill) made Hard beat Medium 90% of the time; the chances were lowered until it
+  was about 68%, close to Gin Rummy (78%).
+
+## D-115 — Kings Corners screens
+- Date: 2026-11-29
+- Status: Proposed (chosen by the assistant)
+- Decision: A setup screen with the player count, game length, the two rule options with a sentence
+  explaining them, difficulty, and opponents. The table puts the eight piles in a 3 × 3 cross around
+  the stock, each pile fanned to the right and centered on its place, with the computer players at
+  the Hearts seats. A tapped card plays at once when it has one place; otherwise its places glow (the
+  Highlight matches pulse) and the player taps one; cards can also be dragged. A tapped pile moves the
+  same way. One button finishes the turn: Draw a card, or End turn. A Play Kings Corners button joins
+  the main menu (spec 21 §7, spec 12 §1).
+- Why: The cross is how the game is laid out on a kitchen table, and fanned piles keep every card
+  readable, which matters because the next move depends on the top cards and the pile bottoms. Playing
+  at once when there is only one choice keeps the game as quick as Hearts; glowing targets explain the
+  rest without words. Making the start-of-turn draw automatic saves a tap every turn.
+
+## D-116 — Kings Corners statistics, KardCoins, and dialogue
+- Date: 2026-11-29
+- Status: Proposed (chosen by the assistant)
+- Decision: Stats and saved choices as in spec 15 §2. KardCoins by finishing place and player count (4:
+  100/40/15/5 as in Hearts; 3: 80/25/10; 2: 60/10) × difficulty × game length (to 25 ×1, to 50 ×1.5,
+  one hand ×0.5), plus 5 per hand the player went out; opponents are credited by their own place.
+  Twelve new dialogue triggers (spec 08 §Kings Corners triggers) with two lines per character, 144
+  voiced lines, and a face for each trigger in `spec/content/expressions.json`.
+- Why: Beating three players is harder than beating one, so the payout grows with the table, with the
+  4-player numbers matching Hearts. A one-hand game is quick, so it pays half; a game to 50 is about
+  twice as long and pays 1.5×. The going-out bonus rewards the moment the game is about. The triggers
+  are the moments players react to at a real table: a King reaching a corner, a big turn, one card
+  left, going out, and being caught holding a King.

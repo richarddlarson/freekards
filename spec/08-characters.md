@@ -146,6 +146,23 @@ so there are no perspectives. One move speaks at most one trigger (won, else alm
 Every character has 3 lines for `start`, `milestone`, and `won`, and 2 for the others: 114 lines,
 voiced like the others. The shared `idle.human` lines play after 45 s without a move, then every 90 s.
 
+### Kings Corners triggers [Proposed] (implemented, D-116)
+Perspectives as in Hearts: `self`, `human` (the player did it), `other` (another computer player did
+it). Every computer player at the table is offered each trigger (spec 21 §9).
+
+| Trigger | Fires when | Weight |
+|---------|-----------|--------|
+| `kings.corner.self` / `.human` | `played` a King into a corner | 0.3 |
+| `kings.big_turn.self` / `.human` | `turn_ended` after 4 or more cards played from the hand (not when the hand just ended) | 0.5 |
+| `kings.last_card.self` / `.human` | `played` leaving 1 card in the hand | 0.6 |
+| `kings.went_out.self` / `.human` / `.other` | `went_out` | 0.9 |
+| `kings.stuck_king.self` / `.human` | `hand_scored`, for a player left holding a King (10 points each) | 0.7 |
+| `kings.blocked` | `hand_blocked` | 0.6 |
+
+The shared triggers keep their weights: `game.won.*` by the first winner; `hand.good.*` for the
+player who went out; `hand.bad.*` for the one player with the most points this hand (none on a tie).
+Every character has 2 lines per trigger: 144 lines, voiced like the others.
+
 ### Who speaks [Confirmed] (implemented, D-036)
 1. When a logic event happens, collect every computer character with lines for the matching
    trigger. A character with a `self` trigger is preferred over the others.

@@ -14,7 +14,7 @@ type CharacterDef = dialogue.CharacterDef;
 
 export function showMainMenu(
   stage: Stage,
-  actions: { playHearts(): void; playSpades(): void; playRummy500(): void; playGin(): void; playPoker(): void; playSolitaire(): void; quit(): void; stats(): void; switchPlayer(): void; about(): void },
+  actions: { playHearts(): void; playSpades(): void; playRummy500(): void; playGin(): void; playPoker(): void; playSolitaire(): void; playKings(): void; quit(): void; stats(): void; switchPlayer(): void; about(): void },
   player: profile.Profile | null,
 ): void {
   stage.clear();
@@ -45,7 +45,9 @@ export function showMainMenu(
   onTap(pokerBtn, actions.playPoker);
   const solitaireBtn = h('button', 'big-button play', 'Play Solitaire');
   onTap(solitaireBtn, actions.playSolitaire);
-  list.append(hearts, spadesBtn, rummy500Btn, ginBtn, pokerBtn, solitaireBtn);
+  const kingsBtn = h('button', 'big-button play long', 'Play Kings Corners');
+  onTap(kingsBtn, actions.playKings);
+  list.append(hearts, spadesBtn, rummy500Btn, ginBtn, kingsBtn, pokerBtn, solitaireBtn);
   for (const name of ['Blackjack']) {
     const b = h('button', 'big-button secondary soon');
     b.append(h('span', 'soon-name', name), h('span', 'soon-note', 'coming soon'));
@@ -506,6 +508,111 @@ export function showSolitaireSetup(
       optionSlot.append(choiceRow<'1' | '2' | '4'>('Suits', [['1', '1 suit'], ['2', '2 suits'], ['4', '4 suits']], String(s.spiderSuits) as '1' | '2' | '4', (v) => (s.spiderSuits = v === '4' ? 4 : v === '2' ? 2 : 1)));
     }
     rules.replaceChildren(rulesButton(screen, s.game));
+  }
+  refresh();
+  screen.append(panel);
+  stage.el.append(screen);
+}
+
+const KINGS_SEAT_NAMES: Record<2 | 3 | 4, string[]> = { 2: ['Opponent'], 3: ['West', 'East'], 4: ['West', 'North', 'East'] };
+
+/**
+ * Kings Corners setup (spec 21 §6.1): players, game length, the two rule options (D-113), difficulty,
+ * and the opponents (as many as the player count needs, or Random).
+ */
+export function showKingsSetup(
+  stage: Stage,
+  initial: profile.KingsPrefs,
+  actions: { start(s: profile.KingsPrefs): void; back(): void },
+): void {
+  stage.clear();
+  const s: profile.KingsPrefs = { ...initial, opponents: initial.opponents ? [...initial.opponents] : null };
+  const screen = h('div', 'screen setup-screen');
+  const panel = h('div', 'setup-panel kings-setup');
+  panel.append(h('h2', 'setup-title', 'Kings Corners'));
+  const ruleNote = h('div', 'setup-note');
+  const showRuleNote = () => {
+    const draw = s.draw === 'end' ? 'Play as many cards as you like, then draw one card to end your turn.' : 'Draw one card to start your turn, play what you like, then end your turn.';
+    ruleNote.textContent = `${draw} ${s.mustPlay ? 'Every card that can be played must be played.' : 'You may hold back cards that could be played.'}`;
+  };
+  panel.append(
+    choiceRow<'2' | '3' | '4'>('Players', [['2', '2'], ['3', '3'], ['4', '4']], String(s.players) as '2' | '3' | '4', (v) => {
+      s.players = Number(v) as 2 | 3 | 4;
+      if (s.opponents && s.opponents.length > s.players - 1) s.opponents = s.opponents.slice(0, s.players - 1);
+      refresh();
+    }),
+    choiceRow<'25' | '50' | 'one'>('Game to', [['25', '25 points'], ['50', '50 points'], ['one', 'One hand']], s.targetScore === null ? 'one' : (String(s.targetScore) as '25' | '50'), (v) => {
+      s.targetScore = v === 'one' ? null : v === '50' ? 50 : 25;
+    }),
+    choiceRow<'end' | 'start'>('Draw', [['end', 'End of turn'], ['start', 'Start of turn']], s.draw, (v) => {
+      s.draw = v;
+      showRuleNote();
+    }),
+    choiceRow<'optional' | 'must'>('Playable cards', [['optional', 'Optional'], ['must', 'Must be played']], s.mustPlay ? 'must' : 'optional', (v) => {
+      s.mustPlay = v === 'must';
+      showRuleNote();
+    }),
+    ruleNote,
+    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
+  );
+  showRuleNote();
+
+  const row = h('div', 'setup-row');
+  const label = h('div', 'setup-label', 'Opponents');
+  const random = h('button', 'choice', 'Random');
+  const hint = h('span', 'setup-hint', '');
+  const head = h('div', 'opponents-head');
+  head.append(label, random, hint);
+  const grid = h('div', 'opponent-grid');
+  const tiles = new Map<string, HTMLElement>();
+  for (const c of CHARACTERS) {
+    const tile = h('button', 'opponent-tile');
+    const text = h('div', 'opponent-text');
+    text.append(h('div', 'opponent-name', c.nickname), h('div', 'opponent-full', c.name), h('div', 'opponent-tagline', c.tagline));
+    tile.append(portraitBadge(c, 'portrait-face small'), text, h('div', 'seat-badge'));
+    onTap(tile, () => {
+      const chosen = s.opponents ?? [];
+      const need = s.players - 1;
+      if (chosen.includes(c.id)) s.opponents = chosen.filter((x) => x !== c.id);
+      else if (need === 1) s.opponents = [c.id];
+      else if (chosen.length < need) s.opponents = [...chosen, c.id];
+      else return;
+      if (s.opponents.length === 0) s.opponents = null;
+      refresh();
+    });
+    tiles.set(c.id, tile);
+    grid.append(tile);
+  }
+  onTap(random, () => {
+    s.opponents = null;
+    refresh();
+  });
+  row.append(head, grid);
+  panel.append(row);
+
+  const buttons = h('div', 'dialog-buttons');
+  const back = h('button', 'big-button secondary', 'Back');
+  const start = h('button', 'big-button', 'Deal!');
+  onTap(back, actions.back);
+  onTap(start, () => {
+    if (!start.disabled) actions.start(s);
+  });
+  buttons.append(back, rulesButton(screen, 'kings-corners'), start);
+  panel.append(buttons);
+
+  function refresh(): void {
+    const need = s.players - 1;
+    const names = KINGS_SEAT_NAMES[s.players];
+    random.classList.toggle('selected', s.opponents === null);
+    const chosen = s.opponents ?? [];
+    for (const [id, tile] of tiles) {
+      const i = chosen.indexOf(id);
+      tile.classList.toggle('selected', i >= 0);
+      tile.querySelector('.seat-badge')!.textContent = i >= 0 ? names[i]! : '';
+    }
+    const n = need === 1 ? 'A random opponent' : `${need === 2 ? 'Two' : 'Three'} random opponents`;
+    hint.textContent = s.opponents === null ? n : chosen.length === need ? 'Ready!' : `Pick ${need - chosen.length} more`;
+    start.disabled = s.opponents !== null && chosen.length !== need;
   }
   refresh();
   screen.append(panel);

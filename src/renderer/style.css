@@ -212,6 +212,13 @@ button:disabled {
   border-radius: 55px;
 }
 
+/* A longer game name ("Play Kings Corners") stays on one line. */
+.menu-list > .big-button.play.long {
+  padding: 0 20px;
+  font-size: 41px;
+  white-space: nowrap;
+}
+
 /* An odd number of "coming soon" games: the last one is centered under the others. */
 .menu-list .big-button.soon:last-of-type:nth-of-type(odd) {
   grid-column: span 2;
@@ -2126,4 +2133,23 @@ button:disabled {
   inset: 0;
   z-index: 790;
   cursor: pointer;
+}
+
+/* ------------------------------------------------------------ Kings Corners (spec 21 §6.2) */
+
+/* Empty piles: an outline the size of a pile card (0.58 × 183 × 256). Corners show a K: only a King starts one. */
+.pile-slot.kings-slot {
+  width: 106px;
+  height: 148px;
+  border-radius: 8px;
+  font-size: 54px;
+  cursor: pointer;
+}
+
+.pile-slot.kings-slot[hidden] {
+  display: none;
+}
+
+.results-grid.kings {
+  gap: 10px 36px;
 }

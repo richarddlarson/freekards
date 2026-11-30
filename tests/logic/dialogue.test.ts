@@ -261,3 +261,33 @@ describe('Solitaire commentator triggers (spec 08, spec 20 §10)', () => {
     expect(t([{ type: 'moved', from: 't0', to: 't1', cards: ['5H'] }], false)).toEqual([]);
   });
 });
+
+describe('Kings Corners triggers (spec 08 §Kings Corners triggers)', () => {
+  const sc = [0, 0, 0];
+
+  it('every character has two lines for every Kings Corners trigger', async () => {
+    const { KINGS_TRIGGERS } = await import('../../src/logic/dialogue/index.js');
+    for (const c of await loadRoster()) for (const t of KINGS_TRIGGERS) expect(c.lines[t]?.length ?? 0, `${c.id} ${t}`).toBe(2);
+  });
+
+  it('uses self / human / other for each computer seat', async () => {
+    const { kingsCandidates } = await import('../../src/logic/dialogue/index.js');
+    const t = (events: Parameters<typeof kingsCandidates>[0]) => kingsCandidates(events, [1, 2]).map((x) => `${x.seat}:${x.trigger}`);
+    expect(t([{ type: 'played', player: 0, cards: ['KH'], scores: sc, pile: 4, kind: 'corner', left: 5 }])).toEqual(['1:kings.corner.human', '2:kings.corner.human']);
+    expect(t([{ type: 'played', player: 2, cards: ['5H'], scores: sc, pile: 0, kind: 'build', left: 1 }])).toEqual(['2:kings.last_card.self']);
+    expect(t([{ type: 'played', player: 1, cards: ['5H'], scores: sc, pile: 0, kind: 'build', left: 3 }])).toEqual([]);
+    expect(t([{ type: 'turn_ended', player: 0, cards: [], scores: sc, played: 4 }])).toEqual(['1:kings.big_turn.human', '2:kings.big_turn.human']);
+    expect(t([{ type: 'turn_ended', player: 1, cards: [], scores: sc, played: 3 }])).toEqual([]);
+    expect(t([{ type: 'went_out', player: 1, cards: [], scores: sc }])).toEqual(['1:kings.went_out.self', '2:kings.went_out.other']);
+    expect(t([{ type: 'hand_blocked', player: null, cards: [], scores: sc }])).toEqual(['1:kings.blocked', '2:kings.blocked']);
+  });
+
+  it('at the end of a hand: stuck Kings, and the shared good and bad hand triggers', async () => {
+    const { kingsCandidates } = await import('../../src/logic/dialogue/index.js');
+    const t = (events: Parameters<typeof kingsCandidates>[0]) => kingsCandidates(events, [1, 2]).map((x) => `${x.seat}:${x.trigger}`);
+    const result = { endedBy: 'out' as const, outPlayer: 0, cardsLeft: [[], ['KS', '4H'], ['2C']] as ('KS' | '4H' | '2C')[][], points: [0, 11, 1] };
+    expect(t([{ type: 'hand_scored', player: 0, cards: [], scores: sc, result }])).toEqual([
+      '1:kings.stuck_king.self', '1:hand.good.human', '2:hand.good.human', '1:hand.bad.self',
+    ]);
+  });
+});

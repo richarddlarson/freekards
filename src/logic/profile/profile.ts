@@ -167,6 +167,41 @@ export interface SolitairePrefs {
 
 export const DEFAULT_SOLITAIRE_PREFS: SolitairePrefs = { game: 'klondike', klondikeDraw: 1, spiderSuits: 1, commentator: null, highlightMatches: false };
 
+/** Kings Corners statistics (spec 15 §2, D-116). */
+export interface KingsStats {
+  gamesPlayed: number;
+  gamesWon: number;
+  currentWinStreak: number;
+  bestWinStreak: number;
+  handsPlayed: number;
+  /** Hands the player went out. */
+  handsWon: number;
+  /** Kings the player put into a corner. */
+  kingsCornered: number;
+  /** Lowest final score in a game to 25 or 50 points (a single-hand game doesn't count), or null. */
+  bestScore: number | null;
+  coinsEarned: number;
+}
+
+/** Kings Corners choices on the setup screen (spec 21 §6.1). */
+export interface KingsPrefs {
+  difficulty: Difficulty;
+  /** 2–4, the player included. */
+  players: 2 | 3 | 4;
+  /** 25, 50, or null for a single hand. */
+  targetScore: 25 | 50 | null;
+  draw: 'end' | 'start';
+  mustPlay: boolean;
+  /** Character ids in seat order (1 to 3 of them), or null for Random. */
+  opponents: string[] | null;
+}
+
+export const DEFAULT_KINGS_PREFS: KingsPrefs = { difficulty: 'medium', players: 4, targetScore: 25, draw: 'end', mustPlay: false, opponents: null };
+
+export function emptyKingsStats(): KingsStats {
+  return { gamesPlayed: 0, gamesWon: 0, currentWinStreak: 0, bestWinStreak: 0, handsPlayed: 0, handsWon: 0, kingsCornered: 0, bestScore: null, coinsEarned: 0 };
+}
+
 /** Preferences for a 2-player game: difficulty and the opponent's character id (or null for Random). */
 export interface TwoPlayerPrefs {
   difficulty: Difficulty;
@@ -194,8 +229,8 @@ export interface Profile {
   createdAt: string;
   coins: number;
   ledger: CoinEntry[];
-  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats; solitaire: Record<SolitaireVariant, SolitaireStats> };
-  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs; solitaire: SolitairePrefs };
+  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats; solitaire: Record<SolitaireVariant, SolitaireStats>; kingsCorners: KingsStats };
+  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs; solitaire: SolitairePrefs; kingsCorners: KingsPrefs };
   casino: CasinoState;
   /** The player's settings (spec 16). */
   settings: PlayerSettings;
@@ -341,6 +376,16 @@ function normalizeSpadesPrefs(raw: unknown): SpadesPrefs {
   return { difficulty, targetScore, players };
 }
 
+function normalizeKingsPrefs(raw: unknown): KingsPrefs {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<KingsPrefs>;
+  const difficulty = r.difficulty === 'easy' || r.difficulty === 'medium' || r.difficulty === 'hard' ? r.difficulty : DEFAULT_KINGS_PREFS.difficulty;
+  const players = r.players === 2 || r.players === 3 || r.players === 4 ? r.players : DEFAULT_KINGS_PREFS.players;
+  const targetScore = r.targetScore === 50 ? 50 : r.targetScore === null ? null : 25;
+  const opponents =
+    Array.isArray(r.opponents) && r.opponents.length >= 1 && r.opponents.length <= 3 && r.opponents.every((x) => typeof x === 'string') ? [...r.opponents] : null;
+  return { difficulty, players, targetScore, draw: r.draw === 'start' ? 'start' : 'end', mustPlay: r.mustPlay === true, opponents };
+}
+
 /** Trim, collapse spaces, and cap the length. Returns null if nothing usable remains. */
 export function cleanName(raw: string): string | null {
   const name = raw.replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
@@ -362,7 +407,7 @@ export function createProfile(name: string, id: string, now: string, prefs: Hear
     createdAt: now,
     coins: 0,
     ledger: [],
-    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats(), solitaire: emptySolitaireRecord() },
+    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats(), solitaire: emptySolitaireRecord(), kingsCorners: emptyKingsStats() },
     prefs: {
       hearts: { ...prefs, opponents: prefs.opponents ? [...prefs.opponents] : null },
       spades: { ...DEFAULT_SPADES_PREFS },
@@ -370,6 +415,7 @@ export function createProfile(name: string, id: string, now: string, prefs: Hear
       rummy500: { ...DEFAULT_TWO_PLAYER_PREFS },
       poker: { ...DEFAULT_POKER_PREFS },
       solitaire: { ...DEFAULT_SOLITAIRE_PREFS },
+      kingsCorners: { ...DEFAULT_KINGS_PREFS },
     },
     settings: { ...DEFAULT_PLAYER_SETTINGS },
     casino: emptyCasino(),
@@ -571,6 +617,77 @@ export function recordRummy500Game(p: Profile, g: Rummy500GameSummary, now: stri
   return { profile: addCoins({ ...p, stats: { ...p.stats, rummy500 } }, payout.total, reason, now), payout };
 }
 
+/** Kings Corners payout by place (D-116), by number of players: 2, 3, or 4. */
+export const KINGS_PLACE_COINS: Readonly<Record<2 | 3 | 4, readonly number[]>> = { 2: [60, 10], 3: [80, 25, 10], 4: [100, 40, 15, 5] };
+/** The game length scales the place coins: to 25 ×1, to 50 ×1.5, a single hand ×0.5. */
+export const KINGS_LENGTH_FACTOR = { 25: 1, 50: 1.5, single: 0.5 } as const;
+/** Flat bonus per hand the player went out (not multiplied). */
+export const KINGS_OUT_BONUS = 5;
+
+export interface KingsPayout {
+  place: number;
+  placeCoins: number;
+  multiplier: number;
+  lengthFactor: number;
+  bonus: number;
+  total: number;
+}
+
+export function kingsLengthFactor(targetScore: 25 | 50 | null): number {
+  return targetScore === null ? KINGS_LENGTH_FACTOR.single : KINGS_LENGTH_FACTOR[targetScore];
+}
+
+/** Coins for one finished Kings Corners game, for a player finishing in `place` (1 = first; ties share). */
+export function kingsPayout(place: number, players: 2 | 3 | 4, targetScore: 25 | 50 | null, difficulty: Difficulty, handsOut: number): KingsPayout {
+  const table = KINGS_PLACE_COINS[players];
+  const placeCoins = table[Math.min(Math.max(place, 1), table.length) - 1]!;
+  const multiplier = DIFFICULTY_MULTIPLIER[difficulty];
+  const lengthFactor = kingsLengthFactor(targetScore);
+  const bonus = KINGS_OUT_BONUS * handsOut;
+  return { place, placeCoins, multiplier, lengthFactor, bonus, total: Math.round(placeCoins * multiplier * lengthFactor) + bonus };
+}
+
+export interface KingsGameSummary {
+  /** Final scores by player; player 0 is the human. */
+  finalScores: readonly number[];
+  players: 2 | 3 | 4;
+  targetScore: 25 | 50 | null;
+  difficulty: Difficulty;
+  handsPlayed: number;
+  /** Hands the player went out, and Kings the player put into corners, this game. */
+  handsWon: number;
+  kingsCornered: number;
+}
+
+/** Finishing places: standard competition ranking, lower score is better (as in Hearts). */
+export function kingsPlacesOf(scores: readonly number[]): number[] {
+  return heartsPlaces(scores);
+}
+
+/** Record a finished Kings Corners game. Abandoned games are never recorded. */
+export function recordKingsGame(p: Profile, g: KingsGameSummary, now: string): { profile: Profile; payout: KingsPayout } {
+  const place = kingsPlacesOf(g.finalScores)[0]!;
+  const payout = kingsPayout(place, g.players, g.targetScore, g.difficulty, g.handsWon);
+  const s = p.stats.kingsCorners;
+  const won = place === 1;
+  const streak = won ? s.currentWinStreak + 1 : 0;
+  const score = g.finalScores[0]!;
+  const kingsCorners: KingsStats = {
+    gamesPlayed: s.gamesPlayed + 1,
+    gamesWon: s.gamesWon + (won ? 1 : 0),
+    currentWinStreak: streak,
+    bestWinStreak: Math.max(s.bestWinStreak, streak),
+    handsPlayed: s.handsPlayed + g.handsPlayed,
+    handsWon: s.handsWon + g.handsWon,
+    kingsCornered: s.kingsCornered + g.kingsCornered,
+    bestScore: g.targetScore === null ? s.bestScore : s.bestScore === null ? score : Math.min(s.bestScore, score),
+    coinsEarned: s.coinsEarned + payout.total,
+  };
+  const out = g.handsWon ? ` + ${g.handsWon} hand${g.handsWon > 1 ? 's' : ''} out` : '';
+  const reason = `Kings Corners: ${PLACE_NAMES[place - 1]} place (${DIFFICULTY_NAMES[g.difficulty]})${out}`;
+  return { profile: addCoins({ ...p, stats: { ...p.stats, kingsCorners } }, payout.total, reason, now), payout };
+}
+
 /** The names used in coin history and on the stats page (spec 20 §9). */
 export const SOLITAIRE_NAMES: Readonly<Record<SolitaireVariant, string>> = {
   'klondike-1': 'Klondike (draw 1)',
@@ -644,7 +761,8 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
     const rs = { ...emptyRummy500Stats(), ...(p.stats?.rummy500 ?? {}) };
     const ps = { ...emptyPokerStats(), ...(p.stats?.fiveCardDraw ?? {}) };
     const sol = normalizeSolitaireRecord(p.stats?.solitaire);
-    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions + Object.values(sol).reduce((n, x) => n + x.gamesPlayed, 0);
+    const ks = { ...emptyKingsStats(), ...(p.stats?.kingsCorners ?? {}) };
+    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions + ks.gamesPlayed + Object.values(sol).reduce((n, x) => n + x.gamesPlayed, 0);
     profiles.push({
       schemaVersion: 1,
       id: p.id,
@@ -652,7 +770,7 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
       createdAt: typeof p.createdAt === 'string' ? p.createdAt : new Date(0).toISOString(),
       coins: Number.isFinite(p.coins) ? Math.max(0, Math.floor(p.coins as number)) : 0,
       ledger: Array.isArray(p.ledger) ? p.ledger.slice(0, LEDGER_MAX) : [],
-      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps, solitaire: sol },
+      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps, solitaire: sol, kingsCorners: ks },
       prefs: {
         hearts: hp,
         spades: sp,
@@ -660,6 +778,7 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
         rummy500: normalizeTwoPlayerPrefs(p.prefs?.rummy500),
         poker: normalizePokerPrefs(p.prefs?.poker),
         solitaire: normalizeSolitairePrefs(p.prefs?.solitaire),
+        kingsCorners: normalizeKingsPrefs(p.prefs?.kingsCorners),
       },
       settings: normalizePlayerSettings(p.settings),
       casino: normalizeCasino(p.casino, finished),

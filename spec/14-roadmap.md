@@ -20,6 +20,15 @@ a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commenta
 Then a win celebration: five were tried, and the owner chose **suit fireworks** as the most
 FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
 
+**2026-11-29 (tenth session):** Branch `session/2026-11-29-kings-corners`. The owner asked to add
+**Kings Corners**. The assistant looked up the rules (Pagat, Wikipedia, Bicycle); they agree except on
+when to draw and whether playable cards must be played, and the owner made both setup options and
+chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, Proposed): a greedy
+computer player tuned to Gin Rummy's skill spread, a 3 × 3 cross of fanned piles with glowing targets,
+2 to 4 players, games to 25, 50, or one hand, KardCoins by place and table size, stats, and 144 new
+voiced lines. The other variants are noted for later (R-012, spec 21 §10). Not pushed yet. Waiting on
+the owner: play-test, then push.
+
 **2026-11-28 (ninth session):** Branch `session/2026-11-28-solitaire-drag-highlight`. The owner asked
 for a **Highlight matches** option: while dragging, the card a dragged card can go on glows (D-108,
 Proposed details: setup screen, Off by default, pulsing white). The owner heard "hm" and "hmph" read
@@ -307,13 +316,29 @@ About one session for a working APK, and another for polish, CI, and the spec.
   asked which games, draw rule, and coins: all five offered; Klondike draw "Player's choice"; "Coins and
   a commentator, but make the commentator optional via a setting."
 - **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, Blackjack, Poker (Five-Card Draw started,
-  R-010; Stud and Hold'em later), ~~Solitaire~~. Open question Q8 covers house rules.
+  R-010; Stud and Hold'em later), ~~Solitaire~~, ~~Kings Corners~~ (built 2026-11-29, spec 21,
+  D-113 to D-116). Open question Q8 covers house rules.
+- **Request for Kings Corners (original wording, 2026-11-29):** "Now I'd like to add a new card game
+  called "King's Corners". Can you look up that game and see if you can get all the necessary info
+  required to build it?" Then: "You can use the more canonical name of "Kings Corners", I'm fine with
+  that. I think maybe we should make items 1 and 2 options for the user to select at the start of the
+  game. All the other rules are fairly consistent across rules sources. The item 7 variants can be
+  left for later. You can feel free to take a note on them for it we ever want to add more to our
+  version of the game."
 - **Request for the rummy games (original wording, 2026-11-25):** "Let's try adding something
   different. I want to add 500 Rummy and Gin (both 2 player only) to the list of available games.
   They are very similar games, so it may make sense to try and add them in a single session. You did a
   great job adding Spades without my answers, so go ahead and do the same thing for these two games as
   well. Same situation: make the decisions wherever there's a question, then document them at the end
   and I can override later."
+
+## R-012 — More Kings Corners variants
+- **Status:** Idea. **Origin:** the owner, 2026-11-29, while adding Kings Corners: "The item 7 variants
+  can be left for later. You can feel free to take a note on them for it we ever want to add more to
+  our version of the game."
+- **Details:** the variants found in the rules sources are listed in spec 21 §10 (chips and a pot,
+  other scoring, drawing two, building by suit, the four-card deal, jokers, collecting corners, draw
+  until playable). Each would be a setup option.
 
 ## R-004 — More natural-sounding character voices
 - **Status:** Idea

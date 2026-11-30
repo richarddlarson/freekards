@@ -804,6 +804,126 @@
         "id": "bernie.solitaire.gave_up.2",
         "text": "That's okay, hon. That deal was colder than yesterday's coffee."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "bernie.kings.corner.self.1",
+        "text": "King in the corner, hon. Best booth in the house."
+      },
+      {
+        "id": "bernie.kings.corner.self.2",
+        "text": "Here you go, Your Majesty. Corner booth, by the window."
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "bernie.kings.corner.human.1",
+        "text": "Ooh, a King in the corner, hon. Very fancy."
+      },
+      {
+        "id": "bernie.kings.corner.human.2",
+        "text": "Look at you, seating royalty. You'd make a great hostess, hon."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "bernie.kings.big_turn.self.1",
+        "text": "Four cards! I'm carrying plates like the Sunday rush!"
+      },
+      {
+        "id": "bernie.kings.big_turn.self.2",
+        "text": "Order up, order up, order up! Look at me go, hon!"
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "bernie.kings.big_turn.human.1",
+        "text": "Look at you clearing tables, hon!"
+      },
+      {
+        "id": "bernie.kings.big_turn.human.2",
+        "text": "That's a lot of cards, sweetie! Somebody get this one a pie."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "bernie.kings.last_card.self.1",
+        "text": "One card left, hon! Almost clocking out."
+      },
+      {
+        "id": "bernie.kings.last_card.self.2",
+        "text": "Last one, sweetie. Darlene's gonna hear about this."
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "bernie.kings.last_card.human.1",
+        "text": "One card left, hon? Well, aren't you something!"
+      },
+      {
+        "id": "bernie.kings.last_card.human.2",
+        "text": "Down to one! Hon, you're making me nervous."
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "bernie.kings.went_out.self.1",
+        "text": "That's my last card, hon! Somebody bring the check."
+      },
+      {
+        "id": "bernie.kings.went_out.self.2",
+        "text": "Out! I'm takin' my fifteen-minute break, hon."
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "bernie.kings.went_out.human.1",
+        "text": "Out already, hon? I just poured the coffee."
+      },
+      {
+        "id": "bernie.kings.went_out.human.2",
+        "text": "Look at you, out already! Pie's on the house."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "bernie.kings.went_out.other.1",
+        "text": "Well, there goes my tip, hon."
+      },
+      {
+        "id": "bernie.kings.went_out.other.2",
+        "text": "Out already? Darlene plays like that. I don't trust her either."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "bernie.kings.stuck_king.self.1",
+        "text": "Stuck with a King, hon. Like a customer who won't leave."
+      },
+      {
+        "id": "bernie.kings.stuck_king.self.2",
+        "text": "Ten points! That King sat in my hand like he owned the place."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "bernie.kings.stuck_king.human.1",
+        "text": "Aw, hon, that King cost you ten. Have a cookie."
+      },
+      {
+        "id": "bernie.kings.stuck_king.human.2",
+        "text": "Stuck with a King, sweetie? Happens to Darlene all the time."
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "bernie.kings.blocked.1",
+        "text": "Everybody's stuck, hon. Like the drive-through at noon."
+      },
+      {
+        "id": "bernie.kings.blocked.2",
+        "text": "Nobody can move! Darlene says that's when you order dessert."
+      }
     ]
   }
 }

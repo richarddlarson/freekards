@@ -800,6 +800,126 @@
         "id": "reginald.solitaire.gave_up.2",
         "text": "Quite right. A gentleman knows when a deal is beneath him."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "reginald.kings.corner.self.1",
+        "text": "A King in the corner. Where royalty belongs: above it all."
+      },
+      {
+        "id": "reginald.kings.corner.self.2",
+        "text": "Make way for the King. A distant relation, you know."
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "reginald.kings.corner.human.1",
+        "text": "You've put a King in the corner. Do treat him with respect."
+      },
+      {
+        "id": "reginald.kings.corner.human.2",
+        "text": "A King in the corner. My great-great-grandfather had a corner once."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "reginald.kings.big_turn.self.1",
+        "text": "Four cards. The Fairweathers never do things by halves."
+      },
+      {
+        "id": "reginald.kings.big_turn.self.2",
+        "text": "Observe. That is how a gentleman clears his hand."
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "reginald.kings.big_turn.human.1",
+        "text": "Rather a lot of cards. Beginner's luck, surely."
+      },
+      {
+        "id": "reginald.kings.big_turn.human.2",
+        "text": "Four cards. Show-off. I mean, well played."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "reginald.kings.last_card.self.1",
+        "text": "One card left. Breeding will tell."
+      },
+      {
+        "id": "reginald.kings.last_card.self.2",
+        "text": "My final card. Do try to keep up."
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "reginald.kings.last_card.human.1",
+        "text": "One card left? That hardly seems fair."
+      },
+      {
+        "id": "reginald.kings.last_card.human.2",
+        "text": "Down to one? I demand a recount."
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "reginald.kings.went_out.self.1",
+        "text": "I'm out. One does like to leave early."
+      },
+      {
+        "id": "reginald.kings.went_out.self.2",
+        "text": "My hand is empty. As are your hopes, I'm afraid."
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "reginald.kings.went_out.human.1",
+        "text": "Out already? Most irregular."
+      },
+      {
+        "id": "reginald.kings.went_out.human.2",
+        "text": "You're out? I wasn't ready. That one doesn't count."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "reginald.kings.went_out.other.1",
+        "text": "Out? I shall be writing a strongly worded letter."
+      },
+      {
+        "id": "reginald.kings.went_out.other.2",
+        "text": "How dreadfully quick. Rather vulgar, really."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "reginald.kings.stuck_king.self.1",
+        "text": "A King, stuck in my hand. One doesn't abandon family."
+      },
+      {
+        "id": "reginald.kings.stuck_king.self.2",
+        "text": "Ten points for a King! An outrage. He's practically a cousin."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "reginald.kings.stuck_king.human.1",
+        "text": "Holding a King? A common mistake. For commoners."
+      },
+      {
+        "id": "reginald.kings.stuck_king.human.2",
+        "text": "Ten points for that King. Royalty is expensive."
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "reginald.kings.blocked.1",
+        "text": "No one can move. Clearly the deck was shuffled by a commoner."
+      },
+      {
+        "id": "reginald.kings.blocked.2",
+        "text": "Deadlock. How tiresome. I blame the cards."
+      }
     ]
   }
 }

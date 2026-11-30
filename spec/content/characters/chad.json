@@ -812,6 +812,126 @@
         "id": "chad.solitaire.gave_up.2",
         "text": "No shame, champ. Even I lose sometimes. Mostly always."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "chad.kings.corner.self.1",
+        "text": "King in the corner! That's called positioning, people!"
+      },
+      {
+        "id": "chad.kings.corner.self.2",
+        "text": "Corner King! I'm building a dynasty here!"
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "chad.kings.corner.human.1",
+        "text": "Nice corner play! I'd have done it faster, but nice!"
+      },
+      {
+        "id": "chad.kings.corner.human.2",
+        "text": "A King in the corner! You're learning from the best. Me."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "chad.kings.big_turn.self.1",
+        "text": "Four cards! That's a power play, baby!"
+      },
+      {
+        "id": "chad.kings.big_turn.self.2",
+        "text": "Look at that combo! Somebody get me a smoothie!"
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "chad.kings.big_turn.human.1",
+        "text": "Whoa, big turn! You've been watching my tapes!"
+      },
+      {
+        "id": "chad.kings.big_turn.human.2",
+        "text": "That's a lot of cards! Okay, I see you. I SEE you."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "chad.kings.last_card.self.1",
+        "text": "One card left! Fourth quarter, baby!"
+      },
+      {
+        "id": "chad.kings.last_card.self.2",
+        "text": "Last card! This is where champions are made!"
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "chad.kings.last_card.human.1",
+        "text": "One card left? Okay, defense! DEFENSE!"
+      },
+      {
+        "id": "chad.kings.last_card.human.2",
+        "text": "You're down to one? I need a timeout!"
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "chad.kings.went_out.self.1",
+        "text": "I'm OUT! Empty hands, full heart!"
+      },
+      {
+        "id": "chad.kings.went_out.self.2",
+        "text": "Out! That's what we call a clean sweep, people!"
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "chad.kings.went_out.human.1",
+        "text": "You went out?! I was just warming up!"
+      },
+      {
+        "id": "chad.kings.went_out.human.2",
+        "text": "Out already? Okay. Great hustle. GREAT hustle."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "chad.kings.went_out.other.1",
+        "text": "Out?! I demand a replay review!"
+      },
+      {
+        "id": "chad.kings.went_out.other.2",
+        "text": "They're out? That's fine. I'm playing the long game."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "chad.kings.stuck_king.self.1",
+        "text": "Stuck with a King! That's not a loss, it's a lesson!"
+      },
+      {
+        "id": "chad.kings.stuck_king.self.2",
+        "text": "Ten points? I'm counting that as cardio."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "chad.kings.stuck_king.human.1",
+        "text": "Caught with a King! Shake it off! Next hand!"
+      },
+      {
+        "id": "chad.kings.stuck_king.human.2",
+        "text": "Ten points for that King. Champions bounce back!"
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "chad.kings.blocked.1",
+        "text": "Nobody can move? That's not a wall, it's a speed bump!"
+      },
+      {
+        "id": "chad.kings.blocked.2",
+        "text": "Total gridlock! Everybody take a deep breath. In for four!"
+      }
     ]
   }
 }

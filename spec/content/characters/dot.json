@@ -819,6 +819,126 @@
         "id": "dot.solitaire.gave_up.2",
         "text": "A fresh deal, then. The next one will be kinder."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "dot.kings.corner.self.1",
+        "text": "A King for the corner, dear. Sit there and behave."
+      },
+      {
+        "id": "dot.kings.corner.self.2",
+        "text": "There's a nice cozy corner for you, Your Majesty."
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "dot.kings.corner.human.1",
+        "text": "Oh, your King looks lovely in that corner, dear."
+      },
+      {
+        "id": "dot.kings.corner.human.2",
+        "text": "A King in the corner. Just like Grandpa in his armchair."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "dot.kings.big_turn.self.1",
+        "text": "Oh my, look at all those cards go. Sorry, sweetheart."
+      },
+      {
+        "id": "dot.kings.big_turn.self.2",
+        "text": "Knit one, purl four. Grandma's on a roll."
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "dot.kings.big_turn.human.1",
+        "text": "My goodness, dear, you're on a roll!"
+      },
+      {
+        "id": "dot.kings.big_turn.human.2",
+        "text": "Look at you go! I'll have to knit you a medal."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "dot.kings.last_card.self.1",
+        "text": "One little card left, dear. Don't fret."
+      },
+      {
+        "id": "dot.kings.last_card.self.2",
+        "text": "Just one more, sweetheart. Grandma's almost done."
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "dot.kings.last_card.human.1",
+        "text": "One card left? Oh, you clever thing."
+      },
+      {
+        "id": "dot.kings.last_card.human.2",
+        "text": "Down to one, dear! I'd better pay attention."
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "dot.kings.went_out.self.1",
+        "text": "That's my last card, dear. Who wants tea?"
+      },
+      {
+        "id": "dot.kings.went_out.self.2",
+        "text": "All gone! Grandma wins again. Sorry, sweetheart."
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "dot.kings.went_out.human.1",
+        "text": "You're out already? Oh, well done, dear!"
+      },
+      {
+        "id": "dot.kings.went_out.human.2",
+        "text": "All gone! You'd make a fine knitter, dear. Such quick hands."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "dot.kings.went_out.other.1",
+        "text": "Oh, well played. Grandma will remember that."
+      },
+      {
+        "id": "dot.kings.went_out.other.2",
+        "text": "Out already? My, everyone is so quick these days."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "dot.kings.stuck_king.self.1",
+        "text": "Oh dear, a King stuck in my hand. Ten points, like a dropped stitch."
+      },
+      {
+        "id": "dot.kings.stuck_king.self.2",
+        "text": "Grandma kept a King too long. Silly me."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "dot.kings.stuck_king.human.1",
+        "text": "Oh, sweetheart, that King cost you ten. Next time, the corner."
+      },
+      {
+        "id": "dot.kings.stuck_king.human.2",
+        "text": "Ten points for that King, dear. You'll get them back."
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "dot.kings.blocked.1",
+        "text": "Oh dear, the cards are all tangled up like old yarn."
+      },
+      {
+        "id": "dot.kings.blocked.2",
+        "text": "Nobody can move, dear. Time for a fresh ball of yarn."
+      }
     ]
   }
 }
