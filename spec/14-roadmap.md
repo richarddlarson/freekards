@@ -23,8 +23,13 @@ redirect to it. The owner then confirmed the Kings Corners choices after play-te
 Accepted).
 Then the owner asked for **Mac versions** (R-014) and chose the recommended options: one universal
 `.dmg`, signed ad hoc, with the Mac menu bar, quit on close, and an Apple-grid icon (D-119). Built on
-`session/2026-11-30-kings-accepted`. Waiting on the owner: a real-Mac test, then a release with the
-Mac build.
+`session/2026-11-30-kings-accepted`; PR #19's first Mac build came out unsigned, because
+electron-builder skips signing on pull requests, so the Mac build now forces the ad-hoc signature
+there too. CI's launch tests then passed on Apple Silicon and Intel. The owner merged PR #19 and asked
+for **v1.1.0** with the Mac build: on `session/2026-11-30-release-1.1.0` the version is bumped and the
+README updated. After the merge, the merge commit is tagged `v1.1.0`, CI builds the draft release, and
+its notes get a "What's new in v1.1.0" section; the owner publishes it, which also puts the Mac
+download on the website. Waiting on the owner: merge, publish, and a real-Mac test.
 
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,

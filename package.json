@@ -1,7 +1,7 @@
 {
   "name": "cardtable",
   "productName": "FreeKards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A free, open-source collection of classic card games with friendly computer opponents.",
   "license": "MIT",
   "private": true,

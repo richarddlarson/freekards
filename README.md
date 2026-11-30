@@ -7,9 +7,9 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming
 later: more poker games and Blackjack.
 
-> **Status:** the current release is **v1.0.0**, the first full release. Hearts, Spades, Rummy 500,
-> Gin Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully playable. More games
-> are coming.
+> **Status:** the current release is **v1.1.0**, the first with a Mac version. Hearts, Spades,
+> Rummy 500, Gin Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully
+> playable. More games are coming.
 
 ## Download and install
 Get the installer for your computer from **[freekards.org](https://freekards.org)**, or from the
@@ -21,7 +21,7 @@ file to download.
 - **Mac** (Intel or Apple Silicon, macOS 13 Ventura or later): open the `.dmg` and drag FreeKards
   into Applications. It isn't notarized by Apple yet, so the first time macOS says it can't verify
   FreeKards. Click **Done**, then go to **System Settings → Privacy & Security** and click
-  **Open Anyway**. The first release with a Mac version is the one after v1.0.0.
+  **Open Anyway**.
 - **Linux Mint, Ubuntu, Debian:** open the `.deb` to install it. On other distributions, use the
   `.AppImage` (mark it executable, then run it).
 
