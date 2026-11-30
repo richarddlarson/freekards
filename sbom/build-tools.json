@@ -146,6 +146,14 @@
       "licenseUrl": "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/LICENSE",
       "scope": "build",
       "usedIn": ".github/workflows/pages.yml"
+    },
+    {
+      "name": "dmgbuild bundle (electron-builder-binaries dmg-builder@1.2.5)",
+      "version": "dmgbuild cc96fa2 (base v1.6.7) with Python 3.14.10; bundles dmgbuild-bundle-arm64-75c8a6c.tar.gz and dmgbuild-bundle-x86_64-75c8a6c.tar.gz",
+      "source": "https://github.com/electron-userland/electron-builder-binaries/releases/tag/dmg-builder%401.2.5",
+      "license": "MIT (dmgbuild, https://github.com/dmgbuild/dmgbuild) AND PSF-2.0 (the bundled Python runtime)",
+      "scope": "build",
+      "usedFor": "Making the macOS .dmg disk image; downloaded by electron-builder's dmg-builder (checksum-pinned) on the macOS CI runner. Only the disk image ships; it contains none of this tool (D-119)."
     }
   ]
 }

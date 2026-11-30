@@ -1,6 +1,7 @@
 /**
  * The website (spec 22): its installer list stays in step between the page script and the build
- * script, matches the file names the release workflow produces, and builds from a release.
+ * script, matches the file names the release workflow produces, and builds from a release, with or
+ * without a Mac installer (D-119).
  */
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -25,6 +26,7 @@ const INSTALLERS = [
   'FreeKards-1.0.0-linux-arm64.deb',
   'FreeKards-1.0.0-linux-x86_64.AppImage',
   'FreeKards-1.0.0-linux-arm64.AppImage',
+  'FreeKards-1.0.0-mac-universal.dmg',
 ];
 
 describe('website', () => {
@@ -32,7 +34,7 @@ describe('website', () => {
   const build = kindsIn(read('scripts/build-site.mjs'));
 
   it('page and build script list the same installers', () => {
-    expect(page).toHaveLength(6);
+    expect(page).toHaveLength(7);
     expect(page).toEqual(build);
   });
 
@@ -49,7 +51,8 @@ describe('website', () => {
     expect(rows.sort()).toEqual(page.map(([k]) => k).sort());
   });
 
-  it('builds from a release, filling in every placeholder', () => {
+  /** Builds the site from a release made of `files`, returning the page. */
+  function buildWith(files: string[]): string {
     const dir = mkdtempSync(join(tmpdir(), 'freekards-site-'));
     const release = {
       tag_name: 'v1.0.0',
@@ -57,7 +60,7 @@ describe('website', () => {
       prerelease: false,
       published_at: '2026-11-30T18:00:00Z',
       html_url: 'https://github.com/richarddlarson/freekards/releases/tag/v1.0.0',
-      assets: INSTALLERS.map((name) => ({
+      assets: files.map((name) => ({
         name,
         size: 150 * 1048576,
         browser_download_url: `https://github.com/richarddlarson/freekards/releases/download/v1.0.0/${name}`,
@@ -66,10 +69,28 @@ describe('website', () => {
     const file = join(dir, 'release.json');
     writeFileSync(file, JSON.stringify(release));
     execFileSync(process.execPath, [join(root, 'scripts/build-site.mjs'), '--release', file], { cwd: root });
-    const html = read('dist-site/index.html');
+    return read('dist-site/index.html');
+  }
+
+  it('builds from a release, filling in every placeholder', () => {
+    const html = buildWith(INSTALLERS);
     expect(html).not.toMatch(/\{\{/);
     expect(html).toContain('Released <span data-release="date">November 30, 2026</span>');
     for (const name of INSTALLERS) expect(html).toContain(`/releases/download/v1.0.0/${name}"`);
+    expect(html).toContain('<div class="dl-group" data-group="mac">');
+    expect(html).toContain('Free for <span data-release="platforms">Windows, Mac, and Linux</span>');
+  });
+
+  it('hides the Mac download for a release without one (D-119)', () => {
+    const html = buildWith(INSTALLERS.filter((f) => !f.endsWith('.dmg')));
+    expect(html).not.toMatch(/\{\{/);
+    expect(html).toContain('<div class="dl-group" data-group="mac" hidden>');
+    expect(html).toContain('Free for <span data-release="platforms">Windows and Linux</span>');
+    expect(html).not.toContain('Windows, Mac, and Linux');
+  });
+
+  it('fails if a Windows or Linux installer is missing', () => {
+    expect(() => buildWith(INSTALLERS.filter((f) => !f.endsWith('win-x64.exe')))).toThrow();
   });
 
   it('refuses a pre-release', () => {

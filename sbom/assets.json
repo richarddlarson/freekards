@@ -406,7 +406,7 @@
     },
     {
       "path": "build/**",
-      "title": "App icon: three fanned cards on the felt (build/icon.svg source, build/icon.png 1024 px, build/icons/ Linux sizes 16–512 px)",
+      "title": "App icon: three fanned cards on the felt (build/icon.svg source, build/icon.png 1024 px, build/icons/ Linux sizes 16–512 px, build/icon-mac.png on Apple's 824 px grid)",
       "kind": "image",
       "origin": "generated",
       "author": "The FreeKards Contributors",

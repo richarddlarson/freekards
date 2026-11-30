@@ -7,6 +7,7 @@
 | Linux Mint, Ubuntu, Debian (x64) | `FreeKards-<version>-linux-amd64.deb` |
 | Linux on ARM64 (Debian-based) | `FreeKards-<version>-linux-arm64.deb` |
 | Any other Linux | the `.AppImage` for your processor (mark it executable, then run it) |
+| Mac (Intel or Apple Silicon, macOS 13 Ventura or later) | `FreeKards-<version>-mac-universal.dmg` |
 
 Not sure about Windows? Open **Settings → System → About** and look at **System type**: "x64-based" or "ARM-based".
 
@@ -15,6 +16,12 @@ The FreeKards installer is not code-signed yet, so Windows SmartScreen warns abo
 time. Click **More info**, then **Run anyway**. If your browser warns while downloading, choose
 **Keep**. FreeKards is open source, and every installer on this page was built by GitHub Actions
 from the code in this repository.
+
+### The Mac says "Apple could not verify FreeKards"
+FreeKards isn't notarized by Apple yet, so the first time you open it the Mac blocks it. Open the
+`.dmg` and drag FreeKards into Applications, then open it once and click **Done**. Go to
+**System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the
+FreeKards message (within about an hour), then enter your password. After that it opens normally.
 
 The SBOM files (`assets.json`, `code.cdx.json`, `dev.cdx.json`, `build-tools.json`) list every
 component and asset in the app, with its license.

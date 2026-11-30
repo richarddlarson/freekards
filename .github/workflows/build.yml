@@ -1,4 +1,5 @@
-# FreeKards CI: test, license gate, native installers for all four targets, draft release on tags.
+# FreeKards CI: test, license gate, native installers for Windows, Linux, and macOS, a launch test of
+# the Mac app on Apple Silicon and Intel, and a draft release on tags.
 # Design: spec/runtimes/electron.md §CI (D-040..D-042). Actions are pinned to full commit SHAs and
 # listed in sbom/build-tools.json (spec 09 §3c).
 name: build
@@ -49,6 +50,8 @@ jobs:
           - { runner: windows-11-arm, os: win, arch: arm64, targets: '--win nsis' }
           - { runner: ubuntu-latest, os: linux, arch: x64, targets: '--linux deb AppImage' }
           - { runner: ubuntu-24.04-arm, os: linux, arch: arm64, targets: '--linux deb AppImage' }
+          # One universal app for Intel and Apple Silicon Macs, built on Apple Silicon (D-119).
+          - { runner: macos-15, os: mac, arch: universal, targets: '--mac dmg' }
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,13 +67,15 @@ jobs:
             ~/.cache/electron-builder
             ~/AppData/Local/electron/Cache
             ~/AppData/Local/electron-builder/Cache
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
           key: electron-${{ matrix.os }}-${{ matrix.arch }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci
       - run: npm run build
       - name: Build installers
         shell: bash
         run: npx electron-builder ${{ matrix.targets }} --${{ matrix.arch }} --publish never
-      # One artifact per installer type (D-057): Windows setup, Linux .deb, Linux AppImage.
+      # One artifact per installer type (D-057): Windows setup, Linux .deb, Linux AppImage, Mac .dmg.
       - name: Upload Windows installer
         if: matrix.os == 'win'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -95,11 +100,71 @@ jobs:
           path: release/*.AppImage
           if-no-files-found: error
           retention-days: 14
+      - name: Upload Mac disk image
+        if: matrix.os == 'mac'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: freekards-mac-universal
+          path: release/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  # The Mac app is built on Apple Silicon but must also run on Intel Macs, so it is opened on both
+  # (D-119): both processor slices present, ad-hoc signature valid, and still running after 25 s.
+  # A screenshot of the runner's screen is kept for a look. Gatekeeper's first-run prompt only
+  # appears for downloaded files, so it is not covered here.
+  mac-launch:
+    name: Launch test (mac-${{ matrix.arch }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, arch: arm64 }
+          - { runner: macos-15-intel, arch: x64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: freekards-mac-universal
+          path: dmg
+      - name: Mount, check, and launch
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="$(ls dmg/*.dmg)"
+          mnt="$(hdiutil attach -nobrowse -readonly "$dmg" | awk -F'\t' '/\/Volumes\//{print $NF}' | sed 's/[[:space:]]*$//')"
+          app="$mnt/FreeKards.app"
+          archs="$(lipo -archs "$app/Contents/MacOS/FreeKards")"
+          echo "Processor slices: $archs"
+          [[ "$archs" == *x86_64* && "$archs" == *arm64* ]]
+          codesign --verify --deep --strict "$app"
+          codesign -dv "$app" 2>&1 | tee codesign.txt
+          grep -q 'Signature=adhoc' codesign.txt
+          "$app/Contents/MacOS/FreeKards" > launch.log 2>&1 &
+          pid=$!
+          sleep 25
+          screencapture -x screenshot.png || true
+          if ! kill -0 "$pid" 2>/dev/null; then
+            echo "::error::FreeKards exited during the launch test"
+            cat launch.log
+            exit 1
+          fi
+          kill "$pid"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac-launch-${{ matrix.arch }}
+          path: |
+            screenshot.png
+            launch.log
+          if-no-files-found: ignore
+          retention-days: 14
 
   release:
     name: Draft GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [build, mac-launch]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -108,6 +173,8 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist-installers
+          # Installers only, not the launch tests' screenshots.
+          pattern: freekards-*
           merge-multiple: true
       # The tag must match package.json, or the installers would carry a different version (D-041).
       - name: Tag matches package.json version

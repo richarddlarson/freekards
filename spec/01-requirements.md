@@ -15,6 +15,7 @@ Status key: **[Confirmed]** = stated by the owner or settled in `02-decisions.md
 
 - **[Confirmed]** Windows: ARM64 and x64.
 - **[Confirmed]** Linux: ARM64 and x64.
+- **[Confirmed]** macOS: Intel and Apple Silicon, as one universal app, macOS 13 Ventura or later (D-119).
 - **[Confirmed]** Runs in its own window and looks and behaves like a native app, not a browser tab.
   A web-based rendering stack is acceptable under the hood.
 - **[Proposed]** Touch-first input: every action works with a finger tap or drag. Mouse also works fully.

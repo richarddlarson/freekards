@@ -164,6 +164,8 @@ The app icon is the same for every theme. It is drawn on a 1024×1024 canvas, or
     250 units across, red #c8102e, centered 6 units below the card's center.
 - The source is `scripts/generate-icon.mjs` (which also keeps the three rejected drafts for
   comparison). Each runtime spec says how the image becomes platform icon files.
+- **macOS variant** (D-119): the same drawing scaled to 824×824 and centered (Apple's icon grid), with
+  a soft drop shadow 10 units down, blur 10, black at 30%, so it sits at the size of other Mac icons.
 
 ## Card decks (D-062)
 - A deck is a complete look for the cards: index font, colors, and artwork. Today the Classic

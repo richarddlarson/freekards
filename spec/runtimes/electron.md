@@ -244,15 +244,20 @@ To try the current checkout on a Linux desktop without installing it:
 
 ## Native feel
 - **[Confirmed]** Standard OS window frame, 1280×800 by default (minimum 960×600), shown maximized
-  once ready, with felt-green background `#0b5d2a` to avoid a white flash. No application menu
-  (`Menu.setApplicationMenu(null)`).
+  once ready, with felt-green background `#0b5d2a` to avoid a white flash. No application menu on
+  Windows and Linux (`Menu.setApplicationMenu(null)`). On macOS (D-119) the standard menus are built
+  from Electron's roles (app menu, Edit, View with full screen, Window), since a Mac always shows a
+  menu bar and Cmd+Q, Cmd+H, and copy and paste depend on it. Closing the window quits the app on
+  every platform, macOS included.
 - **[Confirmed]** The renderer turns off text selection, the context menu, ctrl+wheel zoom, and browser
   touch gestures (`touch-action: none`).
 - **[Confirmed]** App icon (D-067): `build/icon.png`, found by electron-builder through
   `directories.buildResources: build`, for the Windows installer, executable, and shortcuts. Linux uses
   `linux.icon: build/icons`, a set of 16 to 512 px PNGs installed into the hicolor theme. A 1024 px
   icon alone is not enough there, because the hicolor theme on Debian and Mint has no 1024×1024 folder
-  and the menu would fall back to a generic icon. An unpackaged run on Linux (`npm start`, the local-build launcher) sets the
+  and the menu would fall back to a generic icon. macOS uses `mac.icon: build/icon-mac.png` (D-119):
+  the same tile shrunk onto Apple's icon grid (824 px in 1024, with Apple's soft shadow), made by
+  `npm run icon`; electron-builder turns it into the `.icns`. An unpackaged run on Linux (`npm start`, the local-build launcher) sets the
   `BrowserWindow` `icon` to the same file, and the **FreeKards (local build)** menu entry uses it too.
 - **[Proposed]** Window position and size remembered between runs.
 
@@ -273,6 +278,13 @@ To try the current checkout on a Linux desktop without installing it:
 - **[Confirmed]** Linux: `.deb` (primary, D-032) and AppImage (portable) for x64 and arm64, category `Game`.
   The `.deb` package is named `freekards`, with `Replaces`/`Conflicts: cardtable` set through fpm (D-043).
   The target is Linux Mint and other Debian/Ubuntu derivatives.
+- **[Confirmed]** macOS (D-119): one **universal** app (Intel x64 and Apple Silicon arm64 in one
+  bundle) in a drag-to-Applications `.dmg` titled FreeKards, named `FreeKards-<version>-mac-universal.dmg`.
+  Category `public.app-category.card-games`, minimum macOS 13 Ventura (Electron 45's floor, so Intel
+  Macs from about 2017 on). Signed **ad hoc** (`identity: '-'`, no Apple Developer ID yet, Q3) with
+  the hardened runtime off, which an ad-hoc signature needs for Electron's frameworks to load.
+  electron-builder downloads its `dmgbuild` bundle to make the disk image (listed in
+  `sbom/build-tools.json`).
 
 ## Licensing and SBOM (per core spec 09) (D-020)
 - **SBOMs are generated from `package-lock.json` only** (`cyclonedx-npm --package-lock-only`, D-046).
@@ -331,15 +343,23 @@ To try the current checkout on a Linux desktop without installing it:
   | `windows-11-arm` | Windows arm64 | `--win nsis --arm64` | `freekards-win-arm64` |
   | `ubuntu-latest` | Linux x64 | `--linux deb AppImage --x64` | `freekards-linux-x64-deb`, `freekards-linux-x64-appimage` |
   | `ubuntu-24.04-arm` | Linux arm64 | `--linux deb AppImage --arm64` | `freekards-linux-arm64-deb`, `freekards-linux-arm64-appimage` |
+  | `macos-15` | macOS, Apple Silicon | `--mac dmg --universal` | `freekards-mac-universal` |
 
   Each matrix entry: checkout, setup-node, a cache of Electron and electron-builder downloads
   (keyed on OS, arch, and the `package-lock.json` hash), `npm ci`, `npm run build`, then
   `npx electron-builder <targets> --<arch> --publish never`. It uploads **one artifact per installer
-  type** (D-057): `release/*.exe` on Windows, and on Linux `release/*.deb` and `release/*.AppImage`
-  separately. Each is kept for **14 days**, and the job fails if an expected installer is missing.
+  type** (D-057): `release/*.exe` on Windows, on Linux `release/*.deb` and `release/*.AppImage`
+  separately, and `release/*.dmg` on macOS. The Mac build caches `~/Library/Caches/electron` and
+  `~/Library/Caches/electron-builder` as well. Each is kept for **14 days**, and the job fails if an expected installer is missing.
   Both Linux packages still come from one build per arch, so the split costs no runner time.
-- **Job `release`** (only for `v*` tags; needs `build`; `contents: write`): fails unless the tag is
-  `v` + the `package.json` version, then downloads all artifacts and runs `gh release create <tag>
+- **Job `mac-launch`** (needs `build`; D-119): on `macos-15` (Apple Silicon) and `macos-15-intel`
+  (Intel; GitHub retires its Intel Mac runners around August 2027), it mounts the `.dmg`, checks that
+  the app holds both `x86_64` and `arm64` code and a valid ad-hoc signature, starts it, and fails if
+  it is no longer running after 25 seconds. A screenshot of the runner's screen and the app's log are
+  kept as the `mac-launch-<arch>` artifact. Gatekeeper's first-run prompt only appears for downloaded
+  files, so a person tests that.
+- **Job `release`** (only for `v*` tags; needs `build` and `mac-launch`; `contents: write`): fails unless the tag is
+  `v` + the `package.json` version, then downloads the installer artifacts (`freekards-*`) and runs `gh release create <tag>
   --draft --generate-notes`, with `--prerelease` for `0.x` versions (D-069) and `--notes` set to
   `.github/release-header.md` (with `<version>` filled in), which gh puts before the generated notes.
   It attaches every installer plus `sbom/*.json` and `LICENSE`. Nothing is published automatically.
@@ -376,3 +396,9 @@ README explain the steps below to users:
   user has to click **More info → Run anyway**. Microsoft Edge may also warn when downloading the
   `.exe`. The warning fades once a release builds download reputation, and disappears with signing.
 - **Linux:** no signing is involved. The AppImage needs to be marked executable before it runs.
+- **macOS** (D-119): the app is signed ad hoc but not notarized, so the first time it opens macOS says
+  "Apple could not verify FreeKards is free of malware". The user clicks **Done**, then
+  **System Settings → Privacy & Security → Open Anyway** (within about an hour) and enters their
+  password; after that it opens normally. Without the ad-hoc signature, Apple Silicon Macs would call
+  the app "damaged", with no fix short of a Terminal command. An Apple Developer ID ($99 a year) and
+  notarization would remove the prompt (Q3).

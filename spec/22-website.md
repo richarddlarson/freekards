@@ -30,16 +30,18 @@ motion.
    screenshot of the main menu with a fanned hand of cards.
 2. **Seven games, one table:** a panel per game with a one-line description, four screenshots that
    open full size when clicked, and four feature lines (touch screens, talking opponents, KardCoins
-   and stats, native on x64 and ARM).
+   and stats, native on x64 and ARM). The platforms named here and in the opening sentence come from
+   the release: "Windows, Mac, and Linux" once it has a Mac installer, otherwise "Windows and Linux".
 3. **Meet the regulars:** the six characters' portraits, nicknames, and taglines (spec 08). Faces
    smile when pointed at and blink now and then (spec 07 §Character portraits).
 4. **Why FreeKards?:** it began at home, for a family member who missed a card-game collection that
    no longer runs on today's computers; it is free, open source, offline, and has no ads, accounts,
    purchases, or tracking.
 5. **Download:** the version and release date, links to the release notes and all releases, and one
-   row per installer, grouped as Windows (x64, ARM), Linux .deb (x64, ARM64), and AppImage (x64,
-   ARM64), each showing its file name and size. Under them, the "System type" tip, the SmartScreen
-   steps (D-068), and the AppImage step.
+   row per installer, grouped as Windows (x64, ARM), Mac (one universal disk image, D-119), Linux
+   .deb (x64, ARM64), and AppImage (x64, ARM64), each showing its file name and size. Under them, the
+   "System type" tip, the SmartScreen steps (D-068), the Mac's macOS 13 minimum and "Open Anyway"
+   steps, and the AppImage step. The Mac group is hidden for a release without a Mac installer.
 6. **Footer:** links to the source, the MIT license, and the SBOMs, the Fira Sans credit, and the
    "not affiliated" line.
 
@@ -48,13 +50,15 @@ motion.
   and pre-releases never count (D-069), which is why the first linked release is v1.0.0 (D-117).
 - **At build time** the script reads `GET /repos/richarddlarson/freekards/releases/latest` and
   writes the version, date, notes link, and each installer's link, file name, and size into the page,
-  so it works without JavaScript. It fails if the release lacks any of the six installers.
+  so it works without JavaScript. It fails if the release lacks any of the six Windows and Linux
+  installers. The Mac installer is optional, because releases before the first Mac build have none:
+  without it the Mac group gets the `hidden` attribute and the page names only Windows and Linux.
 - **In the browser** the page asks the same API once; if a newer release exists than the one written
   in, it updates the links. If the request fails (offline, or GitHub's limit of 60 unauthenticated
   requests an hour per visitor), the written-in links stay.
 - Installers are matched by file name (electron-builder's `artifactName`, spec runtimes/electron.md):
   `-win-x64.exe`, `-win-arm64.exe`, `-linux-amd64.deb`, `-linux-arm64.deb`,
-  `-linux-x86_64.AppImage`, `-linux-arm64.AppImage`. The table is in both `site/site.js` and
+  `-linux-x86_64.AppImage`, `-linux-arm64.AppImage`, `-mac-universal.dmg`. The table is in both `site/site.js` and
   `scripts/build-site.mjs`; a test keeps them the same and checks them against the real names.
 
 ## 5. Suggested download
@@ -62,8 +66,11 @@ The big button picks the installer for the visitor's computer:
 - Windows: the ARM64 installer on ARM, otherwise x64. Only Chromium browsers (Edge, Chrome) report an
   ARM processor; other browsers on Windows also get a "Windows on ARM? Pick yours here" link.
 - Linux: the .deb for the processor (most desktop Linux users run Debian-based systems).
-- Anything else (Mac, phones): the button reads "See the downloads" and the note says FreeKards runs on
-  Windows and Linux PCs.
+- Mac: the universal disk image, whatever the processor (Safari reports every Mac as Intel, so one
+  universal app avoids guessing, D-119). An iPad asking for the desktop site also reports itself as a
+  Mac; it has a touch screen, which no Mac has, so it is treated as a phone or tablet.
+- Anything else (phones, tablets, or a Mac before a release has a Mac build): the button reads
+  "See the downloads" and the note names the platforms FreeKards runs on.
 The suggested row in the download list gets a light outline. Without JavaScript the button jumps to
 the download list.
 

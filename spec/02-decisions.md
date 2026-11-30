@@ -1486,3 +1486,22 @@ Template:
   did not run. Installer names carry the version, so GitHub's fixed "latest download" URLs cannot be
   used. Keeping the owner's redirect avoids DNS changes.
 
+## D-119 — macOS builds: one universal app, signed ad hoc
+- Date: 2026-11-30
+- Status: Accepted (the owner chose the assistant's recommended options; a Mac tester is being found)
+- Decision: FreeKards ships for macOS as one **universal** app (Intel and Apple Silicon) in a
+  drag-to-Applications `.dmg`, `FreeKards-<version>-mac-universal.dmg`, built on GitHub's Apple
+  Silicon runner and launch-tested in CI on Apple Silicon and Intel. It needs macOS 13 Ventura or
+  later. It is signed **ad hoc**, with no Apple Developer ID or notarization for now (Q3), so on first
+  launch users confirm it once under System Settings → Privacy & Security → Open Anyway; the website,
+  README, and release notes explain this. On the Mac the app has the standard menu bar (app, Edit,
+  View, Window), closing the window quits on every platform, and the icon is redrawn on Apple's 824 px
+  grid. The website names the Mac and offers the download only for releases that include it.
+- Why: Owner, 2026-11-30: "I would love to round out the desktop deliverables with mac versions of the
+  app if possible", for "older intel macs as well as newer ARM-based" ones. One universal app means no
+  wrong download: Safari reports every Mac as Intel, and the spec wants one simple installer. Ad-hoc
+  signing is free and matches the unsigned Windows installer (D-068); without any signature Apple
+  Silicon reports the app as damaged. Electron 45 requires macOS 13, so the oldest Intel Macs it
+  reaches are from about 2017; reaching older ones would mean an Electron without security fixes. A
+  Mac without the standard menu loses Cmd+Q and copy and paste. Most Mac games quit with their window.
+

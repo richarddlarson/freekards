@@ -1,7 +1,7 @@
 # FreeKards
 
-Free, open-source classic card games with friendly computer opponents, for Windows and Linux on
-both x64 and ARM64.
+Free, open-source classic card games with friendly computer opponents, for Windows, Mac, and Linux
+on both x64 and ARM64.
 
 Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, **Five-Card Draw
 poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming
@@ -18,6 +18,10 @@ file to download.
 
 - **Windows** (x64 or ARM64): run the `.exe`. The installer is not code-signed yet, so Windows
   may show "Windows protected your PC" the first time. Click **More info**, then **Run anyway**.
+- **Mac** (Intel or Apple Silicon, macOS 13 Ventura or later): open the `.dmg` and drag FreeKards
+  into Applications. It isn't notarized by Apple yet, so the first time macOS says it can't verify
+  FreeKards. Click **Done**, then go to **System Settings → Privacy & Security** and click
+  **Open Anyway**. The first release with a Mac version is the one after v1.0.0.
 - **Linux Mint, Ubuntu, Debian:** open the `.deb` to install it. On other distributions, use the
   `.AppImage` (mark it executable, then run it).
 

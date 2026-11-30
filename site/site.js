@@ -1,6 +1,6 @@
 /*
  * FreeKards website behavior:
- *  1. Suggest the right download for this computer (Windows or Linux, x64 or ARM).
+ *  1. Suggest the right download for this computer (Windows, Mac, or Linux; x64 or ARM).
  *  2. Check GitHub's latest release, and if it is newer than the one baked into the page, update
  *     the links. The page works without this: scripts/build-site.mjs writes the links in.
  *  3. Screenshot lightbox, and the regulars' faces react to the pointer and blink.
@@ -16,12 +16,14 @@
     'deb-arm64': /-linux-arm64\.deb$/,
     'appimage-x64': /-linux-x86_64\.AppImage$/,
     'appimage-arm64': /-linux-arm64\.AppImage$/,
+    'mac-universal': /-mac-universal\.dmg$/,
   };
   const LABELS = {
     'win-x64': 'Download for Windows',
     'win-arm64': 'Download for Windows on ARM',
     'deb-x64': 'Download for Linux (.deb)',
     'deb-arm64': 'Download for Linux on ARM (.deb)',
+    'mac-universal': 'Download for Mac',
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -43,12 +45,16 @@
         /* not offered: fall back to the user-agent string */
       }
     }
-    if (!os) os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /Linux|X11/.test(ua) ? 'Linux' : /Mac|iPhone|iPad/.test(ua) ? 'Apple' : '';
+    if (!os) os = /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Macintosh|Mac OS X/.test(ua) ? 'macOS' : /Linux|X11/.test(ua) ? 'Linux' : '';
+    // iPads ask for desktop sites as a Mac; only they have a touch screen.
+    if (os === 'macOS' && navigator.maxTouchPoints > 1) os = 'iOS';
     if (!arch) arch = /aarch64|arm64|armv8/i.test(ua) ? 'arm' : /x86_64|x64|Win64|WOW64|amd64/i.test(ua) ? 'x86' : '';
     // On Windows, only Chromium browsers can tell ARM from x64; others report x64 even on ARM.
     const sure = os !== 'Windows' || !!uad;
     if (os === 'Windows') return { kind: arch === 'arm' ? 'win-arm64' : 'win-x64', sure };
     if (os === 'Linux') return { kind: arch === 'arm' ? 'deb-arm64' : 'deb-x64', sure };
+    // One universal Mac app runs on Intel and Apple Silicon alike, once a release has it.
+    if (os === 'macOS' && !$('[data-group="mac"]').hidden) return { kind: 'mac-universal', sure: true };
     return { kind: null, os };
   }
 
@@ -59,7 +65,7 @@
     if (!kind) {
       hero.textContent = 'See the downloads';
       hero.href = '#download';
-      if (os) note.insertAdjacentHTML('afterbegin', 'FreeKards runs on Windows and Linux PCs. ');
+      if (os) note.insertAdjacentHTML('afterbegin', `FreeKards runs on ${$('[data-release="platforms"]').textContent} computers. `);
       return;
     }
     const row = $(`.dl[data-asset="${kind}"]`);
@@ -82,6 +88,10 @@
       row.href = asset.browser_download_url;
       $(`[data-file="${kind}"]`).textContent = asset.name;
       $(`[data-size="${kind}"]`).textContent = mb(asset.size);
+      row.closest('.dl-group').hidden = false;
+      if (kind === 'mac-universal') {
+        $$('[data-release="platforms"]').forEach((el) => (el.textContent = 'Windows, Mac, and Linux'));
+      }
     }
   }
 
