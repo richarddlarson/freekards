@@ -29,7 +29,7 @@
       "license": "MIT",
       "licenseUrl": "https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE",
       "scope": "build",
-      "usedIn": ".github/workflows/build.yml"
+      "usedIn": ".github/workflows/build.yml, .github/workflows/pages.yml"
     },
     {
       "name": "actions/setup-node",
@@ -43,7 +43,7 @@
       "license": "MIT",
       "licenseUrl": "https://github.com/actions/setup-node/blob/949feb2413d6458794dcd2491c4babbbce0c15c1/LICENSE",
       "scope": "build",
-      "usedIn": ".github/workflows/build.yml"
+      "usedIn": ".github/workflows/build.yml, .github/workflows/pages.yml"
     },
     {
       "name": "actions/cache",
@@ -118,6 +118,34 @@
       "license": "MIT (model files); per-voice training-data licenses in spec 02 D-047",
       "scope": "build",
       "usedFor": "Voice models used to synthesize clips; the models themselves do not ship."
+    },
+    {
+      "name": "actions/upload-pages-artifact",
+      "version": "v5.0.0",
+      "commit": "fc324d3547104276b827a68afc52ff2a11cc49c9",
+      "title": "GitHub Action actions/upload-pages-artifact",
+      "kind": "ci-action",
+      "origin": "third-party",
+      "author": "GitHub",
+      "source": "https://github.com/actions/upload-pages-artifact",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/actions/upload-pages-artifact/blob/fc324d3547104276b827a68afc52ff2a11cc49c9/LICENSE",
+      "scope": "build",
+      "usedIn": ".github/workflows/pages.yml"
+    },
+    {
+      "name": "actions/deploy-pages",
+      "version": "v5.0.1",
+      "commit": "368f82528645a54fb793d4d04e342629a3f51346",
+      "title": "GitHub Action actions/deploy-pages",
+      "kind": "ci-action",
+      "origin": "third-party",
+      "author": "GitHub",
+      "source": "https://github.com/actions/deploy-pages",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/LICENSE",
+      "scope": "build",
+      "usedIn": ".github/workflows/pages.yml"
     }
   ]
 }

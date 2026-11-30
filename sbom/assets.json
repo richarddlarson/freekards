@@ -416,6 +416,19 @@
       "attribution": null,
       "modified": null,
       "tool": "scripts/generate-icon.mjs (in-repo, original geometry, D-067); PNG rendered by scripts/render-icon.cjs with Electron"
+    },
+    {
+      "path": "site/img/*.webp",
+      "title": "Website screenshots of FreeKards (main menu, Hearts, Kings Corners, Klondike, Five-Card Draw)",
+      "kind": "image",
+      "origin": "generated",
+      "author": "The FreeKards Contributors",
+      "source": "https://github.com/richarddlarson/freekards/tree/main/site/img",
+      "license": "MIT",
+      "licenseUrl": "https://opensource.org/license/mit",
+      "attribution": null,
+      "modified": null,
+      "tool": "Captured from the app with scripts/capture.cjs and converted to WebP with cwebp; they show only FreeKards' own registered assets (spec 22)"
     }
   ]
 }

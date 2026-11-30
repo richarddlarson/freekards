@@ -12,7 +12,7 @@ later: more poker games and Blackjack.
 > are coming.
 
 ## Download and install
-Get the installer for your computer from the
+Get the installer for your computer from **[freekards.org](https://freekards.org)**, or from the
 [Releases page](https://github.com/richarddlarson/freekards/releases). Each release lists which
 file to download.
 
