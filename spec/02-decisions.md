@@ -1468,3 +1468,21 @@ Template:
 - Why: Owner, 2026-11-30: "It may be time for us to release v1.0.0 and kick this [thing] off formally."
   A full release also becomes GitHub's **latest release**, which pre-releases never are, so the
   website (R-013) can link to it.
+
+## D-118 — A website on GitHub Pages
+- Date: 2026-11-30
+- Status: Accepted (the owner asked for it and approved the demo; details chosen by the assistant)
+- Decision: A one-page website in the app's Classic Casino look, built from `site/` by
+  `scripts/build-site.mjs` and deployed to GitHub Pages by `.github/workflows/pages.yml` (spec 22).
+  It links to GitHub's latest release: the links are written in when the site is built, which happens
+  whenever a release is published, and the page checks GitHub for a newer release when it opens. The
+  big download button suggests the installer for the visitor's computer. freekards.org reaches it
+  through the owner's existing redirect.pizza redirect, so the repository sets no custom domain.
+- Why: Owner, 2026-11-30: "something nicer than the default repository link to send people to from
+  the freekards.org domain", in "a look and feel that is based on the look and feel of the game", with
+  "direct links to the most recent release's assets for each OS+CPU Architecture combination". The
+  owner left the link method to the assistant. Writing links in at build time works without
+  JavaScript and never hits GitHub's per-visitor rate limit; the in-page check covers a deploy that
+  did not run. Installer names carry the version, so GitHub's fixed "latest download" URLs cannot be
+  used. Keeping the owner's redirect avoids DNS changes.
+

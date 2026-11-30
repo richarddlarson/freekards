@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeKards: classic card games with friendly faces</title>
+  <meta name="description" content="Free, open-source card games for Windows and Linux: Hearts, Spades, Rummy 500, Gin Rummy, Kings Corners, poker, and Solitaire, against computer opponents with personalities. No ads, no accounts, works offline.">
+  <meta property="og:title" content="FreeKards">
+  <meta property="og:description" content="Classic card games with friendly faces. Free for Windows and Linux.">
+  <meta property="og:image" content="{{site_url}}img/menu.webp">
+  <meta property="og:url" content="{{site_url}}">
+  <link rel="canonical" href="{{site_url}}">
+  <meta name="theme-color" content="#063d1b">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="32" height="32"> FreeKards</a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#regulars">The regulars</a>
+      <a href="#why">Why</a>
+      <a href="#download" class="nav-download">Download</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero: the title screen, as on the app's main menu. -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="title">FreeKards</h1>
+        <p class="subtitle">Classic card games with friendly faces</p>
+        <p class="lede">Hearts, Spades, Rummy, Kings Corners, poker, and Solitaire against computer players
+          who chat, gloat, and grumble. Free for Windows and Linux. No ads, no accounts, no internet needed.</p>
+        <div class="hero-actions">
+          <a id="hero-download" class="big-button" href="#download">Download FreeKards</a>
+          <p id="hero-note" class="hero-note">
+            <span data-release="version">{{version}}</span> · <a href="#download">All downloads</a>
+          </p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="table-frame"><img src="img/menu.webp" alt="" width="1440" height="960"></div>
+        <div class="fan">
+          <img src="assets/cards/AS.svg" alt="">
+          <img src="assets/cards/KH.svg" alt="">
+          <img src="assets/cards/QC.svg" alt="">
+          <img src="assets/cards/JD.svg" alt="">
+          <img src="assets/cards/back.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- The games -->
+    <section id="games" class="band">
+      <h2>Seven games, one table</h2>
+      <div class="games">
+        <article class="panel game">
+          <h3>Hearts</h3>
+          <p>Dodge the hearts and the Queen of Spades, or take them all and shoot the moon. With an optional Jack of Diamonds rule.</p>
+        </article>
+        <article class="panel game">
+          <h3>Spades</h3>
+          <p>Bid with a partner and make your contract, to 300 or 500 points. Watch out for bags.</p>
+        </article>
+        <article class="panel game">
+          <h3>Kings Corners <span class="badge">New</span></h3>
+          <p>Build down around a cross and claim the corners with Kings. For 2 to 4 players, with the house rules your family plays by.</p>
+        </article>
+        <article class="panel game">
+          <h3>Rummy 500</h3>
+          <p>Meld sets and runs, dig deep into the discard pile, and race to 500.</p>
+        </article>
+        <article class="panel game">
+          <h3>Gin Rummy</h3>
+          <p>Knock early or hold out for gin in a head-to-head match.</p>
+        </article>
+        <article class="panel game">
+          <h3>Five-Card Draw</h3>
+          <p>Poker played with your KardCoins as chips, from 1-coin antes up. Chips stack, slide, and pay out on the table.</p>
+        </article>
+        <article class="panel game wide">
+          <h3>Solitaire</h3>
+          <p>Klondike, FreeCell, Spider, Pyramid, and Golf, with unlimited Undo, a Hint button, and suit fireworks when you win.</p>
+        </article>
+      </div>
+
+      <div class="shots">
+        <figure><button class="shot" data-full="img/hearts.webp"><img src="img/hearts.webp" alt="A game of Hearts against Bernie, Reggie, and Grumbles" loading="lazy" width="1440" height="900"></button><figcaption>Hearts</figcaption></figure>
+        <figure><button class="shot" data-full="img/kings-corners.webp"><img src="img/kings-corners.webp" alt="A game of Kings Corners with four players" loading="lazy" width="1440" height="960"></button><figcaption>Kings Corners</figcaption></figure>
+        <figure><button class="shot" data-full="img/solitaire.webp"><img src="img/solitaire.webp" alt="Klondike Solitaire, with Coach watching" loading="lazy" width="1440" height="900"></button><figcaption>Klondike Solitaire</figcaption></figure>
+        <figure><button class="shot" data-full="img/poker.webp"><img src="img/poker.webp" alt="Five-Card Draw poker with chips on the table" loading="lazy" width="1440" height="900"></button><figcaption>Five-Card Draw</figcaption></figure>
+      </div>
+
+      <ul class="features">
+        <li><strong>Made for touch screens</strong> like the Surface Pro. Tap or drag cards; a mouse works too.</li>
+        <li><strong>They talk.</strong> Your opponents comment out loud and in speech bubbles, and play at Easy, Medium, or Hard.</li>
+        <li><strong>KardCoins and stats</strong> for each player in the house, with a rules screen one tap away in every game.</li>
+        <li><strong>Runs natively</strong> on Windows and Linux, on both Intel/AMD and ARM processors.</li>
+      </ul>
+    </section>
+
+    <!-- The characters -->
+    <section id="regulars" class="band">
+      <h2>Meet the regulars</h2>
+      <p class="section-lede">Six computer players with their own personalities, faces, and voices. They win and lose KardCoins whether or not they're at your table.</p>
+      <div class="regulars">
+        <figure class="regular" data-id="dot"><img src="assets/portraits/dot/neutral.svg" alt="Dot"><figcaption><span class="nametag">Dot</span><span>Sweetest grandmother you'll ever meet. Will absolutely destroy you at cards.</span></figcaption></figure>
+        <figure class="regular" data-id="gus"><img src="assets/portraits/gus/neutral.svg" alt="Grumbles"><figcaption><span class="nametag">Grumbles</span><span>Retired mail carrier. Has complained about every hand since 1974.</span></figcaption></figure>
+        <figure class="regular" data-id="bernie"><img src="assets/portraits/bernie/neutral.svg" alt="Bernie"><figcaption><span class="nametag">Bernie</span><span>Diner waitress for 22 years. Calls everyone "hon". Knows everybody's business.</span></figcaption></figure>
+        <figure class="regular" data-id="reginald"><img src="assets/portraits/reginald/neutral.svg" alt="Reggie"><figcaption><span class="nametag">Reggie</span><span>Claims to be distantly related to royalty. Is not. Very sore loser.</span></figcaption></figure>
+        <figure class="regular" data-id="marguerite"><img src="assets/portraits/marguerite/neutral.svg" alt="The Professor"><figcaption><span class="nametag">The Professor</span><span>Mathematics professor. Will calculate your odds out loud, whether you asked or not.</span></figcaption></figure>
+        <figure class="regular" data-id="chad"><img src="assets/portraits/chad/neutral.svg" alt="Coach"><figcaption><span class="nametag">Coach</span><span>Life coach, smoothie enthusiast, and the most confident bad card player in the world.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section id="why" class="band">
+      <div class="panel why">
+        <h2>Why FreeKards?</h2>
+        <p>FreeKards started at home. Someone in the family missed a favorite card-game collection that
+          doesn't run on today's computers, least of all on a new ARM tablet. So we built our own: the
+          classic games, friendly opponents with real personalities, and nothing else.</p>
+        <p>No ads, no accounts, no in-app purchases, and no tracking. It works offline. It's
+          <strong>free and open source</strong> under the MIT license, so nobody can take it away, and
+          everything it ships with is free to share too.</p>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="download" class="band">
+      <div class="panel downloads">
+        <h2>Download FreeKards <span data-release="version">{{version}}</span></h2>
+        <p class="release-line">Released <span data-release="date">{{date}}</span> ·
+          <a data-release="notes" href="{{notes_url}}">What's new</a> ·
+          <a href="https://github.com/richarddlarson/freekards/releases">All releases</a></p>
+
+        <div class="dl-group">
+          <h3>Windows 10 and 11</h3>
+          <a class="dl" data-asset="win-x64" href="{{href:win-x64}}"><span class="dl-name">Intel or AMD PC <small>x64</small></span><span class="dl-file"><span data-file="win-x64">{{file:win-x64}}</span> · <span data-size="win-x64">{{size:win-x64}}</span></span></a>
+          <a class="dl" data-asset="win-arm64" href="{{href:win-arm64}}"><span class="dl-name">ARM PC <small>Surface Pro 11, Snapdragon laptops</small></span><span class="dl-file"><span data-file="win-arm64">{{file:win-arm64}}</span> · <span data-size="win-arm64">{{size:win-arm64}}</span></span></a>
+          <p class="hint">Not sure which? Open <b>Settings → System → About</b> and look at <b>System type</b>.
+            The installer isn't code-signed yet, so Windows may say "Windows protected your PC": click
+            <b>More info</b>, then <b>Run anyway</b>.</p>
+        </div>
+
+        <div class="dl-group">
+          <h3>Linux Mint, Ubuntu, Debian</h3>
+          <a class="dl" data-asset="deb-x64" href="{{href:deb-x64}}"><span class="dl-name">.deb package <small>x64</small></span><span class="dl-file"><span data-file="deb-x64">{{file:deb-x64}}</span> · <span data-size="deb-x64">{{size:deb-x64}}</span></span></a>
+          <a class="dl" data-asset="deb-arm64" href="{{href:deb-arm64}}"><span class="dl-name">.deb package <small>ARM64</small></span><span class="dl-file"><span data-file="deb-arm64">{{file:deb-arm64}}</span> · <span data-size="deb-arm64">{{size:deb-arm64}}</span></span></a>
+        </div>
+
+        <div class="dl-group">
+          <h3>Any other Linux</h3>
+          <a class="dl" data-asset="appimage-x64" href="{{href:appimage-x64}}"><span class="dl-name">AppImage <small>x64</small></span><span class="dl-file"><span data-file="appimage-x64">{{file:appimage-x64}}</span> · <span data-size="appimage-x64">{{size:appimage-x64}}</span></span></a>
+          <a class="dl" data-asset="appimage-arm64" href="{{href:appimage-arm64}}"><span class="dl-name">AppImage <small>ARM64</small></span><span class="dl-file"><span data-file="appimage-arm64">{{file:appimage-arm64}}</span> · <span data-size="appimage-arm64">{{size:appimage-arm64}}</span></span></a>
+          <p class="hint">Mark the AppImage as executable (right-click → Properties → Permissions), then run it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><a href="https://github.com/richarddlarson/freekards">Source code on GitHub</a> ·
+      <a href="https://github.com/richarddlarson/freekards/blob/main/LICENSE">MIT license</a> ·
+      <a href="https://github.com/richarddlarson/freekards/tree/main/sbom">Software bill of materials</a></p>
+    <p class="fine">Interface font: Fira Sans (SIL Open Font License). FreeKards is an independent project, not
+      affiliated with any commercial card-game product.</p>
+  </footer>
+
+  <dialog id="lightbox"><button class="close" aria-label="Close">×</button><img alt=""></dialog>
+  <script src="site.js"></script>
+</body>
+</html>

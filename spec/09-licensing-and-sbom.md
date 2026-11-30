@@ -54,7 +54,7 @@ The SBOM has two parts. Both live in the repository and both ship inside the app
 ### 3b. Asset register
 - A hand-maintained file `sbom/assets.json`, describing every non-code file: art, card faces, fonts,
   sounds, music, voice clips, icons, and the content data in `spec/content/` (D-031).
-- CI fails if any file under `assets/` or `spec/content/` is missing from the register, or if an entry has no license.
+- CI fails if any file under `assets/`, `spec/content/`, or `site/img/` (the website's screenshots, spec 22) is missing from the register, or if an entry has no license.
 - Schema (each entry):
 ```json
 {

@@ -16,3 +16,4 @@ coverage/
 
 # Local build caches (e.g. original music downloads)
 .cache/
+dist-site/

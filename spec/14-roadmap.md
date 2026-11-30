@@ -15,8 +15,9 @@ for a **website** for freekards.org, hosted on GitHub Pages, in the game's look,
 latest release's installers (R-013). A demo was built and approved. Because GitHub's "latest release"
 skips pre-releases, the owner chose to make the next release **v1.0.0**, the first full release
 (D-117). Plan: (1) bump to 1.0.0 on `session/2026-11-30-release-1.0.0`, merge, tag `v1.0.0`, and the
-owner publishes the draft; (2) push the website; (3) point the owner's redirect.pizza redirects for
-freekards.org at the Pages address.
+owner publishes the draft; (2) push the website (D-118, spec 22, branch `session/2026-11-30-website`);
+(3) point the owner's redirect.pizza redirects for freekards.org at the Pages address,
+`https://richarddlarson.github.io/freekards/`.
 
 **2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
 merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
@@ -353,7 +354,7 @@ About one session for a working APK, and another for polish, CI, and the spec.
   until playable). Each would be a setup option.
 
 ## R-013 — A website for freekards.org
-- **Status:** In progress. **Origin:** the owner, 2026-11-30: "generate an HTML landing page and host
+- **Status:** Done (D-118, spec 22). **Origin:** the owner, 2026-11-30: "generate an HTML landing page and host
   it using github pages from this repository so that we have something nicer than the default
   repository link to send people to from the freekards.org domain".
 - **Details:** a page in the game's look that explains FreeKards and why it exists, with direct links
