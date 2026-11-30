@@ -69,12 +69,14 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
   casino/                   The regulars' KardCoins: background rounds, credits, poker buy-ins and cash-outs (spec 15 §6)
   solitaire/                Klondike, FreeCell, Spider, Pyramid, Golf (spec 20): types, engine (deal, rules, apply,
                             legal moves), hints (move scores, Hint, stuck, Finish, tap target), coins, autoplay
+  kings/                    Kings Corners types, engine (deal, moves, the two rule options, scoring), computer player (spec 21)
   dialogue/                 Character types, dialogue director, event→trigger mappings for every game (spec 08, D-036, D-074, D-080,
-                            D-106 solitaire commentator)
+                            D-106 solitaire commentator, D-116 Kings Corners)
   layout/hearts-table.ts    Viewport fitting, table positions, timing, Card response / Game speed tables (spec 11, 12, 16)
   layout/rummy-table.ts     2-player table: stock, discard pile (stacked or spread), meld rows, grouped hand (spec 18 §4.2)
   layout/poker-table.ts     Poker table: stacks, bets, pot, dealer button, shown hands, chip stacks (spec 19 §4.2–4.3)
   layout/solitaire-table.ts Solitaire table: pile anchors per game, column fans that shrink above the bar, card spots (spec 20 §8.2)
+  layout/kings-table.ts     Kings Corners table: the cross of piles, centered fans, stock, drop targets, seats by player count (spec 21 §7.2)
   settings/                 Per-player settings: types, defaults, repair (spec 16)
   rules/rules-text.ts       Parses the rules Markdown subset into plain blocks (spec 12 §10)
   index.ts                  Public entry point
@@ -86,6 +88,7 @@ src/renderer/               Presentation (DOM + CSS):
                             #gin&seed=N&autoplay&speed=N, #rummy500&seed=N&autoplay&speed=N, #poker-setup,
                             #poker&seed=N&autoplay&speed=N[&stakes=medium|high], #solitaire-setup,
                             #solitaire&game=<klondike|freecell|spider|pyramid|golf>&option=N&seed=N[&autoplay&speed=N][&highlight],
+                            #kings-setup, #kings&seed=N[&autoplay&speed=N][&players=2|3|4][&draw=start][&must][&target=50|one],
                             #stats&regulars; &felt=<id> with any)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
@@ -102,7 +105,7 @@ src/renderer/               Presentation (DOM + CSS):
   settings-panel.ts         Per-player Settings panel (spec 16)
   rules-panel.ts            Rules panel (spec 12 §10, D-082): bundles spec/content/rules/*.md (?raw), contents list + scrolling text
   screens.ts                Main menu, Hearts setup, Spades setup, the 2-player setup (Gin Rummy, Rummy 500), Poker setup,
-                            and Solitaire setup (spec 20 §8.1)
+                            Solitaire setup (spec 20 §8.1), and Kings Corners setup (spec 21 §7.1)
   table/card-sprite.ts      One element per card, moved with the Web Animations API
   table/table-base.ts       What every table shares (D-081): portraits, bubbles, score panel, menu button, toasts,
                             pacing and pause, idle comments, dialogs, game-over dialog with coin award, pause menu
@@ -119,6 +122,8 @@ src/renderer/               Presentation (DOM + CSS):
                             the profile, or a guest profile in memory for demos), out of chips, leaving
   table/chips.ts            Chip piles (stacks of chip images with an amount) and flying chips
   table/fireworks.ts        Suit fireworks over the table when a solitaire game is won (spec 20 §8.5): a canvas, a dimmer, and a tap catcher
+  table/kings-table.ts      Kings Corners table (spec 21 §7), extends TableBase: sprites laid out from the state after each
+                            action, empty-pile outlines, tap / drag with glowing targets, pile moves, results, game over
   table/solitaire-table.ts  Solitaire table (spec 20 §8), extends TableBase with no opponents and an optional commentator:
                             sprites keyed by card key (Spider's `QS:3`), empty-pile outlines, tap / drag / Pyramid pairing,
                             bottom bar (moves, clock, Undo, Hint, Finish), No more moves dialog, Give up, game over

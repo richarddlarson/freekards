@@ -847,6 +847,126 @@
         "id": "gus.solitaire.gave_up.2",
         "text": "Fair enough. Some days the cards just won't cooperate."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "gus.kings.corner.self.1",
+        "text": "A King in the corner. Like me, at every party."
+      },
+      {
+        "id": "gus.kings.corner.self.2",
+        "text": "Corner office for the King. I never got one."
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "gus.kings.corner.human.1",
+        "text": "Your King's in the corner. Good. He can think about what he did."
+      },
+      {
+        "id": "gus.kings.corner.human.2",
+        "text": "A King in the corner. Even royalty gets sent to its room."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "gus.kings.big_turn.self.1",
+        "text": "Look at that. Delivered the whole bag in one trip."
+      },
+      {
+        "id": "gus.kings.big_turn.self.2",
+        "text": "Four cards down. Don't get used to it."
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "gus.kings.big_turn.human.1",
+        "text": "Leave some cards for the rest of us."
+      },
+      {
+        "id": "gus.kings.big_turn.human.2",
+        "text": "That's a lot of cards. I counted. They're all real, unfortunately."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "gus.kings.last_card.self.1",
+        "text": "One card left. Somebody hold the goose."
+      },
+      {
+        "id": "gus.kings.last_card.self.2",
+        "text": "Last card. Don't jinx it. I'm looking at you."
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "gus.kings.last_card.human.1",
+        "text": "One card left? Now I'm nervous. I hate being nervous."
+      },
+      {
+        "id": "gus.kings.last_card.human.2",
+        "text": "You're down to one. Of course you are."
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "gus.kings.went_out.self.1",
+        "text": "Out! Route finished early for once."
+      },
+      {
+        "id": "gus.kings.went_out.self.2",
+        "text": "I'm out. Mark the calendar. It won't happen again."
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "gus.kings.went_out.human.1",
+        "text": "Out already? I just got comfortable."
+      },
+      {
+        "id": "gus.kings.went_out.human.2",
+        "text": "You're out. I'll be over here with my mailbag full of cards."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "gus.kings.went_out.other.1",
+        "text": "Out? Fine. Rigged, but fine."
+      },
+      {
+        "id": "gus.kings.went_out.other.2",
+        "text": "There goes another one. I'm still holding the whole post office."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "gus.kings.stuck_king.self.1",
+        "text": "Ten points for a King. Royalty costs extra. Always has."
+      },
+      {
+        "id": "gus.kings.stuck_king.self.2",
+        "text": "Stuck with a King. Wouldn't go in the corner. Stubborn, like me."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "gus.kings.stuck_king.human.1",
+        "text": "Caught holding a King. Ten points. Happens to the best. Mostly to me."
+      },
+      {
+        "id": "gus.kings.stuck_king.human.2",
+        "text": "That King cost you ten. Should've parked him in a corner."
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "gus.kings.blocked.1",
+        "text": "Nobody can move. Like the post office at Christmas."
+      },
+      {
+        "id": "gus.kings.blocked.2",
+        "text": "Stuck. All of us. Told you this deck was rigged."
+      }
     ]
   }
 }

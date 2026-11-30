@@ -15,9 +15,10 @@ Main menu ──Play <game>──▶ <game> setup ──Deal!──▶ <game> ta
 ```
 - **Main menu:** the "FreeKards" title, tagline "Classic card games with friendly faces", the large
   gold play buttons in rows of two, **Play Hearts** | **Play Spades**, **Play Rummy 500** |
-  **Play Gin Rummy** (D-072, D-081), **Play Poker** (D-092, spec 19) | **Play Solitaire** (D-105, spec 20),
-  then the game still to come (Blackjack) marked *coming soon* (disabled), in the same 2-column grid
-  with the odd last button centered,
+  **Play Gin Rummy** (D-072, D-081), **Play Kings Corners** (D-115, spec 21; in a slightly smaller
+  font so it stays on one line) | **Play Poker** (D-092, spec 19), **Play Solitaire** (D-105, spec 20) |
+  the game still to come (Blackjack) marked *coming soon* (disabled), in the same 2-column grid
+  (an odd last button would be centered),
   and, along the bottom, **Sound** (opens the Sound panel, spec 13), **Settings** (the player's
   Settings panel, spec 16), **About** (the About & Credits screen, below), and **Quit** (closes the app).
 - **About & Credits** (D-066, spec 09 §5), one panel that fills most of the screen:

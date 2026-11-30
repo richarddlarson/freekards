@@ -16,12 +16,14 @@
  *   #solitaire-setup / #solitaire&game=klondike&option=3&seed=7[&autoplay&speed=3][&highlight]  Solitaire setup / a game
  *                                  (game: klondike, freecell, spider, pyramid, golf; option: Klondike draw or Spider suits;
  *                                  &highlight turns on Highlight matches)
+ *   #kings-setup / #kings&seed=7[&autoplay&speed=3][&players=2|3|4][&draw=start][&must][&target=50|one]
+ *                                  Kings Corners setup / a game (same options as #hearts, plus the rule options)
  *   &felt=blue                     with any of the above: show that table felt instead of the player's
  */
 import type { dialogue } from '../logic/index.js';
 import { Rng } from '../logic/index.js';
 import { CHARACTERS, characterById } from './content.js';
-import { showHeartsSetup, showMainMenu, showPokerSetup, showSolitaireSetup, showSpadesSetup, showTwoPlayerSetup } from './screens.js';
+import { showHeartsSetup, showKingsSetup, showMainMenu, showPokerSetup, showSolitaireSetup, showSpadesSetup, showTwoPlayerSetup } from './screens.js';
 import { loadSettings, saveSettings, type Settings } from './settings.js';
 import { Stage } from './stage.js';
 import { audio } from './audio.js';
@@ -31,6 +33,7 @@ import { GinTable, type GinGameResult } from './table/gin-table.js';
 import { Rummy500Table, type Rummy500GameResult } from './table/rummy500-table.js';
 import { PokerTable, type PokerBank } from './table/poker-table.js';
 import { SolitaireTable, type SolitaireGameResult, type SolitaireRecord } from './table/solitaire-table.js';
+import { KingsTable, type KingsGameResult } from './table/kings-table.js';
 import { casino, poker, profile, solitaire } from '../logic/index.js';
 import { activeProfile, activeSettings, allProfiles, loadProfiles, onProfilesChanged, REGULARS, replaceProfile, settleRegulars } from './profiles.js';
 import { showNameEntry, showProfilePage, showWhoIsPlaying } from './profile-screens.js';
@@ -45,7 +48,7 @@ audio.setVolumes(loadSettings().volumes);
 audio.setMusicChoice(loadSettings().musicTrack);
 void audio.preloadCues();
 audio.startMusic();
-let table: HeartsTable | SpadesTable | GinTable | Rummy500Table | PokerTable | SolitaireTable | null = null;
+let table: HeartsTable | SpadesTable | GinTable | Rummy500Table | PokerTable | SolitaireTable | KingsTable | null = null;
 /** Spades choices when no profile is active (browser preview); profiles keep their own (spec 15 §2). */
 let guestSpadesPrefs: profile.SpadesPrefs = { ...profile.DEFAULT_SPADES_PREFS };
 const guestTwoPlayerPrefs: Record<TwoPlayerGame, profile.TwoPlayerPrefs> = {
@@ -66,7 +69,7 @@ function menu(): void {
   table = null;
   showMainMenu(
     stage,
-    { playHearts: setup, playSpades: spadesSetup, playRummy500: () => twoPlayerSetup('rummy500'), playGin: () => twoPlayerSetup('gin'), playPoker: pokerSetup, playSolitaire: solitaireSetup, quit: () => window.close(), stats: statsPage, switchPlayer: whoIsPlaying, about: aboutPage },
+    { playHearts: setup, playSpades: spadesSetup, playRummy500: () => twoPlayerSetup('rummy500'), playGin: () => twoPlayerSetup('gin'), playPoker: pokerSetup, playSolitaire: solitaireSetup, playKings: kingsSetup, quit: () => window.close(), stats: statsPage, switchPlayer: whoIsPlaying, about: aboutPage },
     activeProfile(),
   );
 }
@@ -378,6 +381,66 @@ function playSolitaire(prefs: profile.SolitairePrefs, demo: Demo = {}): void {
   void t.run();
 }
 
+// ------------------------------------------------------------------ Kings Corners (spec 21)
+
+let guestKingsPrefs: profile.KingsPrefs = { ...profile.DEFAULT_KINGS_PREFS };
+
+function kingsPrefs(): profile.KingsPrefs {
+  return activeProfile()?.prefs.kingsCorners ?? guestKingsPrefs;
+}
+
+function kingsSetup(): void {
+  showKingsSetup(stage, kingsPrefs(), {
+    back: menu,
+    start: (s) => {
+      const cur = activeProfile();
+      if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, kingsCorners: s } });
+      else guestKingsPrefs = s;
+      playKings(s);
+    },
+  });
+}
+
+/** The chosen opponents in seat order, or as many as the game needs at random. */
+function pickKingsOpponents(prefs: profile.KingsPrefs, seed: number): dialogue.CharacterDef[] {
+  const need = prefs.players - 1;
+  const chosen = prefs.opponents?.map((id) => characterById(id)).filter((c): c is dialogue.CharacterDef => !!c);
+  if (chosen && chosen.length === need) return chosen;
+  return new Rng(seed ^ 0x6c6b).shuffle(CHARACTERS).slice(0, need);
+}
+
+function recordKings(prefs: profile.KingsPrefs, opponents: readonly dialogue.CharacterDef[], g: KingsGameResult): ReturnType<typeof profile.recordKingsGame> | null {
+  const p = activeProfile();
+  if (!p) return null;
+  const r = profile.recordKingsGame(p, { ...g, players: prefs.players, targetScore: prefs.targetScore, difficulty: prefs.difficulty }, new Date().toISOString());
+  replaceProfile(r.profile);
+  settleRegulars(casino.kingsCredits(g.finalScores, opponents.map((c) => c.id), prefs.targetScore, prefs.difficulty));
+  return { ...r, profile: activeProfile()! };
+}
+
+function playKings(prefs: profile.KingsPrefs, demo: Demo = {}): void {
+  table?.destroy();
+  stage.clear();
+  const seed = demo.seed ?? (Date.now() >>> 0);
+  const opponents = pickKingsOpponents(prefs, seed);
+  const t = new KingsTable(stage, {
+    players: prefs.players,
+    targetScore: prefs.targetScore,
+    draw: prefs.draw,
+    mustPlay: prefs.mustPlay,
+    difficulty: prefs.difficulty,
+    opponents,
+    seed,
+    autoplay: demo.autoplay,
+    speed: demo.speed,
+    getSettings: activeSettings,
+    onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordKings(prefs, opponents, g)),
+    onExit: (next) => (next === 'again' ? playKings(prefs) : menu()),
+  });
+  table = t;
+  void t.run();
+}
+
 /** Record a finished game for the active player and return the award to show (D-050). */
 function recordResult(settings: Settings, opponents: readonly dialogue.CharacterDef[], g: HeartsGameResult): ReturnType<typeof profile.recordHeartsGame> | null {
   const p = activeProfile();
@@ -453,6 +516,22 @@ async function start(): Promise<void> {
       ...(hash.has('highlight') ? { highlightMatches: true } : {}),
     };
     return playSolitaire(prefs, { seed: Number(hash.get('seed') ?? 1), autoplay: hash.has('autoplay'), speed: Number(hash.get('speed') ?? 1), record: hash.has('record') });
+  }
+  if (hash.has('kings-setup')) return kingsSetup();
+  if (hash.has('kings')) {
+    const players = Number(hash.get('players') ?? 4);
+    const target = hash.get('target');
+    return playKings(
+      {
+        ...kingsPrefs(),
+        players: players === 2 || players === 3 ? players : 4,
+        targetScore: target === 'one' ? null : target === '50' ? 50 : 25,
+        draw: hash.get('draw') === 'start' ? 'start' : 'end',
+        mustPlay: hash.has('must'),
+        opponents: null,
+      },
+      { seed: Number(hash.get('seed') ?? 1), autoplay: hash.has('autoplay'), speed: Number(hash.get('speed') ?? 1), record: hash.has('record') },
+    );
   }
   if (hash.has('poker-setup')) return pokerSetup();
   if (hash.has('poker')) {

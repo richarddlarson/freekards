@@ -41,6 +41,12 @@ Statistics per profile and game; only **finished** games count (abandoned games 
   (with bonuses), and KardCoins earned in Gin.
 - **Rummy 500** (D-079): games played, games won, current and best win streak, hands played, hands
   the player went out, best hand score, best final score, and KardCoins earned in Rummy 500.
+- **Kings Corners** (D-116, spec 21): games played, games won (a tie for lowest counts), current and
+  best win streak, hands played, hands the player went out, Kings the player put into corners, best
+  (lowest) final score in a game to 25 or 50, and KardCoins earned. A profile also stores the **Kings
+  Corners choices**: players (4), game length (25), draw (End of turn), playable cards (Optional),
+  difficulty (Medium), and the opponents (Random). Profiles saved before Kings Corners get empty
+  statistics and these defaults; an unknown value is repaired on its own.
 - **Five-Card Draw** (D-090): sessions (visits to the table), hands played, hands won (any share of a
   pot), biggest pot won (the player's share), best hand shown down (its name), net KardCoins over all
   sessions (chips taken away minus chips brought), and best session. A profile also stores the
@@ -76,6 +82,17 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 - **Gin Rummy and Rummy 500 payout** (D-079): **80** for a win or **10** for a loss, × the
   difficulty multiplier, as in Spades. Gin adds **+25 per gin the player went** (not multiplied):
   "Won: 80 × 2 (Hard) · Gin bonus +25".
+- **Kings Corners payout** (D-116): by finishing place (ties share the better place) and the number of
+  players, × the difficulty multiplier × the game length (to 25 ×1, to 50 ×1.5, one hand ×0.5),
+  rounded, plus **+5 per hand the player went out** (not multiplied):
+  | Players | 1st | 2nd | 3rd | 4th |
+  |---------|-----|-----|-----|-----|
+  | 4 | 100 | 40 | 15 | 5 |
+  | 3 | 80 | 25 | 10 | |
+  | 2 | 60 | 10 | | |
+  The breakdown reads "1st place: 100 × 1.5 (Medium) · Going out +10", with "× 0.5 (one hand)" or
+  "× 1.5 (to 50)" when the length changes it; the history entry "Kings Corners: 1st place (Medium) +
+  2 hands out".
 - **Solitaire payout** (D-106): a win pays by variant (Klondike Draw 1 **60**, Draw 3 **100**,
   FreeCell **50**, Spider 1 suit **40**, 2 suits **90**, 4 suits **150**, Pyramid **60**, Golf **100**).
   A game not won pays round(win × 0.25 × cards cleared ÷ cards to clear), with no entry when that is
@@ -99,7 +116,7 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 ## 4. Stats page ("My stats")
 Header: initial, name, and a **Rename** button (inline field; Enter or leaving the field saves).
 Below that is the balance in large type. Two columns follow. On the left, one game's statistics, with
-a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Poker | Solitaire** (D-081, D-092, D-106; the last
+a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Kings Corners | Poker | Solitaire** (D-081, D-092, D-106, D-116; the last
 tab shown is remembered while the app runs, starting with Hearts). Poker shows sessions, hands won (of
 hands played), biggest pot won, best hand, best session, and KardCoins won or lost (signed). Solitaire
 shows a row per variant ("won 3 of 7 · best 4:12", or "—") and the KardCoins earned in all of them. On the
@@ -137,7 +154,7 @@ their own coins, and they are shown on the stats page (§4) and the poker setup 
 1. **Regulars who played with her** are paid like the player for their own result, at the same
    difficulty, without the special bonuses (moons, Nils, gins), which are not tracked for them:
    Hearts by their place; Spades by their team's result (the partner shares the player's); Gin Rummy and
-   Rummy 500 by the other result from the player's. Poker players settle at the table (§6.3). In
+   Rummy 500 by the other result from the player's; Kings Corners by their place (spec 21 §8). Poker players settle at the table (§6.3). In
    solitaire nobody plays with her (the commentator only watches).
 2. **Everyone else plays one background game**, in roster order, with a generator seeded from the
    profile id (FNV-1a, 32-bit) XOR (round number + 1) × 0x9E3779B1 (32-bit):

@@ -209,3 +209,36 @@ describe('Solitaire stats and payout (spec 20 §9)', () => {
     expect(load(undefined)).toBe(false);
   });
 });
+
+describe('Kings Corners stats and payout (D-116)', () => {
+  it('pays by place and player count, × difficulty and game length, + 5 per hand out', async () => {
+    const { kingsPayout } = await import('../../src/logic/profile/profile.js');
+    expect(kingsPayout(1, 4, 25, 'easy', 0).total).toBe(100);
+    expect(kingsPayout(4, 4, 25, 'hard', 0).total).toBe(10);
+    expect(kingsPayout(1, 3, 50, 'medium', 1).total).toBe(Math.round(80 * 1.5 * 1.5) + 5);
+    expect(kingsPayout(2, 2, null, 'easy', 0).total).toBe(5);
+    expect(kingsPayout(1, 2, 25, 'medium', 3)).toMatchObject({ placeCoins: 60, multiplier: 1.5, lengthFactor: 1, bonus: 15, total: 105 });
+  });
+
+  it('records games, streaks, hands out, Kings in corners, and the best score', async () => {
+    const { recordKingsGame } = await import('../../src/logic/profile/profile.js');
+    const p0 = createProfile('Ann', 'a', NOW);
+    const g = { finalScores: [12, 27, 18, 30], players: 4 as const, targetScore: 25 as const, difficulty: 'medium' as const, handsPlayed: 4, handsWon: 2, kingsCornered: 3 };
+    const r1 = recordKingsGame(p0, g, NOW);
+    expect(r1.payout.total).toBe(160);
+    expect(r1.profile.coins).toBe(WELCOME_COINS + 160);
+    expect(r1.profile.ledger[0]!.reason).toBe('Kings Corners: 1st place (Medium) + 2 hands out');
+    const r2 = recordKingsGame(r1.profile, { ...g, finalScores: [20, 10, 26, 30], handsWon: 0, targetScore: null }, NOW);
+    const s = r2.profile.stats.kingsCorners;
+    expect(s).toMatchObject({ gamesPlayed: 2, gamesWon: 1, currentWinStreak: 0, bestWinStreak: 1, handsPlayed: 8, handsWon: 2, kingsCornered: 6, bestScore: 12 });
+    // A tie for the lowest score shares first place.
+    expect(recordKingsGame(p0, { ...g, finalScores: [12, 12, 30, 40] }, NOW).profile.stats.kingsCorners.gamesWon).toBe(1);
+  });
+
+  it('gives older profiles empty stats and the default choices, and repairs bad ones', () => {
+    const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann' }, { id: 'b', name: 'Bo', prefs: { kingsCorners: { players: 7, targetScore: null, draw: 'start', mustPlay: true, opponents: ['gus', 'dot', 'chad', 'bernie'] } } }] });
+    expect(f.profiles[0]!.stats.kingsCorners.gamesPlayed).toBe(0);
+    expect(f.profiles[0]!.prefs.kingsCorners).toEqual({ difficulty: 'medium', players: 4, targetScore: 25, draw: 'end', mustPlay: false, opponents: null });
+    expect(f.profiles[1]!.prefs.kingsCorners).toEqual({ difficulty: 'medium', players: 4, targetScore: null, draw: 'start', mustPlay: true, opponents: null });
+  });
+});

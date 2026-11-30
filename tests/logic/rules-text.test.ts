@@ -5,7 +5,8 @@ import * as gin from '../../src/logic/gin/index.js';
 import * as hearts from '../../src/logic/hearts/index.js';
 import * as rummy500 from '../../src/logic/rummy500/index.js';
 import * as spades from '../../src/logic/spades/index.js';
-import { twoPlayerPayout } from '../../src/logic/profile/profile.js';
+import { KINGS_LENGTH_FACTOR, KINGS_OUT_BONUS, KINGS_PLACE_COINS, kingsPayout, twoPlayerPayout } from '../../src/logic/profile/profile.js';
+import * as kings from '../../src/logic/kings/index.js';
 import * as poker from '../../src/logic/poker/index.js';
 import * as sol from '../../src/logic/solitaire/index.js';
 
@@ -136,5 +137,23 @@ describe('rules content (spec/content/rules)', () => {
     expect(g).toContain(`all ${sol.GOLF_COLUMNS * sol.GOLF_DEPTH} cards in the columns`);
     for (const game of ['klondike', 'freecell', 'spider', 'pyramid', 'golf'] as const) expect(plain(load(game).src)).toContain('a quarter of that');
     expect(sol.GOOD_TRY_SHARE).toBe(0.25);
+  });
+
+  it('match the numbers Kings Corners uses', () => {
+    const k = plain(load('kings-corners').src);
+    expect(k).toContain(`Each player gets ${kings.KINGS_HAND_SIZE} cards`);
+    expect(k).toContain(`${kings.KING_PENALTY} points for each King and ${kings.CARD_PENALTY} point for every other card`);
+    expect(k).toContain(`reaches ${kings.DEFAULT_KINGS_TARGET} points, or 50`);
+    expect(kings.KINGS_TARGETS).toEqual([25, 50, null]);
+    expect(kings.firstDealer(4)).toBe(3); // "The computer on your right deals the first hand"
+    const [a, b, c, d] = KINGS_PLACE_COINS[4];
+    expect(k).toContain(`4 players: ${a} for 1st, ${b} for 2nd, ${c} for 3rd, ${d} for 4th`);
+    expect(k).toContain(`3 players: ${KINGS_PLACE_COINS[3][0]} for 1st, ${KINGS_PLACE_COINS[3][1]} for 2nd, ${KINGS_PLACE_COINS[3][2]} for 3rd`);
+    expect(k).toContain(`2 players: ${KINGS_PLACE_COINS[2][0]} for a win and ${KINGS_PLACE_COINS[2][1]} for a loss`);
+    expect(KINGS_LENGTH_FACTOR).toEqual({ 25: 1, 50: 1.5, single: 0.5 });
+    expect(k).toContain('pays 1.5 times as much, and a one-hand game half');
+    expect(k).toContain(`Each hand you go out adds ${KINGS_OUT_BONUS} more`);
+    expect(kingsPayout(1, 4, 25, 'medium', 2).total).toBe(160);
+    expect(kingsPayout(2, 3, null, 'medium', 0).total).toBe(19);
   });
 });

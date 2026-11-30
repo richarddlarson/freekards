@@ -9,6 +9,7 @@ import {
   HEARTS_PLACE_COINS,
   heartsPayout,
   heartsPlaces,
+  kingsPayout,
   spadesPayout,
   twoPlayerPayout,
   WELCOME_COINS,
@@ -139,6 +140,13 @@ export function spadesCredits(playerWon: boolean, partner: string, opponents: re
 /** Gin Rummy and Rummy 500: the opponent gets the other result (no gin bonus). */
 export function twoPlayerCredits(playerWon: boolean, opponent: string, difficulty: Difficulty): Credit[] {
   return [{ id: opponent, amount: twoPlayerPayout(!playerWon, difficulty).total }];
+}
+
+/** Kings Corners: each opponent is paid for their place, like the player (no going-out bonus). Ids by player 1, 2, …. */
+export function kingsCredits(finalScores: readonly number[], ids: readonly string[], targetScore: 25 | 50 | null, difficulty: Difficulty): Credit[] {
+  const places = heartsPlaces(finalScores);
+  const players = finalScores.length as 2 | 3 | 4;
+  return ids.map((id, i) => ({ id, amount: kingsPayout(places[i + 1]!, players, targetScore, difficulty, 0).total }));
 }
 
 /** The regulars and the player, richest first (the leaderboard, spec 15 §4). */

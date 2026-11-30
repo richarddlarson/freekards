@@ -215,6 +215,102 @@
   "key": "dc0b53418b827a8e853884400cc342ab8fd86968450231eeef1a1b8c31130c12",
   "text": "No rush, sugar. Want me to top off your coffee?"
  },
+ "bernie.kings.big_turn.human.1": {
+  "key": "6aa31cf99b4d0fc60fa825922025c203b5a5db546c40dd776d32943e90b97439",
+  "text": "Look at you clearing tables, hon!"
+ },
+ "bernie.kings.big_turn.human.2": {
+  "key": "8445fb43e4fd66db4ec5ed9ea682e3079c984d2f3b0808d45a398fdb95908936",
+  "text": "That's a lot of cards, sweetie! Somebody get this one a pie."
+ },
+ "bernie.kings.big_turn.self.1": {
+  "key": "c27d88f91c0eab526ff9c27712d9ee0c66cfc1f87e3f60228a15219c6bf6bb21",
+  "text": "Four cards! I'm carrying plates like the Sunday rush!"
+ },
+ "bernie.kings.big_turn.self.2": {
+  "key": "c85ec3450066f0760420cc4128cb3790ee5e33de65a8a014908404028775b073",
+  "text": "Order up, order up, order up! Look at me go, hon!"
+ },
+ "bernie.kings.blocked.1": {
+  "key": "1352bb1f1ed69b3328844499c87a9fa416f34f864601ba61c2ba4500f987b99a",
+  "text": "Everybody's stuck, hon. Like the drive-through at noon."
+ },
+ "bernie.kings.blocked.2": {
+  "key": "42213e3691d8aa36d3d1b5c594c8d6ffdc23904a5ec056f839099bb81085ae69",
+  "text": "Nobody can move! Darlene says that's when you order dessert."
+ },
+ "bernie.kings.corner.human.1": {
+  "key": "46d1d8dd93932b5e8c85e354eee98fac2e0311407a35a4e1e7e1ea493832c90e",
+  "text": "Ooh, a King in the corner, hon. Very fancy."
+ },
+ "bernie.kings.corner.human.2": {
+  "key": "9a3c4d93eb7af6ea50838797497fb8b43db90f31403eded6aca945a92fced060",
+  "text": "Look at you, seating royalty. You'd make a great hostess, hon."
+ },
+ "bernie.kings.corner.self.1": {
+  "key": "0bdf537c138d71727d3d7ba451875805a597c4652f9cb8c6ca7e71fc38c7abd8",
+  "text": "King in the corner, hon. Best booth in the house."
+ },
+ "bernie.kings.corner.self.2": {
+  "key": "595b23695a37940841fbcc74d6ca15990d166eb761cdc663a5eed8f258a2f694",
+  "text": "Here you go, Your Majesty. Corner booth, by the window."
+ },
+ "bernie.kings.last_card.human.1": {
+  "key": "d33864ed4bab03e520e208154f207b5e3a9724ecd4bc9a91126c115e5613b793",
+  "text": "One card left, hon? Well, aren't you something!"
+ },
+ "bernie.kings.last_card.human.2": {
+  "key": "2130724e208935fcdb36436f95e74fa4c56c4d8dc051bb10490314d6897810b3",
+  "text": "Down to one! Hon, you're making me nervous."
+ },
+ "bernie.kings.last_card.self.1": {
+  "key": "4a1f7a6ecb890caec322f1c7cdfc9a5474232b6d8ea7500675d0ff64c74bdec5",
+  "text": "One card left, hon! Almost clocking out."
+ },
+ "bernie.kings.last_card.self.2": {
+  "key": "35276a1747c01c2915b272357463e3f69f1ee288ef63e6d4aeafe1a834835fb3",
+  "text": "Last one, sweetie. Darlene's gonna hear about this."
+ },
+ "bernie.kings.stuck_king.human.1": {
+  "key": "2027c697d48d5514a2c78772652641924d28fdcc9b093261419d629913077f8b",
+  "text": "Aw, hon, that King cost you ten. Have a cookie."
+ },
+ "bernie.kings.stuck_king.human.2": {
+  "key": "9f753f8959363f15fc3b04610361e99173520b77d9cf32b3965e20fb795922de",
+  "text": "Stuck with a King, sweetie? Happens to Darlene all the time."
+ },
+ "bernie.kings.stuck_king.self.1": {
+  "key": "c21576f5c9702da672540079bc8b180704fd8d392123998a29b3c96f54441aef",
+  "text": "Stuck with a King, hon. Like a customer who won't leave."
+ },
+ "bernie.kings.stuck_king.self.2": {
+  "key": "514bcf9c150180dacb35d8c3575452b524bd3ae065a5f34d83fabb77148073d0",
+  "text": "Ten points! That King sat in my hand like he owned the place."
+ },
+ "bernie.kings.went_out.human.1": {
+  "key": "cbdc400d04ffe74333e9a88b0dcac6ca8bddde1a4d9eed4e8e15c4c5ee0a642e",
+  "text": "Out already, hon? I just poured the coffee."
+ },
+ "bernie.kings.went_out.human.2": {
+  "key": "b024f5277f49f0b239e4836d9d887738743c7209e4cf68801f64d20e097bc0f0",
+  "text": "Look at you, out already! Pie's on the house."
+ },
+ "bernie.kings.went_out.other.1": {
+  "key": "a51b064d07288ab61cb92e438734d9ee9bc2afa867c404274360fb7993db546e",
+  "text": "Well, there goes my tip, hon."
+ },
+ "bernie.kings.went_out.other.2": {
+  "key": "b760d50e7dfa96f7e54d466acad68f6ad651779b6de38280ab7ea3e56086b235",
+  "text": "Out already? Darlene plays like that. I don't trust her either."
+ },
+ "bernie.kings.went_out.self.1": {
+  "key": "3f8fa98885dc5d9dc8ec35ae000ad32ee358fdcd6142fec2ed1c0fbb4fbab448",
+  "text": "That's my last card, hon! Somebody bring the check."
+ },
+ "bernie.kings.went_out.self.2": {
+  "key": "034b84fc7a6837ca795d3bca31bd7a7b26a7b0afed80149641edf8078633ee2d",
+  "text": "Out! I'm takin' my fifteen-minute break, hon."
+ },
  "bernie.poker.bad_beat.human.1": {
   "key": "5fd1dd7c8510ce0742089ad9e9e5b512703cdb8f9a06a22cabcea9d608e17fe2",
   "text": "Aw, hon, that's just rotten luck."
@@ -838,6 +934,102 @@
  "chad.idle.human.2": {
   "key": "dda009c60573aab3cdf60ec66307d04b1d76992f6c085254a14daf2475a3fd96",
   "text": "Deep breaths. Visualize the card. Become the card."
+ },
+ "chad.kings.big_turn.human.1": {
+  "key": "7b1e5e6849fadc67834e8e56910ef2fe75d656bad5781bf4bf869f240ef4b6a4",
+  "text": "Whoa, big turn! You've been watching my tapes!"
+ },
+ "chad.kings.big_turn.human.2": {
+  "key": "3ceb9c442dd89e5eda880e556146e7021297c573fd9bd5dee5a5fd0130ff6387",
+  "text": "That's a lot of cards! Okay, I see you. I SEE you."
+ },
+ "chad.kings.big_turn.self.1": {
+  "key": "2de3f80634201ec4e1ecd89c227aa827a9a40b694e34012ca021d41f91a1d11d",
+  "text": "Four cards! That's a power play, baby!"
+ },
+ "chad.kings.big_turn.self.2": {
+  "key": "2567b166332589efe2cac15e10a5568756ddbdc5911ee0b5089ff50ca990cb11",
+  "text": "Look at that combo! Somebody get me a smoothie!"
+ },
+ "chad.kings.blocked.1": {
+  "key": "1ee0df5522e521b77470773666eb474d50c523c6d49b0aabd9031dc7e6a1b4a5",
+  "text": "Nobody can move? That's not a wall, it's a speed bump!"
+ },
+ "chad.kings.blocked.2": {
+  "key": "10c7e2bdc1cd512a38e4bdd59589d782d78876db4123c55dfbd2c25626f4d578",
+  "text": "Total gridlock! Everybody take a deep breath. In for four!"
+ },
+ "chad.kings.corner.human.1": {
+  "key": "e1b0a7514594c943a24f1be27ffc442d1a8182a47cf90e6a3b3344b57de1427c",
+  "text": "Nice corner play! I'd have done it faster, but nice!"
+ },
+ "chad.kings.corner.human.2": {
+  "key": "859c4e778049f9f503d54adac67f9c284292a31d9e4d65ee6997a6b7dbac50ca",
+  "text": "A King in the corner! You're learning from the best. Me."
+ },
+ "chad.kings.corner.self.1": {
+  "key": "06e3ec50e122ca7df976e7d7400466be6420da944d472751c2fcb31aaee9f803",
+  "text": "King in the corner! That's called positioning, people!"
+ },
+ "chad.kings.corner.self.2": {
+  "key": "d3c0f0b6af3460ddb3c9c8a74ec110f94eecaf41fdd61e1bc2ad3d5a6ea8b55c",
+  "text": "Corner King! I'm building a dynasty here!"
+ },
+ "chad.kings.last_card.human.1": {
+  "key": "99bdb033ce6670868b3f0693934bae86806146ab818936f62306c7b3ae45569d",
+  "text": "One card left? Okay, defense! DEFENSE!"
+ },
+ "chad.kings.last_card.human.2": {
+  "key": "b325df693035081e51b45466fa90300a988ff66c3719131488483a22d625ded4",
+  "text": "You're down to one? I need a timeout!"
+ },
+ "chad.kings.last_card.self.1": {
+  "key": "cf61247f9e89d54337a5da96751d7a25947560623f9579717b78a9492c2d23c8",
+  "text": "One card left! Fourth quarter, baby!"
+ },
+ "chad.kings.last_card.self.2": {
+  "key": "c26a94af42bdf320f6667b0640218deffa64e88d0963059fa78d9e8ac71e06c0",
+  "text": "Last card! This is where champions are made!"
+ },
+ "chad.kings.stuck_king.human.1": {
+  "key": "8588711b4ade3a2672078636190be4a4d946ea8489844617fbe8c5f83e97be9e",
+  "text": "Caught with a King! Shake it off! Next hand!"
+ },
+ "chad.kings.stuck_king.human.2": {
+  "key": "58819d33d7b721dd3ff0620a286118ac05b85b5e57d689bb53bfeef1b977ca4d",
+  "text": "Ten points for that King. Champions bounce back!"
+ },
+ "chad.kings.stuck_king.self.1": {
+  "key": "aa2b58355e5de1912a7ea004f4b074570defba78a42cec8416a02ddefec755bc",
+  "text": "Stuck with a King! That's not a loss, it's a lesson!"
+ },
+ "chad.kings.stuck_king.self.2": {
+  "key": "7722e271344643680e76e39b34f70f7c660a128df61aa3f1dd9a2419838ea873",
+  "text": "Ten points? I'm counting that as cardio."
+ },
+ "chad.kings.went_out.human.1": {
+  "key": "36829590c71a5f193b2bcd510c9c75b4ef0532ebfd1f42f8be568eb55b81fd2a",
+  "text": "You went out?! I was just warming up!"
+ },
+ "chad.kings.went_out.human.2": {
+  "key": "6503017a7ed285b5e26491816a32a41642b7def417e6010001081e486fa6989d",
+  "text": "Out already? Okay. Great hustle. GREAT hustle."
+ },
+ "chad.kings.went_out.other.1": {
+  "key": "4a817b4ee2c6e5ed956d8b334b03e19bf0f4fb544d54b2f4388a7a871367f01b",
+  "text": "Out?! I demand a replay review!"
+ },
+ "chad.kings.went_out.other.2": {
+  "key": "8f12d93588ceca544f171a0038502fef04b7cbcc25349daa4cca7fd3e3870f61",
+  "text": "They're out? That's fine. I'm playing the long game."
+ },
+ "chad.kings.went_out.self.1": {
+  "key": "1fdbdb76426fd3200138a69a92ed3ef26f6f07404943208d761eff5d9f3eae7a",
+  "text": "I'm OUT! Empty hands, full heart!"
+ },
+ "chad.kings.went_out.self.2": {
+  "key": "51c25307dbbfec814a93251d6ab0ae23b5866ab46e7a495e0affb81e365ea9e3",
+  "text": "Out! That's what we call a clean sweep, people!"
  },
  "chad.poker.bad_beat.human.1": {
   "key": "93616664e17543df6647920e6e1f08a62db98abf4f7fa42bc4622b75d77410c7",
@@ -1470,6 +1662,102 @@
  "dot.idle.human.2": {
   "key": "3f88f10111474272c0cc4cbbb53fe6f28ccaf2f1daea8bf4de9e4faefea8c815",
   "text": "No rush, sweetheart. I've got a scarf to finish."
+ },
+ "dot.kings.big_turn.human.1": {
+  "key": "1c321494cc78ac603034694e13dca6c9e41dfd897814ecb26209a171b365f709",
+  "text": "My goodness, dear, you're on a roll!"
+ },
+ "dot.kings.big_turn.human.2": {
+  "key": "821e262069af6d748ce249bb81c7378302ead3bf97afab210ba15f959672f39b",
+  "text": "Look at you go! I'll have to knit you a medal."
+ },
+ "dot.kings.big_turn.self.1": {
+  "key": "78095447c3422b28d63b37f03e80a0a1481fe7825640c85a14fb5fdf5c361e12",
+  "text": "Oh my, look at all those cards go. Sorry, sweetheart."
+ },
+ "dot.kings.big_turn.self.2": {
+  "key": "dd28006b528c5e4e5c950276a166398a61989814577c4ae923560dbc19b8692e",
+  "text": "Knit one, purl four. Grandma's on a roll."
+ },
+ "dot.kings.blocked.1": {
+  "key": "cbdabc7ff767d0fbc115e4b63333a339bf5fda0d7990cfa86ae7e28462cadb6c",
+  "text": "Oh dear, the cards are all tangled up like old yarn."
+ },
+ "dot.kings.blocked.2": {
+  "key": "b68cdf90a74abf1db91c809cd5937ff11f1b585508ae26cade5cc7075f5adaab",
+  "text": "Nobody can move, dear. Time for a fresh ball of yarn."
+ },
+ "dot.kings.corner.human.1": {
+  "key": "105318c1298c58817c8ec76e4b970877c85674b4d8d5646aee88aae08e01f160",
+  "text": "Oh, your King looks lovely in that corner, dear."
+ },
+ "dot.kings.corner.human.2": {
+  "key": "e8f0f7c507b1b9ed38d1cf29a53968508ce0fd587b727f91be48e50c3ed0cf49",
+  "text": "A King in the corner. Just like Grandpa in his armchair."
+ },
+ "dot.kings.corner.self.1": {
+  "key": "c392283cd6df6799d2d77efd35713a9588e2631725d3a2ee9e61cbfc3ff481e6",
+  "text": "A King for the corner, dear. Sit there and behave."
+ },
+ "dot.kings.corner.self.2": {
+  "key": "22f3aff0b8463b7afae6fff4e5f3e936f05c8b60a7a5153b6ddf55c0b1070774",
+  "text": "There's a nice cozy corner for you, Your Majesty."
+ },
+ "dot.kings.last_card.human.1": {
+  "key": "f3878b652a1933f5cbf270870290107f14c9e969dd98a77f865cee155b063a78",
+  "text": "One card left? Oh, you clever thing."
+ },
+ "dot.kings.last_card.human.2": {
+  "key": "a6fad57b03616e97e9cea4f8363fb8e3547bf8caadcb9e448b55364c1b65a1a4",
+  "text": "Down to one, dear! I'd better pay attention."
+ },
+ "dot.kings.last_card.self.1": {
+  "key": "ee3dbe2a61d47c41164d7c2f349af1774c51bdce714407fd9ae97c70378567b7",
+  "text": "One little card left, dear. Don't fret."
+ },
+ "dot.kings.last_card.self.2": {
+  "key": "19ed6022f758e1fa28510719be664539a1e14dd3187b1ffb3c41f16ab37b4879",
+  "text": "Just one more, sweetheart. Grandma's almost done."
+ },
+ "dot.kings.stuck_king.human.1": {
+  "key": "17d0282971aac2c72940424910f331a862115c713746c35e79771e8ce20be811",
+  "text": "Oh, sweetheart, that King cost you ten. Next time, the corner."
+ },
+ "dot.kings.stuck_king.human.2": {
+  "key": "2818ad54c3656a74b56504c3b560f7a39ed929f8098cd5e60d406c22565f7163",
+  "text": "Ten points for that King, dear. You'll get them back."
+ },
+ "dot.kings.stuck_king.self.1": {
+  "key": "4d171fc28def834a3aca5188b139896882ed9d3e3c0699cbc0ac56c79134891e",
+  "text": "Oh dear, a King stuck in my hand. Ten points, like a dropped stitch."
+ },
+ "dot.kings.stuck_king.self.2": {
+  "key": "d77fbbdf4d10201d3c7b941807ce707ca50b1cdee9c6abfbaf6c492234a1a8a8",
+  "text": "Grandma kept a King too long. Silly me."
+ },
+ "dot.kings.went_out.human.1": {
+  "key": "214517eb23195d077a0221ecfcb5ebc3033bd55330d33473e10433f4906fc79b",
+  "text": "You're out already? Oh, well done, dear!"
+ },
+ "dot.kings.went_out.human.2": {
+  "key": "02ea1f115f3a15bdaf207aa4c06e938de84c82a31ccb73190e19c4e1451c39ab",
+  "text": "All gone! You'd make a fine knitter, dear. Such quick hands."
+ },
+ "dot.kings.went_out.other.1": {
+  "key": "e7e9959acea73ac791dd7bbe5d86e1e26774263bdfe51150cfa5fda3374a73ce",
+  "text": "Oh, well played. Grandma will remember that."
+ },
+ "dot.kings.went_out.other.2": {
+  "key": "ff4e619d693776b94bede27b36332c9ba906e1a4f33518db5a11db03020bd3e1",
+  "text": "Out already? My, everyone is so quick these days."
+ },
+ "dot.kings.went_out.self.1": {
+  "key": "a45c9343469481a79ae32451463edd42185c5ecae0e673c3acb9ca2af944eeed",
+  "text": "That's my last card, dear. Who wants tea?"
+ },
+ "dot.kings.went_out.self.2": {
+  "key": "87623a6bb931a3a8ebb1e50fe2a593db5b2d9ed53423a91462dc7fdabeb9269b",
+  "text": "All gone! Grandma wins again. Sorry, sweetheart."
  },
  "dot.poker.bad_beat.human.1": {
   "key": "97098f7dc07232797f227dfc464b2a678c369608ee8c662b0a1cd56256c05a03",
@@ -2131,6 +2419,102 @@
   "key": "e2e1076f14cded5dc065241ab32680f61a54e8c9d687481ea781f50b62a710da",
   "text": "I delivered mail faster than this. Uphill. In the snow."
  },
+ "gus.kings.big_turn.human.1": {
+  "key": "cffbc75ece8ae6bacbc8098cb94838f3ad9eac399ccac80cb85e257060ec43d5",
+  "text": "Leave some cards for the rest of us."
+ },
+ "gus.kings.big_turn.human.2": {
+  "key": "baaf0f1bb8f7028e567bb649a6f1b2a9cefd8734365e6e32968113532e5fd60f",
+  "text": "That's a lot of cards. I counted. They're all real, unfortunately."
+ },
+ "gus.kings.big_turn.self.1": {
+  "key": "17f53c91d338695496013715b7bbfa98f66f46301abef984a10e92f0c8419ed2",
+  "text": "Look at that. Delivered the whole bag in one trip."
+ },
+ "gus.kings.big_turn.self.2": {
+  "key": "8040da5becd3c641439c9488045b3570467e8b1f6316a2f5d020ff78e983c89e",
+  "text": "Four cards down. Don't get used to it."
+ },
+ "gus.kings.blocked.1": {
+  "key": "b44b383815feadf5c4988d8c142bdfde5f7f9fcb35081f37c841ca36c45723ce",
+  "text": "Nobody can move. Like the post office at Christmas."
+ },
+ "gus.kings.blocked.2": {
+  "key": "6e84267a185b815be87372b7e97e223158def336dd313378b72e7c0d453c0019",
+  "text": "Stuck. All of us. Told you this deck was rigged."
+ },
+ "gus.kings.corner.human.1": {
+  "key": "6e731dcfc65c574edb24ccec956bc9308dffd051f563e97ece8aaf708bebd9be",
+  "text": "Your King's in the corner. Good. He can think about what he did."
+ },
+ "gus.kings.corner.human.2": {
+  "key": "c1dbb7a85947fe33af70070876584b4b834f7e66e332687999c27ba8352ab8de",
+  "text": "A King in the corner. Even royalty gets sent to its room."
+ },
+ "gus.kings.corner.self.1": {
+  "key": "6ffbc755272408704c531e611f544ffc79be47064a890971a4f19131dc702ca7",
+  "text": "A King in the corner. Like me, at every party."
+ },
+ "gus.kings.corner.self.2": {
+  "key": "1612c51faa63f9996989f05654540f3aef70d7c705f77eb9b5716f9d34e4dcd7",
+  "text": "Corner office for the King. I never got one."
+ },
+ "gus.kings.last_card.human.1": {
+  "key": "952a2d9cb7420a7f4861e890f470a41fc724d87df7525d6346ba786bc4990632",
+  "text": "One card left? Now I'm nervous. I hate being nervous."
+ },
+ "gus.kings.last_card.human.2": {
+  "key": "8b8948f59609a11b0e0a255ea2b2fa51d8e0b40e4da65b175f5315ec4d9d9428",
+  "text": "You're down to one. Of course you are."
+ },
+ "gus.kings.last_card.self.1": {
+  "key": "171479962bb17c70b95dc7c911ecd2382c3073aa6fee79a682fb02f6f6c42b48",
+  "text": "One card left. Somebody hold the goose."
+ },
+ "gus.kings.last_card.self.2": {
+  "key": "8428499479e7e730cbafa86879bdf2fd038e1815e912780e9e2c0cb83e41137e",
+  "text": "Last card. Don't jinx it. I'm looking at you."
+ },
+ "gus.kings.stuck_king.human.1": {
+  "key": "ba81838b22b4755a4e9577b46813a5004ca15667a37d60eaf94f3435761fe95d",
+  "text": "Caught holding a King. Ten points. Happens to the best. Mostly to me."
+ },
+ "gus.kings.stuck_king.human.2": {
+  "key": "da53f7c1e5cad4f543ce410665796cbb127577fa977c452da59f4b9fedf9e2f3",
+  "text": "That King cost you ten. Should've parked him in a corner."
+ },
+ "gus.kings.stuck_king.self.1": {
+  "key": "0e07e36fd2cec8a1c0c1dbc8a2fb8025a56db57a51fbc0eed9ba1e2e16462b63",
+  "text": "Ten points for a King. Royalty costs extra. Always has."
+ },
+ "gus.kings.stuck_king.self.2": {
+  "key": "57e23beaa6cf4f26c1ef6506f84cf4e4d7c59da0b81dfa088116409826b8b42c",
+  "text": "Stuck with a King. Wouldn't go in the corner. Stubborn, like me."
+ },
+ "gus.kings.went_out.human.1": {
+  "key": "13f98f0caa1b2669f7e55d0ac8a3b0805b3bd83daa85ef54f09f9d82dfa4f9c4",
+  "text": "Out already? I just got comfortable."
+ },
+ "gus.kings.went_out.human.2": {
+  "key": "fd691a3e4960234ca725b03f44bde8851c232f04cea022216b544af3a8b02467",
+  "text": "You're out. I'll be over here with my mailbag full of cards."
+ },
+ "gus.kings.went_out.other.1": {
+  "key": "8223a781c66528091d649069dd01e0a69e6b82dff7540c45de27f3c2bf8bc357",
+  "text": "Out? Fine. Rigged, but fine."
+ },
+ "gus.kings.went_out.other.2": {
+  "key": "7107cd962d43871375ff0adac2e8e2b39f5e74f801fa93c543a2ef5e8cdf76e8",
+  "text": "There goes another one. I'm still holding the whole post office."
+ },
+ "gus.kings.went_out.self.1": {
+  "key": "ea93a4c8c6694be472b6b290cd53e76d4eb3cdc65a5c2abed6c13f84edcd4ef6",
+  "text": "Out! Route finished early for once."
+ },
+ "gus.kings.went_out.self.2": {
+  "key": "dccb68ba8d4ea19dc8b62747ae42bc2e063727bef0bb2b2717f8cc1650e93ef7",
+  "text": "I'm out. Mark the calendar. It won't happen again."
+ },
  "gus.poker.bad_beat.human.1": {
   "key": "f921ea5201ac5584b0859312759f0f229063d36c636a6aafcd732c9b0de0edc1",
   "text": "Ooh. That's a rough one. Even I feel bad."
@@ -2738,6 +3122,102 @@
  "marguerite.idle.human.2": {
   "key": "52ab407d1ab0057505f3a95ec1f4ca57e05f8b125976cbe6f3444651ba405188",
   "text": "Thinking deeply, I see. I approve."
+ },
+ "marguerite.kings.big_turn.human.1": {
+  "key": "60bd3e35f604e59b369e0fdbb78cc7830b4dbed7febf84d0398be42bd4a0df73",
+  "text": "Four cards! Your sequence was elegant, I must say."
+ },
+ "marguerite.kings.big_turn.human.2": {
+  "key": "7f37d3e69c7c6c8d0903489f5750fa5f968569079685d7fb64549e25415b3c96",
+  "text": "My, that was a long chain. I hadn't calculated that."
+ },
+ "marguerite.kings.big_turn.self.1": {
+  "key": "9d05d228f1040ef0d6483dc8c80300ba0bf0a59e7be840b188ec9a83e3b271c7",
+  "text": "Four cards in one turn. A tidy little sequence."
+ },
+ "marguerite.kings.big_turn.self.2": {
+  "key": "c4f690427d3a777cd99bbd7ec33a24899e6d6543c1bac3a0d90995c840c9288d",
+  "text": "Descending order, alternating colors. Mathematically delicious."
+ },
+ "marguerite.kings.blocked.1": {
+  "key": "b9ed84f82887418b21d8cb929611a459a960c3ed7b701d6ad7f8dbdc418cfedb",
+  "text": "No legal moves for anyone. What we call a dead end."
+ },
+ "marguerite.kings.blocked.2": {
+  "key": "b4d6a1ffb446646fbc90b4e16e250a3e339af009f4ac378f5c0b5190b8da04d8",
+  "text": "Every player is stuck. Fascinating, really. And annoying."
+ },
+ "marguerite.kings.corner.human.1": {
+  "key": "228a5e2b93689229f74f50600baa5a6b50dbce16003d4fada41cfc284c044d42",
+  "text": "A King in the corner. Very orderly of you."
+ },
+ "marguerite.kings.corner.human.2": {
+  "key": "5279e8c865eb51f9615ce54cd44db3841aa540eb9d7f0a3d2a5e3fe4d6f674a9",
+  "text": "Your King takes a corner. Geometrically satisfying."
+ },
+ "marguerite.kings.corner.self.1": {
+  "key": "5103df7794af304caf3bc6190087701caae194eaf39974098036ee5cc1ff1e29",
+  "text": "A King in the corner. As the theorem predicted."
+ },
+ "marguerite.kings.corner.self.2": {
+  "key": "b10b2a35744fb7f26cd45b8636edd24753ce23d6a7831026bdbe0a98b2278433",
+  "text": "Corner occupied. Twelve more cards may now descend."
+ },
+ "marguerite.kings.last_card.human.1": {
+  "key": "5fc699ea5ae77de86e00410c2ffe71dcf4a4222bf3870e0e24b2745a0cd63edd",
+  "text": "One card left? My estimate of your hand was quite wrong."
+ },
+ "marguerite.kings.last_card.human.2": {
+  "key": "3633bcfe66a48314e6b27a6e63613afb2d2b732a374d0177e55a0692cef450f8",
+  "text": "Down to one. I'm recalculating my chances. Downward."
+ },
+ "marguerite.kings.last_card.self.1": {
+  "key": "ab1efd1167b653239ce99fa212b5c1a3644bffaac46237c7c33bf9e96815d460",
+  "text": "One card left. The probability is in my favor."
+ },
+ "marguerite.kings.last_card.self.2": {
+  "key": "3dd28a38b9841890480c8cb96fc2dd2741e4b0a30fe7517e5d3c6720a1d827b9",
+  "text": "One remaining. The proof is nearly complete."
+ },
+ "marguerite.kings.stuck_king.human.1": {
+  "key": "1728fb97de1bcc0706afd00ffaddf150c8f51d96712de6fd54cf735172ca9393",
+  "text": "A King in your hand costs ten. I've done the arithmetic."
+ },
+ "marguerite.kings.stuck_king.human.2": {
+  "key": "978919eda16277955d2e069a531f35007cef0bb2f9576b7c9bbf6c5e71f847ca",
+  "text": "Ten points for that King. The numbers are unkind today."
+ },
+ "marguerite.kings.stuck_king.self.1": {
+  "key": "7990e9ffe139833f50f95960eb468fbc2e53ec478e03ddcbb30e2595d93e703f",
+  "text": "A King left over. Ten points. An error in my method."
+ },
+ "marguerite.kings.stuck_king.self.2": {
+  "key": "0e092b0375fcf59438c1d1efd7759d6b5a7740b30b2feda94602186b32ccb554",
+  "text": "I kept a King. Statistically, that was unwise."
+ },
+ "marguerite.kings.went_out.human.1": {
+  "key": "b8fb92884c71d03148f4476627fc74883c373a0a16ba188404bced55a4d6d628",
+  "text": "You're out? My calculations were incomplete."
+ },
+ "marguerite.kings.went_out.human.2": {
+  "key": "ff3c3629bd8d885351d9ecb82610272dcf8ad7d05e5543ada51f4daf5ffc9363",
+  "text": "Well done. The odds were against you, and you ignored them."
+ },
+ "marguerite.kings.went_out.other.1": {
+  "key": "e634c941671a56e50dbb4c3d1426e52b6524a46e830270c0c2dfe480501e0577",
+  "text": "Out already. I must revise my model."
+ },
+ "marguerite.kings.went_out.other.2": {
+  "key": "5dabc623eb0992b71b869200845e1dc87ff632a7b9279ee2edbf0fce186b4c21",
+  "text": "Interesting. I'll have to write that down."
+ },
+ "marguerite.kings.went_out.self.1": {
+  "key": "b962152051926b0660454cae6d476213a9622dabb22d70a99ffcf4f7d36acf77",
+  "text": "Out! A perfectly descending argument."
+ },
+ "marguerite.kings.went_out.self.2": {
+  "key": "a47cf0d9c40f7f923fbf6c6e0be95218f23c7120bdbfe3d39dffba3b25776cf8",
+  "text": "That's my last card. Elegant, wasn't it?"
  },
  "marguerite.poker.bad_beat.human.1": {
   "key": "bc8a5d0df2e27bcca42ae7935ff2933128e76bd991ccb1e823ef3c93455ec59a",
@@ -3350,6 +3830,102 @@
  "reginald.idle.human.2": {
   "key": "681d921850a81b77df4675895755bd395ab2c6e8087cfa838950ceeb3e79a69e",
   "text": "Ahem. The Fairweathers are a patient people. Until now."
+ },
+ "reginald.kings.big_turn.human.1": {
+  "key": "45dcf85a2be9c998e4d2b9b0dfd92ee409e1948598b2c3a1e7af387759b47bad",
+  "text": "Rather a lot of cards. Beginner's luck, surely."
+ },
+ "reginald.kings.big_turn.human.2": {
+  "key": "bb59e75f168d66edcff7e29d10a5b3f759d759ccdaded168f3d0736e514693ad",
+  "text": "Four cards. Show-off. I mean, well played."
+ },
+ "reginald.kings.big_turn.self.1": {
+  "key": "330270476facbeda3533ed20d90a8e05773ff314518e5df1b533370c1e64cd95",
+  "text": "Four cards. The Fairweathers never do things by halves."
+ },
+ "reginald.kings.big_turn.self.2": {
+  "key": "3b2a02c0200e2a10ed7563755ca12e1dd79b412b7d86757209dc74f10981e8bc",
+  "text": "Observe. That is how a gentleman clears his hand."
+ },
+ "reginald.kings.blocked.1": {
+  "key": "89e43659c3fa3928047caeb3ad8cb3181b325079695077743043b48885fb7636",
+  "text": "No one can move. Clearly the deck was shuffled by a commoner."
+ },
+ "reginald.kings.blocked.2": {
+  "key": "2246377dddde7d85f079baf91e2eee64cc25cba7a75d8a428cde4dadcce287aa",
+  "text": "Deadlock. How tiresome. I blame the cards."
+ },
+ "reginald.kings.corner.human.1": {
+  "key": "2797b593f8ee8e79d5ed012a4d16f8445f30ce1b4c807c0e43a5e2d56ba840a5",
+  "text": "You've put a King in the corner. Do treat him with respect."
+ },
+ "reginald.kings.corner.human.2": {
+  "key": "8dfea37385674ed241c4474128eb3a6c74830e62700296d5c79b119e5969fd11",
+  "text": "A King in the corner. My great-great-grandfather had a corner once."
+ },
+ "reginald.kings.corner.self.1": {
+  "key": "01915c768631f8b5d3397d1269da374a6aaf62aec1a978c896edef5a3a12de62",
+  "text": "A King in the corner. Where royalty belongs: above it all."
+ },
+ "reginald.kings.corner.self.2": {
+  "key": "790dd7eb4dae8ede2a464d48b8a18fd70d45003ee35454c7db6ce4ff7b789da9",
+  "text": "Make way for the King. A distant relation, you know."
+ },
+ "reginald.kings.last_card.human.1": {
+  "key": "483738e748d42efcc322ac6fcdb6828fbad5fc1f4f3bf18394e9deddc417112f",
+  "text": "One card left? That hardly seems fair."
+ },
+ "reginald.kings.last_card.human.2": {
+  "key": "5831475e2195f99f9ddb71db0d1add095bcfb177d8df5dd86a3961f02d122cc0",
+  "text": "Down to one? I demand a recount."
+ },
+ "reginald.kings.last_card.self.1": {
+  "key": "0abd01ef72a98b9072d20097bfb68daa7734447aa8ad60b3546c9fdc3b80bd4d",
+  "text": "One card left. Breeding will tell."
+ },
+ "reginald.kings.last_card.self.2": {
+  "key": "f5c3c0f9b90c4c7b48030a68a8c11755f8d9031afc56e6b884c766c9800eca1a",
+  "text": "My final card. Do try to keep up."
+ },
+ "reginald.kings.stuck_king.human.1": {
+  "key": "7f3faa6d59a0dddde1ec475f641668663fb19f95a2cae083e8623f9ef6f42499",
+  "text": "Holding a King? A common mistake. For commoners."
+ },
+ "reginald.kings.stuck_king.human.2": {
+  "key": "e0999f4e505ea370df835bcdbe65b38d3d5c4d03e0e2514463e25aa666458f97",
+  "text": "Ten points for that King. Royalty is expensive."
+ },
+ "reginald.kings.stuck_king.self.1": {
+  "key": "f9b4abd1d73e147a906791098947446049940c2cb8daefdbcd17abfc5bc930d2",
+  "text": "A King, stuck in my hand. One doesn't abandon family."
+ },
+ "reginald.kings.stuck_king.self.2": {
+  "key": "b267dabdab6452321694f5d32a0333cc638c6f7f98965df1d16455bed87300e8",
+  "text": "Ten points for a King! An outrage. He's practically a cousin."
+ },
+ "reginald.kings.went_out.human.1": {
+  "key": "731fbb64c86aaf2dd62da028b5f52c71d7dfb94b0e35551867cc1243deef9b38",
+  "text": "Out already? Most irregular."
+ },
+ "reginald.kings.went_out.human.2": {
+  "key": "9d13132df93472bf537a7ea9b7763eed451d625838d9b61f36a1f77db52bb82e",
+  "text": "You're out? I wasn't ready. That one doesn't count."
+ },
+ "reginald.kings.went_out.other.1": {
+  "key": "22476bfbfaa2603a24c3fe5c84ee04a3f1d253220a7b3fb52fc3d69efa071c3a",
+  "text": "Out? I shall be writing a strongly worded letter."
+ },
+ "reginald.kings.went_out.other.2": {
+  "key": "f70950d2a7e4d97827f9456fc12056126d8dd5d9e4f90e1c1ce5cc33a0c7e6dd",
+  "text": "How dreadfully quick. Rather vulgar, really."
+ },
+ "reginald.kings.went_out.self.1": {
+  "key": "acf8307067a668bb77eea0d003b1c2aaab2529b92c286849913b8e68283fddc9",
+  "text": "I'm out. One does like to leave early."
+ },
+ "reginald.kings.went_out.self.2": {
+  "key": "637d1edbf0a1c63af12b50e8834cb6ce783a0e2b37504d692352a9f910c9cf38",
+  "text": "My hand is empty. As are your hopes, I'm afraid."
  },
  "reginald.poker.bad_beat.human.1": {
   "key": "7071dccfd2e10864a0406cf9ec9fb2d3b9185cfe5bdfbad7f64a68f54124b177",

@@ -87,7 +87,20 @@
     "solitaire.hint": "thinking",
     "solitaire.stuck": "sad",
     "solitaire.won": "happy",
-    "solitaire.gave_up": "sad"
+    "solitaire.gave_up": "sad",
+
+    "kings.corner.self": "happy",
+    "kings.corner.human": "thinking",
+    "kings.big_turn.self": "smug",
+    "kings.big_turn.human": "surprised",
+    "kings.last_card.self": "smug",
+    "kings.last_card.human": "surprised",
+    "kings.went_out.self": "happy",
+    "kings.went_out.human": "annoyed",
+    "kings.went_out.other": "annoyed",
+    "kings.stuck_king.self": "sad",
+    "kings.stuck_king.human": "smug",
+    "kings.blocked": "annoyed"
   },
   "characters": {
     "gus": {
@@ -95,34 +108,42 @@
       "idle.human": "annoyed",
       "hand.good.self": "surprised",
       "solitaire.start": "neutral",
-      "solitaire.undo": "annoyed"
+      "solitaire.undo": "annoyed",
+      "kings.big_turn.human": "annoyed"
     },
     "dot": {
       "game.won.human": "happy",
       "idle.human": "happy",
       "hand.good.human": "smug",
       "hearts.queen_taken.human": "happy",
-      "poker.busted.human": "sad"
+      "poker.busted.human": "sad",
+      "kings.went_out.human": "happy",
+      "kings.stuck_king.human": "sad"
     },
     "chad": {
       "game.won.human": "surprised",
       "hand.bad.self": "surprised",
       "idle.human": "happy",
       "poker.fold.self": "sad",
-      "solitaire.undo": "happy"
+      "solitaire.undo": "happy",
+      "kings.stuck_king.self": "surprised",
+      "kings.blocked": "surprised"
     },
     "marguerite": {
       "game.won.other": "thinking",
       "hand.bad.self": "thinking",
       "hearts.moon_shot.human": "thinking",
-      "poker.raise.self": "thinking"
+      "poker.raise.self": "thinking",
+      "kings.blocked": "thinking"
     },
     "bernie": {
       "game.won.human": "happy",
       "idle.human": "happy",
       "hand.good.human": "happy",
       "poker.won_pot.human": "happy",
-      "solitaire.undo": "happy"
+      "solitaire.undo": "happy",
+      "kings.went_out.human": "happy",
+      "kings.stuck_king.human": "sad"
     },
     "reginald": {
       "game.won.human": "annoyed",
@@ -130,7 +151,9 @@
       "idle.human": "annoyed",
       "hand.bad.self": "annoyed",
       "poker.busted.self": "annoyed",
-      "solitaire.stuck": "smug"
+      "solitaire.stuck": "smug",
+      "kings.last_card.human": "annoyed",
+      "kings.big_turn.human": "annoyed"
     }
   }
 }

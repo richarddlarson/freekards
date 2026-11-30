@@ -131,7 +131,7 @@ function confirmDialog(parent: HTMLElement, title: string, text: string, yes: st
 }
 
 /** The player's page: name, balance, Hearts statistics, recent coin history (spec 15 §4). */
-type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'poker' | 'solitaire';
+type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'kings' | 'poker' | 'solitaire';
 /** The game tab last shown on My stats (for this run of the app). */
 let lastStatsTab: StatsTab = 'hearts';
 /** The right-hand list last shown: Recent KardCoins or the regulars' leaderboard. */
@@ -177,6 +177,7 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
   const g = p.stats.gin;
   const r = p.stats.rummy500;
   const pk = p.stats.fiveCardDraw;
+  const kc = p.stats.kingsCorners;
   const signed = (n: number) => `${n >= 0 ? '+' : '−'}${coinText(Math.abs(n))}`;
   const games: [StatsTab, string, [string, string][]][] = [
     ['hearts', 'Hearts', [
@@ -219,6 +220,15 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
       ['Gins', String(g.gins)],
       ['Undercuts', String(g.undercuts)],
       ['KardCoins earned in Gin Rummy', coinText(g.coinsEarned)],
+    ]],
+    ['kings', 'Kings Corners', [
+      ['Games played', String(kc.gamesPlayed)],
+      ['Games won', `${kc.gamesWon} (${pct(profile.winRate(kc))})`],
+      ['Win streak (current · best)', `${kc.currentWinStreak} · ${kc.bestWinStreak}`],
+      ['Best final score', opt(kc.bestScore)],
+      ['Hands you went out', ratio(kc.handsWon, kc.handsPlayed)],
+      ['Kings put in corners', String(kc.kingsCornered)],
+      ['KardCoins earned in Kings Corners', coinText(kc.coinsEarned)],
     ]],
     ['poker', 'Poker', [
       ['Sessions', String(pk.sessions)],

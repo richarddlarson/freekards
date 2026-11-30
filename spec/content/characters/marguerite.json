@@ -795,6 +795,126 @@
         "id": "marguerite.solitaire.gave_up.2",
         "text": "A new sample, then! Fresh data is always welcome."
       }
+    ],
+    "kings.corner.self": [
+      {
+        "id": "marguerite.kings.corner.self.1",
+        "text": "A King in the corner. As the theorem predicted."
+      },
+      {
+        "id": "marguerite.kings.corner.self.2",
+        "text": "Corner occupied. Twelve more cards may now descend."
+      }
+    ],
+    "kings.corner.human": [
+      {
+        "id": "marguerite.kings.corner.human.1",
+        "text": "A King in the corner. Very orderly of you."
+      },
+      {
+        "id": "marguerite.kings.corner.human.2",
+        "text": "Your King takes a corner. Geometrically satisfying."
+      }
+    ],
+    "kings.big_turn.self": [
+      {
+        "id": "marguerite.kings.big_turn.self.1",
+        "text": "Four cards in one turn. A tidy little sequence."
+      },
+      {
+        "id": "marguerite.kings.big_turn.self.2",
+        "text": "Descending order, alternating colors. Mathematically delicious."
+      }
+    ],
+    "kings.big_turn.human": [
+      {
+        "id": "marguerite.kings.big_turn.human.1",
+        "text": "Four cards! Your sequence was elegant, I must say."
+      },
+      {
+        "id": "marguerite.kings.big_turn.human.2",
+        "text": "My, that was a long chain. I hadn't calculated that."
+      }
+    ],
+    "kings.last_card.self": [
+      {
+        "id": "marguerite.kings.last_card.self.1",
+        "text": "One card left. The probability is in my favor."
+      },
+      {
+        "id": "marguerite.kings.last_card.self.2",
+        "text": "One remaining. The proof is nearly complete."
+      }
+    ],
+    "kings.last_card.human": [
+      {
+        "id": "marguerite.kings.last_card.human.1",
+        "text": "One card left? My estimate of your hand was quite wrong."
+      },
+      {
+        "id": "marguerite.kings.last_card.human.2",
+        "text": "Down to one. I'm recalculating my chances. Downward."
+      }
+    ],
+    "kings.went_out.self": [
+      {
+        "id": "marguerite.kings.went_out.self.1",
+        "text": "Out! A perfectly descending argument."
+      },
+      {
+        "id": "marguerite.kings.went_out.self.2",
+        "text": "That's my last card. Elegant, wasn't it?"
+      }
+    ],
+    "kings.went_out.human": [
+      {
+        "id": "marguerite.kings.went_out.human.1",
+        "text": "You're out? My calculations were incomplete."
+      },
+      {
+        "id": "marguerite.kings.went_out.human.2",
+        "text": "Well done. The odds were against you, and you ignored them."
+      }
+    ],
+    "kings.went_out.other": [
+      {
+        "id": "marguerite.kings.went_out.other.1",
+        "text": "Out already. I must revise my model."
+      },
+      {
+        "id": "marguerite.kings.went_out.other.2",
+        "text": "Interesting. I'll have to write that down."
+      }
+    ],
+    "kings.stuck_king.self": [
+      {
+        "id": "marguerite.kings.stuck_king.self.1",
+        "text": "A King left over. Ten points. An error in my method."
+      },
+      {
+        "id": "marguerite.kings.stuck_king.self.2",
+        "text": "I kept a King. Statistically, that was unwise."
+      }
+    ],
+    "kings.stuck_king.human": [
+      {
+        "id": "marguerite.kings.stuck_king.human.1",
+        "text": "A King in your hand costs ten. I've done the arithmetic."
+      },
+      {
+        "id": "marguerite.kings.stuck_king.human.2",
+        "text": "Ten points for that King. The numbers are unkind today."
+      }
+    ],
+    "kings.blocked": [
+      {
+        "id": "marguerite.kings.blocked.1",
+        "text": "No legal moves for anyone. What we call a dead end."
+      },
+      {
+        "id": "marguerite.kings.blocked.2",
+        "text": "Every player is stuck. Fascinating, really. And annoying."
+      }
     ]
   }
 }

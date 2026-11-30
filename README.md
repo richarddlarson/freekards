@@ -3,12 +3,13 @@
 Free, open-source classic card games with friendly computer opponents, for Windows and Linux on
 both x64 and ARM64.
 
-Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Five-Card Draw poker**, and
-**Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming later: more poker
+Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, **Five-Card Draw
+poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming later: more poker
 games and Blackjack.
 
 > **Status:** early pre-release; the current release is **v0.4.0**. Hearts, Spades, Rummy 500, Gin
-> Rummy, Five-Card Draw, and five kinds of Solitaire are fully playable. The other games are coming.
+> Rummy, Five-Card Draw, and five kinds of Solitaire are fully playable. Kings Corners is new and
+> arrives in the next release. The other games are coming.
 
 ## Download and install
 Get the installer for your computer from the
@@ -21,10 +22,12 @@ file to download.
   `.AppImage` (mark it executable, then run it).
 
 ## Features
-- **Six games:**
+- **Seven games:**
   - **Hearts**, with an optional Jack of Diamonds rule.
   - **Spades**, played with a partner, to 300 or 500 points.
   - **Rummy 500** and **Gin Rummy**, for two players.
+  - **Kings Corners**, for 2 to 4 players: build down around a cross and fill the corners with
+    Kings. You choose when to draw and whether playable cards must be played.
   - **Five-Card Draw poker**, played with your KardCoins as chips, at three stakes from very casual
     (1-coin antes) up. Chips stack, slide, and pay out on the table.
   - **Solitaire:** Klondike (draw 1 or 3), FreeCell, Spider (1, 2, or 4 suits), Pyramid, and Golf,
