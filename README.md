@@ -4,12 +4,12 @@ Free, open-source classic card games with friendly computer opponents, for Windo
 both x64 and ARM64.
 
 Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, **Five-Card Draw
-poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming later: more poker
-games and Blackjack.
+poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming
+later: more poker games and Blackjack.
 
-> **Status:** early pre-release; the current release is **v0.4.0**. Hearts, Spades, Rummy 500, Gin
-> Rummy, Five-Card Draw, and five kinds of Solitaire are fully playable. Kings Corners is new and
-> arrives in the next release. The other games are coming.
+> **Status:** early pre-release; the current release is **v0.5.0**. Hearts, Spades, Rummy 500, Gin
+> Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully playable. The other
+> games are coming.
 
 ## Download and install
 Get the installer for your computer from the
