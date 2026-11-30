@@ -347,7 +347,9 @@ To try the current checkout on a Linux desktop without installing it:
 
   Each matrix entry: checkout, setup-node, a cache of Electron and electron-builder downloads
   (keyed on OS, arch, and the `package-lock.json` hash), `npm ci`, `npm run build`, then
-  `npx electron-builder <targets> --<arch> --publish never`. It uploads **one artifact per installer
+  `npx electron-builder <targets> --<arch> --publish never`. The Mac entry sets
+  `CSC_FOR_PULL_REQUEST=true`: electron-builder otherwise skips all Mac signing on pull-request builds,
+  even the secret-free ad-hoc signature, and the launch test would see an unsigned app (D-119). It uploads **one artifact per installer
   type** (D-057): `release/*.exe` on Windows, on Linux `release/*.deb` and `release/*.AppImage`
   separately, and `release/*.dmg` on macOS. The Mac build caches `~/Library/Caches/electron` and
   `~/Library/Caches/electron-builder` as well. Each is kept for **14 days**, and the job fails if an expected installer is missing.

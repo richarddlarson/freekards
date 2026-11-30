@@ -75,6 +75,11 @@ jobs:
       - name: Build installers
         shell: bash
         run: npx electron-builder ${{ matrix.targets }} --${{ matrix.arch }} --publish never
+        env:
+          # electron-builder skips all Mac signing on pull-request builds, even the ad-hoc signature,
+          # which Apple Silicon needs to open the app. Ad-hoc signing uses no secrets, so pull requests
+          # sign too and the launch test sees the same app a release ships (D-119).
+          CSC_FOR_PULL_REQUEST: ${{ matrix.os == 'mac' && 'true' || 'false' }}
       # One artifact per installer type (D-057): Windows setup, Linux .deb, Linux AppImage, Mac .dmg.
       - name: Upload Windows installer
         if: matrix.os == 'win'
