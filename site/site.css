@@ -201,7 +201,7 @@ main { padding: 0 24px; }
 .game { padding: 20px 22px; }
 .game h3 { color: var(--brass); }
 .game p { margin: 0; color: var(--muted); font-size: 17px; }
-.game.wide { grid-column: span 3; }
+.game.wide { grid-column: span 2; }
 .badge {
   display: inline-block;
   margin-left: 6px;
@@ -365,7 +365,7 @@ dialog#lightbox .close {
   .hero-art { padding: 0 6px 30px; }
   .fan { transform: scale(0.75); transform-origin: 0 100%; }
   .games, .regulars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .game.wide { grid-column: span 2; }
+  .game.wide { grid-column: auto; }
 }
 @media (max-width: 640px) {
   body { font-size: 17px; box-shadow: none; }

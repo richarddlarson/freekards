@@ -28,7 +28,7 @@ motion.
 1. **Title screen:** the title, the subtitle, a sentence on what FreeKards is ("Free for Windows and
    Linux. No ads, no accounts, no internet needed."), and one big download button. Beside it, a
    screenshot of the main menu with a fanned hand of cards.
-2. **Seven games, one table:** a panel per game with a one-line description, four screenshots that
+2. **Eight games, one table:** a panel per game with a one-line description, four screenshots that
    open full size when clicked, and four feature lines (touch screens, talking opponents, KardCoins
    and stats, native on x64 and ARM). The platforms named here and in the opening sentence come from
    the release: "Windows, Mac, and Linux" once it has a Mac installer, otherwise "Windows and Linux".

@@ -4,12 +4,12 @@ Free, open-source classic card games with friendly computer opponents, for Windo
 on both x64 and ARM64.
 
 Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, **Five-Card Draw
-poker**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are playable. Coming
-later: more poker games and Blackjack.
+poker**, **Blackjack**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are
+playable. Coming later: more poker games.
 
-> **Status:** the current release is **v1.1.0**, the first with a Mac version. Hearts, Spades,
-> Rummy 500, Gin Rummy, Kings Corners, Five-Card Draw, and five kinds of Solitaire are fully
-> playable. More games are coming.
+> **Status:** the current release is **v1.2.0**, which adds Blackjack. Hearts, Spades, Rummy 500,
+> Gin Rummy, Kings Corners, Five-Card Draw, Blackjack, and five kinds of Solitaire are fully
+> playable, on Windows, Mac, and Linux. More games are coming.
 
 ## Download and install
 Get the installer for your computer from **[freekards.org](https://freekards.org)**, or from the
@@ -26,7 +26,7 @@ file to download.
   `.AppImage` (mark it executable, then run it).
 
 ## Features
-- **Seven games:**
+- **Eight games:**
   - **Hearts**, with an optional Jack of Diamonds rule.
   - **Spades**, played with a partner, to 300 or 500 points.
   - **Rummy 500** and **Gin Rummy**, for two players.
@@ -34,6 +34,9 @@ file to download.
     Kings. You choose when to draw and whether playable cards must be played.
   - **Five-Card Draw poker**, played with your KardCoins as chips, at three stakes from very casual
     (1-coin antes) up. Chips stack, slide, and pay out on the table.
+  - **Blackjack** against the dealer, alone or with up to four of the regulars at the table, played
+    with your KardCoins as chips. Tap chips onto your spot to bet; a Hint button shows the
+    basic-strategy move. Choose 1, 2, or 6 decks, whether the dealer hits soft 17, and surrender.
   - **Solitaire:** Klondike (draw 1 or 3), FreeCell, Spider (1, 2, or 4 suits), Pyramid, and Golf,
     with unlimited Undo, Hint, and Finish. An optional **Highlight matches** setting makes the card
     you can drop on glow while you drag. Win and the table lights up with suit fireworks.
@@ -48,7 +51,7 @@ file to download.
   then.
 - **A rules screen for every game**, one tap away on the table (the **?** button).
 - **Player profiles:** each player has their own statistics and KardCoins, earned by playing and
-  won or lost at the poker table.
+  won or lost at the poker and blackjack tables.
 - **Personal settings for each player:** two card decks (Classic and Rounded), five felt table
   colors, card order, how quickly a touch plays a card, and game speed.
 - **Sound:** card sounds, a playlist of background music, and separate volume controls for music,
@@ -56,7 +59,7 @@ file to download.
 - **100% offline.** No accounts, no ads, no tracking.
 
 ### Planned
-- More poker games (Five- and Seven-Card Stud, Texas Hold'em) and Blackjack.
+- More poker games (Five- and Seven-Card Stud, Texas Hold'em).
 - Ways to spend KardCoins, and player avatars.
 - More visual themes and card decks.
 
