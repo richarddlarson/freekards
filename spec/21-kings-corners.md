@@ -150,6 +150,12 @@ button, score panel, portraits, and the computer players' face-down hands are as
 - **Tap a foundation pile** to move it: with one place it moves at once; otherwise it rises, the places
   glow, and the prompt reads "Move this pile where? Tap a glowing pile". A pile that can't move
   shakes, with "This pile can't move anywhere right now" (or "Corner piles stay put…").
+- **Drag a foundation pile** (D-125): pressing any of its cards and moving past the drag threshold
+  (spec 16 §3) picks up the whole pile, which follows the pointer with its fan intact while the places
+  it can go glow. Released with the pile's center within 170 of a glowing place, it moves there (an
+  empty corner it was dropped on, not the first one); anywhere else it slides back. A pile that can't
+  move doesn't lift, and the release counts as a tap (it shakes, as above). Like dragging a hand card,
+  this needs a Card response that plays on release.
 - **The button:** **Draw a card** (or tap the stock) while the draw ends the turn; **End turn** when
   the stock is empty or the card was drawn at the start. With **Must be played**, tapping it while a
   card can still be played shakes that card ("Play the 7♥ first: every card that can be played must

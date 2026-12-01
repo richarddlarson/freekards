@@ -1574,3 +1574,15 @@ Template:
 - Why: The same shape as poker's statistics and table save, so the casino's books keep working. The
   triggers are the moments people react to at a real table: a natural, a bust, a double that pays, a
   daring hit that works, the dealer busting or turning up a Blackjack.
+
+## D-125 — Kings Corners: foundation piles can be dragged
+- Date: 2026-12-01
+- Status: Accepted (the owner reported the problem and asked for the pile to follow the pointer)
+- Decision: A foundation pile can be dragged as well as tapped (spec 21 §7.3): the whole pile follows
+  the mouse or finger, its targets glow, and dropping it on a glowing place moves it there; dropping it
+  anywhere else puts it back.
+- Why: Owner, 2026-12-01: "When you go to drag a stack onto another stack it doesn't show the card stack
+  being dragged. It just moves the old stack to the new location after you… release… It's
+  disconcerting." D-115 only made hand cards draggable, so the release was read as a tap, and a pile
+  with one place to go jumped there. Dragging is what people try first, and it should look like it
+  works.
