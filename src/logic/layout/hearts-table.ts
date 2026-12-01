@@ -77,7 +77,9 @@ export const LAYOUT = {
   trickOffsetX: 195,
   trickOffsetY: 140,
   trickCardScale: 1,
+  /** The score panel is at least this wide and grows to the left to fit its longest row, up to the maximum (D-126). */
   scorePanelW: 330,
+  scorePanelMaxW: 480,
   scorePanelH: 240,
   menuButtonSize: 72,
   /** The ? (rules) button sits this far right of the menu button (spec 12 §2). */

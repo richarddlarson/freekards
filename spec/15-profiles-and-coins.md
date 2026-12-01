@@ -47,6 +47,11 @@ Statistics per profile and game; only **finished** games count (abandoned games 
   Corners choices**: players (4), game length (25), draw (End of turn), playable cards (Optional),
   difficulty (Medium), and the opponents (Random). Profiles saved before Kings Corners get empty
   statistics and these defaults; an unknown value is repaired on its own.
+- **Blackjack** (D-124, spec 23 §6): sessions, rounds played, rounds won (ended with more chips than
+  they started with), Blackjacks, biggest single-round win, best session, and KardCoins won or lost. A
+  profile also stores the **Blackjack choices**: stakes (Low), regulars (2), who (Random), decks (6),
+  soft 17 (Dealer stands), surrender (Not allowed), and difficulty (Medium); profiles saved before
+  Blackjack get empty statistics and these defaults.
 - **Five-Card Draw** (D-090): sessions (visits to the table), hands played, hands won (any share of a
   pot), biggest pot won (the player's share), best hand shown down (its name), net KardCoins over all
   sessions (chips taken away minus chips brought), and best session. A profile also stores the
@@ -105,7 +110,7 @@ Statistics per profile and game; only **finished** games count (abandoned games 
   counting up from 0 over 1.2 s (ease-out cubic) with the `coins.award` sound (chip stack). Under it is
   the breakdown, e.g. "2nd place: 40 × 1.5 (Medium) · Moon bonus +25", and the new balance.
 - **Play money only:** KardCoins can never be bought, sold, exchanged, or cashed out (R-001).
-- **Betting games** (Poker now, Blackjack later) are played with the player's own coins as chips, so
+- **Betting games** (Poker and Blackjack) are played with the player's own coins as chips, so
   they pay no award: what the player takes from the table is the result (§6.3). Avatars and outfits
   come later (R-001).
 - **Name:** "KardCoins" (singular "KardCoin"). A web and trademark-database search on 2026-11-24
@@ -116,14 +121,14 @@ Statistics per profile and game; only **finished** games count (abandoned games 
 ## 4. Stats page ("My stats")
 Header: initial, name, and a **Rename** button (inline field; Enter or leaving the field saves).
 Below that is the balance in large type. Two columns follow. On the left, one game's statistics, with
-a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Kings Corners | Poker | Solitaire** (D-081, D-092, D-106, D-116; the last
+a tab per game above them: **Hearts | Spades | Rummy 500 | Gin Rummy | Kings Corners | Poker | Solitaire | Blackjack** (D-081, D-092, D-106, D-116, D-124; the last
 tab shown is remembered while the app runs, starting with Hearts). Poker shows sessions, hands won (of
 hands played), biggest pot won, best hand, best session, and KardCoins won or lost (signed). Solitaire
 shows a row per variant ("won 3 of 7 · best 4:12", or "—") and the KardCoins earned in all of them. On the
 right, two tabs (the last one shown is remembered while the app runs): **Recent KardCoins** (the 6
 latest history entries: date, reason, signed amount in green or red) and **Casino regulars** (D-090):
 everyone ranked by KardCoins, richest first: place, colored initial, name (the player as "<name>
-(you)", in gold), and coins, counting chips at a poker table. Ratios read "6 of 7" ("—" before the
+(you)", in gold), and coins, counting chips at a poker or blackjack table. Ratios read "6 of 7" ("—" before the
 first one); Gin shows "Hands won" as a ratio of hands played. Buttons:
 **Delete player** (with a confirmation that names the coins that will be lost) and **Back**.
 Deleting the last profile returns to the Welcome screen.
@@ -154,7 +159,7 @@ their own coins, and they are shown on the stats page (§4) and the poker setup 
 1. **Regulars who played with her** are paid like the player for their own result, at the same
    difficulty, without the special bonuses (moons, Nils, gins), which are not tracked for them:
    Hearts by their place; Spades by their team's result (the partner shares the player's); Gin Rummy and
-   Rummy 500 by the other result from the player's; Kings Corners by their place (spec 21 §8). Poker players settle at the table (§6.3). In
+   Rummy 500 by the other result from the player's; Kings Corners by their place (spec 21 §8). Poker and blackjack players settle at the table (§6.3). In
    solitaire nobody plays with her (the commentator only watches).
 2. **Everyone else plays one background game**, in roster order, with a generator seeded from the
    profile id (FNV-1a, 32-bit) XOR (round number + 1) × 0x9E3779B1 (32-bit):
@@ -186,3 +191,9 @@ their own coins, and they are shown on the stats page (§4) and the poker setup 
   chips returned from an unfinished game"). A hand in progress is void.
 - Coins are never created or lost at the table: the player's balance, the regulars' balances, and the
   chips at the table always add up to the same total, except for the background rounds (tested).
+- **The blackjack table** (D-124, spec 23 §2) works the same way, with its own saved table (stakes, the
+  player's chips, each regular's chips) and "Blackjack: …" history entries, and a regular who can't
+  cover the minimum bet may top up. The difference: blackjack is played against the house, so chips
+  at the table rise and fall with the house's results; only sitting down, leaving, and buying chips
+  move coins between balances and the table without changing the total (tested). The leaderboard
+  (§4) counts chips at either table.

@@ -17,8 +17,8 @@ Main menu ──Play <game>──▶ <game> setup ──Deal!──▶ <game> ta
   gold play buttons in rows of two, **Play Hearts** | **Play Spades**, **Play Rummy 500** |
   **Play Gin Rummy** (D-072, D-081), **Play Kings Corners** (D-115, spec 21; in a slightly smaller
   font so it stays on one line) | **Play Poker** (D-092, spec 19), **Play Solitaire** (D-105, spec 20) |
-  the game still to come (Blackjack) marked *coming soon* (disabled), in the same 2-column grid
-  (an odd last button would be centered),
+  **Play Blackjack** (D-121, spec 23), in the same 2-column grid (a game still to come would be marked
+  *coming soon* and disabled, and an odd last button centered),
   and, along the bottom, **Sound** (opens the Sound panel, spec 13), **Settings** (the player's
   Settings panel, spec 16), **About** (the About & Credits screen, below), and **Quit** (closes the app).
 - **About & Credits** (D-066, spec 09 §5), one panel that fills most of the screen:
@@ -59,7 +59,7 @@ Main menu ──Play <game>──▶ <game> setup ──Deal!──▶ <game> ta
 | Trick slots (full size, **upright**, ±4° random tilt) | South (cx, cy + 140); West (cx − 195, cy); North (cx, cy − 140); East (cx + 195, cy) |
 | Deck (dealing origin) | (cx, cy) |
 | Won tricks fly toward | South (cx, H + 256); West (−256, cy); North (cx, −256); East (W + 256, cy), shrinking to 0.45 and fading out |
-| Score panel | top-right corner, 40 from the edges, 330 wide |
+| Score panel | top-right corner, 40 from the edges, at least 330 wide; it grows toward the middle to fit its longest row (up to 480), so names are never cut off (D-126) |
 | Menu button (☰) | 72 diameter, top-left, 40 from the edges |
 | Rules button (?) | same size and style as ☰, 20 to its right (D-082) |
 | Action button (Pass) | (cx, South card top − 44 − 60) |

@@ -4,6 +4,7 @@
  */
 import type { Difficulty } from '../core/skill.js';
 import type { StakesId } from '../poker/betting.js';
+import type { BlackjackStakesId } from '../blackjack/rules.js';
 import { DEFAULT_PLAYER_SETTINGS, normalizePlayerSettings, type PlayerSettings } from '../settings/player-settings.js';
 import { SOLITAIRE_GAMES, SOLITAIRE_VARIANTS, type SolitaireGame, type SolitaireVariant } from '../solitaire/types.js';
 import { solitairePayout, type SolitairePayout } from '../solitaire/coins.js';
@@ -129,6 +130,49 @@ export interface PokerTableSave {
   regulars: Record<string, number>;
 }
 
+/** Blackjack statistics (spec 15 §2, D-124). A session is one visit to the table. */
+export interface BlackjackStats {
+  sessions: number;
+  /** Rounds the player was dealt into (a split still counts as one). */
+  roundsPlayed: number;
+  /** Rounds that ended with more chips than they started with. */
+  roundsWon: number;
+  /** Two-card 21s (not after a split). */
+  blackjacks: number;
+  /** Largest single-round win, or null. */
+  biggestWin: number | null;
+  /** Chips taken from the table minus chips brought to it, over every session. */
+  netCoins: number;
+  /** Best single-session result, or null. */
+  bestSession: number | null;
+}
+
+/** Blackjack choices on the setup screen (spec 23 §4.1). */
+export interface BlackjackPrefs {
+  difficulty: Difficulty;
+  stakes: BlackjackStakesId;
+  /** Regulars at the table with the player, 0–4. */
+  regulars: 0 | 1 | 2 | 3 | 4;
+  /** Character ids (as many as `regulars`), or null for Random. */
+  opponents: string[] | null;
+  decks: 1 | 2 | 6;
+  dealerHitsSoft17: boolean;
+  surrender: boolean;
+}
+
+export const DEFAULT_BLACKJACK_PREFS: BlackjackPrefs = { difficulty: 'medium', stakes: 'low', regulars: 2, opponents: null, decks: 6, dealerHitsSoft17: false, surrender: false };
+
+export function emptyBlackjackStats(): BlackjackStats {
+  return { sessions: 0, roundsPlayed: 0, roundsWon: 0, blackjacks: 0, biggestWin: null, netCoins: 0, bestSession: null };
+}
+
+/** Chips at the blackjack table, saved after every round (spec 15 §6.3). */
+export interface BlackjackTableSave {
+  stakes: BlackjackStakesId;
+  you: number;
+  regulars: Record<string, number>;
+}
+
 /** The casino regulars (spec 15 §6, D-090): the computer characters' own KardCoins. */
 export interface CasinoState {
   /** Balance by character id. */
@@ -139,6 +183,8 @@ export interface CasinoState {
   catchUp: number;
   /** Chips at a poker table, or null when the player isn't sitting at one. */
   pokerTable: PokerTableSave | null;
+  /** Chips at a blackjack table, or null when the player isn't sitting at one (D-124). */
+  blackjackTable: BlackjackTableSave | null;
 }
 
 /** Solitaire statistics, kept for each variant (spec 15 §2, spec 20 §9). */
@@ -229,8 +275,8 @@ export interface Profile {
   createdAt: string;
   coins: number;
   ledger: CoinEntry[];
-  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats; solitaire: Record<SolitaireVariant, SolitaireStats>; kingsCorners: KingsStats };
-  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs; solitaire: SolitairePrefs; kingsCorners: KingsPrefs };
+  stats: { hearts: HeartsStats; spades: SpadesStats; gin: GinStats; rummy500: Rummy500Stats; fiveCardDraw: PokerStats; solitaire: Record<SolitaireVariant, SolitaireStats>; kingsCorners: KingsStats; blackjack: BlackjackStats };
+  prefs: { hearts: HeartsPrefs; spades: SpadesPrefs; gin: TwoPlayerPrefs; rummy500: TwoPlayerPrefs; poker: PokerPrefs; solitaire: SolitairePrefs; kingsCorners: KingsPrefs; blackjack: BlackjackPrefs };
   casino: CasinoState;
   /** The player's settings (spec 16). */
   settings: PlayerSettings;
@@ -319,7 +365,7 @@ function normalizeSolitairePrefs(raw: unknown): SolitairePrefs {
 }
 
 export function emptyCasino(): CasinoState {
-  return { regulars: {}, rounds: 0, catchUp: 0, pokerTable: null };
+  return { regulars: {}, rounds: 0, catchUp: 0, pokerTable: null, blackjackTable: null };
 }
 
 function normalizePokerPrefs(raw: unknown): PokerPrefs {
@@ -351,11 +397,17 @@ function normalizeCasino(raw: unknown, gamesFinished: number): CasinoState {
     t && typeof t === 'object' && wholeCoins(t.you) !== null
       ? { stakes: t.stakes === 'medium' || t.stakes === 'high' ? t.stakes : ('low' as StakesId), you: wholeCoins(t.you)!, regulars: normalizeCoinMap(t.regulars) }
       : null;
+  const b = r.blackjackTable as Partial<BlackjackTableSave> | null | undefined;
+  const blackjackTable =
+    b && typeof b === 'object' && wholeCoins(b.you) !== null
+      ? { stakes: b.stakes === 'medium' || b.stakes === 'high' ? b.stakes : ('low' as BlackjackStakesId), you: wholeCoins(b.you)!, regulars: normalizeCoinMap(b.regulars) }
+      : null;
   return {
     regulars: normalizeCoinMap(r.regulars),
     rounds: wholeCoins(r.rounds) ?? 0,
     catchUp: Math.min(CATCH_UP_MAX, wholeCoins(r.catchUp) ?? 0),
     pokerTable,
+    blackjackTable,
   };
 }
 
@@ -374,6 +426,18 @@ function normalizeSpadesPrefs(raw: unknown): SpadesPrefs {
   const targetScore = r.targetScore === 500 ? 500 : 300;
   const players = Array.isArray(r.players) && r.players.length === 3 && r.players.every((x) => typeof x === 'string') ? [...r.players] : null;
   return { difficulty, targetScore, players };
+}
+
+function normalizeBlackjackPrefs(raw: unknown): BlackjackPrefs {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Partial<BlackjackPrefs>;
+  const D = DEFAULT_BLACKJACK_PREFS;
+  const difficulty = r.difficulty === 'easy' || r.difficulty === 'medium' || r.difficulty === 'hard' ? r.difficulty : D.difficulty;
+  const stakes = r.stakes === 'medium' || r.stakes === 'high' ? r.stakes : 'low';
+  const regulars = r.regulars === 0 || r.regulars === 1 || r.regulars === 2 || r.regulars === 3 || r.regulars === 4 ? r.regulars : D.regulars;
+  const opponents =
+    Array.isArray(r.opponents) && r.opponents.length >= 1 && r.opponents.length <= 4 && r.opponents.every((x) => typeof x === 'string') ? [...r.opponents] : null;
+  const decks = r.decks === 1 || r.decks === 2 ? r.decks : 6;
+  return { difficulty, stakes, regulars, opponents, decks, dealerHitsSoft17: r.dealerHitsSoft17 === true, surrender: r.surrender === true };
 }
 
 function normalizeKingsPrefs(raw: unknown): KingsPrefs {
@@ -407,7 +471,7 @@ export function createProfile(name: string, id: string, now: string, prefs: Hear
     createdAt: now,
     coins: 0,
     ledger: [],
-    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats(), solitaire: emptySolitaireRecord(), kingsCorners: emptyKingsStats() },
+    stats: { hearts: emptyHeartsStats(), spades: emptySpadesStats(), gin: emptyGinStats(), rummy500: emptyRummy500Stats(), fiveCardDraw: emptyPokerStats(), solitaire: emptySolitaireRecord(), kingsCorners: emptyKingsStats(), blackjack: emptyBlackjackStats() },
     prefs: {
       hearts: { ...prefs, opponents: prefs.opponents ? [...prefs.opponents] : null },
       spades: { ...DEFAULT_SPADES_PREFS },
@@ -416,6 +480,7 @@ export function createProfile(name: string, id: string, now: string, prefs: Hear
       poker: { ...DEFAULT_POKER_PREFS },
       solitaire: { ...DEFAULT_SOLITAIRE_PREFS },
       kingsCorners: { ...DEFAULT_KINGS_PREFS },
+      blackjack: { ...DEFAULT_BLACKJACK_PREFS },
     },
     settings: { ...DEFAULT_PLAYER_SETTINGS },
     casino: emptyCasino(),
@@ -762,7 +827,8 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
     const ps = { ...emptyPokerStats(), ...(p.stats?.fiveCardDraw ?? {}) };
     const sol = normalizeSolitaireRecord(p.stats?.solitaire);
     const ks = { ...emptyKingsStats(), ...(p.stats?.kingsCorners ?? {}) };
-    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions + ks.gamesPlayed + Object.values(sol).reduce((n, x) => n + x.gamesPlayed, 0);
+    const bs = { ...emptyBlackjackStats(), ...(p.stats?.blackjack ?? {}) };
+    const finished = hs.gamesPlayed + ss.gamesPlayed + gs.gamesPlayed + rs.gamesPlayed + ps.sessions + ks.gamesPlayed + bs.sessions + Object.values(sol).reduce((n, x) => n + x.gamesPlayed, 0);
     profiles.push({
       schemaVersion: 1,
       id: p.id,
@@ -770,7 +836,7 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
       createdAt: typeof p.createdAt === 'string' ? p.createdAt : new Date(0).toISOString(),
       coins: Number.isFinite(p.coins) ? Math.max(0, Math.floor(p.coins as number)) : 0,
       ledger: Array.isArray(p.ledger) ? p.ledger.slice(0, LEDGER_MAX) : [],
-      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps, solitaire: sol, kingsCorners: ks },
+      stats: { hearts: hs, spades: ss, gin: gs, rummy500: rs, fiveCardDraw: ps, solitaire: sol, kingsCorners: ks, blackjack: bs },
       prefs: {
         hearts: hp,
         spades: sp,
@@ -779,6 +845,7 @@ export function normalizeProfilesFile(raw: unknown): ProfilesFile {
         poker: normalizePokerPrefs(p.prefs?.poker),
         solitaire: normalizeSolitairePrefs(p.prefs?.solitaire),
         kingsCorners: normalizeKingsPrefs(p.prefs?.kingsCorners),
+        blackjack: normalizeBlackjackPrefs(p.prefs?.blackjack),
       },
       settings: normalizePlayerSettings(p.settings),
       casino: normalizeCasino(p.casino, finished),

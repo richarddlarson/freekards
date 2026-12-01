@@ -151,10 +151,11 @@ export function kingsCredits(finalScores: readonly number[], ids: readonly strin
 
 /** The regulars and the player, richest first (the leaderboard, spec 15 §4). */
 export function leaderboard(p: Profile, roster: readonly { id: string }[]): { id: string | null; coins: number }[] {
-  const atTable = p.casino.pokerTable;
+  const tables = [p.casino.pokerTable, p.casino.blackjackTable];
+  const atTables = (id: string | null) => tables.reduce((n, t) => n + (!t ? 0 : id === null ? t.you : (t.regulars[id] ?? 0)), 0);
   const rows = [
-    { id: null as string | null, coins: p.coins + (atTable?.you ?? 0) },
-    ...roster.map((r) => ({ id: r.id, coins: (p.casino.regulars[r.id] ?? WELCOME_COINS) + (atTable?.regulars[r.id] ?? 0) })),
+    { id: null as string | null, coins: p.coins + atTables(null) },
+    ...roster.map((r) => ({ id: r.id, coins: (p.casino.regulars[r.id] ?? WELCOME_COINS) + atTables(r.id) })),
   ];
   return rows.sort((a, b) => b.coins - a.coins);
 }

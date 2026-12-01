@@ -1,4 +1,100 @@
 {
+ "bernie.blackjack.brave_hit.human.1": {
+  "key": "35202aae9af8ad0d55ed0fa7a4681a12b63644e257831e747994baabbba1f83a",
+  "text": "Ooh, you went for it, hon! And look at that!"
+ },
+ "bernie.blackjack.brave_hit.human.2": {
+  "key": "037f3016f7e78b807208a71ecb267d62bd1107091b58ada379b1c43a0b088c63",
+  "text": "Brave cookie! That's what I like to see!"
+ },
+ "bernie.blackjack.brave_hit.self.1": {
+  "key": "a34371109b086a543de9ae3adcc66a7ebfc5bb01d462626970a5f78b523eac8a",
+  "text": "Took a card on sixteen and it worked! Don't tell my manager."
+ },
+ "bernie.blackjack.brave_hit.self.2": {
+  "key": "9b175c552598af31d776319383e94625b857b23da1513a0ba0a42f1cc9e8d632",
+  "text": "Living dangerous, hon! And winning!"
+ },
+ "bernie.blackjack.bust.human.1": {
+  "key": "7ef75fee3be5ee40358cd6f8c9bf693dd139374422a089039e5bee352132b145",
+  "text": "Aw, bust, hon. Pie'll make it better."
+ },
+ "bernie.blackjack.bust.human.2": {
+  "key": "36cf034acce7d7141c14517297088cb1b8a2e03c402aee2e396a40d9447939c4",
+  "text": "Too many, sugar. Darlene does that every time."
+ },
+ "bernie.blackjack.bust.self.1": {
+  "key": "1714316ee2cc30343e697816a3dfc832aad7b8fa44c0800082dc46898c2b233a",
+  "text": "Busted, hon. Like the dishwasher last Tuesday."
+ },
+ "bernie.blackjack.bust.self.2": {
+  "key": "4b75666e8dfc7742338cb51dc7822e386d9e2087456c45628cc9a11251b3dcf1",
+  "text": "Too many! I always overfill the coffee too."
+ },
+ "bernie.blackjack.dealer_blackjack.1": {
+  "key": "a006a6b574b8e2686f8d223ffc114deb48ada3d1a78f8620d33601c90dddbd4c",
+  "text": "Dealer blackjack. Well, that's a burnt pancake."
+ },
+ "bernie.blackjack.dealer_blackjack.2": {
+  "key": "14f89b6c92c4fbcfdc0152a913dfd9a34d85a2456929145f84674fc5da5baee0",
+  "text": "Aw, hon, the dealer had it all along."
+ },
+ "bernie.blackjack.dealer_bust.1": {
+  "key": "05e5e4e6df91a6b0ce55bcf5852d20b562686dbac134327626ec1f268590e495",
+  "text": "Dealer busted! Coffee's on the house, everybody!"
+ },
+ "bernie.blackjack.dealer_bust.2": {
+  "key": "37e97bd30149805fb11abea75d2960a8fc56050f2ddd26b585a43286e15e17a7",
+  "text": "Ha! The dealer went over! Happy hour!"
+ },
+ "bernie.blackjack.double_won.human.1": {
+  "key": "d5a08f14d348ebb76e89cd814a6d985f6e8a50506d1b68efcd632ac0d7112081",
+  "text": "You doubled and won, sugar! Big spender!"
+ },
+ "bernie.blackjack.double_won.human.2": {
+  "key": "7da4c9c8ce5ce800bd7c890265fd7b39d1ccee0ff071e8b703fb288e77e7e08a",
+  "text": "Ooh, double and a win! Somebody's buying pie!"
+ },
+ "bernie.blackjack.double_won.self.1": {
+  "key": "6cd917fd3da408cd531f3a135c33f6c6b33763300dafda0e785e521aa1b04b70",
+  "text": "Doubled it and won it! Tips are great tonight!"
+ },
+ "bernie.blackjack.double_won.self.2": {
+  "key": "1d7d66293b55d53aa4e094bf68772c09566b6e33346125ccba3f810eee6bef8c",
+  "text": "Double down, double tips! Love it, hon!"
+ },
+ "bernie.blackjack.insurance.self.1": {
+  "key": "76da98bc5673b8de48b73181944629727d1a7cd0b48c46b839fa777512063cae",
+  "text": "Insurance, hon. Darlene says never trust an Ace."
+ },
+ "bernie.blackjack.insurance.self.2": {
+  "key": "9363078614a28ece52f6fbab7ef562ac63367ae19765022adbe359a916a6999c",
+  "text": "I'll take the insurance. I've been burned before, sugar."
+ },
+ "bernie.blackjack.natural.human.1": {
+  "key": "4da5dc15bf8dfc10307cc212138e12dbb43b3bb80470ca8708e0cb64fb428992",
+  "text": "Blackjack, sugar! Order up!"
+ },
+ "bernie.blackjack.natural.human.2": {
+  "key": "3939a200769f57b84a68d5b94675a0d627b700900dfe980f2bb323ad8acede5f",
+  "text": "Look at you, hon! Twenty-one, just like that!"
+ },
+ "bernie.blackjack.natural.self.1": {
+  "key": "e1f9cb342dfbef5581980c4f02706200ff86eff2c0b08d3eebe72620f447368b",
+  "text": "Blackjack, hon! That's the special of the day!"
+ },
+ "bernie.blackjack.natural.self.2": {
+  "key": "c802e46ba1bf232ac6f4c9d3b5e0af85b33eba199e9c389f8a6cddd87f60e663",
+  "text": "Ace and a King! Darlene's never gonna believe this."
+ },
+ "bernie.blackjack.split.self.1": {
+  "key": "c710a773252a76a238c4336a2bd2ebda8f7008cf25d8eecb31a9e003bace70af",
+  "text": "Splitting 'em, hon. Like a check for two."
+ },
+ "bernie.blackjack.split.self.2": {
+  "key": "99349e32ac23d1e76939c1d7a3275c04cd2b6f9654fbe4848bc4b569b924c551",
+  "text": "Two hands! Like a double shift, but fun."
+ },
  "bernie.game.start.1": {
   "key": "4717a0f6c726708139c2c8e33f30acc23eb0efe04bdf7418fa00a0e318ea9442",
   "text": "Alright, hons, cards are up! Who wants coffee?"
@@ -710,6 +806,102 @@
  "bernie.spades.trumped.self.2": {
   "key": "94b2ca4fd89eb61e24334cb807fedf69cb2db427169d51946b8433aa88cc0113",
   "text": "Trumped it, hon! Order up!"
+ },
+ "chad.blackjack.brave_hit.human.1": {
+  "key": "0b3fc99ff2e06b2a275a35b6affb4fe0269f3f6899d9a6d535b6305d984b5b8b",
+  "text": "You hit that and nailed it! Fearless!"
+ },
+ "chad.blackjack.brave_hit.human.2": {
+  "key": "5d8e6a1c8e4bb88195b4c96d9e2912d239f22723b1df8a28875001ef497d405b",
+  "text": "That's the go-getter attitude I'm talking about!"
+ },
+ "chad.blackjack.brave_hit.self.1": {
+  "key": "3678757894893073b84ed5b5b526a626d37269f04da05313404465e37bff7ea1",
+  "text": "Hit on sixteen! No fear! And it worked!"
+ },
+ "chad.blackjack.brave_hit.self.2": {
+  "key": "17c754e09cb0db71c2095887390758d784671f7f84f2b573a471ab7488c7586b",
+  "text": "They said stand. Coach said hit. Coach was right!"
+ },
+ "chad.blackjack.bust.human.1": {
+  "key": "3b9145fe23f3c382d12c67776833ec4a068626563628254f295c914bd1333c14",
+  "text": "Bust! Shake it off! Next play!"
+ },
+ "chad.blackjack.bust.human.2": {
+  "key": "40609254970756e8e48d4f7f6126360696de91e4ce6fac8b3d1b7056e5c2cf0d",
+  "text": "Too many? That's okay! Failure is feedback!"
+ },
+ "chad.blackjack.bust.self.1": {
+  "key": "e7eed406ec19bf34d2ddc54a905d1cffe078278bdf7905d39837a5af967f49f0",
+  "text": "Bust! But Coach never quits. Coach just... loses sometimes."
+ },
+ "chad.blackjack.bust.self.2": {
+  "key": "647bb88dddabd96c4bf4355b09225d3c19b79c424b9cfcaa7fe7fa196daa7378",
+  "text": "Over twenty-one! That's called aiming high!"
+ },
+ "chad.blackjack.dealer_blackjack.1": {
+  "key": "92ccb991a4da3453d0c6106230725de5055dececd0197fd8ef5cd66840b18906",
+  "text": "Dealer blackjack! Tough break, team. Huddle up!"
+ },
+ "chad.blackjack.dealer_blackjack.2": {
+  "key": "dff4abb108b7febe53139e6dcfdbf7d50b57f5aa78d820125cc5093f2b72e5a3",
+  "text": "The house scores! We regroup, we refocus!"
+ },
+ "chad.blackjack.dealer_bust.1": {
+  "key": "6d013ee67ccaf8d3f7dec591216221c983bdae14da2905a6e7b17c3d1b6b801a",
+  "text": "Dealer busts! Everybody wins! Group hug!"
+ },
+ "chad.blackjack.dealer_bust.2": {
+  "key": "e79cf93eab2e5d41a43c68e9333f06e4e33f1ab23700d2cd100f462573489775",
+  "text": "The house goes down! What a comeback!"
+ },
+ "chad.blackjack.double_won.human.1": {
+  "key": "9d91dbe6b483c4361b0aafc4da8a2fc9f75bcd18752b8b51f3009e9a336561c9",
+  "text": "You doubled and you won! That's a power move!"
+ },
+ "chad.blackjack.double_won.human.2": {
+  "key": "cee7999d80d9738bad7d0045242b91a6cdb16d50ef894f38eddae2de5a0e07f2",
+  "text": "Big bet, big win! I'm putting that in my seminar!"
+ },
+ "chad.blackjack.double_won.self.1": {
+  "key": "7c4f93fe0322830aec880a6445328b835932844bb7daf702f0ac671e3c5287cf",
+  "text": "Double down! Double win! Double high five!"
+ },
+ "chad.blackjack.double_won.self.2": {
+  "key": "9676d6d7652efbe539151916f5f9a6f1a137a6faa887b8fd9ad28fe9b95cdea5",
+  "text": "Coach goes for it and Coach delivers!"
+ },
+ "chad.blackjack.insurance.self.1": {
+  "key": "418177dabd3e23c924ee848ecd65b50b088def7665e69b5525704d894a2bdb0f",
+  "text": "Insurance! Coach always protects the team!"
+ },
+ "chad.blackjack.insurance.self.2": {
+  "key": "c70f6e6250e14a2885f0d694a1b8698c1c5a91a8c7dfb6cac7cd56bd347130f9",
+  "text": "Taking insurance. Defense wins championships!"
+ },
+ "chad.blackjack.natural.human.1": {
+  "key": "0c9dbc7add930cb6bcd3a3aa98a1dc0c3d46b59888085bae837d16f9162330f6",
+  "text": "Blackjack! That's a championship hand right there!"
+ },
+ "chad.blackjack.natural.human.2": {
+  "key": "cae2afdc625278ff2157b8100a9af9bdd3b951705c7786f35f4890206a238504",
+  "text": "Look at you! Natural twenty-one! Crushing it!"
+ },
+ "chad.blackjack.natural.self.1": {
+  "key": "3af7dfee8b8f5496895b8acf64d2e3ce8cc9b8acaea3d086a16151d1e92536f8",
+  "text": "Blackjack! And the crowd goes wild!"
+ },
+ "chad.blackjack.natural.self.2": {
+  "key": "54b2acbce3a2a664fd5fdd4e168c8c6013f6f67b3df6eb61b08489f475b5f08f",
+  "text": "Coach Chad, twenty-one, first try! Highlight reel!"
+ },
+ "chad.blackjack.split.self.1": {
+  "key": "44b4a7aeca1d66fde572e162d21fccc60a6075a3e7defe5a6284d91c93d7887e",
+  "text": "Splitting! Two hands, two chances to win!"
+ },
+ "chad.blackjack.split.self.2": {
+  "key": "35cc2b58c8f9f205899d8e76313605a719a2308395d27f9271f0a8bbfac3a1da",
+  "text": "Coach splits! It's a team sport now!"
  },
  "chad.game.start.1": {
   "key": "fedd20eb448c4d6f7c9341e82761748af7f83a72968d8ed833626e07d1608490",
@@ -1430,6 +1622,102 @@
  "chad.spades.trumped.self.2": {
   "key": "849660ff9c336020f86b38e048a3d9fcddc17c1e09d382c3f85cf363260cdcee",
   "text": "Trumped it! And the crowd goes wild!"
+ },
+ "dot.blackjack.brave_hit.human.1": {
+  "key": "dd5e677cd484a586b5c4532baa3f7be42193b71f6aef51e7134aec1da3876d02",
+  "text": "Ooh, brave! And it paid off, dear."
+ },
+ "dot.blackjack.brave_hit.human.2": {
+  "key": "4d5809d4968bf422e70f47c2253f389e6e43c94b8b247e921034b686469ae488",
+  "text": "One more card and look at that. Lovely."
+ },
+ "dot.blackjack.brave_hit.self.1": {
+  "key": "3766a96c2cf552a617edd482d2b70fb3a0ce41b1fece45fba6a70b32e9e924a2",
+  "text": "I took one more and it was perfect. Just like gravy."
+ },
+ "dot.blackjack.brave_hit.self.2": {
+  "key": "45786cbe4dce7c74c4d5d1aaa09f4c3247b11ae8929b925b79a96aa29cb6c1b7",
+  "text": "A little risk, a lot of reward, dears."
+ },
+ "dot.blackjack.bust.human.1": {
+  "key": "107e8a8d692f99d4c11a07af1a5ae1bdb80178b7517e2971dd5313e76775a110",
+  "text": "Oh, sweetie. Too many. It happens to all of us."
+ },
+ "dot.blackjack.bust.human.2": {
+  "key": "ffb6e7524f85ce9116ff49958f298753bd2f1fa2ba903985f62abd955ca1fd15",
+  "text": "Bust? Never mind, dear. Have a cookie."
+ },
+ "dot.blackjack.bust.self.1": {
+  "key": "af5a58d74f246ea314635c46a08101c8398aa3db341e3904090c81fccda7dd7a",
+  "text": "Oh dear, one card too many. Like my third lemon bar."
+ },
+ "dot.blackjack.bust.self.2": {
+  "key": "944c4f34e68a83b15b8c7f68b2004358f8ff37e4b7d470e9a26ee89721be23f6",
+  "text": "Busted. I'll knit myself a consolation scarf."
+ },
+ "dot.blackjack.dealer_blackjack.1": {
+  "key": "c31dedb9b2369e5fd7a27d1d149141014ea775a4b5b266ff0741909fcf62369a",
+  "text": "Oh, the dealer had blackjack. How rude."
+ },
+ "dot.blackjack.dealer_blackjack.2": {
+  "key": "a12facf57ee4c169cd17ea12448f90f2e429fbd585a38558252c6bbc27ac6616",
+  "text": "Blackjack for the house. Well, I never."
+ },
+ "dot.blackjack.dealer_bust.1": {
+  "key": "110b7f0bffec4854808701b74629dfb2ca5588e957a18b6e43afd83fb66c55c4",
+  "text": "The dealer busted! Oh, how lovely for everyone."
+ },
+ "dot.blackjack.dealer_bust.2": {
+  "key": "23fbf938b9c2722f4a90ea4c057086f7854b9f142829d3c05edb5c412034b39c",
+  "text": "Too many for the dealer. What a shame. Hee hee."
+ },
+ "dot.blackjack.double_won.human.1": {
+  "key": "36a67c8157bee2359961015a856c8e3425ac59e2065e62b961374453c2861a45",
+  "text": "You doubled and won! Clever thing."
+ },
+ "dot.blackjack.double_won.human.2": {
+  "key": "13c2a45b249486d6b4a1316e73bb75f53aaadd729c4eaddabe015a03892b932d",
+  "text": "Oh, well played, dear. Very brave."
+ },
+ "dot.blackjack.double_won.self.1": {
+  "key": "97429d50240a5f297051e567796aae76404a933fe45e7590b79761a61d754eee",
+  "text": "Doubled and won. Grandma doesn't miss, dears."
+ },
+ "dot.blackjack.double_won.self.2": {
+  "key": "e6d9fa0cd7ce47899823fec7f1647a617159ef97fda89528f017666d74445325",
+  "text": "Twice the chips! I'll buy more yarn."
+ },
+ "dot.blackjack.insurance.self.1": {
+  "key": "a400a2ddd96b2e72db9e421e5a31755d5df04c25522d2f7b7da189428893db76",
+  "text": "A little insurance, just in case, dears."
+ },
+ "dot.blackjack.insurance.self.2": {
+  "key": "f37eebdfab05be83a2c223fb7afa0c30cb068c3beb1d00695450ea27442ee2b0",
+  "text": "I always carry an umbrella, and I always take insurance."
+ },
+ "dot.blackjack.natural.human.1": {
+  "key": "7c0aa7173d8ac8ec82e9c70b943612bcfd7e92b42e235b1bff5f080ec3dddac9",
+  "text": "Blackjack! Oh, sweetheart, I'm so proud."
+ },
+ "dot.blackjack.natural.human.2": {
+  "key": "09c3dd2ceef386783972bac3ac43c9f40a34b824016de447476862d8235f9740",
+  "text": "Well done, dear! That's my favorite hand."
+ },
+ "dot.blackjack.natural.self.1": {
+  "key": "b86a59fd943ac11d92950db7fc2fe9579baee68ce320eb428fa6a578aadc2327",
+  "text": "Oh my, blackjack! Grandma's still got it."
+ },
+ "dot.blackjack.natural.self.2": {
+  "key": "ca0c67838be1177c3c6b5299a60f648aeaababfa2ecd0f368d456c21c587e483",
+  "text": "Ace and a ten, dears. Like a perfect stitch."
+ },
+ "dot.blackjack.split.self.1": {
+  "key": "0cd711e1f0fc5e99217611e715f29bce7b0f5f71a6fa3146d56df9f3e1f75ad5",
+  "text": "I'll split these, dears. Two little hands to raise."
+ },
+ "dot.blackjack.split.self.2": {
+  "key": "116a519351abde76ad2c16ae6d0d5cbfa46c78963affe15a1d9af91599577281",
+  "text": "Splitting. More hands, more fun."
  },
  "dot.game.start.1": {
   "key": "864f2434096b16715a038dbde794c15b8519000da8f4b4a3cff2e71be25d0dab",
@@ -2158,6 +2446,102 @@
  "dot.spades.trumped.self.2": {
   "key": "d7f4a57cef11bcf516e5722b481563345687a6e8547ffb23f3750ff313cf2125",
   "text": "A little spade for Grandma. Thank you, dears."
+ },
+ "gus.blackjack.brave_hit.human.1": {
+  "key": "1dd31fc061768d6a501223f5f50ceea90aadcc9d0c02d3796523a761410e81ec",
+  "text": "You hit that? And it worked? The deck likes you."
+ },
+ "gus.blackjack.brave_hit.human.2": {
+  "key": "9324ffacce40afd745cb81c7abf0254fdd789aa231f710cbd61720f6c15eb1eb",
+  "text": "Brave. Or lucky. Probably lucky."
+ },
+ "gus.blackjack.brave_hit.self.1": {
+  "key": "c9b65d01644c28bd84fd753f3d107a5e5a347cca1f436d27f604c15c3629ecdc",
+  "text": "Hit on sixteen and lived. Mark the calendar."
+ },
+ "gus.blackjack.brave_hit.self.2": {
+  "key": "e24ab36ac8baa043a4ecdc22c86f9e982fd6bee4c6f8a35467ccb2784a19d3a8",
+  "text": "Took a card I shouldn't have. Got a good one. Suspicious."
+ },
+ "gus.blackjack.bust.human.1": {
+  "key": "d46b4820a8de21dce833a8862f89699ac9e47f078809f4fd15aa2bf2d5d49d54",
+  "text": "Too many. Happens to me every Tuesday."
+ },
+ "gus.blackjack.bust.human.2": {
+  "key": "c2f82c09dc2441dc497259cfaaae40153c37564acae31ef17ecab6297430ec5b",
+  "text": "Bust. Don't worry, the dealer's next."
+ },
+ "gus.blackjack.bust.self.1": {
+  "key": "fa7764789f4e364e0b7ff5550a7748cdf2cdc8f3ef37bebda920a137b68e1921",
+  "text": "Over twenty-one. Story of my life."
+ },
+ "gus.blackjack.bust.self.2": {
+  "key": "ff74127d130a4bc86f6ba4b4d9a16e682aa3d8653e251140aee0c48eb998f71d",
+  "text": "Bust. Return to sender."
+ },
+ "gus.blackjack.dealer_blackjack.1": {
+  "key": "9835713785e5427dbe776c40696ba84fac5f1decbec00f6874e7c182ca5c4731",
+  "text": "Dealer blackjack. Told you. Rigged."
+ },
+ "gus.blackjack.dealer_blackjack.2": {
+  "key": "4f74b286665fa409fcd4eba663dcebe79fcec9225d552ce249f817ee24e7d1f8",
+  "text": "Of course the dealer had it. Of course."
+ },
+ "gus.blackjack.dealer_bust.1": {
+  "key": "4adeeb320fa0cec3e2280801c30f5a0b0793273b301dc833564d3cd532c0115f",
+  "text": "Dealer busted! Even the house has bad days."
+ },
+ "gus.blackjack.dealer_bust.2": {
+  "key": "8922cf3e56da3825897fe684c217ae59d2a331a93b72cfccf0f7ea0a0a88e8a3",
+  "text": "Ha! Over twenty-one. Welcome to my world, dealer."
+ },
+ "gus.blackjack.double_won.human.1": {
+  "key": "fc230a89761aced203b4b634192dde97ff10dfe7c620ed87bb8eef1d00254499",
+  "text": "Doubled and won? Fine. Have a peppermint."
+ },
+ "gus.blackjack.double_won.human.2": {
+  "key": "e6347a421fa3b8310f029189db5a165f692791e12b21d5960a2078af4da73ada",
+  "text": "Bold move. Worked, too. Annoying."
+ },
+ "gus.blackjack.double_won.self.1": {
+  "key": "f5f20764e4680e498d613fe6e28f9804f5a54b0983b61a28871c81610b3b3d90",
+  "text": "Doubled down and it worked. Write that down, nobody'll believe it."
+ },
+ "gus.blackjack.double_won.self.2": {
+  "key": "7b0a8cda7c916c3407e43226f7e4e63e7b3627d7c187645ee5f7dcfff79b1217",
+  "text": "Twice the bet, twice the grumbling saved."
+ },
+ "gus.blackjack.insurance.self.1": {
+  "key": "9fc98ae9f2d6c15220f546ba9b1e312f3707b2173e505604762fcb7f564e30dc",
+  "text": "Insurance. I don't trust that Ace. Never have."
+ },
+ "gus.blackjack.insurance.self.2": {
+  "key": "54320e77bbf4655414ac4bb76bb19a9354726cf48004f5a19b03c173816409f5",
+  "text": "I'm insuring this. The dealer's got that look."
+ },
+ "gus.blackjack.natural.human.1": {
+  "key": "bd755bd2bcfc9739d8483def15b9544042eeac526acefaebaf0aef282f06f4de",
+  "text": "Blackjack on the first try? Show-off. Nicely done."
+ },
+ "gus.blackjack.natural.human.2": {
+  "key": "a5f222933389c00e915eed248061b6c6a7bb58f5cfd9d1bd46dc2a0ed5f051b8",
+  "text": "Hmph. Twenty-one in two cards. Some of us need eleven."
+ },
+ "gus.blackjack.natural.self.1": {
+  "key": "c83a799bcfcdd3f77d3a5cb1adbbfc3b5662ce268c221c47e95154e7d73a86aa",
+  "text": "Blackjack. Don't get used to it. I won't."
+ },
+ "gus.blackjack.natural.self.2": {
+  "key": "bf4419139f2453758fe636fb6ba0d9cac569b09241e003beb43d05bee1408f8f",
+  "text": "Ace and a King. Somebody check the deck, it's being nice to me."
+ },
+ "gus.blackjack.split.self.1": {
+  "key": "dada813df128ba53f7bcab74b1d03896e7fe3d0e100c2d8c63da66afd84fe018",
+  "text": "Splitting them. Two hands, twice the complaining."
+ },
+ "gus.blackjack.split.self.2": {
+  "key": "f451aa735956181fb4e73b1b7048eb84bb614e7b9e3ad8c666ed3318fcc30aef",
+  "text": "Two hands now. Double the mail, same pay."
  },
  "gus.game.start.1": {
   "key": "d02b9482a6246d496e9beedde3798065c49f8b1d133a982ed7f8a5f70bda0d14",
@@ -2915,6 +3299,102 @@
   "key": "fd25c31831575229746b98b109c1d52f7b3d600e62c478147bc9917ce7b164d3",
   "text": "Trumped it. Sign here, please."
  },
+ "marguerite.blackjack.brave_hit.human.1": {
+  "key": "5967803bc3d662e7d78afc5ec5f2192e91f74b39d6a0bb526a5212680b3ab9bc",
+  "text": "A daring hit! The odds were not with you, and yet."
+ },
+ "marguerite.blackjack.brave_hit.human.2": {
+  "key": "dde45c949f470956918a038ea37742935167ee9bf9bf5ee69e09b7f0b37a0600",
+  "text": "Well, that defied expectation. Nicely."
+ },
+ "marguerite.blackjack.brave_hit.self.1": {
+  "key": "304ef4785cd3d96ae1211cec4532f1aac355e07781047e0c0dc69fa45f3dcc7d",
+  "text": "I hit against the odds and won. Don't tell my students."
+ },
+ "marguerite.blackjack.brave_hit.self.2": {
+  "key": "0f9f2b36f1fbbe84151d03e917ae56bdd162b0ea7505c6f63dfcc21b751b3779",
+  "text": "That card was a gift from probability."
+ },
+ "marguerite.blackjack.bust.human.1": {
+  "key": "01806b6cfbeebe22b94a8ad7b04fa291eb184593d25bf27a55596d00a23387e5",
+  "text": "A bust. Variance, dear. Nothing personal."
+ },
+ "marguerite.blackjack.bust.human.2": {
+  "key": "86c95a274b8edbe363d3b4fa10f953f844be3307f0acd2f4bea3c191ff2155f9",
+  "text": "Too many. The math is cruel sometimes."
+ },
+ "marguerite.blackjack.bust.self.1": {
+  "key": "ce83b6c9acf28f68cb636e9b036a26e56f2af087b1b632907ff30689b956cbff",
+  "text": "Bust. The odds said it might. I listened poorly."
+ },
+ "marguerite.blackjack.bust.self.2": {
+  "key": "9690fcb098f432bea3d631eea5ffc8200ef4373b283bdb6fc422577948caf3df",
+  "text": "Over twenty-one. I'll call that an experiment."
+ },
+ "marguerite.blackjack.dealer_blackjack.1": {
+  "key": "2f488ef30ef7c315707c83fe7df36c930c2b7acca4053d207aa43f96941ed5a7",
+  "text": "Dealer blackjack. Even the best models can't predict everything."
+ },
+ "marguerite.blackjack.dealer_blackjack.2": {
+  "key": "0d0b00bb74a8b64f80ad44841ed49829f6ac1fe54a935a2eddc3253c8f18e21c",
+  "text": "Ah. The hole card was a ten. Of course it was."
+ },
+ "marguerite.blackjack.dealer_bust.1": {
+  "key": "9707b0929dd365c1da7255915da69638ed2645bd897aaa77831795e989d69946",
+  "text": "The dealer busted. Showing six, I suspected as much."
+ },
+ "marguerite.blackjack.dealer_bust.2": {
+  "key": "f40b0bc352209b0276094fe70cb149c59950fb270ad2559c0d8ba491b620cfc5",
+  "text": "A dealer bust! The probability gods smile."
+ },
+ "marguerite.blackjack.double_won.human.1": {
+  "key": "f83b9f111bb9a05e254a1529a06107f2d39aeca03f926e2049a19d9ab0e4cfbe",
+  "text": "A double, well executed! Basic strategy approves."
+ },
+ "marguerite.blackjack.double_won.human.2": {
+  "key": "6fa515a4da381eb20ce4a7457367f1ec3a9e1d2f13a5034826d7616be3ebafe8",
+  "text": "Doubled and won. I'd give that an A."
+ },
+ "marguerite.blackjack.double_won.self.1": {
+  "key": "a7261936bf950310cfa1c6be706e91b5e9e52b57271abeceb91b807b4fd7e333",
+  "text": "Doubling on eleven. Textbook. Where is my textbook?"
+ },
+ "marguerite.blackjack.double_won.self.2": {
+  "key": "7438a5a4121f1c110a6853420387cb44e7738425a6e4f86d23020e4cc5c13c50",
+  "text": "The expected value was positive, and so, it seems, was I."
+ },
+ "marguerite.blackjack.insurance.self.1": {
+  "key": "2150db984e1f21dbe7ecc6dfb0bb2921b6efbef8101203bed30b6978f33fa965",
+  "text": "Insurance. Yes, I know it's a poor bet. I'm a hypocrite."
+ },
+ "marguerite.blackjack.insurance.self.2": {
+  "key": "8e15f00e8ca016879df398fb2fcbaaacc4b86d3083f93c0cef697e92371fba7c",
+  "text": "Insurance. Mathematically unwise. Emotionally necessary."
+ },
+ "marguerite.blackjack.natural.human.1": {
+  "key": "dd81f74d22922118367bed823bb3cafbef7ef984f1c45c251c0cfc5284254884",
+  "text": "Blackjack! Statistically rare and personally satisfying."
+ },
+ "marguerite.blackjack.natural.human.2": {
+  "key": "bd22bbff9aee62e96ec0daf20dd558350c6cd9cc40acfdc61fd4fa1f595fa7c6",
+  "text": "A natural! That pays three to two, you know."
+ },
+ "marguerite.blackjack.natural.self.1": {
+  "key": "d19537c9d66b2fc11ddd3df3479ee26bb3467e3430470ee7a3d58caa948de44c",
+  "text": "Blackjack! About a one in twenty-one chance. How fitting."
+ },
+ "marguerite.blackjack.natural.self.2": {
+  "key": "38638f5b11e4142008e46481269a8325af6db5b9e8de8091f5103bbe1d934311",
+  "text": "An Ace and a ten. Roughly four point eight percent. Delightful."
+ },
+ "marguerite.blackjack.split.self.1": {
+  "key": "af93b4c71ca6c74838eeef0a1e807b1c63a88867ec9cd8b27fc6176dfea7a442",
+  "text": "Always split Aces and eights. I wrote a paper on it. I think."
+ },
+ "marguerite.blackjack.split.self.2": {
+  "key": "a16f1ffc907fc2f9489f345c0892a8c98fde264957b2fac943c9d689afa83e66",
+  "text": "Splitting. Two hands, two independent trials."
+ },
  "marguerite.game.start.1": {
   "key": "a106b3260cdbdcee30d141aa493976b51d764f5d0bfde7476caa07049576d5dc",
   "text": "Splendid! Fifty-two cards. The possibilities are astronomical. Literally."
@@ -3618,6 +4098,102 @@
  "marguerite.spades.trumped.self.2": {
   "key": "ef2859e969eacd8e05353a244f97967530108d42da647c2bb68b7431c528e2eb",
   "text": "Ruffed! Oh, I do love that word."
+ },
+ "reginald.blackjack.brave_hit.human.1": {
+  "key": "8e5b8fdff31739487a79510440056e9680d7b602401a4553b66a8893294e6938",
+  "text": "You hit on that? Reckless. And yet, successful."
+ },
+ "reginald.blackjack.brave_hit.human.2": {
+  "key": "91e557464fbb43b83df2f4509a35a03696a5a99db9488603e17b6220f97a9570",
+  "text": "A gamble that paid. How very vulgar. Well done."
+ },
+ "reginald.blackjack.brave_hit.self.1": {
+  "key": "3133678ec81c9b710453482ccd592566d4fa99c2172f83c82573861bd30dc6e6",
+  "text": "I took a card on sixteen. Daring, but Fairweathers are daring."
+ },
+ "reginald.blackjack.brave_hit.self.2": {
+  "key": "38173ae156393e47b819213652b30cfc95ee32b11893ec03b200da90dfb671f4",
+  "text": "A bold hit, splendidly rewarded."
+ },
+ "reginald.blackjack.bust.human.1": {
+  "key": "4eafb49fb9d5c14f9740ade4ea19309e734f31f5f4bb2f01ab9ff457452c8d14",
+  "text": "A bust. Do try to count, old sport."
+ },
+ "reginald.blackjack.bust.human.2": {
+  "key": "34f43d8f5176bb4387a2a4abd09e9834de1cba90c16973725ea1057ff8a8f4bc",
+  "text": "Too many. It happens to lesser players."
+ },
+ "reginald.blackjack.bust.self.1": {
+  "key": "2281d308e6b4332862be8bdee46ca3a000912b00a8d3892aa1a51e3789f2e021",
+  "text": "Bust? Preposterous. The cards are clearly defective."
+ },
+ "reginald.blackjack.bust.self.2": {
+  "key": "b43773f2972528e6b5b544220b46c4cb3772c1f127db7129cf92fefb85d47e62",
+  "text": "Over twenty-one. I demand to speak to the casino's owner."
+ },
+ "reginald.blackjack.dealer_blackjack.1": {
+  "key": "3726a4c750c980778b4b2b2c59f2fa47dad2fe3dacd0f6b41c51c19d0883585b",
+  "text": "Dealer blackjack. Outrageous. I shall write a letter."
+ },
+ "reginald.blackjack.dealer_blackjack.2": {
+  "key": "7e0479a298fd8f709f2adb2ee0b38a52737684cfb968280ea42851c827979e9a",
+  "text": "The house wins? I refuse to accept this."
+ },
+ "reginald.blackjack.dealer_bust.1": {
+  "key": "12efbd53d253df46a3fe8373bda8ed2e7b0c74cdeec121c7452d85878e41d094",
+  "text": "The dealer busts! Justice, at last."
+ },
+ "reginald.blackjack.dealer_bust.2": {
+  "key": "7e565f41c1ea77720b24fb2b849fea67137af27fa2309e68daff915bd82c481d",
+  "text": "Splendid! The house overreached. How common."
+ },
+ "reginald.blackjack.double_won.human.1": {
+  "key": "2f99651153cf1eae052cebce3dde18b240d8c226ff3f6716e95b5aa28069974a",
+  "text": "You doubled and won? Beginner's luck, surely."
+ },
+ "reginald.blackjack.double_won.human.2": {
+  "key": "e7a392004546ca13c442786864dfe6a7e64bd31ceb01150d00124b47815707c2",
+  "text": "Hmph. A daring wager. It paid. This time."
+ },
+ "reginald.blackjack.double_won.self.1": {
+  "key": "8115613529ae37bea6b5a2126ba730a1d34eb1bb70032179de5433b6de0e49fe",
+  "text": "Doubled and won. As my great-grandfather would have."
+ },
+ "reginald.blackjack.double_won.self.2": {
+  "key": "d1f0b5eab87406f76004284750e39c0e6d3ad6b723c40d92724bd19815e92fc4",
+  "text": "Fortune favors the well-bred."
+ },
+ "reginald.blackjack.insurance.self.1": {
+  "key": "8da0583d884e875465977325648878d2094ab184635afd0a7e65b4fd7cf22df5",
+  "text": "Insurance, naturally. One insures everything. The yacht, the monocle."
+ },
+ "reginald.blackjack.insurance.self.2": {
+  "key": "86e0eee1cbeca6c5f52e7b5cc7c7a813a4cf28ada23e726e45468eacb62135e2",
+  "text": "I'll take insurance. Lloyd's of London would approve."
+ },
+ "reginald.blackjack.natural.human.1": {
+  "key": "46ae83d78c1db83bf30f6d6400e670d088d24a148fd7fb7e38a5d70f4f8c8817",
+  "text": "Blackjack? Well. Even commoners have their moments."
+ },
+ "reginald.blackjack.natural.human.2": {
+  "key": "47c5879aa52289f27205a45d16ae1485a6785af9a500b728bb55453ff949f7a4",
+  "text": "A natural. How unexpectedly refined of you."
+ },
+ "reginald.blackjack.natural.self.1": {
+  "key": "5f22b2c074edeb3a2794e3af06353dc955aaf458d4434d47f6212deb12da7639",
+  "text": "Blackjack. Naturally. A Fairweather expects nothing less."
+ },
+ "reginald.blackjack.natural.self.2": {
+  "key": "be30f918098064a4f68f47aef742f505a562b2d8dbadd5d86ad7a121ae36e182",
+  "text": "Twenty-one in two cards. Breeding shows, you see."
+ },
+ "reginald.blackjack.split.self.1": {
+  "key": "dabdcf462e23c707ab5a4acc6cbf06a9b82891583649bcba0abfd8d40d5738ec",
+  "text": "I shall split them. Divide and conquer, as we say at the club."
+ },
+ "reginald.blackjack.split.self.2": {
+  "key": "034d026553074940d53a0df0dec840cae02ff88d958dc17ea9c91fbc627447cc",
+  "text": "Two hands. Like my two summer homes."
  },
  "reginald.game.start.1": {
   "key": "f6c7151df31ad53329c450de8518c42bed91f32c2ffc1b296913b258120262e2",

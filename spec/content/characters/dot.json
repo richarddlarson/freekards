@@ -939,6 +939,126 @@
         "id": "dot.kings.blocked.2",
         "text": "Nobody can move, dear. Time for a fresh ball of yarn."
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "dot.blackjack.natural.self.1",
+        "text": "Oh my, blackjack! Grandma's still got it."
+      },
+      {
+        "id": "dot.blackjack.natural.self.2",
+        "text": "Ace and a ten, dears. Like a perfect stitch."
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "dot.blackjack.natural.human.1",
+        "text": "Blackjack! Oh, sweetheart, I'm so proud."
+      },
+      {
+        "id": "dot.blackjack.natural.human.2",
+        "text": "Well done, dear! That's my favorite hand."
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "dot.blackjack.bust.self.1",
+        "text": "Oh dear, one card too many. Like my third lemon bar."
+      },
+      {
+        "id": "dot.blackjack.bust.self.2",
+        "text": "Busted. I'll knit myself a consolation scarf."
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "dot.blackjack.bust.human.1",
+        "text": "Oh, sweetie. Too many. It happens to all of us."
+      },
+      {
+        "id": "dot.blackjack.bust.human.2",
+        "text": "Bust? Never mind, dear. Have a cookie."
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "dot.blackjack.double_won.self.1",
+        "text": "Doubled and won. Grandma doesn't miss, dears."
+      },
+      {
+        "id": "dot.blackjack.double_won.self.2",
+        "text": "Twice the chips! I'll buy more yarn."
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "dot.blackjack.double_won.human.1",
+        "text": "You doubled and won! Clever thing."
+      },
+      {
+        "id": "dot.blackjack.double_won.human.2",
+        "text": "Oh, well played, dear. Very brave."
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "dot.blackjack.brave_hit.self.1",
+        "text": "I took one more and it was perfect. Just like gravy."
+      },
+      {
+        "id": "dot.blackjack.brave_hit.self.2",
+        "text": "A little risk, a lot of reward, dears."
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "dot.blackjack.brave_hit.human.1",
+        "text": "Ooh, brave! And it paid off, dear."
+      },
+      {
+        "id": "dot.blackjack.brave_hit.human.2",
+        "text": "One more card and look at that. Lovely."
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "dot.blackjack.split.self.1",
+        "text": "I'll split these, dears. Two little hands to raise."
+      },
+      {
+        "id": "dot.blackjack.split.self.2",
+        "text": "Splitting. More hands, more fun."
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "dot.blackjack.insurance.self.1",
+        "text": "A little insurance, just in case, dears."
+      },
+      {
+        "id": "dot.blackjack.insurance.self.2",
+        "text": "I always carry an umbrella, and I always take insurance."
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "dot.blackjack.dealer_bust.1",
+        "text": "The dealer busted! Oh, how lovely for everyone."
+      },
+      {
+        "id": "dot.blackjack.dealer_bust.2",
+        "text": "Too many for the dealer. What a shame. Hee hee."
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "dot.blackjack.dealer_blackjack.1",
+        "text": "Oh, the dealer had blackjack. How rude."
+      },
+      {
+        "id": "dot.blackjack.dealer_blackjack.2",
+        "text": "Blackjack for the house. Well, I never."
+      }
     ]
   }
 }

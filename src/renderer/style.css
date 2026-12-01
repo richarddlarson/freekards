@@ -2153,3 +2153,205 @@ button:disabled {
 .results-grid.kings {
   gap: 10px 36px;
 }
+
+/* ------------------------------------------------------------ blackjack (spec 23 §4) */
+
+.bj-felt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The felt's printing, along the curve of the table (spec 23 §4.2). */
+.bj-printing {
+  position: absolute;
+  width: 1400px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.bj-print-main {
+  fill: rgba(255, 233, 150, 0.5);
+  font-weight: bold;
+  letter-spacing: 6px;
+}
+
+.bj-print-sub {
+  fill: rgba(255, 255, 255, 0.38);
+  letter-spacing: 3px;
+}
+
+/* A betting spot: a ring printed on the felt. */
+.bj-spot {
+  position: absolute;
+  width: 144px;
+  height: 144px;
+  margin: -72px 0 0 -72px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 233, 150, 0.45);
+  box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.08);
+}
+
+.bj-spot.empty {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.bj-spot.open {
+  border-color: #ffe98a;
+  animation: spot-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes spot-glow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.08), 0 0 0 0 rgba(255, 233, 138, 0);
+  }
+  50% {
+    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.08), 0 0 26px 6px rgba(255, 233, 138, 0.45);
+  }
+}
+
+/* The shoe (cards come out of it) and the discard tray. */
+.bj-shoe,
+.bj-discard {
+  position: absolute;
+  width: 150px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 14px;
+}
+
+.bj-shoe {
+  background: linear-gradient(160deg, #5a3a22, #2e1d10);
+  border: 3px solid #1d120a;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+
+.bj-shoe-card {
+  position: absolute;
+  left: 32px;
+  top: -34px;
+  width: 84px;
+  transform: rotate(-14deg);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.bj-discard {
+  border: 3px dashed rgba(255, 255, 255, 0.18);
+}
+
+.bj-discard-card {
+  position: absolute;
+  left: 33px;
+  top: 6px;
+  width: 84px;
+  transform: rotate(8deg);
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 #ddd, 6px 8px 0 #bbb, 0 8px 14px rgba(0, 0, 0, 0.45);
+  visibility: hidden;
+}
+
+.bj-discard.filled .bj-discard-card {
+  visibility: visible;
+}
+
+.bj-dealer-plate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+}
+
+/* A hand's total, then its result (spec 23 §4.2). */
+.bj-badge {
+  position: absolute;
+  z-index: 420;
+  transform: translate(-50%, -50%);
+  padding: 4px 16px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.62);
+  font-size: 26px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.bj-badge[data-side='left'] {
+  transform: translate(-100%, -50%);
+}
+
+.bj-badge[data-side='right'] {
+  transform: translate(0, -50%);
+}
+
+.bj-badge.active {
+  outline: 3px solid #ffe98a;
+  box-shadow: 0 0 18px rgba(255, 233, 138, 0.6);
+}
+
+.bj-badge.natural,
+.bj-badge.result.won {
+  background: var(--brass);
+  color: var(--button-text);
+  box-shadow: 0 0 20px rgba(255, 220, 100, 0.6);
+}
+
+.bj-badge.result.push {
+  background: rgba(40, 60, 90, 0.85);
+}
+
+.bj-badge.result.lost {
+  background: rgba(110, 30, 25, 0.85);
+  color: #ffd6cf;
+}
+
+.bj-prompt {
+  position: absolute;
+  z-index: 500;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.bj-buttons .action-button {
+  min-width: 160px;
+}
+
+.bj-buttons .action-button.hinted {
+  outline: 4px solid #ffe98a;
+  box-shadow: 0 0 26px 6px rgba(255, 233, 138, 0.6);
+}
+
+/* The chips the player bets with. */
+.bj-tray {
+  display: flex;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 48px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.bj-chip {
+  width: 96px;
+  height: 84px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.bj-chip img {
+  width: 96px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+}
+
+.bj-chip:not(:disabled):hover {
+  transform: translateY(-6px);
+}
+
+.bj-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

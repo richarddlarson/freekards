@@ -49,8 +49,11 @@ export class ChipPile {
     private readonly showLabel = true,
     className = '',
     private readonly style: pokerLayout.ChipStyle = 'fewest',
+    /** Drawn at this size (blackjack's chips are smaller than poker's, spec 23 §4.2). */
+    readonly scale = 1,
   ) {
     if (className) this.el.classList.add(className);
+    if (scale !== 1) this.el.style.transform = `scale(${scale})`;
     this.el.append(this.chipsEl, this.label);
     parent.append(this.el);
     this.set(0);
@@ -112,9 +115,9 @@ export class ChipPile {
  * arcing up a little on the way, like a hand pushing them across. Resolves when they arrive (and are
  * removed); the caller then adds them to the destination pile.
  */
-export async function flyChips(parent: HTMLElement, amount: number, from: layout.Point, to: layout.Point, duration: number): Promise<void> {
+export async function flyChips(parent: HTMLElement, amount: number, from: layout.Point, to: layout.Point, duration: number, scale = 1): Promise<void> {
   if (amount <= 0) return;
-  const pile = new ChipPile(parent, false, 'flying');
+  const pile = new ChipPile(parent, false, 'flying', 'fewest', scale);
   pile.set(amount);
   pile.placeAt(from);
   if (duration <= 0) {
@@ -126,9 +129,9 @@ export async function flyChips(parent: HTMLElement, amount: number, from: layout
   const arc = Math.min(P.flightArc, Math.hypot(dx, dy) * 0.12);
   const anim = pile.el.animate(
     [
-      { transform: 'translate(0, 0) scale(1)', offset: 0 },
-      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - arc}px) scale(${P.flightLift})`, offset: 0.5 },
-      { transform: `translate(${dx}px, ${dy}px) scale(1)`, offset: 1 },
+      { transform: `translate(0, 0) scale(${scale})`, offset: 0 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - arc}px) scale(${P.flightLift * scale})`, offset: 0.5 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, offset: 1 },
     ],
     { duration, easing: 'cubic-bezier(0.33, 0, 0.2, 1)', fill: 'forwards' },
   );

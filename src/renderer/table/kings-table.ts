@@ -49,6 +49,9 @@ interface Gesture {
   start: layout.Point;
   grab: layout.Point;
   dragging: boolean;
+  /** Dragging a whole foundation pile (D-125): which one, and where its anchor sits relative to the pointer. */
+  pile: PileIndex | null;
+  pileGrab: layout.Point;
 }
 
 const PLACE = ['1st', '2nd', '3rd', '4th'];
@@ -468,7 +471,7 @@ export class KingsTable extends TableBase {
     if (!card || !sp) return;
     const at = this.toLogical(e);
     if (this.response().tapOn === 'press') return this.cardTapped(card);
-    this.gesture = { pointerId: e.pointerId, card, start: at, grab: { x: at.x - sp.place.x, y: at.y - sp.place.y }, dragging: false };
+    this.gesture = { pointerId: e.pointerId, card, start: at, grab: { x: at.x - sp.place.x, y: at.y - sp.place.y }, dragging: false, pile: null, pileGrab: { x: 0, y: 0 } };
     try {
       this.cardLayer.setPointerCapture(e.pointerId);
     } catch {
@@ -482,14 +485,41 @@ export class KingsTable extends TableBase {
     const at = this.toLogical(e);
     if (!g.dragging) {
       if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart) return;
-      if (!this.choose || !this.state.hands[0]!.includes(g.card)) return;
-      const targets = kings.legalPlays(this.state, 0).filter((x) => x.card === g.card).map((x) => x.pile);
-      if (targets.length === 0) return;
-      g.dragging = true;
-      this.selection = { card: g.card };
-      this.targets = new Set(targets);
-      this.showTargets();
-      this.sprites.get(g.card)?.setZ(900);
+      if (!this.choose) return;
+      if (this.state.hands[0]!.includes(g.card)) {
+        const targets = kings.legalPlays(this.state, 0).filter((x) => x.card === g.card).map((x) => x.pile);
+        if (targets.length === 0) return;
+        g.dragging = true;
+        this.selection = { card: g.card };
+        this.targets = new Set(targets);
+        this.showTargets();
+        this.sprites.get(g.card)?.setZ(900);
+      } else {
+        // A foundation pile that can move: the whole pile follows the pointer (D-125).
+        const p = this.state.piles.findIndex((pile) => pile.includes(g.card));
+        if (p < 0) return;
+        const targets = kings.legalMoves(this.state, 0).filter((m) => m.from === p).map((m) => m.to);
+        if (targets.length === 0) return;
+        g.dragging = true;
+        g.pile = p as PileIndex;
+        const anchor = this.kl.piles[p]!;
+        g.pileGrab = { x: g.start.x - anchor.x, y: g.start.y - anchor.y };
+        this.selection = { pile: g.pile };
+        this.targets = new Set(targets);
+        this.showTargets();
+        this.state.piles[p]!.forEach((c, i) => this.sprites.get(c)?.setZ(900 + i));
+      }
+    }
+    if (g.pile !== null) {
+      const pile = this.state.piles[g.pile]!;
+      const anchor = this.kl.piles[g.pile]!;
+      const dx = at.x - g.pileGrab.x - anchor.x;
+      const dy = at.y - g.pileGrab.y - anchor.y;
+      pile.forEach((c, i) => {
+        const home = kingsLayout.pilePlacement(this.kl, g.pile!, i, pile.length);
+        this.sprites.get(c)?.jumpTo({ ...home, x: home.x + dx, y: home.y + dy });
+      });
+      return;
     }
     this.sprites.get(g.card)?.jumpTo({ x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 });
   }
@@ -499,6 +529,15 @@ export class KingsTable extends TableBase {
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
     if (!g.dragging) return this.cardTapped(g.card);
+    if (g.pile !== null) {
+      // Dropped near a glowing pile: move there; anywhere else: the pile goes back.
+      const at = this.toLogical(e);
+      const to = kingsLayout.pileAt(this.kl, { x: at.x - g.pileGrab.x, y: at.y - g.pileGrab.y });
+      if (to !== null && this.targets.has(to)) return this.pick({ type: 'move', player: 0, from: g.pile, to });
+      this.clearSelection();
+      this.afterSelect();
+      return;
+    }
     const sp = this.sprites.get(g.card);
     const pile = sp ? kingsLayout.pileAt(this.kl, sp.place) : null;
     if (pile !== null && this.targets.has(pile)) return this.pick({ type: 'play', player: 0, card: g.card, pile });
@@ -507,7 +546,12 @@ export class KingsTable extends TableBase {
   }
 
   private cancelGesture(): void {
+    const dragged = this.gesture?.dragging;
     this.gesture = null;
+    if (dragged) {
+      this.clearSelection();
+      this.refreshActions();
+    }
     void this.sync(this.response().resort);
   }
 

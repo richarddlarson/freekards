@@ -10,6 +10,14 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
+**2026-12-01 (twelfth session):** Branch `session/2026-12-01-blackjack`. The owner asked to add
+**Blackjack** and chose its shape (D-120): a house dealer with 0 to 4 regulars at the table, bets made
+by tapping chips, a Hint button, and the standard rules with decks, soft 17, and surrender as setup
+options. The assistant chose the rest (D-121 to D-124, Proposed): stakes like poker's, a curved
+five-spot table, basic strategy for the Hint and the computer players, a Blackjack stats tab, and 144
+new voiced lines (spec 23). Blackjack replaces "coming soon" on the main menu. Waiting on the owner:
+play-test, confirm or change D-121 to D-124, and say when to push.
+
 **2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
 for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
 latest release's installers (R-013). A demo was built and approved. Because GitHub's "latest release"
@@ -221,7 +229,7 @@ pre-release on 2026-11-27.** Waiting on the owner:
 
 ## R-010 — Poker for KardCoins, and the casino regulars' coins
 - **Status:** In progress 2026-11-27: Five-Card Draw (spec 19, D-088 to D-093) and the regulars'
-  balances (spec 15 §6, D-090). Later: Five- and Seven-Card Stud, Texas Hold'em, Blackjack (R-002).
+  balances (spec 15 §6, D-090). Later: Five- and Seven-Card Stud, Texas Hold'em. Blackjack was built 2026-12-01 (R-002, spec 23).
 - **Requested:** 2026-11-27, by the owner
 - **Request (original wording):** "ok, so next let's look at adding some games that require using
   your kardcoins.  Let's try adding basic 5 card draw poker.  We'll most likely need to add some poker
@@ -337,10 +345,14 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Status:** In progress. **Spades** built 2026-11-25 (spec 17, D-070 to D-074). **Gin Rummy** and
   **Rummy 500** built 2026-11-25 (spec 18, D-076 to D-081), approved by the owner. **Solitaire**
   (Klondike, FreeCell, Spider, Pyramid, Golf) built 2026-11-28 (spec 20, D-102 to D-106).
+  **Blackjack** built 2026-12-01 (spec 23, D-120 to D-124).
+- **Request for Blackjack (original wording, 2026-12-01):** "Okay, I think it's time to add blackjack
+  now. Let's look into what that might look like..." Then, from the options offered: "You choose 0 to
+  4 regulars", "Tap chips onto the spot", "Hint button", "Standard set + a few options".
 - **Request for Solitaire (original wording, 2026-11-28):** "We're going to add a solitaire game", then,
   asked which games, draw rule, and coins: all five offered; Klondike draw "Player's choice"; "Coins and
   a commentator, but make the commentator optional via a setting."
-- **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, Blackjack, Poker (Five-Card Draw started,
+- **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, ~~Blackjack~~ (built 2026-12-01, spec 23), Poker (Five-Card Draw started,
   R-010; Stud and Hold'em later), ~~Solitaire~~, ~~Kings Corners~~ (built 2026-11-29, spec 21,
   D-113 to D-116). Open question Q8 covers house rules.
 - **Request for Kings Corners (original wording, 2026-11-29):** "Now I'd like to add a new card game

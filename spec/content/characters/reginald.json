@@ -920,6 +920,126 @@
         "id": "reginald.kings.blocked.2",
         "text": "Deadlock. How tiresome. I blame the cards."
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "reginald.blackjack.natural.self.1",
+        "text": "Blackjack. Naturally. A Fairweather expects nothing less."
+      },
+      {
+        "id": "reginald.blackjack.natural.self.2",
+        "text": "Twenty-one in two cards. Breeding shows, you see."
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "reginald.blackjack.natural.human.1",
+        "text": "Blackjack? Well. Even commoners have their moments."
+      },
+      {
+        "id": "reginald.blackjack.natural.human.2",
+        "text": "A natural. How unexpectedly refined of you."
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "reginald.blackjack.bust.self.1",
+        "text": "Bust? Preposterous. The cards are clearly defective."
+      },
+      {
+        "id": "reginald.blackjack.bust.self.2",
+        "text": "Over twenty-one. I demand to speak to the casino's owner."
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "reginald.blackjack.bust.human.1",
+        "text": "A bust. Do try to count, old sport."
+      },
+      {
+        "id": "reginald.blackjack.bust.human.2",
+        "text": "Too many. It happens to lesser players."
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "reginald.blackjack.double_won.self.1",
+        "text": "Doubled and won. As my great-grandfather would have."
+      },
+      {
+        "id": "reginald.blackjack.double_won.self.2",
+        "text": "Fortune favors the well-bred."
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "reginald.blackjack.double_won.human.1",
+        "text": "You doubled and won? Beginner's luck, surely."
+      },
+      {
+        "id": "reginald.blackjack.double_won.human.2",
+        "text": "Hmph. A daring wager. It paid. This time."
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "reginald.blackjack.brave_hit.self.1",
+        "text": "I took a card on sixteen. Daring, but Fairweathers are daring."
+      },
+      {
+        "id": "reginald.blackjack.brave_hit.self.2",
+        "text": "A bold hit, splendidly rewarded."
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "reginald.blackjack.brave_hit.human.1",
+        "text": "You hit on that? Reckless. And yet, successful."
+      },
+      {
+        "id": "reginald.blackjack.brave_hit.human.2",
+        "text": "A gamble that paid. How very vulgar. Well done."
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "reginald.blackjack.split.self.1",
+        "text": "I shall split them. Divide and conquer, as we say at the club."
+      },
+      {
+        "id": "reginald.blackjack.split.self.2",
+        "text": "Two hands. Like my two summer homes."
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "reginald.blackjack.insurance.self.1",
+        "text": "Insurance, naturally. One insures everything. The yacht, the monocle."
+      },
+      {
+        "id": "reginald.blackjack.insurance.self.2",
+        "text": "I'll take insurance. Lloyd's of London would approve."
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "reginald.blackjack.dealer_bust.1",
+        "text": "The dealer busts! Justice, at last."
+      },
+      {
+        "id": "reginald.blackjack.dealer_bust.2",
+        "text": "Splendid! The house overreached. How common."
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "reginald.blackjack.dealer_blackjack.1",
+        "text": "Dealer blackjack. Outrageous. I shall write a letter."
+      },
+      {
+        "id": "reginald.blackjack.dealer_blackjack.2",
+        "text": "The house wins? I refuse to accept this."
+      }
     ]
   }
 }

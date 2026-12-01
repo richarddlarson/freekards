@@ -100,7 +100,20 @@
     "kings.went_out.other": "annoyed",
     "kings.stuck_king.self": "sad",
     "kings.stuck_king.human": "smug",
-    "kings.blocked": "annoyed"
+    "kings.blocked": "annoyed",
+
+    "blackjack.natural.self": "happy",
+    "blackjack.natural.human": "surprised",
+    "blackjack.bust.self": "sad",
+    "blackjack.bust.human": "smug",
+    "blackjack.double_won.self": "happy",
+    "blackjack.double_won.human": "surprised",
+    "blackjack.brave_hit.self": "smug",
+    "blackjack.brave_hit.human": "surprised",
+    "blackjack.split.self": "thinking",
+    "blackjack.insurance.self": "thinking",
+    "blackjack.dealer_bust": "happy",
+    "blackjack.dealer_blackjack": "annoyed"
   },
   "characters": {
     "gus": {
@@ -118,7 +131,10 @@
       "hearts.queen_taken.human": "happy",
       "poker.busted.human": "sad",
       "kings.went_out.human": "happy",
-      "kings.stuck_king.human": "sad"
+      "kings.stuck_king.human": "sad",
+      "blackjack.natural.human": "happy",
+      "blackjack.bust.human": "sad",
+      "blackjack.double_won.human": "happy"
     },
     "chad": {
       "game.won.human": "surprised",
@@ -127,14 +143,17 @@
       "poker.fold.self": "sad",
       "solitaire.undo": "happy",
       "kings.stuck_king.self": "surprised",
-      "kings.blocked": "surprised"
+      "kings.blocked": "surprised",
+      "blackjack.bust.self": "surprised",
+      "blackjack.bust.human": "happy"
     },
     "marguerite": {
       "game.won.other": "thinking",
       "hand.bad.self": "thinking",
       "hearts.moon_shot.human": "thinking",
       "poker.raise.self": "thinking",
-      "kings.blocked": "thinking"
+      "kings.blocked": "thinking",
+      "blackjack.insurance.self": "smug"
     },
     "bernie": {
       "game.won.human": "happy",
@@ -143,7 +162,9 @@
       "poker.won_pot.human": "happy",
       "solitaire.undo": "happy",
       "kings.went_out.human": "happy",
-      "kings.stuck_king.human": "sad"
+      "kings.stuck_king.human": "sad",
+      "blackjack.natural.human": "happy",
+      "blackjack.bust.human": "sad"
     },
     "reginald": {
       "game.won.human": "annoyed",
@@ -153,7 +174,9 @@
       "poker.busted.self": "annoyed",
       "solitaire.stuck": "smug",
       "kings.last_card.human": "annoyed",
-      "kings.big_turn.human": "annoyed"
+      "kings.big_turn.human": "annoyed",
+      "blackjack.natural.human": "annoyed",
+      "blackjack.double_won.human": "annoyed"
     }
   }
 }
