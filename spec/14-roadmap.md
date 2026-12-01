@@ -17,6 +17,12 @@ options. The assistant chose the rest (D-121 to D-124, Proposed): stakes like po
 five-spot table, basic strategy for the Hint and the computer players, a Blackjack stats tab, and 144
 new voiced lines (spec 23). Blackjack replaces "coming soon" on the main menu. Waiting on the owner:
 play-test, confirm or change D-121 to D-124, and say when to push.
+The owner then had Kings Corners piles made draggable (D-125) and the score panel widened to fit
+long names (D-126), and asked to push, merge once CI was green, and release **v1.2.0**. On
+`session/2026-12-01-release-1.2.0` the version is bumped and the README and website updated (Blackjack
+added, with a new screenshot and a fresh main-menu image); the site changes go live when this merges,
+alongside the release. After the merge, the merge commit is tagged `v1.2.0`, CI builds the draft
+release, and its notes get a "What's new in v1.2.0" section; the owner publishes it.
 
 **2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
 for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
