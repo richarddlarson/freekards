@@ -1505,3 +1505,72 @@ Template:
   reaches are from about 2017; reaching older ones would mean an Electron without security fixes. A
   Mac without the standard menu loses Cmd+Q and copy and paste. Most Mac games quit with their window.
 
+
+## D-120 — Blackjack: regulars at the table, chips to bet, a Hint, and three rule options
+- Date: 2026-12-01
+- Status: Accepted (the owner's choices)
+- Decision: Add **Blackjack** (spec 23). The player plays against a faceless **house dealer**, and
+  chooses **0 to 4 regulars** to sit at the table, each playing their own hands with their own
+  KardCoins (or Random). Bets are made by **tapping chips** that fly onto the player's spot, with
+  Clear, Rebet, and Deal. A **Hint** button gives the basic-strategy move. The rules are the standard
+  casino set: blackjack pays 3 to 2, the dealer checks for blackjack, double on any first two cards
+  and after a split, split up to 4 hands (split Aces one card each), insurance; with three setup
+  options: **decks** (1, 2, or 6; default 6), **soft 17** (dealer stands, the default, or hits), and
+  **late surrender** (off by default).
+- Why: Owner, 2026-12-01: "I think it's time to add blackjack now." Offered a choice for each, the
+  owner picked "You choose 0 to 4 regulars" (over regulars always playing, or one-on-one only), "Tap
+  chips onto the spot" (over bet buttons), "Hint button" (over no hints, or a warning on mistakes),
+  and "Standard set + a few options" (over a fixed set, or matching the old Hoyle game). The dealer is
+  the house in every option: a character dealing would be playing against everyone, and new
+  characters are the main player's to suggest (Q12).
+
+## D-121 — Blackjack table, stakes, and screens
+- Date: 2026-12-01
+- Status: Proposed (chosen by the assistant; awaiting the owner's play-test)
+- Decision: Stakes Low 5–50 (buy-in 100), Medium 10–100 (200), High 25–250 (500); minimum buy-in 5
+  minimum bets (spec 23 §2). Chips, buy-ins, more chips, regulars leaving and sitting down, saving
+  after every round, and cashing out work as in poker. The table (spec 23 §4.2): dealer, shoe, and
+  discard tray along the top; the felt's printing along a curve; five betting spots on a curve, the
+  player's in the middle, played in casino order from the dealer's left (the player's far right);
+  hands fanning away from the middle; totals and results in pills beside each hand; chips at 0.7 of
+  the poker size; the chip meter in the bottom-left corner; the betting tray and move buttons at the
+  bottom center. Setup: stakes, the three rule options, difficulty, Regulars (Just me to 4), and who.
+  Blackjack takes the "coming soon" place on the main menu.
+- Why: The table copies the shape every real blackjack table has (the dealer facing a curve of spots,
+  the printed rules), not any program. Hands fan away from the middle so the left and right halves
+  mirror each other and every total fits on the screen at the far seats (tested at 3:2, 16:9, 4:3,
+  and 16:10). The poker stakes ladder (buy-in 20 minimum bets) carries over, so a new player's 500
+  covers High once. Smaller chips leave room for five seats. The chip meter goes to the corner because
+  the space beside the player's spot is taken by her neighbors' cards.
+
+## D-122 — Blackjack Hint: basic strategy for the table's rules
+- Date: 2026-12-01
+- Status: Proposed (the owner asked for a Hint button; the strategy table is the standard one)
+- Decision: Hint shows "Basic strategy says: <move>" and lights that button, using the multi-deck
+  basic-strategy chart adjusted for the table's options (spec 23 §3). The computer players use the
+  same chart when they play well.
+- Why: Basic strategy is the published best play and teaches the game. Measured against the engine it
+  gives the textbook house edge (−0.45% with 6 decks), which also checks the engine.
+
+## D-123 — Blackjack computer players
+- Date: 2026-12-01
+- Status: Proposed (chosen by the assistant)
+- Decision: Skill is the chance of playing basic strategy; otherwise a bold hunch (with chance risk)
+  or a careful one. Risk also sets the usual bet (1 to 4 minimum bets) and the chance of doubling it
+  for a round; insurance is taken with chance (1 − skill) × 0.5 (spec 23 §5).
+- Why: Players lose against the house whatever they do, so skill shows as how much they lose: about
+  1.7% of their bets on Hard, 3–4% on Medium, 5% on Easy. Bold and careful hunches are the two
+  common beginner mistakes (hitting everything, or never risking a bust), so Coach plays like a
+  daredevil and Gus like a worrier.
+
+## D-124 — Blackjack statistics, KardCoins, and dialogue
+- Date: 2026-12-01
+- Status: Proposed (chosen by the assistant)
+- Decision: A Blackjack tab on My stats (sessions, rounds won, Blackjacks, biggest win, best session,
+  KardCoins won or lost). The player's and the regulars' table chips are saved in the profile's own
+  blackjack table, counted on the leaderboard, and returned if the app closes. Eight new dialogue
+  triggers (spec 08 §Blackjack triggers) with two lines per character, 144 voiced lines, and a face
+  for each; running out of chips and sitting down reuse the poker lines.
+- Why: The same shape as poker's statistics and table save, so the casino's books keep working. The
+  triggers are the moments people react to at a real table: a natural, a bust, a double that pays, a
+  daring hit that works, the dealer busting or turning up a Blackjack.

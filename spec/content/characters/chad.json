@@ -932,6 +932,126 @@
         "id": "chad.kings.blocked.2",
         "text": "Total gridlock! Everybody take a deep breath. In for four!"
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "chad.blackjack.natural.self.1",
+        "text": "Blackjack! And the crowd goes wild!"
+      },
+      {
+        "id": "chad.blackjack.natural.self.2",
+        "text": "Coach Chad, twenty-one, first try! Highlight reel!"
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "chad.blackjack.natural.human.1",
+        "text": "Blackjack! That's a championship hand right there!"
+      },
+      {
+        "id": "chad.blackjack.natural.human.2",
+        "text": "Look at you! Natural twenty-one! Crushing it!"
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "chad.blackjack.bust.self.1",
+        "text": "Bust! But Coach never quits. Coach just... loses sometimes."
+      },
+      {
+        "id": "chad.blackjack.bust.self.2",
+        "text": "Over twenty-one! That's called aiming high!"
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "chad.blackjack.bust.human.1",
+        "text": "Bust! Shake it off! Next play!"
+      },
+      {
+        "id": "chad.blackjack.bust.human.2",
+        "text": "Too many? That's okay! Failure is feedback!"
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "chad.blackjack.double_won.self.1",
+        "text": "Double down! Double win! Double high five!"
+      },
+      {
+        "id": "chad.blackjack.double_won.self.2",
+        "text": "Coach goes for it and Coach delivers!"
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "chad.blackjack.double_won.human.1",
+        "text": "You doubled and you won! That's a power move!"
+      },
+      {
+        "id": "chad.blackjack.double_won.human.2",
+        "text": "Big bet, big win! I'm putting that in my seminar!"
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "chad.blackjack.brave_hit.self.1",
+        "text": "Hit on sixteen! No fear! And it worked!"
+      },
+      {
+        "id": "chad.blackjack.brave_hit.self.2",
+        "text": "They said stand. Coach said hit. Coach was right!"
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "chad.blackjack.brave_hit.human.1",
+        "text": "You hit that and nailed it! Fearless!"
+      },
+      {
+        "id": "chad.blackjack.brave_hit.human.2",
+        "text": "That's the go-getter attitude I'm talking about!"
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "chad.blackjack.split.self.1",
+        "text": "Splitting! Two hands, two chances to win!"
+      },
+      {
+        "id": "chad.blackjack.split.self.2",
+        "text": "Coach splits! It's a team sport now!"
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "chad.blackjack.insurance.self.1",
+        "text": "Insurance! Coach always protects the team!"
+      },
+      {
+        "id": "chad.blackjack.insurance.self.2",
+        "text": "Taking insurance. Defense wins championships!"
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "chad.blackjack.dealer_bust.1",
+        "text": "Dealer busts! Everybody wins! Group hug!"
+      },
+      {
+        "id": "chad.blackjack.dealer_bust.2",
+        "text": "The house goes down! What a comeback!"
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "chad.blackjack.dealer_blackjack.1",
+        "text": "Dealer blackjack! Tough break, team. Huddle up!"
+      },
+      {
+        "id": "chad.blackjack.dealer_blackjack.2",
+        "text": "The house scores! We regroup, we refocus!"
+      }
     ]
   }
 }

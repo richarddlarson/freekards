@@ -9,6 +9,7 @@ import { KINGS_LENGTH_FACTOR, KINGS_OUT_BONUS, KINGS_PLACE_COINS, kingsPayout, t
 import * as kings from '../../src/logic/kings/index.js';
 import * as poker from '../../src/logic/poker/index.js';
 import * as sol from '../../src/logic/solitaire/index.js';
+import * as bj from '../../src/logic/blackjack/index.js';
 
 function load(game: RulesGame): { src: string; doc: RulesDoc } {
   const src = readFileSync(new URL(`../../spec/content/rules/${game}.md`, import.meta.url), 'utf8');
@@ -155,5 +156,17 @@ describe('rules content (spec/content/rules)', () => {
     expect(k).toContain(`Each hand you go out adds ${KINGS_OUT_BONUS} more`);
     expect(kingsPayout(1, 4, 25, 'medium', 2).total).toBe(160);
     expect(kingsPayout(2, 3, null, 'medium', 0).total).toBe(19);
+  });
+
+  it('match the numbers Blackjack uses', () => {
+    const t = plain(load('blackjack').src);
+    for (const [name, st] of [['Low', bj.BLACKJACK_STAKES.low], ['Medium', bj.BLACKJACK_STAKES.medium], ['High', bj.BLACKJACK_STAKES.high]] as const) {
+      expect(t).toContain(`${name}: bets of ${st.minBet} to ${st.maxBet}. Buy-in ${st.buyIn} (at least ${st.minBuyIn})`);
+    }
+    expect(t).toContain(`up to ${bj.MAX_HANDS === 4 ? 'four' : bj.MAX_HANDS} hands`);
+    expect(t).toContain(`${bj.DECK_CHOICES.join(', ').replace(/, (\d)$/, ', or $1')} decks in the shoe`);
+    expect(bj.CUT_SHARE).toBe(0.25); // "when about a quarter of the shoe is left"
+    expect(t).toContain('bet 10, win 15');
+    expect(bj.blackjackProfit(10)).toBe(15);
   });
 });

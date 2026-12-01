@@ -69,9 +69,9 @@ export async function loadProfiles(): Promise<void> {
     parsed = null;
   }
   file = profile.normalizeProfilesFile(parsed);
-  // Chips left at a poker table go back to everyone, and every regular gets a balance (spec 15 §6).
+  // Chips left at a poker or blackjack table go back to everyone, and every regular gets a balance (spec 15 §6).
   const now = new Date().toISOString();
-  const fixed = file.profiles.map((p) => casino.syncRegulars(casino.recoverTable(p, now), REGULARS));
+  const fixed = file.profiles.map((p) => casino.syncRegulars(casino.blackjackRecoverTable(casino.recoverTable(p, now), now), REGULARS));
   if (fixed.some((p, i) => p !== file.profiles[i])) {
     file = { ...file, profiles: fixed };
     void persist();

@@ -163,6 +163,24 @@ The shared triggers keep their weights: `game.won.*` by the first winner; `hand.
 player who went out; `hand.bad.*` for the one player with the most points this hand (none on a tie).
 Every character has 2 lines per trigger: 144 lines, voiced like the others.
 
+### Blackjack triggers [Proposed] (implemented, D-124)
+Perspectives: `self`, or `human` (the player did it); the dealer's moments have none and are offered to
+every regular at the table. Running out of chips and sitting down use `poker.busted.*` and
+`poker.sit_down.self`, whose lines are about chips, not poker (spec 23 §7).
+
+| Trigger | Fires when | Weight |
+|---------|-----------|--------|
+| `blackjack.natural.self` / `.human` | `settled` with outcome blackjack | 0.8 |
+| `blackjack.bust.self` / `.human` | `busted` | 0.5 |
+| `blackjack.double_won.self` / `.human` | `settled`: a doubled hand won | 0.6 |
+| `blackjack.brave_hit.self` / `.human` | `move`: a hit from a hard or soft total of 15 or more that lands on 19 to 21 | 0.6 |
+| `blackjack.split.self` | `split` | 0.3 |
+| `blackjack.insurance.self` | `insurance` taken | 0.4 |
+| `blackjack.dealer_bust` | `dealer_done` with a bust | 0.5 |
+| `blackjack.dealer_blackjack` | `dealer_done` with a Blackjack | 0.8 |
+
+Every character has 2 lines per blackjack trigger: 144 lines, voiced like the others.
+
 ### Who speaks [Confirmed] (implemented, D-036)
 1. When a logic event happens, collect every computer character with lines for the matching
    trigger. A character with a `self` trigger is preferred over the others.

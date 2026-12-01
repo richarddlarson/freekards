@@ -131,7 +131,7 @@ function confirmDialog(parent: HTMLElement, title: string, text: string, yes: st
 }
 
 /** The player's page: name, balance, Hearts statistics, recent coin history (spec 15 §4). */
-type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'kings' | 'poker' | 'solitaire';
+type StatsTab = 'hearts' | 'spades' | 'rummy500' | 'gin' | 'kings' | 'poker' | 'solitaire' | 'blackjack';
 /** The game tab last shown on My stats (for this run of the app). */
 let lastStatsTab: StatsTab = 'hearts';
 /** The right-hand list last shown: Recent KardCoins or the regulars' leaderboard. */
@@ -177,6 +177,7 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
   const g = p.stats.gin;
   const r = p.stats.rummy500;
   const pk = p.stats.fiveCardDraw;
+  const bj = p.stats.blackjack;
   const kc = p.stats.kingsCorners;
   const signed = (n: number) => `${n >= 0 ? '+' : '−'}${coinText(Math.abs(n))}`;
   const games: [StatsTab, string, [string, string][]][] = [
@@ -246,6 +247,14 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
         return [profile.SOLITAIRE_NAMES[v], `won ${ratio(x.gamesWon, x.gamesPlayed)}${best}`];
       }),
       ['KardCoins earned in Solitaire', coinText(solitaire.SOLITAIRE_VARIANTS.reduce((n, v) => n + p.stats.solitaire[v].coinsEarned, 0))],
+    ]],
+    ['blackjack', 'Blackjack', [
+      ['Sessions', String(bj.sessions)],
+      ['Rounds won', ratio(bj.roundsWon, bj.roundsPlayed)],
+      ['Blackjacks', String(bj.blackjacks)],
+      ['Biggest win', bj.biggestWin === null ? '—' : coinText(bj.biggestWin)],
+      ['Best session', bj.bestSession === null ? '—' : signed(bj.bestSession)],
+      ['KardCoins won or lost', bj.sessions === 0 ? '—' : signed(bj.netCoins)],
     ]],
   ];
   const stats = h('div', 'stats-section');

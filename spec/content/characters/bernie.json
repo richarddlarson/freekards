@@ -924,6 +924,126 @@
         "id": "bernie.kings.blocked.2",
         "text": "Nobody can move! Darlene says that's when you order dessert."
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "bernie.blackjack.natural.self.1",
+        "text": "Blackjack, hon! That's the special of the day!"
+      },
+      {
+        "id": "bernie.blackjack.natural.self.2",
+        "text": "Ace and a King! Darlene's never gonna believe this."
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "bernie.blackjack.natural.human.1",
+        "text": "Blackjack, sugar! Order up!"
+      },
+      {
+        "id": "bernie.blackjack.natural.human.2",
+        "text": "Look at you, hon! Twenty-one, just like that!"
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "bernie.blackjack.bust.self.1",
+        "text": "Busted, hon. Like the dishwasher last Tuesday."
+      },
+      {
+        "id": "bernie.blackjack.bust.self.2",
+        "text": "Too many! I always overfill the coffee too."
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "bernie.blackjack.bust.human.1",
+        "text": "Aw, bust, hon. Pie'll make it better."
+      },
+      {
+        "id": "bernie.blackjack.bust.human.2",
+        "text": "Too many, sugar. Darlene does that every time."
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "bernie.blackjack.double_won.self.1",
+        "text": "Doubled it and won it! Tips are great tonight!"
+      },
+      {
+        "id": "bernie.blackjack.double_won.self.2",
+        "text": "Double down, double tips! Love it, hon!"
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "bernie.blackjack.double_won.human.1",
+        "text": "You doubled and won, sugar! Big spender!"
+      },
+      {
+        "id": "bernie.blackjack.double_won.human.2",
+        "text": "Ooh, double and a win! Somebody's buying pie!"
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "bernie.blackjack.brave_hit.self.1",
+        "text": "Took a card on sixteen and it worked! Don't tell my manager."
+      },
+      {
+        "id": "bernie.blackjack.brave_hit.self.2",
+        "text": "Living dangerous, hon! And winning!"
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "bernie.blackjack.brave_hit.human.1",
+        "text": "Ooh, you went for it, hon! And look at that!"
+      },
+      {
+        "id": "bernie.blackjack.brave_hit.human.2",
+        "text": "Brave cookie! That's what I like to see!"
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "bernie.blackjack.split.self.1",
+        "text": "Splitting 'em, hon. Like a check for two."
+      },
+      {
+        "id": "bernie.blackjack.split.self.2",
+        "text": "Two hands! Like a double shift, but fun."
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "bernie.blackjack.insurance.self.1",
+        "text": "Insurance, hon. Darlene says never trust an Ace."
+      },
+      {
+        "id": "bernie.blackjack.insurance.self.2",
+        "text": "I'll take the insurance. I've been burned before, sugar."
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "bernie.blackjack.dealer_bust.1",
+        "text": "Dealer busted! Coffee's on the house, everybody!"
+      },
+      {
+        "id": "bernie.blackjack.dealer_bust.2",
+        "text": "Ha! The dealer went over! Happy hour!"
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "bernie.blackjack.dealer_blackjack.1",
+        "text": "Dealer blackjack. Well, that's a burnt pancake."
+      },
+      {
+        "id": "bernie.blackjack.dealer_blackjack.2",
+        "text": "Aw, hon, the dealer had it all along."
+      }
     ]
   }
 }

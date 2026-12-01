@@ -27,7 +27,7 @@ Every play varies slightly: pitch (playback rate) × random 0.96–1.04 and volu
 | `card.shuffle` | Start of every deal. Cut to 1.8 s with a 0.3 s fade; dealing starts 1.5 s after it begins |
 | `card.deal` | Each card dealt, at most one sound every 110 ms (cards in between are silent), at gain 0.6 |
 | `card.place` | A card lands in the trick |
-| `card.collect` | A finished trick is swept to its winner |
+| `card.collect` | A finished trick is swept to its winner; blackjack: the round's cards go to the discard tray |
 | `card.pass` | The pass exchange starts |
 | `card.select` | A card is lifted or lowered while choosing cards to pass (gain 0.7) |
 | `table.hearts_broken` | Hearts are broken (optional; silent if no file is mapped) |
@@ -35,11 +35,11 @@ Every play varies slightly: pitch (playback rate) × random 0.96–1.04 and volu
 | `table.moon` | Someone shoots the moon (optional) |
 | `game.win` / `game.lose` | Game-over dialog, depending on whether the human won (optional) |
 | `coins.award` | KardCoins award count-up starts (Kenney `chips-stack-1/3/5`) |
-| `chips.bet` | Poker: antes, a bet or call lands (Kenney `chip-lay-1…3`; repeats closer than 90 ms are dropped) |
-| `chips.raise` | Poker: a raise (Kenney `chips-stack-1…6`) |
-| `chips.stack` | Poker: each chip landing as a stack is built (Kenney `chip-lay-1…3`, gain 0.55; repeats closer than 40 ms are dropped) |
-| `chips.collect` | Poker: the round's bets slide into the pot (Kenney `chips-collide-1…4`) |
-| `chips.win` | Poker: the pot slides to the winner; leaving the table with a result (Kenney `chips-handle-1…6`) |
+| `chips.bet` | Poker: antes, a bet or call lands; blackjack: a bet, a tapped chip, insurance, a split's bet (Kenney `chip-lay-1…3`; repeats closer than 90 ms are dropped) |
+| `chips.raise` | Poker: a raise; blackjack: a double (Kenney `chips-stack-1…6`) |
+| `chips.stack` | Poker and blackjack: each chip landing as a stack is built (Kenney `chip-lay-1…3`, gain 0.55; repeats closer than 40 ms are dropped) |
+| `chips.collect` | Poker: the round's bets slide into the pot; blackjack: the dealer takes the bets when nothing was won (Kenney `chips-collide-1…4`) |
+| `chips.win` | Poker: the pot slides to the winner; blackjack: the dealer pays; leaving the table with a result (Kenney `chips-handle-1…6`) |
 
 A cue with no file mapped is silent. Missing or broken files never stop the game.
 

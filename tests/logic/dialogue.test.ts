@@ -291,3 +291,22 @@ describe('Kings Corners triggers (spec 08 §Kings Corners triggers)', () => {
     ]);
   });
 });
+
+describe('Blackjack triggers (spec 08 §Blackjack triggers)', () => {
+  it('every character has two lines for every blackjack trigger', async () => {
+    const { BLACKJACK_TRIGGERS } = await import('../../src/logic/dialogue/index.js');
+    for (const c of await loadRoster()) for (const t of BLACKJACK_TRIGGERS) expect(c.lines[t]?.length ?? 0, `${c.id} ${t}`).toBe(2);
+  });
+
+  it('uses self / human for each computer seat, and offers the dealer\'s moments to everyone', async () => {
+    const { blackjackCandidates } = await import('../../src/logic/dialogue/index.js');
+    const t = (events: Parameters<typeof blackjackCandidates>[0]) => blackjackCandidates(events, { computerSeats: [1, 3] }).map((x) => `${x.seat}:${x.trigger}`);
+    expect(t([{ type: 'busted', seat: 0, hand: 0 }])).toEqual(['1:blackjack.bust.human', '3:blackjack.bust.human']);
+    expect(t([{ type: 'busted', seat: 3, hand: 0 }])).toEqual(['3:blackjack.bust.self']);
+    expect(t([{ type: 'move', seat: 1, hand: 0, move: 'hit', before: 16, total: 20, soft: false }])).toEqual(['1:blackjack.brave_hit.self']);
+    expect(t([{ type: 'move', seat: 1, hand: 0, move: 'hit', before: 12, total: 20, soft: false }])).toEqual([]);
+    expect(t([{ type: 'settled', seat: 0, hand: 0, outcome: 'win', bet: 20, paid: 40, doubled: true }])).toEqual(['1:blackjack.double_won.human', '3:blackjack.double_won.human']);
+    expect(t([{ type: 'insurance', seat: 3, amount: 5 }, { type: 'insurance', seat: 1, amount: 0 }])).toEqual(['3:blackjack.insurance.self']);
+    expect(t([{ type: 'dealer_done', total: 23, bust: true, blackjack: false }])).toEqual(['1:blackjack.dealer_bust', '3:blackjack.dealer_bust']);
+  });
+});

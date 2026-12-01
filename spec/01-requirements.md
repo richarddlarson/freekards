@@ -26,7 +26,7 @@ Status key: **[Confirmed]** = stated by the owner or settled in `02-decisions.md
 
 - **[Confirmed]** Hearts
 - **[Confirmed]** Spades
-- **[Confirmed]** Blackjack
+- **[Confirmed]** Blackjack, against the house with 0 to 4 regulars at the table, with decks, soft 17, and surrender as setup options (D-120, spec 23)
 - **[Confirmed]** Poker: Five-Card Draw first (D-088, spec 19), played for KardCoins; Stud and Hold'em later
 - **[Confirmed]** Rummy 500
 - **[Confirmed]** Gin Rummy

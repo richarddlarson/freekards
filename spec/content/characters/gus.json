@@ -967,6 +967,126 @@
         "id": "gus.kings.blocked.2",
         "text": "Stuck. All of us. Told you this deck was rigged."
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "gus.blackjack.natural.self.1",
+        "text": "Blackjack. Don't get used to it. I won't."
+      },
+      {
+        "id": "gus.blackjack.natural.self.2",
+        "text": "Ace and a King. Somebody check the deck, it's being nice to me."
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "gus.blackjack.natural.human.1",
+        "text": "Blackjack on the first try? Show-off. Nicely done."
+      },
+      {
+        "id": "gus.blackjack.natural.human.2",
+        "text": "Hmph. Twenty-one in two cards. Some of us need eleven."
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "gus.blackjack.bust.self.1",
+        "text": "Over twenty-one. Story of my life."
+      },
+      {
+        "id": "gus.blackjack.bust.self.2",
+        "text": "Bust. Return to sender."
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "gus.blackjack.bust.human.1",
+        "text": "Too many. Happens to me every Tuesday."
+      },
+      {
+        "id": "gus.blackjack.bust.human.2",
+        "text": "Bust. Don't worry, the dealer's next."
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "gus.blackjack.double_won.self.1",
+        "text": "Doubled down and it worked. Write that down, nobody'll believe it."
+      },
+      {
+        "id": "gus.blackjack.double_won.self.2",
+        "text": "Twice the bet, twice the grumbling saved."
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "gus.blackjack.double_won.human.1",
+        "text": "Doubled and won? Fine. Have a peppermint."
+      },
+      {
+        "id": "gus.blackjack.double_won.human.2",
+        "text": "Bold move. Worked, too. Annoying."
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "gus.blackjack.brave_hit.self.1",
+        "text": "Hit on sixteen and lived. Mark the calendar."
+      },
+      {
+        "id": "gus.blackjack.brave_hit.self.2",
+        "text": "Took a card I shouldn't have. Got a good one. Suspicious."
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "gus.blackjack.brave_hit.human.1",
+        "text": "You hit that? And it worked? The deck likes you."
+      },
+      {
+        "id": "gus.blackjack.brave_hit.human.2",
+        "text": "Brave. Or lucky. Probably lucky."
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "gus.blackjack.split.self.1",
+        "text": "Splitting them. Two hands, twice the complaining."
+      },
+      {
+        "id": "gus.blackjack.split.self.2",
+        "text": "Two hands now. Double the mail, same pay."
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "gus.blackjack.insurance.self.1",
+        "text": "Insurance. I don't trust that Ace. Never have."
+      },
+      {
+        "id": "gus.blackjack.insurance.self.2",
+        "text": "I'm insuring this. The dealer's got that look."
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "gus.blackjack.dealer_bust.1",
+        "text": "Dealer busted! Even the house has bad days."
+      },
+      {
+        "id": "gus.blackjack.dealer_bust.2",
+        "text": "Ha! Over twenty-one. Welcome to my world, dealer."
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "gus.blackjack.dealer_blackjack.1",
+        "text": "Dealer blackjack. Told you. Rigged."
+      },
+      {
+        "id": "gus.blackjack.dealer_blackjack.2",
+        "text": "Of course the dealer had it. Of course."
+      }
     ]
   }
 }

@@ -915,6 +915,126 @@
         "id": "marguerite.kings.blocked.2",
         "text": "Every player is stuck. Fascinating, really. And annoying."
       }
+    ],
+    "blackjack.natural.self": [
+      {
+        "id": "marguerite.blackjack.natural.self.1",
+        "text": "Blackjack! About a one in twenty-one chance. How fitting."
+      },
+      {
+        "id": "marguerite.blackjack.natural.self.2",
+        "text": "An Ace and a ten. Roughly four point eight percent. Delightful."
+      }
+    ],
+    "blackjack.natural.human": [
+      {
+        "id": "marguerite.blackjack.natural.human.1",
+        "text": "Blackjack! Statistically rare and personally satisfying."
+      },
+      {
+        "id": "marguerite.blackjack.natural.human.2",
+        "text": "A natural! That pays three to two, you know."
+      }
+    ],
+    "blackjack.bust.self": [
+      {
+        "id": "marguerite.blackjack.bust.self.1",
+        "text": "Bust. The odds said it might. I listened poorly."
+      },
+      {
+        "id": "marguerite.blackjack.bust.self.2",
+        "text": "Over twenty-one. I'll call that an experiment."
+      }
+    ],
+    "blackjack.bust.human": [
+      {
+        "id": "marguerite.blackjack.bust.human.1",
+        "text": "A bust. Variance, dear. Nothing personal."
+      },
+      {
+        "id": "marguerite.blackjack.bust.human.2",
+        "text": "Too many. The math is cruel sometimes."
+      }
+    ],
+    "blackjack.double_won.self": [
+      {
+        "id": "marguerite.blackjack.double_won.self.1",
+        "text": "Doubling on eleven. Textbook. Where is my textbook?"
+      },
+      {
+        "id": "marguerite.blackjack.double_won.self.2",
+        "text": "The expected value was positive, and so, it seems, was I."
+      }
+    ],
+    "blackjack.double_won.human": [
+      {
+        "id": "marguerite.blackjack.double_won.human.1",
+        "text": "A double, well executed! Basic strategy approves."
+      },
+      {
+        "id": "marguerite.blackjack.double_won.human.2",
+        "text": "Doubled and won. I'd give that an A."
+      }
+    ],
+    "blackjack.brave_hit.self": [
+      {
+        "id": "marguerite.blackjack.brave_hit.self.1",
+        "text": "I hit against the odds and won. Don't tell my students."
+      },
+      {
+        "id": "marguerite.blackjack.brave_hit.self.2",
+        "text": "That card was a gift from probability."
+      }
+    ],
+    "blackjack.brave_hit.human": [
+      {
+        "id": "marguerite.blackjack.brave_hit.human.1",
+        "text": "A daring hit! The odds were not with you, and yet."
+      },
+      {
+        "id": "marguerite.blackjack.brave_hit.human.2",
+        "text": "Well, that defied expectation. Nicely."
+      }
+    ],
+    "blackjack.split.self": [
+      {
+        "id": "marguerite.blackjack.split.self.1",
+        "text": "Always split Aces and eights. I wrote a paper on it. I think."
+      },
+      {
+        "id": "marguerite.blackjack.split.self.2",
+        "text": "Splitting. Two hands, two independent trials."
+      }
+    ],
+    "blackjack.insurance.self": [
+      {
+        "id": "marguerite.blackjack.insurance.self.1",
+        "text": "Insurance. Yes, I know it's a poor bet. I'm a hypocrite."
+      },
+      {
+        "id": "marguerite.blackjack.insurance.self.2",
+        "text": "Insurance. Mathematically unwise. Emotionally necessary."
+      }
+    ],
+    "blackjack.dealer_bust": [
+      {
+        "id": "marguerite.blackjack.dealer_bust.1",
+        "text": "The dealer busted. Showing six, I suspected as much."
+      },
+      {
+        "id": "marguerite.blackjack.dealer_bust.2",
+        "text": "A dealer bust! The probability gods smile."
+      }
+    ],
+    "blackjack.dealer_blackjack": [
+      {
+        "id": "marguerite.blackjack.dealer_blackjack.1",
+        "text": "Dealer blackjack. Even the best models can't predict everything."
+      },
+      {
+        "id": "marguerite.blackjack.dealer_blackjack.2",
+        "text": "Ah. The hole card was a ten. Of course it was."
+      }
     ]
   }
 }
