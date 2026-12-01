@@ -1586,3 +1586,14 @@ Template:
   disconcerting." D-115 only made hand cards draggable, so the release was read as a tap, and a pile
   with one place to go jumped there. Dragging is what people try first, and it should look like it
   works.
+
+## D-126 — The score panel widens to fit names
+- Date: 2026-12-01
+- Status: Accepted (the owner asked for it)
+- Decision: On every table the score panel keeps its top-right corner and is at least 330 wide, but
+  grows toward the middle to fit its longest row, up to 480 (spec 12 §2). Names are no longer cut off.
+- Why: Owner, 2026-12-01: "the professor's name gets truncated due to the box not being wide enough…
+  That way we don't see 'The Prof...'". Measured with "The Professor" in every row: Hearts needs 342,
+  Kings Corners 349, Gin Rummy 355, Rummy 500 373; Spades, Poker, and Blackjack fit in 330 and don't
+  change. Growing from the right edge keeps the corner where it was, and the widest panel still clears
+  every portrait, pile, and hand (checked on screenshots of each table).

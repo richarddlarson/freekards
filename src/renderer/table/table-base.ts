@@ -296,9 +296,11 @@ export abstract class TableBase {
       const off = layout.LAYOUT.portraitSize / 2 + 18;
       this.place(this.bubbles[seat]!, { x: point.x + (bubbleSide === 'right' ? off : -off), y: point.y - 10 });
     }
-    this.scorePanel.style.left = `${L.scorePanel.x}px`;
+    // Anchored by its right edge: a long name widens it toward the middle instead of being cut off (D-126).
+    this.scorePanel.style.right = `${L.width - L.scorePanel.x - L.scorePanel.w}px`;
     this.scorePanel.style.top = `${L.scorePanel.y}px`;
-    this.scorePanel.style.width = `${L.scorePanel.w}px`;
+    this.scorePanel.style.minWidth = `${L.scorePanel.w}px`;
+    this.scorePanel.style.maxWidth = `${layout.LAYOUT.scorePanelMaxW}px`;
     this.place(this.menuBtn, L.menuButton);
     this.place(this.rulesBtn, { x: L.menuButton.x + L.menuButton.size + layout.LAYOUT.rulesButtonGap, y: L.menuButton.y });
     this.place(this.message, L.message);
