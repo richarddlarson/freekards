@@ -1,11 +1,10 @@
 # 23 — Blackjack (core spec, engine-neutral)
 
-Status: the shape of the game **[Confirmed]** by the owner (D-120: 0 to 4 regulars against a house
-dealer, bets made by tapping chips, a Hint button, the standard rules with three setup options). The
-details below were chosen by the assistant and are **[Proposed]** until the owner has play-tested them
-(D-121 to D-124). Shared conventions (card ids, random numbers, state-machine shape) are in
-`10-core-logic.md`; chips, buy-ins, and the regulars' KardCoins work as in poker (spec 19 §3, §4.3;
-spec 15 §6).
+Status: **[Confirmed]**. The owner chose the shape of the game (D-120: 0 to 4 regulars against a
+house dealer, bets made by tapping chips, a Hint button, the standard rules with three setup options),
+and approved the assistant's details after play-testing on 2026-12-02 (D-121 to D-124). Shared
+conventions (card ids, random numbers, state-machine shape) are in `10-core-logic.md`; chips, buy-ins,
+and the regulars' KardCoins work as in poker (spec 19 §3, §4.3; spec 15 §6).
 
 **Rules source:** the common American casino game (dealer's hole card, the dealer checks for
 blackjack, late surrender as an option), as described by Wizard of Odds and Pagat. Nothing here copies

@@ -163,7 +163,7 @@ The shared triggers keep their weights: `game.won.*` by the first winner; `hand.
 player who went out; `hand.bad.*` for the one player with the most points this hand (none on a tie).
 Every character has 2 lines per trigger: 144 lines, voiced like the others.
 
-### Blackjack triggers [Proposed] (implemented, D-124)
+### Blackjack triggers [Confirmed] (implemented, D-124)
 Perspectives: `self`, or `human` (the player did it); the dealer's moments have none and are offered to
 every regular at the table. Running out of chips and sitting down use `poker.busted.*` and
 `poker.sit_down.self`, whose lines are about chips, not poker (spec 23 §7).

@@ -10,24 +10,19 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-01 (twelfth session):** Branch `session/2026-12-01-blackjack`. The owner asked to add
-**Blackjack** and chose its shape (D-120): a house dealer with 0 to 4 regulars at the table, bets made
-by tapping chips, a Hint button, and the standard rules with decks, soft 17, and surrender as setup
-options. The assistant chose the rest (D-121 to D-124, Proposed): stakes like poker's, a curved
-five-spot table, basic strategy for the Hint and the computer players, a Blackjack stats tab, and 144
-new voiced lines (spec 23). Blackjack replaces "coming soon" on the main menu. Waiting on the owner:
-play-test, confirm or change D-121 to D-124, and say when to push.
-The owner then had Kings Corners piles made draggable (D-125) and the score panel widened to fit
-long names (D-126), and asked to push, merge once CI was green, and release **v1.2.0**. On
-`session/2026-12-01-release-1.2.0` the version is bumped and the README and website updated (Blackjack
-added, with a new screenshot and a fresh main-menu image); the site changes go live when this merges,
-alongside the release. After the merge, the merge commit is tagged `v1.2.0`, CI builds the draft
-release, and its notes get a "What's new in v1.2.0" section; the owner publishes it.
-**v1.2.0 was published on 2026-12-01**, after GitHub's Mac runners ran short twice (both re-run; a
-`retry` workflow now does that by itself, D-127). The owner then asked for a security review and a
-tidier repository and chose every recommendation: GitHub protection settings (D-128), app and release
-hardening (D-129), standard repository files (D-130), and the code, spec, test, and lint clean-ups
-that follow (D-131 onward), on `session/2026-12-01-mac-retry`.
+**2026-12-01/02 (twelfth session, continued):** Blackjack (D-120 to D-124), Kings Corners pile dragging
+(D-125), and wider score panels (D-126) were merged as PR #21, and **v1.2.0 was released** (PR #22, published
+2026-12-01) after GitHub's Mac runners ran short twice. Then, at the owner's request, a security review and
+clean-up, merged as PR #24: an automatic re-run for jobs GitHub never found a machine for (D-127), GitHub
+protection settings (rulesets for `main` and the `v*` tags, Dependabot, CodeQL, private vulnerability
+reporting; D-128), app and release hardening (Electron fuses, checksums and attestations; D-129), standard
+repository files (D-130), the renderer organized by game (D-131), a decision index, this session log, tests
+by area and screen tests (D-132), and Biome lint and format in CI (D-133). Finally PR #26 fixed CodeQL's one
+warning and recorded how Dependabot PRs get their SBOMs regenerated (D-134), and Dependabot's first
+build-tools update (Electron 45.5.0 and four tools) was finished that way and merged as PR #25. GitHub is
+clean: no open PRs or alerts (CodeQL's alert closes with the next scan of `main`). The owner then
+play-tested Blackjack and approved the assistant's details (D-121 to D-124 Accepted, 2026-12-02).
+Nothing is waiting on the owner.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).

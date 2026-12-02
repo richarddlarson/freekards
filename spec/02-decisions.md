@@ -140,10 +140,10 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-118](#d-118--a-website-on-github-pages) A website on GitHub Pages
 - [D-119](#d-119--macos-builds-one-universal-app-signed-ad-hoc) macOS builds: one universal app, signed ad hoc
 - [D-120](#d-120--blackjack-regulars-at-the-table-chips-to-bet-a-hint-and-three-rule-options) Blackjack: regulars at the table, chips to bet, a Hint, and three rule options
-- [D-121](#d-121--blackjack-table-stakes-and-screens) Blackjack table, stakes, and screens *(proposed)*
-- [D-122](#d-122--blackjack-hint-basic-strategy-for-the-tables-rules) Blackjack Hint: basic strategy for the table's rules *(proposed)*
-- [D-123](#d-123--blackjack-computer-players) Blackjack computer players *(proposed)*
-- [D-124](#d-124--blackjack-statistics-kardcoins-and-dialogue) Blackjack statistics, KardCoins, and dialogue *(proposed)*
+- [D-121](#d-121--blackjack-table-stakes-and-screens) Blackjack table, stakes, and screens
+- [D-122](#d-122--blackjack-hint-basic-strategy-for-the-tables-rules) Blackjack Hint: basic strategy for the table's rules
+- [D-123](#d-123--blackjack-computer-players) Blackjack computer players
+- [D-124](#d-124--blackjack-statistics-kardcoins-and-dialogue) Blackjack statistics, KardCoins, and dialogue
 - [D-125](#d-125--kings-corners-foundation-piles-can-be-dragged) Kings Corners: foundation piles can be dragged
 - [D-126](#d-126--the-score-panel-widens-to-fit-names) The score panel widens to fit names
 - [D-127](#d-127--ci-re-runs-jobs-that-never-got-a-machine) CI re-runs jobs that never got a machine
@@ -1666,7 +1666,7 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-121 — Blackjack table, stakes, and screens
 - Date: 2026-12-01
-- Status: Proposed (chosen by the assistant; awaiting the owner's play-test)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-12-02)
 - Decision: Stakes Low 5–50 (buy-in 100), Medium 10–100 (200), High 25–250 (500); minimum buy-in 5
   minimum bets (spec 23 §2). Chips, buy-ins, more chips, regulars leaving and sitting down, saving
   after every round, and cashing out work as in poker. The table (spec 23 §4.2): dealer, shoe, and
@@ -1685,7 +1685,7 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-122 — Blackjack Hint: basic strategy for the table's rules
 - Date: 2026-12-01
-- Status: Proposed (the owner asked for a Hint button; the strategy table is the standard one)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-12-02)
 - Decision: Hint shows "Basic strategy says: <move>" and lights that button, using the multi-deck
   basic-strategy chart adjusted for the table's options (spec 23 §3). The computer players use the
   same chart when they play well.
@@ -1694,7 +1694,7 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-123 — Blackjack computer players
 - Date: 2026-12-01
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-12-02)
 - Decision: Skill is the chance of playing basic strategy; otherwise a bold hunch (with chance risk)
   or a careful one. Risk also sets the usual bet (1 to 4 minimum bets) and the chance of doubling it
   for a round; insurance is taken with chance (1 − skill) × 0.5 (spec 23 §5).
@@ -1705,7 +1705,7 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-124 — Blackjack statistics, KardCoins, and dialogue
 - Date: 2026-12-01
-- Status: Proposed (chosen by the assistant)
+- Status: Accepted (chosen by the assistant; approved by the owner after play-testing, 2026-12-02)
 - Decision: A Blackjack tab on My stats (sessions, rounds won, Blackjacks, biggest win, best session,
   KardCoins won or lost). The player's and the regulars' table chips are saved in the profile's own
   blackjack table, counted on the leaderboard, and returned if the app closes. Eight new dialogue
