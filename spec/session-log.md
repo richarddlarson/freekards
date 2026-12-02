@@ -4,6 +4,25 @@ What each working session did, newest first. The latest session is at the top of
 [14-roadmap.md](14-roadmap.md) ("Where we left off"); it moves here when the next session ends (D-132).
 Never edited after the fact, like the decision log.
 
+**2026-12-01 (twelfth session):** Branch `session/2026-12-01-blackjack`. The owner asked to add
+**Blackjack** and chose its shape (D-120): a house dealer with 0 to 4 regulars at the table, bets made
+by tapping chips, a Hint button, and the standard rules with decks, soft 17, and surrender as setup
+options. The assistant chose the rest (D-121 to D-124, Proposed): stakes like poker's, a curved
+five-spot table, basic strategy for the Hint and the computer players, a Blackjack stats tab, and 144
+new voiced lines (spec 23). Blackjack replaces "coming soon" on the main menu. Waiting on the owner:
+play-test, confirm or change D-121 to D-124, and say when to push.
+The owner then had Kings Corners piles made draggable (D-125) and the score panel widened to fit
+long names (D-126), and asked to push, merge once CI was green, and release **v1.2.0**. On
+`session/2026-12-01-release-1.2.0` the version is bumped and the README and website updated (Blackjack
+added, with a new screenshot and a fresh main-menu image); the site changes go live when this merges,
+alongside the release. After the merge, the merge commit is tagged `v1.2.0`, CI builds the draft
+release, and its notes get a "What's new in v1.2.0" section; the owner publishes it.
+**v1.2.0 was published on 2026-12-01**, after GitHub's Mac runners ran short twice (both re-run; a
+`retry` workflow now does that by itself, D-127). The owner then asked for a security review and a
+tidier repository and chose every recommendation: GitHub protection settings (D-128), app and release
+hardening (D-129), standard repository files (D-130), and the code, spec, test, and lint clean-ups
+that follow (D-131 onward), on `session/2026-12-01-mac-retry`.
+
 **2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
 for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
 latest release's installers (R-013). A demo was built and approved. Because GitHub's "latest release"
