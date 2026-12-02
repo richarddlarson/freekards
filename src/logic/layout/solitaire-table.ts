@@ -1,8 +1,8 @@
 /**
  * Solitaire table layout (spec 20 §8.2): where every pile and card sits. Engine-neutral, pure
- * math, in logical units on the reference table (spec 11), element centers, as in hearts-table.ts.
+ * math, in logical units on the reference table (spec 11), element centers, as in table.ts.
  */
-import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './table.js';
 import type { CardKey, Pile, SolitaireGame, SolitaireState } from '../solitaire/types.js';
 
 export const SOLITAIRE_LAYOUT = {
@@ -145,7 +145,8 @@ export function cardSpots(L: SolitaireLayout, s: SolitaireState): Map<CardKey, C
     } else if (p.kind === 'stock') {
       p.cards.forEach((c, i) => {
         // Spider shows each deal still to come as its own stack; other stocks are one slightly raised stack.
-        const x = s.game === 'spider' ? a.x - (Math.ceil(n / 10) - 1 - Math.floor(i / 10)) * S.stockDealStep : a.x - Math.floor(i / 6) * 0.6;
+        const x =
+          s.game === 'spider' ? a.x - (Math.ceil(n / 10) - 1 - Math.floor(i / 10)) * S.stockDealStep : a.x - Math.floor(i / 6) * 0.6;
         out.set(c, { p: { x, y: a.y - (s.game === 'spider' ? 0 : Math.floor(i / 6)), rot: 0, scale }, up: false, z: z++ });
       });
     } else if (p.kind === 'waste' && s.game === 'klondike' && s.option === 3) {

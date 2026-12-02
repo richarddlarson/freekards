@@ -17,4 +17,12 @@ import { KINGS_TRIGGERS } from './kings-triggers.js';
 import { BLACKJACK_TRIGGERS } from './blackjack-triggers.js';
 
 /** Every trigger a character file may use, across all games (validated by tests). */
-export const ALL_TRIGGERS: readonly string[] = [...KNOWN_TRIGGERS, ...SPADES_TRIGGERS, ...RUMMY_TRIGGERS, ...POKER_TRIGGERS, ...SOLITAIRE_TRIGGERS, ...KINGS_TRIGGERS, ...BLACKJACK_TRIGGERS];
+export const ALL_TRIGGERS: readonly string[] = [
+  ...KNOWN_TRIGGERS,
+  ...SPADES_TRIGGERS,
+  ...RUMMY_TRIGGERS,
+  ...POKER_TRIGGERS,
+  ...SOLITAIRE_TRIGGERS,
+  ...KINGS_TRIGGERS,
+  ...BLACKJACK_TRIGGERS,
+];

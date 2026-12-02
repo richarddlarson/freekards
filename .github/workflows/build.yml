@@ -36,6 +36,9 @@ jobs:
       - run: npm run licenses
       - name: SBOMs must match the committed versions
         run: git diff --exit-code -- sbom/code.cdx.json sbom/dev.cdx.json
+      # Lint and formatting (Biome, D-133). The job keeps its name: the main-branch ruleset requires it.
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm test
       - run: npm run build
 
@@ -173,6 +176,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Signing the build-provenance attestations (D-129).
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -189,6 +195,14 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
             exit 1
           fi
+      # Anyone can check a download against SHA256SUMS, and check that it was built here by this
+      # workflow from this tag with `gh attestation verify <file> --repo richarddlarson/freekards` (D-129).
+      - name: Checksums
+        run: cd dist-installers && sha256sum -- * > ../SHA256SUMS && cat ../SHA256SUMS
+      - name: Build-provenance attestations
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist-installers/*
       # Draft only; a person publishes it (D-041). 0.x versions are marked as pre-releases (D-069).
       # .github/release-header.md (download guide, SmartScreen note) is prepended to the generated notes.
       - name: Create draft release
@@ -204,4 +218,4 @@ jobs:
             --title "FreeKards $GITHUB_REF_NAME" \
             --notes "$(sed "s/<version>/$version/g" .github/release-header.md)" \
             --generate-notes \
-            dist-installers/* sbom/*.json LICENSE
+            dist-installers/* SHA256SUMS sbom/*.json LICENSE

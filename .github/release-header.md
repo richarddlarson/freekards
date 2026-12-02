@@ -23,6 +23,11 @@ FreeKards isn't notarized by Apple yet, so the first time you open it the Mac bl
 **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to the
 FreeKards message (within about an hour), then enter your password. After that it opens normally.
 
+### Checking a download (optional)
+`SHA256SUMS` lists each installer's SHA-256 checksum. Every installer also has a GitHub
+build-provenance attestation, which proves it was built by this repository's workflow from this
+release's code: with the GitHub CLI, run `gh attestation verify <file> --repo richarddlarson/freekards`.
+
 The SBOM files (`assets.json`, `code.cdx.json`, `dev.cdx.json`, `build-tools.json`) list every
 component and asset in the app, with its license.
 

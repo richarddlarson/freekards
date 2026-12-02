@@ -46,7 +46,8 @@ const rad = (deg) => (deg * Math.PI) / 180;
 
 /** Path data with 2 decimals, guarding against opentype.js formatting tiny numbers as NaN (see generate-cards.mjs). */
 function pathData(path) {
-  for (const c of path.commands) for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2']) if (c[k] !== undefined && Math.abs(c[k]) < 1e-9) c[k] = 0;
+  for (const c of path.commands)
+    for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2']) if (c[k] !== undefined && Math.abs(c[k]) < 1e-9) c[k] = 0;
   const d = path.toPathData(2);
   if (/NaN|Infinity/.test(d)) throw new Error(`bad path data: ${d.slice(0, 80)}`);
   return d;

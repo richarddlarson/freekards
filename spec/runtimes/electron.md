@@ -66,7 +66,9 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
   rummy500/                 Rummy 500 types, engine, computer player (spec 18 §3)
   poker/                    Hand ranking, pots, fixed-limit betting, draw strategy, Five-Card Draw engine and
                             computer player (spec 19)
-  casino/                   The regulars' KardCoins: background rounds, credits, poker and blackjack buy-ins and cash-outs (spec 15 §6)
+  casino/                   The regulars' KardCoins: background rounds and credits (economy.ts); chips at a table,
+                            shared by poker and blackjack (table-bank.ts), with each game's stats and cash-out
+                            (poker-bank.ts, blackjack-bank.ts) (spec 15 §6)
   solitaire/                Klondike, FreeCell, Spider, Pyramid, Golf (spec 20): types, engine (deal, rules, apply,
                             legal moves), hints (move scores, Hint, stuck, Finish, tap target), coins, autoplay
   blackjack/                Blackjack rules and stakes, engine (shoe, insurance and the peek, hit / stand / double /
@@ -74,7 +76,7 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
   kings/                    Kings Corners types, engine (deal, moves, the two rule options, scoring), computer player (spec 21)
   dialogue/                 Character types, dialogue director, event→trigger mappings for every game (spec 08, D-036, D-074, D-080,
                             D-106 solitaire commentator, D-116 Kings Corners, D-124 Blackjack)
-  layout/hearts-table.ts    Viewport fitting, table positions, timing, Card response / Game speed tables (spec 11, 12, 16)
+  layout/table.ts           Viewport fitting, table positions, timing, Card response / Game speed tables (spec 11, 12, 16)
   layout/rummy-table.ts     2-player table: stock, discard pile (stacked or spread), meld rows, grouped hand (spec 18 §4.2)
   layout/poker-table.ts     Poker table: stacks, bets, pot, dealer button, shown hands, chip stacks (spec 19 §4.2–4.3)
   layout/solitaire-table.ts Solitaire table: pile anchors per game, column fans that shrink above the bar, card spots (spec 20 §8.2)
@@ -86,7 +88,7 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
 src/main/main.cts           Electron main process
 src/main/preload.cts        Preload bridge (window.freekards)
 src/renderer/               Presentation (DOM + CSS):
-  main.ts                   Screen flow and demo hashes (#setup, #settings, #about[&licenses], #hearts&seed=N&autoplay&speed=N,
+  main.ts                   The main menu's actions, the player screens, and routing demo hashes to each game (#setup, #settings, #about[&licenses], #hearts&seed=N&autoplay&speed=N,
                             #spades-setup, #spades&seed=N&autoplay&speed=N[&target=500], #gin-setup, #rummy500-setup,
                             #gin&seed=N&autoplay&speed=N, #rummy500&seed=N&autoplay&speed=N, #poker-setup,
                             #poker&seed=N&autoplay&speed=N[&stakes=medium|high], #solitaire-setup,
@@ -94,6 +96,13 @@ src/renderer/               Presentation (DOM + CSS):
                             #kings-setup, #kings&seed=N[&autoplay&speed=N][&players=2|3|4][&draw=start][&must][&target=50|one],
                             #blackjack-setup, #blackjack&seed=N[&autoplay&speed=N][&stakes=…][&regulars=0-4][&decks=1|2|6][&h17][&surrender],
                             #stats&regulars; &felt=<id> with any)
+  app.ts                    Shared by every game's screens: the stage, the one table on it, back to the menu,
+                            demo options from the hash, the guest profile
+  main-menu.ts              The main menu (spec 12 §1)
+  games/<game>.ts           One per game (hearts, spades, rummy for Gin and Rummy 500, kings, poker, solitaire,
+                            blackjack): its setup screen, starting a table (with the KardCoins bank for the betting
+                            games), recording the result, and its demo-hash route; games/common.ts has the shared
+                            setup helpers (portrait badge, Rules button, stakes names)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
   portrait.ts               A character's face in its round frame: portrait art (D-110), or the placeholder circle;
@@ -108,8 +117,6 @@ src/renderer/               Presentation (DOM + CSS):
   sound-settings.ts         Sound panel (sliders, Mute all)
   settings-panel.ts         Per-player Settings panel (spec 16)
   rules-panel.ts            Rules panel (spec 12 §10, D-082): bundles spec/content/rules/*.md (?raw), contents list + scrolling text
-  screens.ts                Main menu, Hearts setup, Spades setup, the 2-player setup (Gin Rummy, Rummy 500), Poker setup,
-                            Solitaire setup (spec 20 §8.1), Kings Corners setup (spec 21 §7.1), and Blackjack setup (spec 23 §4.1)
   table/card-sprite.ts      One element per card, moved with the Web Animations API
   table/table-base.ts       What every table shares (D-081): portraits, bubbles, score panel, menu button, toasts,
                             pacing and pause, idle comments, dialogs, game-over dialog with coin award, pause menu
@@ -126,6 +133,7 @@ src/renderer/               Presentation (DOM + CSS):
                             the profile, or a guest profile in memory for demos), out of chips, leaving
   table/blackjack-table.ts  Blackjack table (spec 23 §4), extends TableBase: chip tray betting, deal from the shoe, hole-card flip,
                             move buttons with Hint, hand badges, payouts, regulars coming and going (BlackjackBank in main.ts)
+  table/chip-meter.ts       The player's chip meter at the poker and blackjack tables (D-098)
   table/chips.ts            Chip piles (stacks of chip images with an amount, optionally drawn smaller) and flying chips
   table/fireworks.ts        Suit fireworks over the table when a solitaire game is won (spec 20 §8.5): a canvas, a dimmer, and a tap catcher
   table/kings-table.ts      Kings Corners table (spec 21 §7), extends TableBase: sprites laid out from the state after each
@@ -134,8 +142,12 @@ src/renderer/               Presentation (DOM + CSS):
                             sprites keyed by card key (Spider's `QS:3`), empty-pile outlines, tap / drag / Pyramid pairing,
                             bottom bar (moves, clock, Undo, Hint, Finish), No more moves dialog, Give up, game over
   style.css                 Classic Casino styles, in logical px
-tests/logic/                Vitest suites + helpers (simulateGame, playState). `MEASURE=100 npx vitest run
-                            tests/logic/solitaire-measure.test.ts` prints the solitaire auto-player's win rates (spec 20 §7.4)
+tests/logic/<area>/         Vitest suites for the engine-neutral logic, one folder per src/logic area, with each game's helpers
+                            (simulateGame, playState, simulateDraw, simulateBlackjack). `MEASURE=100 npx vitest run
+                            tests/logic/solitaire/measure.test.ts` prints the solitaire auto-player's win rates (spec 20 §7.4)
+tests/renderer/             Screen tests in a simulated page (happy-dom, a dev-only tool): the main menu and setup screens,
+                            tapped like a player (D-132). Typechecked with the renderer's DOM types (tsconfig.renderer.json)
+tests/repo/                 Checks on files and configuration: art, icon, website, the spec's own index, app hardening
 scripts/check-licenses.mjs  SBOM generator + license gate (also scans assets/ and spec/content/)
 scripts/build-voices.py     Voice clips: Piper synthesis → Opus, incremental (D-048)
 scripts/build-music.mjs     Music: fetch originals, verify SHA-256, encode to Opus (D-045)
@@ -143,7 +155,7 @@ scripts/generate-icon.mjs   App icon generator → build/icon.svg (spec 07 §App
 scripts/render-icon.cjs     Renders build/icon.svg to build/icon.png (1024×1024, transparent) in an offscreen Electron window,
                             and build/icons/<n>x<n>.png for n = 16, 24, 32, 48, 64, 128, 256, 512 (Linux). The SVG is
                             shown as a block on a page that can't scroll, so no scrollbar gets into the capture (D-083);
-                            tests/logic/app-icon.test.ts checks that the icon's border is transparent
+                            tests/repo/app-icon.test.ts checks that the icon's border is transparent
 scripts/generate-cards.mjs  Classic Casino deck generator → assets/themes/classic-casino/decks/<deck> (D-027, D-062);
                             outlines each deck's index font from assets/fonts with opentype.js (D-060); near-zero
                             coordinates are snapped to 0 because opentype.js 2.0.0 writes values like 3.5e-15 as "NaN" (D-075).
@@ -177,6 +189,8 @@ preload), `release/` (installers), `dist-site/` (the website, spec 22), `coverag
 | `npm run build` | Typecheck, then Vite build to `dist/renderer`, then tsc for main and preload to `dist-electron`. |
 | `npm start` | Build, then launch Electron. |
 | `npm test` | Vitest, run once. |
+| `npm run lint` | Biome's linter over the code (`biome.json`, D-133). |
+| `npm run format` / `npm run format:check` | Format the code with Biome, or only check it (CI). |
 | `npm run licenses` | Regenerate the SBOMs and run the license gate. |
 | `npm run voices` | Generate or refresh character voice clips (Python 3 + ffmpeg; sets up Piper in `.cache/`). `--force` regenerates all. |
 | `npm run music` | Rebuild `assets/audio/music/*.opus` from the verified originals (needs ffmpeg with libopus). |
@@ -245,8 +259,18 @@ To try the current checkout on a Linux desktop without installing it:
   written to `.tmp`, the old file copied to `.bak`, then renamed. Reads fall back to `.bak` if the
   main file is missing or not valid JSON.
 - **[Confirmed]** No remote content. A Content-Security-Policy in `index.html` allows only `'self'`
-  (plus `ws://localhost:*` for the Vite dev server). In-app navigation is blocked. `window.open` is
-  denied, and http(s) links open in the system browser through `shell.openExternal`.
+  (plus `ws://localhost:*` for the Vite dev server, which the production build removes: the
+  `productionCsp` plugin in `vite.config.ts`, tested, D-129). In-app navigation is blocked.
+  `window.open` is denied, and only `https` links open in the system browser through
+  `shell.openExternal` (D-129).
+- **[Confirmed]** Device permissions (D-129): the default session refuses every permission request
+  and check (camera, microphone, location, notifications, and the rest); the game needs none.
+- **[Confirmed]** Electron fuses (D-129), set by electron-builder's `electronFuses` when packaging:
+  RunAsNode off, NODE_OPTIONS off, Node inspector flags off, embedded asar integrity validation on,
+  only load the app from `app.asar`, cookie encryption on. File-protocol privileges stay on, because
+  the renderer fetches its own sounds over `file://`. Checked on a packaged Linux build with
+  `npx @electron/fuses read --app …` (and `ELECTRON_RUN_AS_NODE=1` no longer runs code); the CI Mac
+  launch test checks the Mac build starts.
 
 ## Native feel
 - **[Confirmed]** Standard OS window frame, 1280×800 by default (minimum 960×600), shown maximized
@@ -329,7 +353,23 @@ To try the current checkout on a Linux desktop without installing it:
 - **Triggers:** push to `main` (that is, a merged PR), push of a `v*` tag, pull requests, and manual
   runs (`workflow_dispatch`). Session branches are built through their PR (D-059), not on every
   branch push, so each change isn't built twice. A concurrency group per workflow and ref cancels superseded runs.
-- **Permissions:** `contents: read` for the whole workflow. Only the `release` job gets `contents: write`.
+- **Permissions:** `contents: read` for the whole workflow. Only the `release` job gets
+  `contents: write`, plus `id-token: write` and `attestations: write` to sign the attestations.
+- **Release integrity (D-129):** the `release` job writes `SHA256SUMS` for the installers and
+  attaches it, and creates a GitHub build-provenance attestation for every installer
+  (`actions/attest-build-provenance`). Anyone can check a download with `sha256sum -c` against
+  `SHA256SUMS`, or with `gh attestation verify <file> --repo richarddlarson/freekards`, which proves it
+  was built by this workflow from the tagged commit.
+- **Retry when GitHub has no machine (D-127):** `.github/workflows/retry.yml` (name `retry`) runs
+  when a `build` run finishes as a failure, on attempts 1 and 2 only (so at most 3 attempts in all).
+  It lists the attempt's failed and cancelled jobs. If every one of them ran **zero steps** and carries
+  GitHub's annotation "The job was not acquired by Runner of type hosted…", it runs
+  `gh run rerun <run> --failed`. Otherwise it leaves a notice and does nothing, so a real failure
+  always waits for a person. It uses only the preinstalled `gh` (no third-party actions), checks
+  nothing out, and has `actions: write` and `checks: read` only. Like every `workflow_run` workflow,
+  it runs from the copy on `main`, so it can't be exercised on a pull request. Its logic was checked
+  by a dry run against past runs (the two runner shortages re-run; real test and launch failures and
+  successful runs are left alone).
 - **Job `check`** (`ubuntu-latest`), in this order:
   1. checkout, then setup-node with `node-version-file: .nvmrc` and the npm cache;
   2. `npm ci`;
@@ -339,8 +379,9 @@ To try the current checkout on a Linux desktop without installing it:
      `.vitest-cache`), which makes npm's hidden lockfile stale, so a later `npm ls` drops the package
      hashes and dev flags from the dev SBOM. The same applies locally: regenerate SBOMs right after
      `npm ci`;
-  4. `npm test`;
-  5. `npm run build`.
+  4. `npm run lint`, then `npm run format:check` (D-133);
+  5. `npm test`;
+  6. `npm run build`.
 - **Job `build`** (needs `check`), a matrix on **native runners**, with `fail-fast: false`:
 
   | Runner | OS / arch | electron-builder targets | Artifact name |
@@ -380,7 +421,8 @@ To try the current checkout on a Linux desktop without installing it:
 ### How to cut a release (D-041, D-069)
 1. On the session branch, set `version` in `package.json` and run `npm install --package-lock-only`
    so the lockfile matches. Bring the root `README.md` up to date (the current release, games, and
-   features). Commit with the spec updates for the release. The owner merges the
+   features), and add the release to `CHANGELOG.md` (the same items as its "What's new", in brief,
+   under Added / Changed / Fixed). Commit with the spec updates for the release. The owner merges the
    session PR as usual (D-059).
 2. After the merge, with the owner's go-ahead, tag the merge commit on an up-to-date `main`:
    `git tag -a vX.Y.Z -m "FreeKards vX.Y.Z"`, then `git push origin vX.Y.Z`. The tag must match the

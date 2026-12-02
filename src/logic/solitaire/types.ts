@@ -9,7 +9,16 @@ export const SOLITAIRE_GAMES: readonly SolitaireGame[] = ['klondike', 'freecell'
 
 /** A game together with its option (Klondike draw, Spider suits). Statistics and KardCoins are per variant. */
 export type SolitaireVariant = 'klondike-1' | 'klondike-3' | 'freecell' | 'spider-1' | 'spider-2' | 'spider-4' | 'pyramid' | 'golf';
-export const SOLITAIRE_VARIANTS: readonly SolitaireVariant[] = ['klondike-1', 'klondike-3', 'freecell', 'spider-1', 'spider-2', 'spider-4', 'pyramid', 'golf'];
+export const SOLITAIRE_VARIANTS: readonly SolitaireVariant[] = [
+  'klondike-1',
+  'klondike-3',
+  'freecell',
+  'spider-1',
+  'spider-2',
+  'spider-4',
+  'pyramid',
+  'golf',
+];
 
 /**
  * A card on the table. Single-deck games use the plain card id (`QS`, spec 10 §1). Spider plays with

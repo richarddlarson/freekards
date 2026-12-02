@@ -1,7 +1,7 @@
 /**
  * Blackjack rules, stakes, and hand values (spec 23 §1–§2). Engine-neutral and pure.
  */
-import { type Card } from '../core/cards.js';
+import type { Card } from '../core/cards.js';
 
 /** The rule options on the setup screen (spec 23 §1.2, D-120). */
 export interface BlackjackRules {

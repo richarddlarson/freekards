@@ -25,15 +25,27 @@ export const TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 /** The shared and Hearts trigger names (all games together: ALL_TRIGGERS in dialogue/index.ts). */
 export const KNOWN_TRIGGERS: readonly string[] = [
   'game.start',
-  'game.won.self', 'game.won.human', 'game.won.other',
-  'hand.good.self', 'hand.good.human', 'hand.bad.self', 'hand.bad.human',
+  'game.won.self',
+  'game.won.human',
+  'game.won.other',
+  'hand.good.self',
+  'hand.good.human',
+  'hand.bad.self',
+  'hand.bad.human',
   'idle.human',
-  'hearts.queen_taken.self', 'hearts.queen_taken.human', 'hearts.queen_taken.other',
+  'hearts.queen_taken.self',
+  'hearts.queen_taken.human',
+  'hearts.queen_taken.other',
   'hearts.queen_given.self',
-  'hearts.hearts_broken.self', 'hearts.hearts_broken.other',
-  'hearts.jack_taken.self', 'hearts.jack_taken.human',
-  'hearts.moon_shot.self', 'hearts.moon_shot.human', 'hearts.moon_shot.other',
-  'hearts.moon_blocked.self', 'hearts.moon_blocked.human',
+  'hearts.hearts_broken.self',
+  'hearts.hearts_broken.other',
+  'hearts.jack_taken.self',
+  'hearts.jack_taken.human',
+  'hearts.moon_shot.self',
+  'hearts.moon_shot.human',
+  'hearts.moon_shot.other',
+  'hearts.moon_blocked.self',
+  'hearts.moon_blocked.human',
   'hearts.moon_block.self',
   'hearts.pass.received',
 ];
@@ -88,7 +100,11 @@ export function heartsCandidates(events: readonly HeartsEvent[], after: HeartsSt
       }
       case 'hearts_broken':
         for (const s of COMPUTER_SEATS) {
-          out.push({ seat: s, trigger: `hearts.hearts_broken.${s === e.seat ? 'self' : 'other'}`, weight: TRIGGER_WEIGHTS['hearts.hearts_broken']! });
+          out.push({
+            seat: s,
+            trigger: `hearts.hearts_broken.${s === e.seat ? 'self' : 'other'}`,
+            weight: TRIGGER_WEIGHTS['hearts.hearts_broken']!,
+          });
         }
         break;
       case 'jack_of_diamonds_taken':

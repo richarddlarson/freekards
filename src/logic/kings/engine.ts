@@ -178,7 +178,12 @@ function startTurn(s: KingsState, p: Player): void {
 
 function endHand(s: KingsState, events: KingsEvent[], outPlayer: Player | null): void {
   const points = s.hands.map(handPenalty);
-  const result: KingsHandResult = { endedBy: outPlayer === null ? 'blocked' : 'out', outPlayer, cardsLeft: s.hands.map((h) => [...h]), points };
+  const result: KingsHandResult = {
+    endedBy: outPlayer === null ? 'blocked' : 'out',
+    outPlayer,
+    cardsLeft: s.hands.map((h) => [...h]),
+    points,
+  };
   points.forEach((n, i) => (s.scores[i]! += n));
   if (outPlayer !== null) s.handsWon[outPlayer]! += 1;
   s.lastHand = result;
@@ -202,7 +207,14 @@ function deal(s: KingsState, events: KingsEvent[]): void {
   s.phase = 'play';
   startTurn(s, nextPlayer(s, s.dealer));
   events.push(ev(s, 'hand_started', s.dealer, [], { handNumber: s.handNumber }));
-  events.push(ev(s, 'cards_dealt', null, FOUNDATIONS.map((f) => s.piles[f]![0]!)));
+  events.push(
+    ev(
+      s,
+      'cards_dealt',
+      null,
+      FOUNDATIONS.map((f) => s.piles[f]![0]!),
+    ),
+  );
 }
 
 /** End the current player's turn (after a draw or an end_turn) and check for a blocked hand. */

@@ -53,10 +53,9 @@ async function fetchLatest() {
   return res.json();
 }
 
-const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const mb = (bytes) => `${Math.round(bytes / 1048576)} MB`;
-const longDate = (iso) =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const longDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 async function main() {
   const release = await latestRelease();
@@ -97,7 +96,7 @@ async function main() {
   const page = join(OUT, 'index.html');
   const html = readFileSync(page, 'utf8').replace(/\{\{([a-z_:0-9-]+)\}\}/g, (m, key) => {
     if (!(key in values)) throw new Error(`site/index.html: unknown placeholder ${m}`);
-    return escape(values[key]);
+    return escapeHtml(values[key]);
   });
   writeFileSync(page, html);
   console.log(`dist-site/ built for ${release.tag_name} (${values.date})`);

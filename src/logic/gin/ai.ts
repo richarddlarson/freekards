@@ -27,7 +27,8 @@ const lowRank = (c: Card): number => (rankOf(c) === 14 ? 1 : rankOf(c));
 
 /** Cards that would make a meld with a pair or a suited two-card group from `a` and `b`. */
 function completers(a: Card, b: Card): Card[] {
-  if (a[0] === b[0]) return (['C', 'D', 'S', 'H'] as Suit[]).filter((s) => s !== suitOf(a) && s !== suitOf(b)).map((s) => `${a[0]}${s}` as Card);
+  if (a[0] === b[0])
+    return (['C', 'D', 'S', 'H'] as Suit[]).filter((s) => s !== suitOf(a) && s !== suitOf(b)).map((s) => `${a[0]}${s}` as Card);
   if (suitOf(a) !== suitOf(b)) return [];
   const [lo, hi] = [lowRank(a), lowRank(b)].sort((x, y) => x - y) as [number, number];
   const ranks = hi - lo === 1 ? [lo - 1, hi + 1] : hi - lo === 2 ? [lo + 1] : [];
@@ -95,7 +96,8 @@ export function createGinAi(profile: AiProfile, seed: number): GinAiPlayer {
     let score = a.deadwoodValue - T.partialWeight * partials(a.deadwood, dead);
     if (danger(card)) score += T.dangerPenalty;
     // With memory: a card the opponent just threw a neighbor of is safer.
-    if (memory && [...oppThrew].some((c) => c[0] === card[0] || (suitOf(c) === suitOf(card) && Math.abs(lowRank(c) - lowRank(card)) === 1))) score -= 1;
+    if (memory && [...oppThrew].some((c) => c[0] === card[0] || (suitOf(c) === suitOf(card) && Math.abs(lowRank(c) - lowRank(card)) === 1)))
+      score -= 1;
     return score;
   };
 

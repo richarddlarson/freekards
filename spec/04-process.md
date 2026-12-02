@@ -31,6 +31,34 @@ These rules apply to everyone working on FreeKards, including the AI coding assi
   code change with its spec update.
 - Commits made by the AI assistant end with its `Co-Authored-By` attribution line.
 
+### Repository files (D-130)
+The root has the usual files for an open-source project: `README.md` (what it is, downloads,
+features), `CHANGELOG.md` (each release, newest first; updated when a release is cut),
+`CONTRIBUTING.md` (how to build, the commit gate, and the rules that matter, pointing here),
+`SECURITY.md` (private reporting and checking a download), and `LICENSE`. `.github/` holds issue forms
+(bug report, idea; blank issues off, with a link to private security reporting) and a pull request
+template with the sections of §Git step 3.
+
+### Repository protection (D-128)
+Set on GitHub (Settings → Rules, Code security, Actions), not in files:
+- **`main`** (ruleset "Protect main"): changes only through pull requests, merged with a **merge
+  commit** (squash and rebase are turned off for the repository); every CI check must pass first
+  (Test, build, license gate; the five installers; both Mac launch tests); no force-pushes and no
+  deletion. The owner's admin role may bypass **only through a pull request** (to merge in an
+  emergency with a check failing), never by pushing. Merged branches are deleted automatically.
+- **Release tags `v*`:** only the owner can create them ("Release tags: only the owner creates
+  them"), and nobody can move or delete one ("Release tags: never moved or deleted", no bypass). To
+  replace a tag whose build failed, delete the ruleset's protection deliberately in Settings first.
+- **Dependabot** alerts and security updates are on, with weekly grouped version updates for npm and
+  the pinned Actions (`.github/dependabot.yml`). Every Dependabot PR is a dependency change: it goes
+  through the license check like any other (spec 09 §6).
+- **Code scanning:** CodeQL default setup (JavaScript/TypeScript, Python, and the Actions workflows).
+- **Secret scanning** with push protection is on. **Private vulnerability reporting** is on
+  (`SECURITY.md`).
+- **Actions:** every action must be pinned to a full commit SHA (enforced by GitHub), workflows get a
+  read-only token by default, and pull requests from any outside contributor need approval before
+  their workflows run.
+
 ### One pull request per working session (D-059)
 1. **Start of a session:** update `main` from GitHub, then create a branch named
    `session/YYYY-MM-DD-<short-topic>` from it. All of the session's commits go on that branch.
@@ -85,8 +113,10 @@ waits on them.
    each CI job's result, whether it merged, and the cleanup done.
 
 ## Commit gate
-- Before every commit, run the license check, tests, and build (in that order, as CI does), and
-  commit **only if all three pass**. Chain them with `&&` (never `;`), so a failure stops the commit.
+- Before every commit, run the license check, lint, format check, tests, and build (in that order, as
+  CI does), and commit **only if all of them pass**. Chain them with `&&` (never `;`), so a failure
+  stops the commit: `npm run licenses && npm run lint && npm run format:check && npm test && npm run build`.
+  `npm run format` fixes formatting (D-133).
 - After pushing, confirm the CI run on GitHub is green. A local pass is not proof. The `ci-shipper`
   agent waits for the run and reports the result (§CI hand-off).
 - Stage files deliberately and check `git status` before committing. Never commit `.claude/`

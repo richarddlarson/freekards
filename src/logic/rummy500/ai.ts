@@ -5,7 +5,7 @@
 import { rankOf, suitOf, type Card } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
 import type { AiProfile } from '../core/skill.js';
-import { allMelds, bestArrangement, canLayOff, layOff, valueOf, type Meld } from '../rummy/melds.js';
+import { allMelds, bestArrangement, canLayOff, layOff, cardsValue, type Meld } from '../rummy/melds.js';
 import { legalDiscards, rummy500Value, takeableIndexes } from './engine.js';
 import type { Player, Rummy500Action, Rummy500Event, Rummy500State, TableMeld } from './types.js';
 
@@ -40,7 +40,10 @@ export interface MeldPlan {
 /** The plan with the most points. Lay-off targets are the table melds followed by the new melds. */
 export function planMelds(hand: readonly Card[], table: readonly Meld[]): MeldPlan {
   const a = bestArrangement(hand, val, 'both');
-  const targets: Meld[] = [...table.map((m) => ({ kind: m.kind, cards: [...m.cards] })), ...a.melds.map((m) => ({ kind: m.kind, cards: [...m.cards] }))];
+  const targets: Meld[] = [
+    ...table.map((m) => ({ kind: m.kind, cards: [...m.cards] })),
+    ...a.melds.map((m) => ({ kind: m.kind, cards: [...m.cards] })),
+  ];
   let rest = [...a.deadwood];
   const layoffs: { card: Card; meld: number }[] = [];
   for (let changed = true; changed; ) {
@@ -56,7 +59,7 @@ export function planMelds(hand: readonly Card[], table: readonly Meld[]): MeldPl
       break;
     }
   }
-  const points = valueOf(hand, val) - valueOf(rest, val);
+  const points = cardsValue(hand, val) - cardsValue(rest, val);
   return { melds: a.melds, layoffs, rest, points };
 }
 
@@ -65,15 +68,21 @@ function forcedPlan(card: Card, hand: readonly Card[], table: readonly Meld[]): 
   let best: MeldPlan | null = null;
   for (const m of allMelds(hand, 'both')) {
     if (!m.cards.includes(card)) continue;
-    const p = planMelds(hand.filter((c) => !m.cards.includes(c)), [...table, m]);
-    const plan = { melds: [m, ...p.melds], layoffs: p.layoffs, rest: p.rest, points: p.points + valueOf(m.cards, val) };
+    const p = planMelds(
+      hand.filter((c) => !m.cards.includes(c)),
+      [...table, m],
+    );
+    const plan = { melds: [m, ...p.melds], layoffs: p.layoffs, rest: p.rest, points: p.points + cardsValue(m.cards, val) };
     if (!best || plan.points > best.points) best = plan;
   }
   const t = table.findIndex((m) => canLayOff(card, m, 'both'));
   if (t >= 0) {
     const ext = [...table];
     ext[t] = layOff(ext[t]!, card, 'both');
-    const p = planMelds(hand.filter((c) => c !== card), ext);
+    const p = planMelds(
+      hand.filter((c) => c !== card),
+      ext,
+    );
     const plan = { melds: p.melds, layoffs: [{ card, meld: t }, ...p.layoffs], rest: p.rest, points: p.points + val(card) };
     if (!best || plan.points > best.points) best = plan;
   }
@@ -141,7 +150,7 @@ export function createRummy500Ai(profile: AiProfile, seed: number): Rummy500AiPl
         const plan = i === top ? planMelds(h, state.melds) : forcedPlan(taken[0]!, h, state.melds);
         if (!plan) continue;
         const left = taken.filter((c) => plan.rest.includes(c));
-        let score = plan.points - base - stuck * valueOf(left, val);
+        let score = plan.points - base - stuck * cardsValue(left, val);
         if (state.stock.length >= T.deepStock) score += T.extraCardCredit * (taken.length - 1);
         if (i < top) score -= T.minGain;
         if (score > bestScore) {
@@ -167,7 +176,9 @@ export function createRummy500Ai(profile: AiProfile, seed: number): Rummy500AiPl
       const plan = planMelds(hand, state.melds);
       const options: Rummy500Action[] = [
         ...plan.melds.map((m): Rummy500Action => ({ type: 'meld', player: me, cards: m.cards })),
-        ...plan.layoffs.filter((l) => l.meld < state.melds.length).map((l): Rummy500Action => ({ type: 'lay_off', player: me, card: l.card, meld: l.meld })),
+        ...plan.layoffs
+          .filter((l) => l.meld < state.melds.length)
+          .map((l): Rummy500Action => ({ type: 'lay_off', player: me, card: l.card, meld: l.meld })),
       ];
       for (const a of options) {
         const key = a.type === 'meld' ? a.cards.join() : a.type === 'lay_off' ? `${a.card}@${a.meld}` : '';

@@ -23,116 +23,14 @@ long names (D-126), and asked to push, merge once CI was green, and release **v1
 added, with a new screenshot and a fresh main-menu image); the site changes go live when this merges,
 alongside the release. After the merge, the merge commit is tagged `v1.2.0`, CI builds the draft
 release, and its notes get a "What's new in v1.2.0" section; the owner publishes it.
+**v1.2.0 was published on 2026-12-01**, after GitHub's Mac runners ran short twice (both re-run; a
+`retry` workflow now does that by itself, D-127). The owner then asked for a security review and a
+tidier repository and chose every recommendation: GitHub protection settings (D-128), app and release
+hardening (D-129), standard repository files (D-130), and the code, spec, test, and lint clean-ups
+that follow (D-131 onward), on `session/2026-12-01-mac-retry`.
 
-**2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
-for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
-latest release's installers (R-013). A demo was built and approved. Because GitHub's "latest release"
-skips pre-releases, the owner chose to make the next release **v1.0.0**, the first full release
-(D-117). Plan: (1) bump to 1.0.0 on `session/2026-11-30-release-1.0.0`, merge, tag `v1.0.0`, and the
-owner publishes the draft; (2) push the website (D-118, spec 22, branch `session/2026-11-30-website`);
-(3) point the owner's redirect.pizza redirects for freekards.org at the Pages address,
-`https://richarddlarson.github.io/freekards/`. All three are done: v1.0.0 was published on
-2026-11-30, the website was merged as PR #18 and is live, and freekards.org and www.freekards.org now
-redirect to it. The owner then confirmed the Kings Corners choices after play-testing (D-114 to D-116
-Accepted).
-Then the owner asked for **Mac versions** (R-014) and chose the recommended options: one universal
-`.dmg`, signed ad hoc, with the Mac menu bar, quit on close, and an Apple-grid icon (D-119). Built on
-`session/2026-11-30-kings-accepted`; PR #19's first Mac build came out unsigned, because
-electron-builder skips signing on pull requests, so the Mac build now forces the ad-hoc signature
-there too. CI's launch tests then passed on Apple Silicon and Intel. The owner merged PR #19 and asked
-for **v1.1.0** with the Mac build: on `session/2026-11-30-release-1.1.0` the version is bumped and the
-README updated. After the merge, the merge commit is tagged `v1.1.0`, CI builds the draft release, and
-its notes get a "What's new in v1.1.0" section; the owner publishes it, which also puts the Mac
-download on the website. Waiting on the owner: merge, publish, and a real-Mac test.
-
-**2026-11-28 (eighth session):** Branch `session/2026-11-28-ci-agents-and-solitaire`. First, pushes,
-merges, and CI waits now run in the background `ci-shipper` agent, guarded by a project hook (D-101,
-`04-process.md` §CI hand-off). Then **Solitaire** (R-002): the owner chose Klondike, FreeCell, Spider,
-Pyramid, and Golf, Klondike draw 1 or 3 as the player's choice, KardCoins, and a commentator that a
-setting can turn off (D-102, answering Q7). The assistant made the other choices (D-103 to D-106,
-Proposed): one engine for all five games, Hint / No more moves / Finish / unlimited Undo, a table with
-a bottom bar, payouts by variant, per-variant stats, and 114 new voiced commentator lines (spec 20).
-Then a win celebration: five were tried, and the owner chose **suit fireworks** as the most
-FreeKards' own (D-107, spec 20 §8.5). Merged as PR #13.
-
-**2026-11-29 (tenth session):** Branch `session/2026-11-29-kings-corners`. The owner asked to add
-**Kings Corners**. The assistant looked up the rules (Pagat, Wikipedia, Bicycle); they agree except on
-when to draw and whether playable cards must be played, and the owner made both setup options and
-chose the name (D-113, spec 21). The assistant chose the rest (D-114 to D-116, since Accepted): a greedy
-computer player tuned to Gin Rummy's skill spread, a 3 × 3 cross of fanned piles with glowing targets,
-2 to 4 players, games to 25, 50, or one hand, KardCoins by place and table size, stats, and 144 new
-voiced lines. The other variants are noted for later (R-012, spec 21 §10). The PR's installers were
-built for testing, and it was merged as PR #15 (c647f43). Then the owner asked for a release: on
-`session/2026-11-29-release-0.5.0` the version is bumped to **0.5.0** and the README updated. After
-the merge, the merge commit is tagged `v0.5.0`, CI builds the draft pre-release, and its notes get a
-"What's new in v0.5.0" section; the owner publishes it. Waiting on the owner: merge, publish, and
-confirm or change D-114 to D-116.
-
-**2026-11-28 (ninth session):** Branch `session/2026-11-28-solitaire-drag-highlight`. The owner asked
-for a **Highlight matches** option: while dragging, the card a dragged card can go on glows (D-108,
-Proposed details: setup screen, Off by default, pulsing white). The owner heard "hm" and "hmph" read
-out as letters, so vowel-less words are now respelled for the speech engine (D-109). Then **cartoon
-portraits**: drawn in code as original art; Gus was drawn in three styles and the owner chose the
-inked one (D-110, spec 07 §Character portraits); the other five followed in the same style (D-111,
-Proposed). Then **faces in play** (D-112, Proposed): surprised, sad, thinking, and a blink were added,
-and the characters react to every game moment, think on their turn, and blink. The owner approved
-the graphics and asked for a release: the version is bumped to **0.4.0** and the README updated on
-this branch. After the merge, the merge commit is tagged `v0.4.0`, CI builds the draft pre-release,
-and its notes get a "What's new in v0.4.0" section; the owner publishes it. **v0.4.0 was published as
-a pre-release on 2026-11-29.** Waiting on the owner: play-test, and confirm or change D-103 to D-106, D-108, and D-111 to D-112.
-
-**2026-11-28 (seventh session):** Branch `session/2026-11-28-android-roadmap`. **v0.3.0 was published as a
-pre-release on 2026-11-28** (PR #11 merged as 2e8e0b8). The owner asked what an Android tablet version
-sideloaded as an APK would take. The findings are recorded as **R-011** (recommended: a new Capacitor
-runtime around the existing renderer), with open questions Q21–Q23. The owner said not to start it yet.
-
-**2026-11-27/28 (sixth session):** Branch `session/2026-11-27-poker`, pushed for review as a PR. The owner
-asked for Five-Card Draw poker played for KardCoins, with chips, chip sounds and animations, and the
-computer characters as casino "regulars" with their own coins (R-010), and asked the assistant to
-make every choice and list them. Built: shared poker logic (hand ranking, pots, fixed-limit betting)
-and the Five-Card Draw engine and computer players (spec 19, D-088, D-089); the regulars' balances,
-background rounds, and poker buy-ins and cash-outs (spec 15 §6, D-090); generated chips and Kenney chip
-sounds (D-091); the setup screen, table, Poker stats tab, and Casino regulars leaderboard (D-092);
-222 voiced poker lines (D-093). All marked Proposed. After play-testing, the owner asked for bigger
-chips (D-094), stacks that build up when players sit down (D-095), much lower stakes (D-096),
-visible chip flights (D-097, which also fixed flying piles drawn empty), and a large chip meter with a
-low-chips warning (D-098). He also asked to center the pause menu (D-099, bubbles silenced while
-paused) and reported a Hearts game that went on past 100; it was a tie for lowest, so the results
-dialog now explains it (D-100). The owner play-tested poker and called it
-"excellent", then asked to prepare the next release: the version is bumped to **0.3.0** and the README
-updated on this branch (PR #11). After the merge, the merge commit is tagged `v0.3.0`, CI builds the
-draft pre-release, and its notes get a "What's new in v0.3.0" section. Waiting on the owner: merge the PR, and confirm the Proposed decisions (D-086 to D-093,
-D-095, D-098) after more play; the felt texture on the tablet is still to check.
-
-**2026-11-27 (fifth session):** Merged as PR #10. The Gin Rummy
-discard prompt now says "Lowest deadwood after discard: N" (D-085). The table felt has a subtle
-generated texture, and a new **Table color** setting offers Green, Blue, Burgundy, Gold, and Amber
-(R-009, D-086, marked Proposed). The owner liked the colors, but on his 4K monitor the texture
-vanished, so it was redone with a coarser grain plus faint fibers that hold up at any resolution
-(D-087, Proposed). Waiting on the owner: check the new texture on the 4K monitor and the tablet.
-
-**Earlier, 2026-11-25 (fourth session):** Spades is merged (PR #4); the owner asked to hold v0.2.0 for now.
-PR #5 (merged) added **Gin Rummy** and **Rummy 500** for two players (spec 18,
-D-076 to D-081): a shared melds module, both rules engines, computer players tuned by simulation, 204
-new voiced lines, stats and KardCoins, setup screens, and a new 2-player table, on a table base class
-now shared by every game. My stats now has a tab per game. The owner asked the assistant to make every
-choice and list them for review. After seeing them he asked for a **Rules screen** for every game
-(R-008, D-082): a **?** button on each table, Rules in the pause menu and on each setup screen, with
-the text in `spec/content/rules/`. It also fixed a gray line on the app icon's edges (D-083). The owner
-approved every decision (D-076 to D-082), and the merged session branches were deleted. He then
-asked to cut **v0.2.0** (Spades, Gin Rummy, Rummy 500, the Rules screens, and the 8s and icon fixes):
-the version is bumped on `session/2026-11-25-release-0.2.0`, then the merge is tagged `v0.2.0` and CI
-builds a draft pre-release. The first tag build timed out on a slow test, so the unpublished tag was
-moved after a fix (D-084). The release notes start with a "What's new in v0.2.0" section, and the
-README describes the current release (both are now release steps). **v0.2.0 was published as a
-pre-release on 2026-11-27.** Waiting on the owner:
-1. Still open from before: confirm that profiles and coins persist in the **installed** app across
-   restarts, and the play-tester's feedback on Settings (R-005), bigger cards (R-006), and the
-   Rounded deck (R-007).
-2. Next options: code signing (Q3, D-068), the next game (R-002: Blackjack, Poker, or Solitaire), or
-   KardCoin spending (R-001 part 4).
-
----
+Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
+moves there (newest first) and is replaced by the new one (D-132).
 
 ## R-001 — Player profiles, statistics, KardCoins, and avatars
 - **Status:** In progress. Parts 1–3 (profiles, stats, KardCoins earning) were built 2026-11-24;
@@ -167,6 +65,72 @@ pre-release on 2026-11-27.** Waiting on the owner:
   scaled by difficulty, bonuses for moon shots), starting balance, what happens at zero coins
   (a daily refill?), whether profiles have PINs, and the avatar art source and style (it must meet
   D-014).
+
+## R-002 — Remaining games
+- **Status:** In progress. **Spades** built 2026-11-25 (spec 17, D-070 to D-074). **Gin Rummy** and
+  **Rummy 500** built 2026-11-25 (spec 18, D-076 to D-081), approved by the owner. **Solitaire**
+  (Klondike, FreeCell, Spider, Pyramid, Golf) built 2026-11-28 (spec 20, D-102 to D-106).
+  **Blackjack** built 2026-12-01 (spec 23, D-120 to D-124).
+- **Request for Blackjack (original wording, 2026-12-01):** "Okay, I think it's time to add blackjack
+  now. Let's look into what that might look like..." Then, from the options offered: "You choose 0 to
+  4 regulars", "Tap chips onto the spot", "Hint button", "Standard set + a few options".
+- **Request for Solitaire (original wording, 2026-11-28):** "We're going to add a solitaire game", then,
+  asked which games, draw rule, and coins: all five offered; Klondike draw "Player's choice"; "Coins and
+  a commentator, but make the commentator optional via a setting."
+- **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, ~~Blackjack~~ (built 2026-12-01, spec 23), Poker (Five-Card Draw started,
+  R-010; Stud and Hold'em later), ~~Solitaire~~, ~~Kings Corners~~ (built 2026-11-29, spec 21,
+  D-113 to D-116). Open question Q8 covers house rules.
+- **Request for Kings Corners (original wording, 2026-11-29):** "Now I'd like to add a new card game
+  called "King's Corners". Can you look up that game and see if you can get all the necessary info
+  required to build it?" Then: "You can use the more canonical name of "Kings Corners", I'm fine with
+  that. I think maybe we should make items 1 and 2 options for the user to select at the start of the
+  game. All the other rules are fairly consistent across rules sources. The item 7 variants can be
+  left for later. You can feel free to take a note on them for it we ever want to add more to our
+  version of the game."
+- **Request for the rummy games (original wording, 2026-11-25):** "Let's try adding something
+  different. I want to add 500 Rummy and Gin (both 2 player only) to the list of available games.
+  They are very similar games, so it may make sense to try and add them in a single session. You did a
+  great job adding Spades without my answers, so go ahead and do the same thing for these two games as
+  well. Same situation: make the decisions wherever there's a question, then document them at the end
+  and I can override later."
+
+## R-003 — Smaller items noted along the way
+- **Status:** Idea
+- ~~App icon (all platforms)~~ **Done** 2026-11-25 (D-067). Still open: Linux `desktopName` for window grouping.
+- ~~About & Credits screen showing the SBOM, licenses, and attributions (spec 09 §5).~~ **Done**
+  2026-11-25 (D-066).
+- ~~Character portrait art for the Classic Casino theme (spec 07, 08).~~ **Done** 2026-11-29: all six
+  in the inked style (D-110, D-111), with faces that react in play (D-112).
+- Phase 2 court-card art from public-domain 19th-century designs (D-027).
+- Bright Illustrated theme (D-009).
+- Code signing for Windows installers: deferred for the first releases (D-068); route still open (Q3).
+- Optional sound stingers (hearts broken, Queen of Spades, moon shot, win/lose); `table.*` and
+  `game.*` cues exist but have no files.
+- Characters replying to each other (Q20).
+- Save and resume a game in progress (Q13). Solitaire especially: a deal left half-played is lost.
+- Solitaire: a real solver behind Hint (FreeCell above all), and perhaps a "winnable deals only" option
+  for Klondike (D-104).
+
+## R-004 — More natural-sounding character voices
+- **Status:** Idea
+- **Requested:** 2026-11-24, by the owner
+- **Request (original wording):** "I would prefer a more natural human sound, the generated ones are a
+  little fake sounding due to the tools being used. But for now that's OK. Add a todo for later to
+  investigate other ways to generate the voiced speech that result in more natural human sounds."
+- **Current state:** Piper voices (D-047, D-048) are clear but sound synthetic, like an audiobook reader.
+- **Directions to investigate** (each must pass D-014 and D-047: permissive model **and** clean
+  training data, all the way down the fine-tuning chain):
+  - Newer open TTS models with more expressive prosody, for example Kokoro (Apache-2.0 weights;
+    check its training-data provenance carefully, since some of its data is reportedly synthetic
+    audio from commercial engines), StyleTTS 2, Parler-TTS, and successors released by then.
+    Many popular models are ruled out by non-commercial licenses (for example XTTS/CPML and F5-TTS).
+  - Expressive controls on the current engine: per-line pace and pitch, emphasis markup, and
+    post-processing.
+  - **Recorded human voices**: volunteers (family, friends, community) record the lines under a
+    CC0 release form. This sounds most natural and is cleanest legally, but costs the most effort per
+    line, and new lines need new sessions.
+- **Constraint:** keep the pipeline in `scripts/build-voices.py` (or its successor) so voices can be
+  swapped per character without code changes; only `voice.tts` and the clips change.
 
 ## R-005 — Settings page, from play-testing
 - **Status:** In progress. The Settings panel with Card order, Card response (with drag to play), and
@@ -347,34 +311,6 @@ Electron does not run on Android, so this is a new runtime (spec 05, D-004), wit
 ### Size
 About one session for a working APK, and another for polish, CI, and the spec.
 
-## R-002 — Remaining games
-- **Status:** In progress. **Spades** built 2026-11-25 (spec 17, D-070 to D-074). **Gin Rummy** and
-  **Rummy 500** built 2026-11-25 (spec 18, D-076 to D-081), approved by the owner. **Solitaire**
-  (Klondike, FreeCell, Spider, Pyramid, Golf) built 2026-11-28 (spec 20, D-102 to D-106).
-  **Blackjack** built 2026-12-01 (spec 23, D-120 to D-124).
-- **Request for Blackjack (original wording, 2026-12-01):** "Okay, I think it's time to add blackjack
-  now. Let's look into what that might look like..." Then, from the options offered: "You choose 0 to
-  4 regulars", "Tap chips onto the spot", "Hint button", "Standard set + a few options".
-- **Request for Solitaire (original wording, 2026-11-28):** "We're going to add a solitaire game", then,
-  asked which games, draw rule, and coins: all five offered; Klondike draw "Player's choice"; "Coins and
-  a commentator, but make the commentator optional via a setting."
-- **Games:** ~~Spades~~, ~~Rummy 500~~, ~~Gin Rummy~~, ~~Blackjack~~ (built 2026-12-01, spec 23), Poker (Five-Card Draw started,
-  R-010; Stud and Hold'em later), ~~Solitaire~~, ~~Kings Corners~~ (built 2026-11-29, spec 21,
-  D-113 to D-116). Open question Q8 covers house rules.
-- **Request for Kings Corners (original wording, 2026-11-29):** "Now I'd like to add a new card game
-  called "King's Corners". Can you look up that game and see if you can get all the necessary info
-  required to build it?" Then: "You can use the more canonical name of "Kings Corners", I'm fine with
-  that. I think maybe we should make items 1 and 2 options for the user to select at the start of the
-  game. All the other rules are fairly consistent across rules sources. The item 7 variants can be
-  left for later. You can feel free to take a note on them for it we ever want to add more to our
-  version of the game."
-- **Request for the rummy games (original wording, 2026-11-25):** "Let's try adding something
-  different. I want to add 500 Rummy and Gin (both 2 player only) to the list of available games.
-  They are very similar games, so it may make sense to try and add them in a single session. You did a
-  great job adding Spades without my answers, so go ahead and do the same thing for these two games as
-  well. Same situation: make the decisions wherever there's a question, then document them at the end
-  and I can override later."
-
 ## R-012 — More Kings Corners variants
 - **Status:** Idea. **Origin:** the owner, 2026-11-29, while adding Kings Corners: "The item 7 variants
   can be left for later. You can feel free to take a note on them for it we ever want to add more to
@@ -382,15 +318,6 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Details:** the variants found in the rules sources are listed in spec 21 §10 (chips and a pot,
   other scoring, drawing two, building by suit, the four-card deal, jokers, collecting corners, draw
   until playable). Each would be a setup option.
-
-## R-014 — macOS version
-- **Status:** In progress (D-119). **Origin:** the owner, 2026-11-30: "let's also look into what it
-  would take to add build targets for apple MacOS, but for older intel macs as well as newer ARM-based
-  (M1+, A1+, etc.) macs. I would love to round out the desktop deliverables with mac versions of the
-  app if possible."
-- **Details:** universal `.dmg`, ad-hoc signed, launch-tested in CI on both processors. Waiting on a
-  test on a real Mac (download, Open Anyway, play with a mouse or trackpad), which the owner is
-  arranging. Later: an Apple Developer ID and notarization to remove the first-run prompt (Q3).
 
 ## R-013 — A website for freekards.org
 - **Status:** Done (D-118, spec 22). **Origin:** the owner, 2026-11-30: "generate an HTML landing page and host
@@ -400,40 +327,11 @@ About one session for a working APK, and another for polish, CI, and the spec.
   to the latest release's installer for each OS and processor, kept current automatically. A demo
   was approved on 2026-11-30. It needs a full (not pre-) release to link to: v1.0.0 (D-117).
 
-## R-004 — More natural-sounding character voices
-- **Status:** Idea
-- **Requested:** 2026-11-24, by the owner
-- **Request (original wording):** "I would prefer a more natural human sound, the generated ones are a
-  little fake sounding due to the tools being used. But for now that's OK. Add a todo for later to
-  investigate other ways to generate the voiced speech that result in more natural human sounds."
-- **Current state:** Piper voices (D-047, D-048) are clear but sound synthetic, like an audiobook reader.
-- **Directions to investigate** (each must pass D-014 and D-047: permissive model **and** clean
-  training data, all the way down the fine-tuning chain):
-  - Newer open TTS models with more expressive prosody, for example Kokoro (Apache-2.0 weights;
-    check its training-data provenance carefully, since some of its data is reportedly synthetic
-    audio from commercial engines), StyleTTS 2, Parler-TTS, and successors released by then.
-    Many popular models are ruled out by non-commercial licenses (for example XTTS/CPML and F5-TTS).
-  - Expressive controls on the current engine: per-line pace and pitch, emphasis markup, and
-    post-processing.
-  - **Recorded human voices**: volunteers (family, friends, community) record the lines under a
-    CC0 release form. This sounds most natural and is cleanest legally, but costs the most effort per
-    line, and new lines need new sessions.
-- **Constraint:** keep the pipeline in `scripts/build-voices.py` (or its successor) so voices can be
-  swapped per character without code changes; only `voice.tts` and the clips change.
-
-## R-003 — Smaller items noted along the way
-- **Status:** Idea
-- ~~App icon (all platforms)~~ **Done** 2026-11-25 (D-067). Still open: Linux `desktopName` for window grouping.
-- ~~About & Credits screen showing the SBOM, licenses, and attributions (spec 09 §5).~~ **Done**
-  2026-11-25 (D-066).
-- ~~Character portrait art for the Classic Casino theme (spec 07, 08).~~ **Done** 2026-11-29: all six
-  in the inked style (D-110, D-111), with faces that react in play (D-112).
-- Phase 2 court-card art from public-domain 19th-century designs (D-027).
-- Bright Illustrated theme (D-009).
-- Code signing for Windows installers: deferred for the first releases (D-068); route still open (Q3).
-- Optional sound stingers (hearts broken, Queen of Spades, moon shot, win/lose); `table.*` and
-  `game.*` cues exist but have no files.
-- Characters replying to each other (Q20).
-- Save and resume a game in progress (Q13). Solitaire especially: a deal left half-played is lost.
-- Solitaire: a real solver behind Hint (FreeCell above all), and perhaps a "winnable deals only" option
-  for Klondike (D-104).
+## R-014 — macOS version
+- **Status:** In progress (D-119). **Origin:** the owner, 2026-11-30: "let's also look into what it
+  would take to add build targets for apple MacOS, but for older intel macs as well as newer ARM-based
+  (M1+, A1+, etc.) macs. I would love to round out the desktop deliverables with mac versions of the
+  app if possible."
+- **Details:** universal `.dmg`, ad-hoc signed, launch-tested in CI on both processors. Waiting on a
+  test on a real Mac (download, Open Anyway, play with a mouse or trackpad), which the owner is
+  arranging. Later: an Apple Developer ID and notarization to remove the first-run prompt (Q3).

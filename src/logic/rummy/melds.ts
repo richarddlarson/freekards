@@ -157,7 +157,7 @@ function search<T>(
 }
 
 /** Sum of card values. */
-export function valueOf(cards: readonly Card[], value: (c: Card) => number): number {
+export function cardsValue(cards: readonly Card[], value: (c: Card) => number): number {
   return cards.reduce((s, c) => s + value(c), 0);
 }
 
@@ -167,7 +167,7 @@ export function valueOf(cards: readonly Card[], value: (c: Card) => number): num
  */
 export function bestArrangement(hand: readonly Card[], value: (c: Card) => number, aceMode: AceMode): Arrangement {
   if (hand.length === 0) return { melds: [], deadwood: [], deadwoodValue: 0 };
-  const r = search(hand, aceMode, (_m, rest) => ({ cost: valueOf(rest, value), extra: null }), value);
+  const r = search(hand, aceMode, (_m, rest) => ({ cost: cardsValue(rest, value), extra: null }), value);
   const order = new Map(hand.map((c, i) => [c, i]));
   const deadwood = [...r.rest].sort((a, b) => order.get(a)! - order.get(b)!);
   return { melds: r.melds, deadwood, deadwoodValue: r.cost };
@@ -184,7 +184,11 @@ export interface LayOff {
  * fit only after another extends a run). Run extensions are tried before sets, because a set card
  * never lets another card fit. Returns the lay-offs, the extended melds, and what is left.
  */
-export function layOffAll(cards: readonly Card[], targets: readonly Meld[], aceMode: AceMode): { layoffs: LayOff[]; melds: Meld[]; rest: Card[] } {
+export function layOffAll(
+  cards: readonly Card[],
+  targets: readonly Meld[],
+  aceMode: AceMode,
+): { layoffs: LayOff[]; melds: Meld[]; rest: Card[] } {
   const melds = targets.map((m) => ({ kind: m.kind, cards: [...m.cards] }));
   let rest = [...cards];
   const layoffs: LayOff[] = [];
@@ -220,7 +224,7 @@ export function bestWithLayoffs(
   if (hand.length === 0) return { melds: [], deadwood: [], deadwoodValue: 0, layoffs: [] };
   const r = search(hand, aceMode, (_m, rest) => {
     const l = layOffAll(rest, targets, aceMode);
-    return { cost: valueOf(l.rest, value), extra: l };
+    return { cost: cardsValue(l.rest, value), extra: l };
   });
   const order = new Map(hand.map((c, i) => [c, i]));
   const deadwood = [...r.extra.rest].sort((a, b) => order.get(a)! - order.get(b)!);

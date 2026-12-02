@@ -17,7 +17,13 @@ export interface Settings {
 }
 
 const KEY = 'cardtable.settings.v1';
-const DEFAULTS: Settings = { difficulty: 'medium', ruleSet: 'standard', opponents: null, volumes: { ...DEFAULT_VOLUMES }, musicTrack: null };
+const DEFAULTS: Settings = {
+  difficulty: 'medium',
+  ruleSet: 'standard',
+  opponents: null,
+  volumes: { ...DEFAULT_VOLUMES },
+  musicTrack: null,
+};
 
 function level(v: unknown, fallback: number): number {
   return typeof v === 'number' && v >= 0 && v <= 1 ? v : fallback;

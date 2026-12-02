@@ -79,7 +79,10 @@ export abstract class TableBase {
   /** Extra cleanup for subclasses (e.g. panels with their own timers). */
   protected onDestroy: (() => void) | null = null;
 
-  constructor(protected readonly stage: Stage, protected readonly base: TableOptions) {
+  constructor(
+    protected readonly stage: Stage,
+    protected readonly base: TableOptions,
+  ) {
     this.speed = base.speed ?? 1;
     this.seatsDef = [null, ...base.opponents];
     this.director = new dialogue.DialogueDirector(this.seatsDef, (base.seed ^ 0x5eed) >>> 0);
@@ -335,7 +338,8 @@ export abstract class TableBase {
   protected say(candidates: readonly dialogue.DialogueCandidate[]): void {
     if (this.paused) return; // nobody talks while the game is paused (spec 12 §6)
     // Everyone the moment concerns reacts with a face, whether or not they speak (spec 08 §Faces).
-    for (const [seat, face] of dialogue.reactionFaces(EXPRESSIONS, this.seatsDef, candidates)) this.faces[seat]?.react(face, FACE_TIMING.reactMs);
+    for (const [seat, face] of dialogue.reactionFaces(EXPRESSIONS, this.seatsDef, candidates))
+      this.faces[seat]?.react(face, FACE_TIMING.reactMs);
     const u = this.director.react(candidates, performance.now());
     if (u) this.showBubble(u);
   }

@@ -118,14 +118,47 @@ export function scoreKnock(knocker: Player, knockerHand: readonly Card[], defend
   value[defender] = d.deadwoodValue;
   if (gin) {
     const points = d.deadwoodValue;
-    return { kind: 'gin', knocker, winner: knocker, melds, deadwood, deadwoodValue: value, layoffs: [], points, bonus: GIN_BONUS, total: points + GIN_BONUS };
+    return {
+      kind: 'gin',
+      knocker,
+      winner: knocker,
+      melds,
+      deadwood,
+      deadwoodValue: value,
+      layoffs: [],
+      points,
+      bonus: GIN_BONUS,
+      total: points + GIN_BONUS,
+    };
   }
   if (d.deadwoodValue <= k.deadwoodValue) {
     const points = k.deadwoodValue - d.deadwoodValue;
-    return { kind: 'undercut', knocker, winner: defender, melds, deadwood, deadwoodValue: value, layoffs: d.layoffs, points, bonus: UNDERCUT_BONUS, total: points + UNDERCUT_BONUS };
+    return {
+      kind: 'undercut',
+      knocker,
+      winner: defender,
+      melds,
+      deadwood,
+      deadwoodValue: value,
+      layoffs: d.layoffs,
+      points,
+      bonus: UNDERCUT_BONUS,
+      total: points + UNDERCUT_BONUS,
+    };
   }
   const points = d.deadwoodValue - k.deadwoodValue;
-  return { kind: 'knock', knocker, winner: knocker, melds, deadwood, deadwoodValue: value, layoffs: d.layoffs, points, bonus: 0, total: points };
+  return {
+    kind: 'knock',
+    knocker,
+    winner: knocker,
+    melds,
+    deadwood,
+    deadwoodValue: value,
+    layoffs: d.layoffs,
+    points,
+    bonus: 0,
+    total: points,
+  };
 }
 
 /** End-of-game bonuses (spec 18 §2.7). */

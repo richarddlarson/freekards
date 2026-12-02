@@ -5,14 +5,25 @@
  * the seat. Leaving the table cashes everyone out through the bank (spec 15 §6.3). Game state is only
  * changed through engine actions.
  */
-import { dialogue, layout, poker, pokerLayout, rankOf, suitOf, DISPLAY_SUIT_ORDER, type Card, type casino } from '../../logic/index.js';
+import {
+  dialogue,
+  layout,
+  poker,
+  pokerLayout,
+  rankOf,
+  Rng,
+  suitOf,
+  DISPLAY_SUIT_ORDER,
+  type Card,
+  type casino,
+} from '../../logic/index.js';
 import { preloadChipImages } from '../content.js';
 import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
 import { CardSprite } from './card-sprite.js';
 import { ChipPile, flyChips } from './chips.js';
+import { ChipMeter } from './chip-meter.js';
 import { Cancelled, T, TableBase, type TableOptions } from './table-base.js';
-import { cardName } from './gin-table.js';
 
 type CharacterDef = dialogue.CharacterDef;
 type DrawState = poker.DrawState;
@@ -81,12 +92,8 @@ export class PokerTable extends TableBase {
   private readonly tags: HTMLElement[] = [];
   private readonly showLabels: HTMLElement[] = [];
   private readonly actionBar = h('div', 'rummy-actions poker-actions');
-  /** The player's chip meter (D-098): her chips in large type, warning when they run low. */
-  private readonly meter = h('div', 'chip-meter');
-  private readonly meterLabel = h('div', 'meter-label', 'Your chips');
-  private readonly meterAmount = h('span', 'meter-amount', '0');
-  private readonly meterBank = h('div', 'meter-bank');
-  private meterShown: number | null = null;
+  /** The player's chip meter (D-098). */
+  private readonly meter: ChipMeter;
   /** Cards the player chose to throw away. */
   private readonly selected = new Set<Card>();
   private drawing = false;
@@ -102,15 +109,30 @@ export class PokerTable extends TableBase {
   private readonly bank: PokerBank;
   private readonly seatRng: () => number;
 
-  constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: PokerTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TableBase>[0],
+    private readonly opts: PokerTableOptions,
+  ) {
     super(stage, opts);
     this.bank = opts.bank;
+    this.meter = new ChipMeter({
+      balance: () => opts.bank.balance(),
+      isLow: (n) => n <= PL.lowBigBets * opts.stakes.bigBet,
+      ms: (t) => this.ms(t),
+    });
     this.pl = pokerLayout.pokerLayout(stage.vp);
     this.state = poker.createDrawGame({ seed: opts.seed, stakes: opts.stakes, chips: SEATS.map((s) => opts.chips[s] ?? null) });
     for (const s of SEATS) this.ais[s] = s === 0 && !opts.autoplay ? null : this.seatAi(s);
-    this.session = { broughtIn: opts.chips[0]!, handsPlayed: 0, handsWon: 0, biggestPot: null, bestHand: null, regularIds: opts.opponents.map((c) => c.id) };
-    let r = (opts.seed ^ 0x51e47) >>> 0;
-    this.seatRng = () => ((r = (Math.imul(r ^ (r >>> 15), 2246822519) + 1) >>> 0) / 4294967296);
+    this.session = {
+      broughtIn: opts.chips[0]!,
+      handsPlayed: 0,
+      handsWon: 0,
+      biggestPot: null,
+      bestHand: null,
+      regularIds: opts.opponents.map((c) => c.id),
+    };
+    const seatRng = new Rng((opts.seed ^ 0x51e47) >>> 0);
+    this.seatRng = () => seatRng.next();
     this.init();
   }
 
@@ -144,12 +166,10 @@ export class PokerTable extends TableBase {
     // The player's own stack has no amount pill: the chip meter shows it (D-098).
     this.stacks[0]!.remove();
     this.stacks[0] = new ChipPile(this.chipLayer, false, 'seat-stack', 'stack');
-    this.stacks[0].onChange = (n) => this.updateMeter(n);
-    const amountRow = h('div', 'meter-row');
-    amountRow.append(h('span', 'coin-icon large', 'K'), this.meterAmount);
-    this.meter.append(this.meterLabel, amountRow, this.meterBank);
-    this.meter.hidden = true;
-    this.root.append(this.meter);
+    this.stacks[0].onChange = (n) => {
+      if (this.stacksBuilt || n > 0) this.meter.update(n);
+    };
+    this.root.append(this.meter.el);
     this.dealerButton.hidden = true;
     this.chipLayer.append(this.dealerButton);
     this.actionBar.hidden = true;
@@ -170,13 +190,16 @@ export class PokerTable extends TableBase {
     const L = this.pl;
     this.place(this.youPlate, L.you);
     this.place(this.actionBar, L.actionBar);
-    this.place(this.meter, L.meter);
+    this.place(this.meter.el, L.meter);
     for (const s of SEATS) {
       this.stacks[s]!.placeAt(L.stacks[s]!);
       this.bets[s]!.placeAt(L.bets[s]!);
       this.place(this.tags[s]!, this.tagSpot(s));
       const sh = L.show[s]!;
-      this.place(this.showLabels[s]!, s === 0 ? { x: sh.x, y: L.actionBar.y + 70 } : { x: sh.x, y: sh.y + (layout.CARD_H * PL.showScale) / 2 + 26 });
+      this.place(
+        this.showLabels[s]!,
+        s === 0 ? { x: sh.x, y: L.actionBar.y + 70 } : { x: sh.x, y: sh.y + (layout.CARD_H * PL.showScale) / 2 + 26 },
+      );
     }
     this.pot.placeAt(L.pot);
     if (this.state.button >= 0) this.place(this.dealerButton, L.buttons[this.state.button]!);
@@ -203,7 +226,10 @@ export class PokerTable extends TableBase {
 
   protected buildScorePanel(): void {
     const st = this.opts.stakes;
-    this.scorePanel.append(h('div', 'score-title', 'Five-Card Draw'), h('div', 'score-sub', `Ante ${st.ante} · Bets ${st.smallBet} / ${st.bigBet}`));
+    this.scorePanel.append(
+      h('div', 'score-title', 'Five-Card Draw'),
+      h('div', 'score-sub', `Ante ${st.ante} · Bets ${st.smallBet} / ${st.bigBet}`),
+    );
     const grid = h('div', 'score-grid poker-grid');
     grid.append(h('span', 'score-head', ''), h('span', 'score-head', 'Chips'));
     for (const s of SEATS) {
@@ -273,10 +299,20 @@ export class PokerTable extends TableBase {
       const human = seat === 0 && !this.opts.autoplay;
       let action: poker.DrawAction;
       if (this.state.phase === 'draw') {
-        const discards = human ? await this.humanDraw() : (await this.think(), this.ais[seat]!.chooseDiscards(this.state, seat));
+        let discards: Card[];
+        if (human) discards = await this.humanDraw();
+        else {
+          await this.think();
+          discards = this.ais[seat]!.chooseDiscards(this.state, seat);
+        }
         action = { type: 'draw', seat, discards };
       } else {
-        const kind = human ? await this.humanBet() : (await this.think(), this.ais[seat]!.chooseBet(this.state, seat));
+        let kind: BetKind;
+        if (human) kind = await this.humanBet();
+        else {
+          await this.think();
+          kind = this.ais[seat]!.chooseBet(this.state, seat);
+        }
         action = { type: kind, seat };
       }
       this.setTurn(null);
@@ -313,7 +349,8 @@ export class PokerTable extends TableBase {
     if (lb.kinds.includes('check')) buttons.push({ label: 'Check', kind: 'check' });
     if (lb.kinds.includes('call')) buttons.push({ label: `Call ${lb.callAmount}${all(lb.callAmount)}`, kind: 'call' });
     if (lb.kinds.includes('bet')) buttons.push({ label: `Bet ${lb.raiseAmount}${all(lb.raiseAmount)}`, kind: 'bet' });
-    if (lb.kinds.includes('raise')) buttons.push({ label: `Raise to ${this.state.round!.bets[0]! + lb.raiseAmount}${all(lb.raiseAmount)}`, kind: 'raise' });
+    if (lb.kinds.includes('raise'))
+      buttons.push({ label: `Raise to ${this.state.round!.bets[0]! + lb.raiseAmount}${all(lb.raiseAmount)}`, kind: 'raise' });
     const hand = poker.handName(poker.evaluate5(this.state.hands[0]!));
     const prompt = lb.toCall > 0 ? `${hand} · ${lb.toCall} to call` : `${hand} · Your bet`;
     return this.waitForPlayer<Choice>((resolve) => {
@@ -363,7 +400,10 @@ export class PokerTable extends TableBase {
     f?.(c);
   }
 
-  private setActions(prompt: string | null, buttons: readonly { label: string; enabled: boolean; primary?: boolean; onTap(): void }[] = []): void {
+  private setActions(
+    prompt: string | null,
+    buttons: readonly { label: string; enabled: boolean; primary?: boolean; onTap(): void }[] = [],
+  ): void {
     this.actionBar.replaceChildren();
     this.actionBar.hidden = prompt === null && buttons.length === 0;
     if (prompt !== null) this.actionBar.append(h('div', 'rummy-prompt', prompt));
@@ -382,7 +422,9 @@ export class PokerTable extends TableBase {
   /** The player's cards in display order: by rank (Card order decides the direction), then suit. */
   private playerOrder(): Card[] {
     const dir = this.prefs().cardOrder === 'low-right' ? -1 : 1;
-    return [...this.state.hands[0]!].sort((a, b) => dir * (rankOf(a) - rankOf(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)));
+    return [...this.state.hands[0]!].sort(
+      (a, b) => dir * (rankOf(a) - rankOf(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)),
+    );
   }
 
   /** Where a seat's cards belong now: the player's along the bottom, opponents' as face-down fans. */
@@ -422,7 +464,11 @@ export class PokerTable extends TableBase {
   /** Cards fly to the middle and vanish (a fold, or discards). */
   private async muck(cards: readonly Card[], duration: number): Promise<void> {
     await Promise.all(
-      cards.map((c) => this.sprites.get(c)?.moveTo({ ...this.pl.deck, rot: 0, scale: 0.4 }, { duration: this.ms(duration), opacity: 0, easing: 'ease-in' })),
+      cards.map((c) =>
+        this.sprites
+          .get(c)
+          ?.moveTo({ ...this.pl.deck, rot: 0, scale: 0.4 }, { duration: this.ms(duration), opacity: 0, easing: 'ease-in' }),
+      ),
     );
     for (const c of cards) {
       this.sprites.get(c)?.remove();
@@ -453,7 +499,9 @@ export class PokerTable extends TableBase {
         pile.set(0);
         return new Promise<void>((resolve) => {
           this.later(this.paced(PL.buildSeatGap) * i, () => {
-            void pile.buildUp(s.chips[seat]!, stagger, drop, (at) => this.later(at * this.speed, () => audio.play('chips.stack'))).then(resolve);
+            void pile
+              .buildUp(s.chips[seat]!, stagger, drop, (at) => this.later(at * this.speed, () => audio.play('chips.stack')))
+              .then(resolve);
           });
         });
       });
@@ -474,32 +522,6 @@ export class PokerTable extends TableBase {
     }
     this.pot.set(this.potShown());
     this.updateScores();
-  }
-
-  /** Show the player's chips in the meter, warn when low, and float the change (D-098). */
-  private updateMeter(chips: number): void {
-    if (!this.stacksBuilt && chips === 0) return;
-    this.meter.hidden = false;
-    const prev = this.meterShown;
-    this.meterShown = chips;
-    this.meterAmount.textContent = chips.toLocaleString('en-US');
-    const low = chips <= PL.lowBigBets * this.opts.stakes.bigBet;
-    this.meter.classList.toggle('low', low);
-    this.meterLabel.textContent = chips === 0 ? 'Out of chips' : low ? 'Running low!' : 'Your chips';
-    this.meterBank.textContent = `${this.bank.balance().toLocaleString('en-US')} more KardCoins away from the table`;
-    if (prev !== null && prev !== chips) {
-      const d = chips - prev;
-      const float = h('div', `meter-delta ${d > 0 ? 'plus' : 'minus'}`, `${d > 0 ? '+' : '−'}${Math.abs(d).toLocaleString('en-US')}`);
-      this.meter.append(float);
-      float.animate(
-        [
-          { transform: 'translate(-50%, 0)', opacity: 0 },
-          { transform: 'translate(-50%, -24px)', opacity: 1, offset: 0.2 },
-          { transform: 'translate(-50%, -70px)', opacity: 0 },
-        ],
-        { duration: this.ms(1400), easing: 'ease-out', fill: 'forwards' },
-      ).finished.then(() => float.remove(), () => float.remove());
-    }
   }
 
   private setTag(seat: number, text: string | null, kind = ''): void {
@@ -531,7 +553,11 @@ export class PokerTable extends TableBase {
           break;
         case 'ante':
           this.stacks[e.seat]!.set(this.stacks[e.seat]!.value - e.amount);
-          antes.push(flyChips(this.chipLayer, e.amount, L.stacks[e.seat]!, L.pot, this.ms(PT.chipFlight)).then(() => this.pot.set(this.pot.value + e.amount)));
+          antes.push(
+            flyChips(this.chipLayer, e.amount, L.stacks[e.seat]!, L.pot, this.ms(PT.chipFlight)).then(() =>
+              this.pot.set(this.pot.value + e.amount),
+            ),
+          );
           break;
         case 'dealt':
           audio.play('chips.bet');
@@ -552,8 +578,9 @@ export class PokerTable extends TableBase {
           if (moving.length) audio.play('chips.collect');
           await Promise.all(moving.map((x, i) => flyChips(this.chipLayer, amounts[i]!, L.bets[x]!, L.pot, this.ms(PT.collect))));
           this.pot.set(this.potShown());
-          for (const x of SEATS) if (s.inHand[x] && !s.folded[x] && !s.chips[x]) this.setTag(x, 'All in', 'allin');
-          else if (s.inHand[x] && !s.folded[x]) this.setTag(x, null);
+          for (const x of SEATS)
+            if (s.inHand[x] && !s.folded[x] && !s.chips[x]) this.setTag(x, 'All in', 'allin');
+            else if (s.inHand[x] && !s.folded[x]) this.setTag(x, null);
           break;
         }
         case 'drew':
@@ -592,7 +619,12 @@ export class PokerTable extends TableBase {
         const idx = seat === 0 ? playerCards.indexOf(card) : i;
         sp.setZ(10 + seat * 10 + idx);
         this.later(k * PT.dealStagger, () => audio.play('card.deal'));
-        moves.push(sp.moveTo(this.handSpot(seat, idx, poker.DRAW_HAND_SIZE, card), { duration: this.ms(T.dealFlight), delay: this.ms(k++ * PT.dealStagger) }));
+        moves.push(
+          sp.moveTo(this.handSpot(seat, idx, poker.DRAW_HAND_SIZE, card), {
+            duration: this.ms(T.dealFlight),
+            delay: this.ms(k++ * PT.dealStagger),
+          }),
+        );
       }
     }
     await Promise.all(moves);
@@ -666,11 +698,19 @@ export class PokerTable extends TableBase {
     const who = names.length === 1 ? names[0]! : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
     const verb = names.length === 1 && e.winners[0] === 0 ? 'win' : names.length > 1 ? 'split' : 'wins';
     const side = e.potIndex > 0 ? ' side pot' : '';
-    this.showMessage(`${who} ${verb}${side ? ` the${side} of` : ''} ${e.amount.toLocaleString('en-US')}${e.handName ? ` with ${e.handName}` : ''}`);
+    this.showMessage(
+      `${who} ${verb}${side ? ` the${side} of` : ''} ${e.amount.toLocaleString('en-US')}${e.handName ? ` with ${e.handName}` : ''}`,
+    );
     for (const w of e.winners) this.showLabels[w]?.classList.add('winner');
     this.pot.set(Math.max(0, this.pot.value - e.amount));
     audio.play('chips.win');
-    await Promise.all(e.shares.map(([seat, amt]) => flyChips(this.chipLayer, amt, L.pot, L.stacks[seat]!, this.ms(PT.potToWinner)).then(() => this.stacks[seat]!.set(this.stacks[seat]!.value + amt))));
+    await Promise.all(
+      e.shares.map(([seat, amt]) =>
+        flyChips(this.chipLayer, amt, L.pot, L.stacks[seat]!, this.ms(PT.potToWinner)).then(() =>
+          this.stacks[seat]!.set(this.stacks[seat]!.value + amt),
+        ),
+      ),
+    );
     await this.sleep(this.paced(PT.afterPot));
   }
 
@@ -761,7 +801,13 @@ export class PokerTable extends TableBase {
     const panel = h('div', 'dialog');
     panel.append(
       h('h2', '', "You're out of chips"),
-      h('p', 'dialog-text', can ? `Buy ${amount.toLocaleString('en-US')} more chips from your ${this.bank.balance().toLocaleString('en-US')} KardCoins?` : `You need at least ${st.minBuyIn} KardCoins to buy more chips. Win some in the other games and come back!`),
+      h(
+        'p',
+        'dialog-text',
+        can
+          ? `Buy ${amount.toLocaleString('en-US')} more chips from your ${this.bank.balance().toLocaleString('en-US')} KardCoins?`
+          : `You need at least ${st.minBuyIn} KardCoins to buy more chips. Win some in the other games and come back!`,
+      ),
     );
     const row = h('div', 'dialog-buttons');
     const leave = h('button', 'big-button secondary', 'Leave table');

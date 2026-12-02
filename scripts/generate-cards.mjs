@@ -187,22 +187,75 @@ const PIP_SIZE = 40;
 const ROWS4 = [0.2, 0.4, 0.6, 0.8];
 /** Pip positions as [column, row] fractions; rows below 0.5 are upright, above 0.5 are rotated. */
 const LAYOUT = {
-  2: [['C', 0.2], ['C', 0.8]],
-  3: [['C', 0.2], ['C', 0.5], ['C', 0.8]],
-  4: [['L', 0.2], ['R', 0.2], ['L', 0.8], ['R', 0.8]],
-  5: [['L', 0.2], ['R', 0.2], ['C', 0.5], ['L', 0.8], ['R', 0.8]],
-  6: [['L', 0.2], ['R', 0.2], ['L', 0.5], ['R', 0.5], ['L', 0.8], ['R', 0.8]],
-  7: [['L', 0.2], ['R', 0.2], ['C', 0.35], ['L', 0.5], ['R', 0.5], ['L', 0.8], ['R', 0.8]],
-  8: [['L', 0.2], ['R', 0.2], ['C', 0.35], ['L', 0.5], ['R', 0.5], ['C', 0.65], ['L', 0.8], ['R', 0.8]],
-  9: [...ROWS4.flatMap((r) => [['L', r], ['R', r]]), ['C', 0.5]],
-  10: [...ROWS4.flatMap((r) => [['L', r], ['R', r]]), ['C', 0.3], ['C', 0.7]],
+  2: [
+    ['C', 0.2],
+    ['C', 0.8],
+  ],
+  3: [
+    ['C', 0.2],
+    ['C', 0.5],
+    ['C', 0.8],
+  ],
+  4: [
+    ['L', 0.2],
+    ['R', 0.2],
+    ['L', 0.8],
+    ['R', 0.8],
+  ],
+  5: [
+    ['L', 0.2],
+    ['R', 0.2],
+    ['C', 0.5],
+    ['L', 0.8],
+    ['R', 0.8],
+  ],
+  6: [
+    ['L', 0.2],
+    ['R', 0.2],
+    ['L', 0.5],
+    ['R', 0.5],
+    ['L', 0.8],
+    ['R', 0.8],
+  ],
+  7: [
+    ['L', 0.2],
+    ['R', 0.2],
+    ['C', 0.35],
+    ['L', 0.5],
+    ['R', 0.5],
+    ['L', 0.8],
+    ['R', 0.8],
+  ],
+  8: [
+    ['L', 0.2],
+    ['R', 0.2],
+    ['C', 0.35],
+    ['L', 0.5],
+    ['R', 0.5],
+    ['C', 0.65],
+    ['L', 0.8],
+    ['R', 0.8],
+  ],
+  9: [
+    ...ROWS4.flatMap((r) => [
+      ['L', r],
+      ['R', r],
+    ]),
+    ['C', 0.5],
+  ],
+  10: [
+    ...ROWS4.flatMap((r) => [
+      ['L', r],
+      ['R', r],
+    ]),
+    ['C', 0.3],
+    ['C', 0.7],
+  ],
 };
 
 function numberCard(rank, suit) {
   const n = rank === 'T' ? 10 : Number(rank);
-  const pips = LAYOUT[n]
-    .map(([c, r]) => pip(suit, COL[c] * W, (0.5 + (r - 0.5) * ROW_SPREAD) * H, PIP_SIZE, r > 0.5))
-    .join('');
+  const pips = LAYOUT[n].map(([c, r]) => pip(suit, COL[c] * W, (0.5 + (r - 0.5) * ROW_SPREAD) * H, PIP_SIZE, r > 0.5)).join('');
   return frame(index(rank, suit) + pips);
 }
 
@@ -249,15 +302,15 @@ function headwear(kind, robe) {
 }
 
 function face(kind) {
-  const hair = kind === 'Q'
-    ? `<path d="M98 104 Q 96 140 106 150 L 110 112 Z M152 104 Q 154 140 144 150 L 140 112 Z" fill="#c98b2b" stroke="${BLACK}" stroke-width="1"/>`
-    : '';
-  const beard = kind === 'K'
-    ? `<path d="M103 116 Q 104 150 125 154 Q 146 150 147 116 Q 136 128 125 126 Q 114 128 103 116 Z" fill="#8a5a2b" stroke="${BLACK}" stroke-width="1"/>`
-    : '';
-  const mustache = kind === 'J'
-    ? `<path d="M114 121 Q 125 116 136 121 Q 125 125 114 121 Z" fill="#6b4423"/>`
-    : '';
+  const hair =
+    kind === 'Q'
+      ? `<path d="M98 104 Q 96 140 106 150 L 110 112 Z M152 104 Q 154 140 144 150 L 140 112 Z" fill="#c98b2b" stroke="${BLACK}" stroke-width="1"/>`
+      : '';
+  const beard =
+    kind === 'K'
+      ? `<path d="M103 116 Q 104 150 125 154 Q 146 150 147 116 Q 136 128 125 126 Q 114 128 103 116 Z" fill="#8a5a2b" stroke="${BLACK}" stroke-width="1"/>`
+      : '';
+  const mustache = kind === 'J' ? `<path d="M114 121 Q 125 116 136 121 Q 125 125 114 121 Z" fill="#6b4423"/>` : '';
   return `${hair}<circle cx="125" cy="108" r="26" fill="${SKIN}" stroke="${BLACK}" stroke-width="1.5"/>
 ${beard}<circle cx="116" cy="104" r="2.6" fill="${BLACK}"/><circle cx="134" cy="104" r="2.6" fill="${BLACK}"/>
 <path d="M118 118 Q 125 123 132 118" fill="none" stroke="${BLACK}" stroke-width="1.6" stroke-linecap="round"/>${mustache}`;
@@ -271,11 +324,12 @@ function courtHalf(kind, suit) {
 <path d="M70 175 Q 72 140 104 132 L108 140 Q 82 148 80 175 Z" fill="${robe.trim}" opacity="0.85"/>
 <path d="M180 175 Q 178 140 146 132 L142 140 Q 168 148 170 175 Z" fill="${robe.trim}" opacity="0.85"/>`;
   const emblem = `<circle cx="125" cy="162" r="11" fill="${PAPER}" stroke="${robe.accent}" stroke-width="2"/>${pip(suit, 125, 162, 14)}`;
-  const prop = kind === 'K'
-    ? `<path d="M168 175 L 176 120 L 182 120 L 176 175 Z" fill="${GOLD}" stroke="${BLACK}" stroke-width="1"/><circle cx="179" cy="116" r="6" fill="${GOLD}" stroke="${BLACK}" stroke-width="1"/>`
-    : kind === 'Q'
-      ? `<path d="M74 172 Q 70 150 80 140 Q 92 150 86 172 Z" fill="${robe.accent}" stroke="${BLACK}" stroke-width="1"/><circle cx="80" cy="138" r="5" fill="${RED}" stroke="${BLACK}" stroke-width="1"/>`
-      : `<path d="M172 175 L 186 112 L 190 113 L 178 175 Z" fill="#8c8c8c" stroke="${BLACK}" stroke-width="1"/>`;
+  const prop =
+    kind === 'K'
+      ? `<path d="M168 175 L 176 120 L 182 120 L 176 175 Z" fill="${GOLD}" stroke="${BLACK}" stroke-width="1"/><circle cx="179" cy="116" r="6" fill="${GOLD}" stroke="${BLACK}" stroke-width="1"/>`
+      : kind === 'Q'
+        ? `<path d="M74 172 Q 70 150 80 140 Q 92 150 86 172 Z" fill="${robe.accent}" stroke="${BLACK}" stroke-width="1"/><circle cx="80" cy="138" r="5" fill="${RED}" stroke="${BLACK}" stroke-width="1"/>`
+        : `<path d="M172 175 L 186 112 L 190 113 L 178 175 Z" fill="#8c8c8c" stroke="${BLACK}" stroke-width="1"/>`;
   return shoulders + prop + face(kind) + headwear(kind, robe) + emblem;
 }
 
@@ -290,7 +344,7 @@ function courtCard(kind, suit) {
 <g clip-path="url(#p)">${half}<g transform="rotate(180 125 175)">${half}</g></g>
 <line x1="48" y1="175" x2="202" y2="175" stroke="${robe.accent}" stroke-width="2.5"/>`;
   const s = COURT_SCALE;
-  return frame(index(kind, suit) + `<g transform="translate(${125 - 125 * s} ${175 - 175 * s}) scale(${s})">${panel}</g>`);
+  return frame(`${index(kind, suit)}<g transform="translate(${125 - 125 * s} ${175 - 175 * s}) scale(${s})">${panel}</g>`);
 }
 
 // ---------------------------------------------------------------- backs

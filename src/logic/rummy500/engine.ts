@@ -4,7 +4,7 @@
  */
 import { newDeck, rankOf, type Card } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
-import { allMelds, asMeld, canLayOff, layOff, valueOf } from '../rummy/melds.js';
+import { allMelds, asMeld, canLayOff, layOff, cardsValue } from '../rummy/melds.js';
 import {
   Rummy500RuleError,
   type Player,
@@ -97,8 +97,8 @@ export function layOffTargets(state: Rummy500State, card: Card): number[] {
 
 /** Score a finished hand: what each player put on the table, minus what is left in hand. */
 export function scoreHand(state: Rummy500State, endedBy: 'out' | 'stock', outPlayer: Player | null): Rummy500HandResult {
-  const melded: Two<number> = [valueOf(state.played[0], rummy500Value), valueOf(state.played[1], rummy500Value)];
-  const inHand: Two<number> = [valueOf(state.hands[0], rummy500Value), valueOf(state.hands[1], rummy500Value)];
+  const melded: Two<number> = [cardsValue(state.played[0], rummy500Value), cardsValue(state.played[1], rummy500Value)];
+  const inHand: Two<number> = [cardsValue(state.hands[0], rummy500Value), cardsValue(state.hands[1], rummy500Value)];
   return {
     endedBy,
     outPlayer,
@@ -199,7 +199,13 @@ export function applyRummy500Action(state: Rummy500State, action: Rummy500Action
       s.hands[action.player] = hand.filter((c) => !meld.cards.includes(c));
       s.melds.push({ ...meld, owner: action.player });
       s.played[action.player].push(...meld.cards);
-      ev({ type: 'melded', player: action.player, cards: meld.cards, meld: s.melds.length - 1, points: valueOf(meld.cards, rummy500Value) });
+      ev({
+        type: 'melded',
+        player: action.player,
+        cards: meld.cards,
+        meld: s.melds.length - 1,
+        points: cardsValue(meld.cards, rummy500Value),
+      });
       afterPlay(action.player);
       break;
     }
@@ -214,7 +220,14 @@ export function applyRummy500Action(state: Rummy500State, action: Rummy500Action
       s.hands[action.player] = hand.filter((c) => c !== action.card);
       s.melds[action.meld] = { ...layOff(target, action.card, 'both'), owner: target.owner };
       s.played[action.player].push(action.card);
-      ev({ type: 'laid_off', player: action.player, cards: [action.card], meld: action.meld, meldOwner: target.owner, points: rummy500Value(action.card) });
+      ev({
+        type: 'laid_off',
+        player: action.player,
+        cards: [action.card],
+        meld: action.meld,
+        meldOwner: target.owner,
+        points: rummy500Value(action.card),
+      });
       afterPlay(action.player);
       break;
     }

@@ -4,7 +4,7 @@
  * Each game (Hearts, Spades) subclasses it and adds its own phases, score panel, and dialogs.
  * Game state is only changed through engine actions.
  */
-import { dialogue, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
+import { type dialogue, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
 import { audio } from '../audio.js';
@@ -171,7 +171,14 @@ export abstract class TrickTable<E> extends TableBase {
     if (!sp) return;
     const r = this.response();
     const at = this.toLogical(e);
-    const g: Gesture = { pointerId: e.pointerId, card, start: at, grab: { x: at.x - sp.place.x, y: at.y - sp.place.y }, dragging: false, handled: false };
+    const g: Gesture = {
+      pointerId: e.pointerId,
+      card,
+      start: at,
+      grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
+      dragging: false,
+      handled: false,
+    };
     this.gesture = g;
     try {
       this.cardLayer.setPointerCapture(e.pointerId);
@@ -255,7 +262,8 @@ export abstract class TrickTable<E> extends TableBase {
     this.updateScores();
     const deck: layout.Placement = { ...this.lay.deck, rot: 0, scale: layout.LAYOUT.trickCardScale };
     const hands = SEATS.map((s) => this.displayHand(s));
-    for (const hand of hands) for (const card of hand) this.sprites.set(card, new CardSprite(card, this.cardLayer, deck, this.prefs().cardDeck));
+    for (const hand of hands)
+      for (const card of hand) this.sprites.set(card, new CardSprite(card, this.cardLayer, deck, this.prefs().cardDeck));
 
     audio.play('card.shuffle');
     await this.sleep(audio.hasCue('card.shuffle') ? 1500 : 0);

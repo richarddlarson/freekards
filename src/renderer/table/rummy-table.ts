@@ -5,7 +5,7 @@
  * after each action the game lays all cards out again (`layoutCards`) and the sprites fly there.
  * Gin Rummy and Rummy 500 subclass it. Game state is only changed through engine actions.
  */
-import { DISPLAY_SUIT_ORDER, layout, rankOf, rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
+import { DISPLAY_SUIT_ORDER, layout, rankOf, type rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
 import { audio } from '../audio.js';
@@ -52,7 +52,11 @@ export abstract class RummyTable extends TableBase {
   private readonly arrangeBtn = h('button', 'choice arrange-button');
   private gesture: Gesture | null = null;
 
-  constructor(stage: ConstructorParameters<typeof TableBase>[0], base: TableOptions, private readonly game: 'gin' | 'rummy500') {
+  constructor(
+    stage: ConstructorParameters<typeof TableBase>[0],
+    base: TableOptions,
+    private readonly game: 'gin' | 'rummy500',
+  ) {
     super(stage, base);
     this.rl = rummyLayout.tableLayout(stage.vp, game);
   }
@@ -140,7 +144,11 @@ export abstract class RummyTable extends TableBase {
     const bySuit = (a: Card, b: Card) =>
       DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)) || order * (lowRank(a) - lowRank(b));
     if (this.arrange === 'rank') {
-      return [[...hand].sort((a, b) => order * (lowRank(a) - lowRank(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)))];
+      return [
+        [...hand].sort(
+          (a, b) => order * (lowRank(a) - lowRank(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)),
+        ),
+      ];
     }
     if (this.arrange === 'suit') {
       return DISPLAY_SUIT_ORDER.map((s) => hand.filter((c) => suitOf(c) === s).sort(bySuit));
@@ -239,7 +247,14 @@ export abstract class RummyTable extends TableBase {
     const sp = card ? this.sprites.get(card) : undefined;
     if (!card || !sp) return;
     const at = this.toLogical(e);
-    const g: Gesture = { pointerId: e.pointerId, card, start: at, grab: { x: at.x - sp.place.x, y: at.y - sp.place.y }, dragging: false, handled: false };
+    const g: Gesture = {
+      pointerId: e.pointerId,
+      card,
+      start: at,
+      grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
+      dragging: false,
+      handled: false,
+    };
     this.gesture = g;
     try {
       this.cardLayer.setPointerCapture(e.pointerId);

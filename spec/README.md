@@ -24,7 +24,7 @@ look, feel, behavior, build, packaging, install, runtime, or development process
 | [10-core-logic.md](10-core-logic.md) | Shared logic conventions: card ids, seats, seeded random numbers, state-machine shape. |
 | [content/](content/) | Canonical engine-neutral content data: character profiles and dialogue, audio cue map (D-031), and each game's rules text shown in the app (D-082). |
 | [11-display-and-layout.md](11-display-and-layout.md) | Target screens, resolution scaling, layout model, touch targets, orientation. |
-| [12-hearts-table.md](12-hearts-table.md) | Screen flow, Hearts table layout, timing, interaction, dialogs. |
+| [12-screens-and-table.md](12-screens-and-table.md) | Screen flow and the table every game shares (frame, timing, interaction, dialogs), with the Hearts layout. |
 | [13-audio.md](13-audio.md) | Audio channels, volume, sound cues, music playlist, sources. |
 | [14-roadmap.md](14-roadmap.md) | Enhancement backlog / to-do list (R-NNN items), including profiles, stats, and KardCoins. |
 | [15-profiles-and-coins.md](15-profiles-and-coins.md) | Player profiles, statistics, KardCoins, and their screens. |
@@ -36,6 +36,7 @@ look, feel, behavior, build, packaging, install, runtime, or development process
 | [21-kings-corners.md](21-kings-corners.md) | Kings Corners: rules and the two rule options, events, computer player, screens, and variants for later. |
 | [23-blackjack.md](23-blackjack.md) | Blackjack: rules and the three rule options, stakes, basic strategy and the Hint, table and screens, computer players, stats, and dialogue. |
 | [22-website.md](22-website.md) | The freekards.org website: look, content, latest-release download links, and deployment to GitHub Pages. |
+| [session-log.md](session-log.md) | What each working session did, newest first (the latest is at the top of 14-roadmap.md). |
 | [runtimes/electron.md](runtimes/electron.md) | Electron-specific stack, versions, source tree, scripts, packaging, installers, SBOM tooling, and CI. |
 
 Every document except those in `runtimes/` is **engine-neutral** (see 05). Later documents get the

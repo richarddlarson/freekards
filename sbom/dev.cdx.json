@@ -130,6 +130,423 @@
   "components": [
     {
       "type": "library",
+      "name": "biome",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/biome@2.6.7",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/biome@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d9b4f5144e85bd96603cb170e018dc0f24701bc472f736256b85fe2f0f288f64b1bea8971e2624904a6372bb1642b8a4ea2607ca001afc3ebb6312db573f4fd5"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/biome"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-android-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-android-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7f87f245397ead6e90669fa21dd66b2802a9b46ff19880e28d39f15a1a42d479f3afccaf8da066fda27df0988cbf998cc7b8cbd4c3aee3ecf09905337dca0a06"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-android-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-android-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-android-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "79475e37e9a1d9bc1e9fe072d5f78ace916414601f2c6dcfc62ead6f0a7332f78f07014631de269c4ea06b10d1322589d5e32e73e5e1b60dc4adb2cb6ed2f9c1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-android-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-darwin-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-darwin-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "19ec0b72c9c2b156e5827598c39411cf9c9dcbdc69842b6514fdfb4e92ca6ab7b3ab064cac7daac6b61b96163a0cf3a2af88272b26aa0e74bfc595881958da2b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-darwin-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-darwin-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-darwin-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "00c3e5f90f9b1e345c354067f20c0197e749027291516199ed9889a3653cb50b5da6a277d8eaaf220e1cc131fec6fd23adc355914484ebd9e3e7bcec1d9d5604"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-darwin-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-arm64-musl",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64-musl@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "04803ba953b53b5e43db054ac4b4dcbc45acce03aa255651521964b20d4a43d37456d6026ef927575bf28c5892af3b814f9efecf9f606f38584028a7c3d95149"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-arm64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "41ad9e77140294a9f5ef2d4049690e3ae4fde8adac8b59d32e23db5cc38c8a5349efd78db1ad5ab3591a49b831397cb5911504370efab29e2901d7677aade5f1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-x64-musl",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64-musl@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f80390c82b0f4789c7e4be078f3a7c4f489a1e6e14c58dee9e32ff29424a73ff3388b9db91b98bdda76d5a6416e44441d738ba2d10357ec8da4ae7ffc469cb69"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-x64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5691d0df708f358ae5227d2fc837514b5294952dc088cd7b162c84136830534d34370cf26383208f354712fd8aae631be43f4ab26de0164c20f883b1fd42c935"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-win32-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-win32-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "da72e2bd97e07063085cffdb23cc351593f9244d8c7ad3fe5d9227c8c43b4af2412a50e81ab9bf9d18cdeee522f5d39a6929696d15a41d27dbecfa9c411de75e"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-win32-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-win32-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-win32-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b987c7fa7f8802d573de587b9ba271763c5f277582bc0243137b291c851b53de79578da82b29a5862422bbdd9f0215d96fb28e8ef45cadf226c9241b73530516"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-win32-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "cyclonedx-library",
       "group": "@cyclonedx",
       "version": "10.5.1",
@@ -786,82 +1203,6 @@
     },
     {
       "type": "library",
-      "name": "balanced-match",
-      "version": "1.0.2",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/balanced-match@1.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@electron/universal/node_modules/balanced-match"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "brace-expansion",
-      "version": "2.1.8",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/brace-expansion@2.1.8",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@electron/universal/node_modules/brace-expansion"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "fs-extra",
       "version": "11.4.1",
       "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|fs-extra@11.4.1",
@@ -901,25 +1242,25 @@
     {
       "type": "library",
       "name": "minimatch",
-      "version": "9.0.9",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+      "version": "11.0.10",
+      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
       "licenses": [
         {
           "license": {
-            "id": "ISC",
+            "id": "BlueOak-1.0.0",
             "acknowledgement": "declared"
           }
         }
       ],
-      "purl": "pkg:npm/minimatch@9.0.9",
+      "purl": "pkg:npm/minimatch@11.0.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "381c0137d00be1daa61139694b6cdab31faf4de59c956ce46e57d993b2930398f78de38e373fed4429d9a26532bcd83cdf02f966ff52b3a1cc2570202fc47662"
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1171,6 +1512,45 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@isaacs/fs-minipass"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nonrecursive-glob-match",
+      "group": "@isaacs",
+      "version": "1.1.0",
+      "bom-ref": "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@isaacs/nonrecursive-glob-match"
         }
       ]
     },
@@ -2909,6 +3289,84 @@
     },
     {
       "type": "library",
+      "name": "whatwg-mimetype",
+      "group": "@types",
+      "version": "3.0.2",
+      "bom-ref": "cardtable@1.2.0|@types/whatwg-mimetype@3.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/whatwg-mimetype@3.0.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/whatwg-mimetype/-/whatwg-mimetype-3.0.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "73600abc34fc4e8c4b20e525379d604e21d77e5b1f2058ac4b8a4eee90cfa0aa2e242112921667132eb6de0c0ff65682cb99672c3030d6f033bb6bccd982ceac"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/whatwg-mimetype"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ws",
+      "group": "@types",
+      "version": "8.18.2",
+      "bom-ref": "cardtable@1.2.0|@types/ws@8.18.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40types/ws@8.18.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@types/ws/-/ws-8.18.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ebb31097e7e958a5534f53587679a8dd4e2c73fc4fa3fcd00677159c8ef8aa641ad33fdbfb583a898a8d98608f6f13becf3d9a9256f4f1ad281df7a0895774ff"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@types/ws"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "typescript-aix-ppc64",
       "group": "@typescript",
       "version": "7.0.2",
@@ -4283,6 +4741,44 @@
     },
     {
       "type": "library",
+      "name": "minimatch",
+      "version": "11.0.10",
+      "bom-ref": "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimatch@11.0.10",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/app-builder-lib/node_modules/minimatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "semver",
       "version": "7.7.4",
       "bom-ref": "cardtable@1.2.0|app-builder-lib@26.18.0|semver@7.7.4",
@@ -4887,6 +5383,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/buffer-from"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "buffer-image-size",
+      "version": "0.6.4",
+      "bom-ref": "cardtable@1.2.0|buffer-image-size@0.6.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/buffer-image-size@0.6.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/buffer-image-size/-/buffer-image-size-0.6.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9c487e91938f635c3e81c08ca1b67a113529f567e26e7767a2c6e9c01d62264ffc1ade591766e14baf81e9b3d8cf8db82adc2c47a45f95cded0b3d7f8215f675"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/buffer-image-size"
         }
       ]
     },
@@ -5692,8 +6226,8 @@
     {
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6",
+      "version": "7.1.2",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2",
       "licenses": [
         {
           "license": {
@@ -5702,15 +6236,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+              "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -5731,7 +6265,7 @@
       "type": "library",
       "name": "isexe",
       "version": "2.0.0",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0",
       "licenses": [
         {
           "license": {
@@ -5769,7 +6303,7 @@
       "type": "library",
       "name": "which",
       "version": "2.0.2",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
       "licenses": [
         {
           "license": {
@@ -6982,6 +7516,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/end-of-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "entities",
+      "version": "7.0.1",
+      "bom-ref": "cardtable@1.2.0|entities@7.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/entities@7.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "4d6ae02ce1544131fdf78614ca5d724f8bb26af6399cd0799ae7dff91b566aa3550802b8d3c6f96679db34050458b4c2a6e9bdc3a6ab4fbd22d57750e1478e3c"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/entities"
         }
       ]
     },
@@ -8431,6 +9003,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/graceful-fs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "happy-dom",
+      "version": "21.0.4",
+      "bom-ref": "cardtable@1.2.0|happy-dom@21.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/happy-dom@21.0.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/happy-dom/-/happy-dom-21.0.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b459be19a2c1828ea8d1ac079ef1da368ada568dbba89fb6b5912d67e7086b4f215db7a2b6bc4025a8cb234e61b14cbfdbf61329c523418cc77b998272b68b07"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/happy-dom"
         }
       ]
     },
@@ -10269,44 +10879,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/mimic-response"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minimatch",
-      "version": "10.2.6",
-      "bom-ref": "cardtable@1.2.0|minimatch@10.2.6",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimatch@10.2.6",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimatch"
         }
       ]
     },
@@ -13434,8 +14006,8 @@
     {
       "type": "library",
       "name": "tar",
-      "version": "7.5.23",
-      "bom-ref": "cardtable@1.2.0|tar@7.5.23",
+      "version": "7.5.21",
+      "bom-ref": "cardtable@1.2.0|tar@7.5.21",
       "licenses": [
         {
           "license": {
@@ -13444,15 +14016,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/tar@7.5.23",
+      "purl": "pkg:npm/tar@7.5.21",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/tar/-/tar-7.5.23.tgz",
+          "url": "https://registry.npmjs.org/tar/-/tar-7.5.21.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "964ba4cdda069e06472595f15b84bf138169f608530e5c995eb40644da09fcb5ef0ca717513ab6b20e7241eef8a68ed5a1e6ba9ff20dd3dfb013f42f24c8a27c"
+              "content": "5dd86d0af94ccb0c31a425bc604ab794e5c126950f4d1d8e1c77302cf3b71f0b09a8e1dad8e93fa09eebb86ce9f89acaa113d50b327001d123a8b5bfbcd44f1c"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -13473,7 +14045,7 @@
       "type": "library",
       "name": "yallist",
       "version": "5.0.0",
-      "bom-ref": "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0",
+      "bom-ref": "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0",
       "licenses": [
         {
           "license": {
@@ -14457,6 +15029,44 @@
     },
     {
       "type": "library",
+      "name": "whatwg-mimetype",
+      "version": "3.0.0",
+      "bom-ref": "cardtable@1.2.0|whatwg-mimetype@3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/whatwg-mimetype@3.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-3.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9edf8dd9dcc8bad551c40471d678213ca1afd711e2914ec729d7da7ca90b34b8a77663d4fdc877537d4d38218603f7663dc99bd559687ced2f9ca01cb26d28fd"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/whatwg-mimetype"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "which",
       "version": "5.0.0",
       "bom-ref": "cardtable@1.2.0|which@5.0.0",
@@ -14604,6 +15214,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/wrappy"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ws",
+      "version": "8.23.1",
+      "bom-ref": "cardtable@1.2.0|ws@8.23.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ws@8.23.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d6bcd60d237434e8b7b69c201ec404c63591a0a506b630a427681945a691b738582dba0ccad388f698fd3d4ef20a0637edabaa75de0ec8ba1f6436e47ae6663c"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/ws"
         }
       ]
     },
@@ -14840,15 +15488,62 @@
     {
       "ref": "cardtable@1.2.0",
       "dependsOn": [
+        "cardtable@1.2.0|@biomejs/biome@2.6.7",
         "cardtable@1.2.0|@cyclonedx/cyclonedx-npm@7.0.1",
         "cardtable@1.2.0|@types/node@26.6.6",
         "cardtable@1.2.0|electron-builder@26.18.0",
         "cardtable@1.2.0|electron@45.4.1",
+        "cardtable@1.2.0|happy-dom@21.0.4",
         "cardtable@1.2.0|opentype.js@2.0.0",
         "cardtable@1.2.0|typescript@7.0.2",
         "cardtable@1.2.0|vite@8.3.8",
         "cardtable@1.2.0|vitest@5.1.1"
       ]
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/biome@2.6.7",
+      "dependsOn": [
+        "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7"
+      ]
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7"
     },
     {
       "ref": "cardtable@1.2.0|@cyclonedx/cyclonedx-library@10.5.1",
@@ -14974,20 +15669,11 @@
       "dependsOn": [
         "cardtable@1.2.0|@electron/asar@3.4.1",
         "cardtable@1.2.0|@electron/universal@2.0.3|fs-extra@11.4.1",
-        "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+        "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
         "cardtable@1.2.0|@malept/cross-spawn-promise@2.0.0",
         "cardtable@1.2.0|debug@4.4.3",
         "cardtable@1.2.0|dir-compare@4.2.0",
         "cardtable@1.2.0|plist@3.1.0"
-      ]
-    },
-    {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2"
-    },
-    {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8",
-      "dependsOn": [
-        "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2"
       ]
     },
     {
@@ -14999,9 +15685,10 @@
       ]
     },
     {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
       "dependsOn": [
-        "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8"
+        "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+        "cardtable@1.2.0|brace-expansion@5.1.0"
       ]
     },
     {
@@ -15048,6 +15735,9 @@
       ]
     },
     {
+      "ref": "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0"
+    },
+    {
       "ref": "cardtable@1.2.0|@jridgewell/resolve-uri@3.1.3"
     },
     {
@@ -15063,7 +15753,7 @@
     {
       "ref": "cardtable@1.2.0|@malept/cross-spawn-promise@2.0.0",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6"
+        "cardtable@1.2.0|cross-spawn@7.1.2"
       ]
     },
     {
@@ -15258,6 +15948,15 @@
       ]
     },
     {
+      "ref": "cardtable@1.2.0|@types/whatwg-mimetype@3.0.2"
+    },
+    {
+      "ref": "cardtable@1.2.0|@types/ws@8.18.2",
+      "dependsOn": [
+        "cardtable@1.2.0|@types/node@26.6.6"
+      ]
+    },
+    {
       "ref": "cardtable@1.2.0|@typescript/typescript-aix-ppc64@7.0.2"
     },
     {
@@ -15373,6 +16072,7 @@
         "cardtable@1.2.0|ajv@8.20.0",
         "cardtable@1.2.0|app-builder-lib@26.18.0|@electron/get@3.1.0",
         "cardtable@1.2.0|app-builder-lib@26.18.0|ci-info@4.3.1",
+        "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
         "cardtable@1.2.0|app-builder-lib@26.18.0|semver@7.7.4",
         "cardtable@1.2.0|asn1js@3.1.0",
         "cardtable@1.2.0|async-exit-hook@2.0.1",
@@ -15393,12 +16093,11 @@
         "cardtable@1.2.0|js-yaml@4.3.2",
         "cardtable@1.2.0|json5@2.2.3",
         "cardtable@1.2.0|lazy-val@1.0.5",
-        "cardtable@1.2.0|minimatch@10.2.6",
         "cardtable@1.2.0|pkijs@3.4.3",
         "cardtable@1.2.0|plist@3.1.0",
         "cardtable@1.2.0|proper-lockfile@4.1.2",
         "cardtable@1.2.0|resedit@1.7.2",
-        "cardtable@1.2.0|tar@7.5.23",
+        "cardtable@1.2.0|tar@7.5.21",
         "cardtable@1.2.0|temp-file@3.4.0",
         "cardtable@1.2.0|tiny-async-pool@1.3.0",
         "cardtable@1.2.0|unzipper@0.12.5",
@@ -15439,6 +16138,13 @@
       "ref": "cardtable@1.2.0|app-builder-lib@26.18.0|jsonfile@4.0.0",
       "dependsOn": [
         "cardtable@1.2.0|graceful-fs@4.2.12"
+      ]
+    },
+    {
+      "ref": "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
+      "dependsOn": [
+        "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+        "cardtable@1.2.0|brace-expansion@5.1.0"
       ]
     },
     {
@@ -15498,6 +16204,12 @@
       "ref": "cardtable@1.2.0|buffer-from@1.1.2"
     },
     {
+      "ref": "cardtable@1.2.0|buffer-image-size@0.6.4",
+      "dependsOn": [
+        "cardtable@1.2.0|@types/node@26.6.6"
+      ]
+    },
+    {
       "ref": "cardtable@1.2.0|builder-util-runtime@9.7.0",
       "dependsOn": [
         "cardtable@1.2.0|debug@4.4.3",
@@ -15510,7 +16222,7 @@
         "cardtable@1.2.0|@types/debug@4.1.13",
         "cardtable@1.2.0|builder-util-runtime@9.7.0",
         "cardtable@1.2.0|chalk@4.1.2",
-        "cardtable@1.2.0|cross-spawn@7.0.6",
+        "cardtable@1.2.0|cross-spawn@7.1.2",
         "cardtable@1.2.0|debug@4.4.3",
         "cardtable@1.2.0|fs-extra@10.1.0",
         "cardtable@1.2.0|http-proxy-agent@7.0.2",
@@ -15612,20 +16324,20 @@
       "ref": "cardtable@1.2.0|cross-dirname@0.1.0"
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6",
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+        "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
         "cardtable@1.2.0|path-key@3.1.1",
         "cardtable@1.2.0|shebang-command@2.0.0"
       ]
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0"
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0"
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0"
+        "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0"
       ]
     },
     {
@@ -15822,6 +16534,9 @@
       "dependsOn": [
         "cardtable@1.2.0|once@1.4.0"
       ]
+    },
+    {
+      "ref": "cardtable@1.2.0|entities@7.0.1"
     },
     {
       "ref": "cardtable@1.2.0|env-paths@3.0.0"
@@ -16031,6 +16746,18 @@
     },
     {
       "ref": "cardtable@1.2.0|graceful-fs@4.2.12"
+    },
+    {
+      "ref": "cardtable@1.2.0|happy-dom@21.0.4",
+      "dependsOn": [
+        "cardtable@1.2.0|@types/node@26.6.6",
+        "cardtable@1.2.0|@types/whatwg-mimetype@3.0.2",
+        "cardtable@1.2.0|@types/ws@8.18.2",
+        "cardtable@1.2.0|buffer-image-size@0.6.4",
+        "cardtable@1.2.0|entities@7.0.1",
+        "cardtable@1.2.0|whatwg-mimetype@3.0.0",
+        "cardtable@1.2.0|ws@8.23.1"
+      ]
     },
     {
       "ref": "cardtable@1.2.0|has-flag@4.0.0"
@@ -16246,12 +16973,6 @@
       "ref": "cardtable@1.2.0|mimic-response@1.0.1"
     },
     {
-      "ref": "cardtable@1.2.0|minimatch@10.2.6",
-      "dependsOn": [
-        "cardtable@1.2.0|brace-expansion@5.1.0"
-      ]
-    },
-    {
       "ref": "cardtable@1.2.0|minimist@1.2.8"
     },
     {
@@ -16298,7 +17019,7 @@
         "cardtable@1.2.0|nopt@9.0.0",
         "cardtable@1.2.0|proc-log@6.1.0",
         "cardtable@1.2.0|semver@7.8.6",
-        "cardtable@1.2.0|tar@7.5.23",
+        "cardtable@1.2.0|tar@7.5.21",
         "cardtable@1.2.0|tinyglobby@0.2.17"
       ]
     },
@@ -16673,17 +17394,17 @@
       ]
     },
     {
-      "ref": "cardtable@1.2.0|tar@7.5.23",
+      "ref": "cardtable@1.2.0|tar@7.5.21",
       "dependsOn": [
         "cardtable@1.2.0|@isaacs/fs-minipass@4.0.1",
         "cardtable@1.2.0|chownr@3.0.0",
         "cardtable@1.2.0|minipass@7.1.3",
         "cardtable@1.2.0|minizlib@3.1.0",
-        "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0"
+        "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0"
       ]
     },
     {
-      "ref": "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0"
+      "ref": "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0"
     },
     {
       "ref": "cardtable@1.2.0|temp-file@3.4.0",
@@ -16836,6 +17557,7 @@
         "cardtable@1.2.0|chai@6.3.0",
         "cardtable@1.2.0|es-module-lexer@2.3.2",
         "cardtable@1.2.0|expect-type@1.4.0",
+        "cardtable@1.2.0|happy-dom@21.0.4",
         "cardtable@1.2.0|magic-string@1.4.5",
         "cardtable@1.2.0|obug@3.0.0",
         "cardtable@1.2.0|picomatch@4.0.7",
@@ -16858,6 +17580,9 @@
       ]
     },
     {
+      "ref": "cardtable@1.2.0|whatwg-mimetype@3.0.0"
+    },
+    {
       "ref": "cardtable@1.2.0|which@5.0.0",
       "dependsOn": [
         "cardtable@1.2.0|isexe@3.1.5"
@@ -16876,6 +17601,9 @@
     },
     {
       "ref": "cardtable@1.2.0|wrappy@1.0.2"
+    },
+    {
+      "ref": "cardtable@1.2.0|ws@8.23.1"
     },
     {
       "ref": "cardtable@1.2.0|xmlbuilder@15.1.1"

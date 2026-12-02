@@ -64,7 +64,9 @@ export function backgroundResult(r: Regular, balance: number, rng: Rng): number 
   const a = r.skillAdjust;
   if (balance >= E.bettingMin && rng.next() < E.bettingChance) {
     const stake = Math.round(Math.min(balance * (E.stakeBase + E.stakePerRisk * r.risk), E.stakeMax));
-    return rng.next() < E.winBase + a ? Math.round(stake * (E.winMin + E.winRange * rng.next())) : -Math.round(stake * (E.lossMin + E.lossRange * rng.next()));
+    return rng.next() < E.winBase + a
+      ? Math.round(stake * (E.winMin + E.winRange * rng.next()))
+      : -Math.round(stake * (E.lossMin + E.lossRange * rng.next()));
   }
   // A coin-earning game: a Hearts-style finish, better players finishing higher more often.
   const weights = [0.25 + a, 0.25 + a / 3, 0.25 - a / 3, 0.25 - a];
@@ -143,7 +145,12 @@ export function twoPlayerCredits(playerWon: boolean, opponent: string, difficult
 }
 
 /** Kings Corners: each opponent is paid for their place, like the player (no going-out bonus). Ids by player 1, 2, …. */
-export function kingsCredits(finalScores: readonly number[], ids: readonly string[], targetScore: 25 | 50 | null, difficulty: Difficulty): Credit[] {
+export function kingsCredits(
+  finalScores: readonly number[],
+  ids: readonly string[],
+  targetScore: 25 | 50 | null,
+  difficulty: Difficulty,
+): Credit[] {
   const places = heartsPlaces(finalScores);
   const players = finalScores.length as 2 | 3 | 4;
   return ids.map((id, i) => ({ id, amount: kingsPayout(places[i + 1]!, players, targetScore, difficulty, 0).total }));

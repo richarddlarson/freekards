@@ -5,12 +5,13 @@
  * more or leave, and another regular may take the seat. Leaving cashes everyone out through the bank
  * (spec 15 §6.3). Game state is only changed through engine actions.
  */
-import { blackjack, blackjackLayout as BL, dialogue, layout, type Card, type casino } from '../../logic/index.js';
+import { blackjack, blackjackLayout as BL, dialogue, Rng, type layout, type Card, type casino } from '../../logic/index.js';
 import { cardBackUrl, chipUrl, preloadChipImages } from '../content.js';
 import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
 import { CardSprite, transformFor } from './card-sprite.js';
 import { ChipPile, flyChips } from './chips.js';
+import { ChipMeter } from './chip-meter.js';
 import { Cancelled, TableBase, type TableOptions } from './table-base.js';
 
 type CharacterDef = dialogue.CharacterDef;
@@ -92,11 +93,8 @@ export class BlackjackTable extends TableBase {
   private readonly dealerBadge = h('div', 'bj-badge dealer');
   private readonly prompt = h('div', 'rummy-prompt bj-prompt');
   private readonly buttonRow = h('div', 'rummy-actions bj-buttons');
-  private readonly meter = h('div', 'chip-meter');
-  private readonly meterLabel = h('div', 'meter-label', 'Your chips');
-  private readonly meterAmount = h('span', 'meter-amount', '0');
-  private readonly meterBank = h('div', 'meter-bank');
-  private meterShown: number | null = null;
+  /** The player's chip meter (D-098), quiet while she builds a bet. */
+  private readonly meter: ChipMeter;
   private stacksBuilt = false;
   /** The dealer's hole card has been turned over this round. */
   private holeFlipped = false;
@@ -113,9 +111,13 @@ export class BlackjackTable extends TableBase {
   private readonly bank: BlackjackBank;
   private readonly seatRng: () => number;
 
-  constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: BlackjackTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TableBase>[0],
+    private readonly opts: BlackjackTableOptions,
+  ) {
     super(stage, opts);
     this.bank = opts.bank;
+    this.meter = new ChipMeter({ balance: () => opts.bank.balance(), isLow: (n) => n < opts.stakes.minBet * 3, ms: (t) => this.ms(t) });
     this.bl = BL.blackjackLayout(stage.vp);
     this.state = blackjack.createBlackjackGame({
       seed: opts.seed,
@@ -125,9 +127,16 @@ export class BlackjackTable extends TableBase {
       order: PLAY_ORDER,
     });
     for (const s of SEATS) this.ais[s] = this.seatAi(s);
-    this.session = { broughtIn: opts.chips[0]!, roundsPlayed: 0, roundsWon: 0, blackjacks: 0, biggestWin: null, regularIds: opts.opponents.map((c) => c.id) };
-    let r = (opts.seed ^ 0xb1ac) >>> 0;
-    this.seatRng = () => ((r = (Math.imul(r ^ (r >>> 15), 2246822519) + 1) >>> 0) / 4294967296);
+    this.session = {
+      broughtIn: opts.chips[0]!,
+      roundsPlayed: 0,
+      roundsWon: 0,
+      blackjacks: 0,
+      biggestWin: null,
+      regularIds: opts.opponents.map((c) => c.id),
+    };
+    const seatRng = new Rng((opts.seed ^ 0xb1ac) >>> 0);
+    this.seatRng = () => seatRng.next();
     this.init();
   }
 
@@ -173,14 +182,12 @@ export class BlackjackTable extends TableBase {
     this.felt.append(this.shoe, this.discard);
     this.dealerBadge.hidden = true;
     this.root.append(this.dealerPlate, this.dealerBadge);
-    this.stacks[0]!.onChange = (n) => this.updateMeter(n);
-    const amountRow = h('div', 'meter-row');
-    amountRow.append(h('span', 'coin-icon large', 'K'), this.meterAmount);
-    this.meter.append(this.meterLabel, amountRow, this.meterBank);
-    this.meter.hidden = true;
+    this.stacks[0]!.onChange = (n) => {
+      if (this.stacksBuilt || n > 0) this.meter.update(n);
+    };
     this.prompt.hidden = true;
     this.buttonRow.hidden = true;
-    this.root.append(this.meter, this.prompt, this.buttonRow);
+    this.root.append(this.meter.el, this.prompt, this.buttonRow);
     this.syncChips();
   }
 
@@ -193,7 +200,11 @@ export class BlackjackTable extends TableBase {
     const r = this.opts.rules;
     const lines: [string, string, number][] = [
       ['M -600 -90 Q 0 70 600 -90', 'BLACKJACK PAYS 3 TO 2', 52],
-      ['M -560 -30 Q 0 120 560 -30', `${r.dealerHitsSoft17 ? 'DEALER HITS SOFT 17' : 'DEALER STANDS ON ALL 17s'}  ·  INSURANCE PAYS 2 TO 1`, 26],
+      [
+        'M -560 -30 Q 0 120 560 -30',
+        `${r.dealerHitsSoft17 ? 'DEALER HITS SOFT 17' : 'DEALER STANDS ON ALL 17s'}  ·  INSURANCE PAYS 2 TO 1`,
+        26,
+      ],
     ];
     const defs = document.createElementNS(NS, 'defs');
     svg.append(defs);
@@ -220,7 +231,7 @@ export class BlackjackTable extends TableBase {
     this.bl = BL.blackjackLayout(this.stage.vp);
     const L = this.bl;
     this.place(this.youPlate, L.you);
-    this.place(this.meter, L.meter);
+    this.place(this.meter.el, L.meter);
     this.place(this.prompt, L.prompt);
     this.place(this.buttonRow, L.buttons);
     this.place(this.dealerPlate, L.dealerPlate);
@@ -259,7 +270,10 @@ export class BlackjackTable extends TableBase {
   protected buildScorePanel(): void {
     const st = this.opts.stakes;
     const decks = this.opts.rules.decks;
-    this.scorePanel.append(h('div', 'score-title', 'Blackjack'), h('div', 'score-sub', `Bets ${st.minBet} to ${st.maxBet} · ${decks} deck${decks > 1 ? 's' : ''}`));
+    this.scorePanel.append(
+      h('div', 'score-title', 'Blackjack'),
+      h('div', 'score-sub', `Bets ${st.minBet} to ${st.maxBet} · ${decks} deck${decks > 1 ? 's' : ''}`),
+    );
     const grid = h('div', 'score-grid poker-grid');
     grid.append(h('span', 'score-head', ''), h('span', 'score-head', 'Chips'));
     for (const s of SEATS) {
@@ -370,6 +384,7 @@ export class BlackjackTable extends TableBase {
   private humanBet(): Promise<number> {
     this.pending = 0;
     this.betting = true;
+    this.meter.quiet = true;
     this.spotEls[0]!.classList.add('open');
     return this.waitForPlayer<string>((resolve) => {
       this.choose = resolve;
@@ -378,6 +393,7 @@ export class BlackjackTable extends TableBase {
       .then((c) => (c === 'leave' ? 0 : this.pending))
       .finally(() => {
         this.betting = false;
+        this.meter.quiet = false;
         this.spotEls[0]!.classList.remove('open');
         this.setActions(null);
       });
@@ -413,7 +429,12 @@ export class BlackjackTable extends TableBase {
     if (p > 0) items.push({ label: 'Clear', enabled: true, primary: false, onTap: () => this.clearBet() });
     else {
       const re = Math.min(this.lastBet, st.maxBet, chips);
-      items.push({ label: re >= st.minBet ? `Rebet ${re}` : 'Rebet', enabled: re >= st.minBet, primary: false, onTap: () => this.rebet(re) });
+      items.push({
+        label: re >= st.minBet ? `Rebet ${re}` : 'Rebet',
+        enabled: re >= st.minBet,
+        primary: false,
+        onTap: () => this.rebet(re),
+      });
     }
     items.push({ label: 'Deal', enabled: p >= st.minBet, onTap: () => this.pick('deal') });
     items.push({ label: 'Leave table', enabled: true, primary: false, onTap: () => this.pick('leave') });
@@ -474,11 +495,21 @@ export class BlackjackTable extends TableBase {
       const human = seat === 0 && !this.opts.autoplay;
       let action: blackjack.BjAction;
       if (this.state.phase === 'insurance') {
-        const take = human ? await this.humanInsurance() : (await this.think(), this.ais[seat]!.wantsInsurance(this.state, seat));
+        let take: boolean;
+        if (human) take = await this.humanInsurance();
+        else {
+          await this.think();
+          take = this.ais[seat]!.wantsInsurance(this.state, seat);
+        }
         action = { type: 'insurance', seat, take };
       } else {
         this.markActive();
-        const move = human ? await this.humanMove() : (await this.think(), this.ais[seat]!.chooseMove(this.state, seat));
+        let move: BjMove;
+        if (human) move = await this.humanMove();
+        else {
+          await this.think();
+          move = this.ais[seat]!.chooseMove(this.state, seat);
+        }
         action = { type: move, seat };
       }
       this.setTurn(null);
@@ -494,10 +525,13 @@ export class BlackjackTable extends TableBase {
     const natural = blackjack.handIsBlackjack(this.state.hands[0]![0]!);
     return this.waitForPlayer<string>((resolve) => {
       this.choose = resolve;
-      this.setActions(natural ? 'You have Blackjack · Take even money?' : `The dealer shows an Ace · Insurance costs ${cost} and pays 2 to 1`, [
-        { label: natural ? 'Even money' : `Insurance ${cost}`, enabled: true, onTap: () => this.pick('yes') },
-        { label: natural ? 'No thanks' : 'No insurance', enabled: true, primary: false, onTap: () => this.pick('no') },
-      ]);
+      this.setActions(
+        natural ? 'You have Blackjack · Take even money?' : `The dealer shows an Ace · Insurance costs ${cost} and pays 2 to 1`,
+        [
+          { label: natural ? 'Even money' : `Insurance ${cost}`, enabled: true, onTap: () => this.pick('yes') },
+          { label: natural ? 'No thanks' : 'No insurance', enabled: true, primary: false, onTap: () => this.pick('no') },
+        ],
+      );
     }).then((c) => c === 'yes');
   }
 
@@ -510,7 +544,9 @@ export class BlackjackTable extends TableBase {
       const label = blackjack.handLabel(hand.cards, false);
       const up = blackjack.dealerUpCard(this.state)!;
       const which = this.state.hands[0]!.length > 1 ? `Hand ${this.state.turn!.hand + 1}: ` : '';
-      const prompt = hinted ? `${which}${label} · Basic strategy says: ${blackjack.MOVE_NAMES[hinted]}` : `${which}${label} · The dealer shows ${upName(up)}`;
+      const prompt = hinted
+        ? `${which}${label} · Basic strategy says: ${blackjack.MOVE_NAMES[hinted]}`
+        : `${which}${label} · The dealer shows ${upName(up)}`;
       const buttons: ActionButton[] = legal.map((m) => ({
         label: m === 'double' || m === 'split' ? `${blackjack.MOVE_NAMES[m]} (${hand.bet})` : blackjack.MOVE_NAMES[m],
         enabled: true,
@@ -601,11 +637,18 @@ export class BlackjackTable extends TableBase {
       if (e.faceUp) this.later(delay + flight * 0.4, () => sp.setFaceUp(true));
       // The other dealer cards slide over to make room.
       const n = this.dealerSprites.length;
-      const others = this.dealerSprites.slice(0, -1).map((o, i) => o.moveTo(BL.dealerCardPlacement(this.bl, i, n), { duration: this.ms(flight), delay: this.ms(delay) }));
+      const others = this.dealerSprites
+        .slice(0, -1)
+        .map((o, i) => o.moveTo(BL.dealerCardPlacement(this.bl, i, n), { duration: this.ms(flight), delay: this.ms(delay) }));
       sp.setZ(10 + n);
-      return Promise.all([...others, sp.moveTo(BL.dealerCardPlacement(this.bl, n - 1, n), { duration: this.ms(flight), delay: this.ms(delay) })]);
+      return Promise.all([
+        ...others,
+        sp.moveTo(BL.dealerCardPlacement(this.bl, n - 1, n), { duration: this.ms(flight), delay: this.ms(delay) }),
+      ]);
     }
-    const hs = (this.sprites[e.seat]![e.hand] ??= []);
+    const seatSprites = this.sprites[e.seat]!;
+    const hs = seatSprites[e.hand] ?? [];
+    seatSprites[e.hand] = hs;
     hs.push(sp);
     this.later(delay + flight * 0.4, () => sp.setFaceUp(true));
     const n = Math.max(1, this.state.hands[e.seat]!.length);
@@ -619,11 +662,18 @@ export class BlackjackTable extends TableBase {
     if (!sp) return;
     audio.play('card.place');
     const base = transformFor(sp.place);
-    const a = sp.el.animate([{ transform: base }, { transform: `${base} scaleX(0.04)` }], { duration: this.ms(BT.flipHalf), easing: 'ease-in', fill: 'forwards' });
+    const a = sp.el.animate([{ transform: base }, { transform: `${base} scaleX(0.04)` }], {
+      duration: this.ms(BT.flipHalf),
+      easing: 'ease-in',
+      fill: 'forwards',
+    });
     await a.finished.catch(() => undefined);
     sp.setFaceUp(true);
     this.holeFlipped = true;
-    const b = sp.el.animate([{ transform: `${base} scaleX(0.04)` }, { transform: base }], { duration: this.ms(BT.flipHalf), easing: 'ease-out' });
+    const b = sp.el.animate([{ transform: `${base} scaleX(0.04)` }, { transform: base }], {
+      duration: this.ms(BT.flipHalf),
+      easing: 'ease-out',
+    });
     a.cancel();
     await b.finished.catch(() => undefined);
   }
@@ -694,7 +744,9 @@ export class BlackjackTable extends TableBase {
         pile.set(0);
         return new Promise<void>((resolve) => {
           this.later(this.paced(300) * i, () => {
-            void pile.buildUp(s.chips[seat]!, stagger, drop, (at) => this.later(at * this.speed, () => audio.play('chips.stack'))).then(resolve);
+            void pile
+              .buildUp(s.chips[seat]!, stagger, drop, (at) => this.later(at * this.speed, () => audio.play('chips.stack')))
+              .then(resolve);
           });
         });
       });
@@ -714,32 +766,6 @@ export class BlackjackTable extends TableBase {
       this.stacks[seat]!.set(here ? s.chips[seat]! - (seat === 0 ? this.pending : 0) : 0);
     }
     this.updateScores();
-  }
-
-  /** Show the player's chips in the meter, warn when low, and float the change (D-098). */
-  private updateMeter(chips: number): void {
-    if (!this.stacksBuilt && chips === 0) return;
-    this.meter.hidden = false;
-    const prev = this.meterShown;
-    this.meterShown = chips;
-    this.meterAmount.textContent = chips.toLocaleString('en-US');
-    const low = chips < this.opts.stakes.minBet * 3;
-    this.meter.classList.toggle('low', low && !this.betting);
-    this.meterLabel.textContent = chips === 0 && !this.betting ? 'Out of chips' : low && !this.betting ? 'Running low!' : 'Your chips';
-    this.meterBank.textContent = `${this.bank.balance().toLocaleString('en-US')} more KardCoins away from the table`;
-    if (prev !== null && prev !== chips && !this.betting) {
-      const d = chips - prev;
-      const float = h('div', `meter-delta ${d > 0 ? 'plus' : 'minus'}`, `${d > 0 ? '+' : '−'}${Math.abs(d).toLocaleString('en-US')}`);
-      this.meter.append(float);
-      float.animate(
-        [
-          { transform: 'translate(-50%, 0)', opacity: 0 },
-          { transform: 'translate(-50%, -24px)', opacity: 1, offset: 0.2 },
-          { transform: 'translate(-50%, -70px)', opacity: 0 },
-        ],
-        { duration: this.ms(1400), easing: 'ease-out', fill: 'forwards' },
-      ).finished.then(() => float.remove(), () => float.remove());
-    }
   }
 
   /** Chips between a pile and the house's tray. */
@@ -953,7 +979,9 @@ export class BlackjackTable extends TableBase {
   private async sweep(): Promise<void> {
     const all = this.allSprites();
     if (all.length) audio.play('card.collect');
-    await Promise.all(all.map((sp) => sp.moveTo({ ...this.bl.discard, rot: 6, scale: 0.5 }, { duration: this.ms(BT.sweepFlight), easing: 'ease-in' })));
+    await Promise.all(
+      all.map((sp) => sp.moveTo({ ...this.bl.discard, rot: 6, scale: 0.5 }, { duration: this.ms(BT.sweepFlight), easing: 'ease-in' })),
+    );
     for (const sp of all) sp.remove();
     if (all.length) this.discard.classList.add('filled');
     this.sprites = SEATS.map(() => []);
@@ -1021,11 +1049,19 @@ export class BlackjackTable extends TableBase {
     const left = this.state.chips[0]!;
     const can = this.bank.balance() >= st.minBuyIn;
     const amount = Math.min(this.bank.balance(), st.buyIn);
-    this.say(dialogue.pokerCandidates([{ type: 'busted', seat: 0 }], { computerSeats: SEATS.filter((s) => s !== 0 && this.here(s)), bigBet: 0 }));
+    this.say(
+      dialogue.pokerCandidates([{ type: 'busted', seat: 0 }], { computerSeats: SEATS.filter((s) => s !== 0 && this.here(s)), bigBet: 0 }),
+    );
     const panel = h('div', 'dialog');
     panel.append(
       h('h2', '', left === 0 ? "You're out of chips" : `${left} chips won't cover the ${st.minBet} minimum`),
-      h('p', 'dialog-text', can ? `Buy ${amount.toLocaleString('en-US')} more chips from your ${this.bank.balance().toLocaleString('en-US')} KardCoins?` : `You need at least ${st.minBuyIn} KardCoins to buy more chips. Win some in the other games and come back!`),
+      h(
+        'p',
+        'dialog-text',
+        can
+          ? `Buy ${amount.toLocaleString('en-US')} more chips from your ${this.bank.balance().toLocaleString('en-US')} KardCoins?`
+          : `You need at least ${st.minBuyIn} KardCoins to buy more chips. Win some in the other games and come back!`,
+      ),
     );
     const row = h('div', 'dialog-buttons');
     const leave = h('button', 'big-button secondary', 'Leave table');

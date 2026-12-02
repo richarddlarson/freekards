@@ -32,7 +32,7 @@ const FELT_TEXT: Record<TableFelt, string> = {
 
 const COMMENTATOR_TEXT: Record<SolitaireCommentator, string> = {
   on: 'In solitaire, someone from the card room watches and chats now and then.',
-  off: 'In solitaire, it\'s just you and the cards.',
+  off: "In solitaire, it's just you and the cards.",
 };
 
 const RESPONSE_TEXT: Record<CardResponse, string> = {

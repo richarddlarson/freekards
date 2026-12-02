@@ -3,7 +3,7 @@
  * panel, menu buttons) plus chip stacks, bets, the pot, the dealer button, and where hands are shown.
  * Engine-neutral, pure math. Logical units on the reference table (spec 11), element centers.
  */
-import { CARD_H, CARD_W, LAYOUT, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, LAYOUT, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './table.js';
 
 export const POKER_LAYOUT = {
   /** The player's 5 cards: spacing between card centers (they overlap a little). */
@@ -80,7 +80,7 @@ export interface PokerLayout {
 export function pokerLayout(vp: Viewport): PokerLayout {
   const P = POKER_LAYOUT;
   const base = baseLayout(vp);
-  const { width, height } = base;
+  const { height } = base;
   const c = base.center;
   const handY = height - LAYOUT.margin - CARD_H / 2;
   const portrait = (s: 1 | 2 | 3) => base.seats[s].portrait;
@@ -145,7 +145,11 @@ export function shownCardPlacement(l: PokerLayout, seat: number, i: number, coun
  */
 export const CHIP_VALUES: readonly number[] = [1000, 500, 100, 25, 5, 1];
 
-export function chipStacks(amount: number, maxPerStack = POKER_LAYOUT.maxPerStack, style: ChipStyle = 'fewest'): { value: number; count: number }[] {
+export function chipStacks(
+  amount: number,
+  maxPerStack = POKER_LAYOUT.maxPerStack,
+  style: ChipStyle = 'fewest',
+): { value: number; count: number }[] {
   const total = Math.max(0, Math.floor(amount));
   const counts = new Map<number, number>();
   let left = total;

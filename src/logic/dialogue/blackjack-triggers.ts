@@ -19,10 +19,14 @@ export const BLACKJACK_TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 
 /** Every blackjack trigger a character file may use (validated by tests). */
 export const BLACKJACK_TRIGGERS: readonly string[] = [
-  'blackjack.natural.self', 'blackjack.natural.human',
-  'blackjack.bust.self', 'blackjack.bust.human',
-  'blackjack.double_won.self', 'blackjack.double_won.human',
-  'blackjack.brave_hit.self', 'blackjack.brave_hit.human',
+  'blackjack.natural.self',
+  'blackjack.natural.human',
+  'blackjack.bust.self',
+  'blackjack.bust.human',
+  'blackjack.double_won.self',
+  'blackjack.double_won.human',
+  'blackjack.brave_hit.self',
+  'blackjack.brave_hit.human',
   'blackjack.split.self',
   'blackjack.insurance.self',
   'blackjack.dealer_bust',
@@ -50,7 +54,8 @@ function forSubject(base: string, subject: number, ctx: BlackjackTalkContext): D
 const selfOnly = (base: string, seat: number, ctx: BlackjackTalkContext): DialogueCandidate[] =>
   ctx.computerSeats.includes(seat) ? [{ seat, trigger: `${base}.self`, weight: BLACKJACK_TRIGGER_WEIGHTS[base]! }] : [];
 
-const everyone = (base: string, ctx: BlackjackTalkContext): DialogueCandidate[] => ctx.computerSeats.map((seat) => ({ seat, trigger: base, weight: BLACKJACK_TRIGGER_WEIGHTS[base]! }));
+const everyone = (base: string, ctx: BlackjackTalkContext): DialogueCandidate[] =>
+  ctx.computerSeats.map((seat) => ({ seat, trigger: base, weight: BLACKJACK_TRIGGER_WEIGHTS[base]! }));
 
 export function blackjackCandidates(events: readonly BjEvent[], ctx: BlackjackTalkContext): DialogueCandidate[] {
   const out: DialogueCandidate[] = [];
@@ -58,7 +63,8 @@ export function blackjackCandidates(events: readonly BjEvent[], ctx: BlackjackTa
     switch (e.type) {
       case 'move':
         // …and lands on 19 to 21.
-        if (e.move === 'hit' && e.before >= BRAVE_HIT_FROM && e.total >= 19 && e.total <= 21) out.push(...forSubject('blackjack.brave_hit', e.seat, ctx));
+        if (e.move === 'hit' && e.before >= BRAVE_HIT_FROM && e.total >= 19 && e.total <= 21)
+          out.push(...forSubject('blackjack.brave_hit', e.seat, ctx));
         break;
       case 'busted':
         out.push(...forSubject('blackjack.bust', e.seat, ctx));

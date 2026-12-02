@@ -17,6 +17,17 @@ extraResources:
   - from: LICENSE
     to: LICENSE.FreeKards.txt
 asar: true
+# Electron fuses (D-129): the packaged app can't be turned into a general Node.js runner or debugged
+# from outside, and only loads its own packed, integrity-checked code. File-protocol privileges stay
+# on: the renderer fetches its own sounds over file:// (audio.ts).
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+  grantFileProtocolExtraPrivileges: true
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
 
 win:

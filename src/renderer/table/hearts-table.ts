@@ -43,12 +43,13 @@ export class HeartsTable extends TrickTable<hearts.HeartsEvent> {
   private humanMoons = 0;
   private humanQueens = 0;
 
-  constructor(stage: ConstructorParameters<typeof TrickTable>[0], private readonly opts: HeartsTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TrickTable>[0],
+    private readonly opts: HeartsTableOptions,
+  ) {
     super(stage, opts);
     this.state = hearts.createHeartsGame({ ruleSet: opts.ruleSet, seed: opts.seed });
-    this.ais = SEATS.map((seat) =>
-      seat === 0 && !opts.autoplay ? null : hearts.createHeartsAi(this.aiProfile(seat), this.aiSeed(seat)),
-    );
+    this.ais = SEATS.map((seat) => (seat === 0 && !opts.autoplay ? null : hearts.createHeartsAi(this.aiProfile(seat), this.aiSeed(seat))));
     this.init();
   }
 
@@ -177,7 +178,8 @@ export class HeartsTable extends TrickTable<hearts.HeartsEvent> {
       : await this.selectCards(3, `Choose 3 cards to pass ${DIRECTION_TEXT[dir]}`, `Pass ${DIRECTION_ARROW[dir]}`);
     this.lifted.clear();
     let events = this.apply({ type: 'pass', seat: 0, cards: mine });
-    for (const seat of COMPUTER_SEATS) events = [...events, ...this.apply({ type: 'pass', seat, cards: this.ais[seat]!.choosePass(this.state, seat) })];
+    for (const seat of COMPUTER_SEATS)
+      events = [...events, ...this.apply({ type: 'pass', seat, cards: this.ais[seat]!.choosePass(this.state, seat) })];
 
     audio.play('card.pass');
     for (const seat of SEATS) for (const card of this.state.hands[seat]) this.sprites.get(card)?.setFaceUp(seat === 0);
@@ -230,12 +232,13 @@ export class HeartsTable extends TrickTable<hearts.HeartsEvent> {
 
   private gameOver(): void {
     const winner = this.state.winner;
-    const award = this.opts.onGameFinished?.({
-      finalScores: [...this.state.scores],
-      handsPlayed: this.state.handNumber,
-      moonsShot: this.humanMoons,
-      queensTaken: this.humanQueens,
-    }) ?? null;
+    const award =
+      this.opts.onGameFinished?.({
+        finalScores: [...this.state.scores],
+        handsPlayed: this.state.handNumber,
+        moonsShot: this.humanMoons,
+        queensTaken: this.humanQueens,
+      }) ?? null;
     const PLACE = ['1st', '2nd', '3rd', '4th'];
     let view = null;
     if (award) {

@@ -70,7 +70,14 @@ function takeCards(pool: Card[], k: number, rng: Rng, tries: number, ok: ((cs: C
  * (and, before the draw, playing out everyone's draw). With `read`, the sampled hands must fit what
  * each player has shown: betting before the draw, the number of cards drawn, and betting after it.
  */
-export function estimateEquity(s: DrawState, seat: number, rng: Rng, samples: number, read: boolean, style: DrawStyle = STANDARD_DRAW): number {
+export function estimateEquity(
+  s: DrawState,
+  seat: number,
+  rng: Rng,
+  samples: number,
+  read: boolean,
+  style: DrawStyle = STANDARD_DRAW,
+): number {
   const me = s.hands[seat]!;
   const opps = liveSeats(s).filter((x) => x !== seat);
   if (opps.length === 0) return 1;
@@ -131,7 +138,7 @@ export function createDrawAi(profile: AiProfile, seed: number): DrawAiPlayer {
     },
     chooseBet(s, seat) {
       const lb = drawLegalBets(s, seat);
-      if (lb.kinds.length === 0) throw new Error('not this player\'s turn to bet');
+      if (lb.kinds.length === 0) throw new Error("not this player's turn to bet");
       const read = rng.next() < skill;
       const samples = Math.round(DRAW_AI.samplesBase + DRAW_AI.samplesPerSkill * skill);
       let e = estimateEquity(s, seat, rng, samples, read);

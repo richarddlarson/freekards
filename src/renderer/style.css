@@ -118,12 +118,13 @@ body {
   top: 0;
   transform-origin: 0 0;
   overflow: hidden;
-  background:
-    var(--felt-texture),
-    radial-gradient(ellipse at 50% 45%, var(--felt) 0%, var(--felt-mid) 55%, var(--felt-dark) 100%);
+  background: var(--felt-texture), radial-gradient(ellipse at 50% 45%, var(--felt) 0%, var(--felt-mid) 55%, var(--felt-dark) 100%);
   background-size: var(--felt-texture-size), auto;
   background-blend-mode: var(--felt-texture-blend), normal;
-  box-shadow: inset 0 0 0 14px var(--trim), inset 0 0 0 17px var(--brass), inset 0 0 120px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    inset 0 0 0 14px var(--trim),
+    inset 0 0 0 17px var(--brass),
+    inset 0 0 120px rgba(0, 0, 0, 0.55);
   font-size: 30px;
 }
 
@@ -148,18 +149,26 @@ button:disabled {
   color: var(--button-text);
   font-size: 34px;
   font-weight: bold;
-  box-shadow: 0 6px 0 #8a6414, 0 10px 24px rgba(0, 0, 0, 0.4);
-  transition: transform 80ms, box-shadow 80ms;
+  box-shadow:
+    0 6px 0 #8a6414,
+    0 10px 24px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
 }
 
 .big-button:active:not(:disabled) {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #8a6414, 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 2px 0 #8a6414,
+    0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .big-button.secondary {
   background: linear-gradient(#f4eedb, #d8cfb3);
-  box-shadow: 0 6px 0 #8f866b, 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 6px 0 #8f866b,
+    0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 .big-button.quiet {
@@ -447,7 +456,9 @@ button:disabled {
 
 .portrait.turn .portrait-face,
 .nameplate.you.turn {
-  box-shadow: 0 0 0 6px rgba(255, 236, 150, 0.9), 0 0 40px rgba(255, 220, 100, 0.8);
+  box-shadow:
+    0 0 0 6px rgba(255, 236, 150, 0.9),
+    0 0 40px rgba(255, 220, 100, 0.8);
 }
 
 .nameplate {
@@ -478,7 +489,9 @@ button:disabled {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 180ms, transform 180ms;
+  transition:
+    opacity 180ms,
+    transform 180ms;
   transform: translate(0, -50%) scale(0.9);
 }
 
@@ -616,7 +629,9 @@ button:disabled {
   color: var(--button-text);
   font-size: 34px;
   font-weight: bold;
-  box-shadow: 0 6px 0 #8a6414, 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 6px 0 #8a6414,
+    0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 .action-button:disabled {
@@ -964,7 +979,9 @@ button:disabled {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffe58a, #d9a82b 55%, #9c7414);
   border: 2px solid #8a6414;
-  box-shadow: inset 0 0 0 3px rgba(255, 240, 180, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 240, 180, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.35);
   color: #6b4a08;
   font-size: 20px;
   font-weight: bold;
@@ -1233,7 +1250,9 @@ button:disabled {
 .big-button.danger {
   background: linear-gradient(#e0605a, #b0302a);
   color: #fff;
-  box-shadow: 0 6px 0 #6e1712, 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 6px 0 #6e1712,
+    0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* Game-over award */
@@ -1378,7 +1397,11 @@ button:disabled {
   padding: 20px 24px;
   border-radius: 14px;
   background: rgba(0, 0, 0, 0.3);
-  font: 20px/1.4 ui-monospace, 'DejaVu Sans Mono', Consolas, monospace;
+  font:
+    20px / 1.4 ui-monospace,
+    'DejaVu Sans Mono',
+    Consolas,
+    monospace;
   white-space: pre-wrap;
 }
 
@@ -1572,7 +1595,9 @@ button:disabled {
 
 /* The card picked up from below the top of a Rummy 500 discard pile, which must be used first. */
 .card.must-use {
-  box-shadow: 0 0 0 5px #ffe98a, 0 0 28px rgba(255, 220, 100, 0.9);
+  box-shadow:
+    0 0 0 5px #ffe98a,
+    0 0 28px rgba(255, 220, 100, 0.9);
 }
 
 .rummy-result .dialog-note {
@@ -1781,7 +1806,9 @@ button:disabled {
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-  transition: left 500ms ease, top 500ms ease;
+  transition:
+    left 500ms ease,
+    top 500ms ease;
 }
 
 .action-tag {
@@ -1958,10 +1985,14 @@ button:disabled {
 @keyframes meter-pulse {
   0%,
   100% {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(255, 120, 100, 0);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.4),
+      0 0 0 0 rgba(255, 120, 100, 0);
   }
   50% {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 26px 6px rgba(255, 120, 100, 0.55);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.4),
+      0 0 26px 6px rgba(255, 120, 100, 0.55);
   }
 }
 
@@ -2018,11 +2049,15 @@ button:disabled {
 
 .card.hint,
 .pile-slot.hint {
-  box-shadow: 0 0 0 6px rgba(255, 236, 150, 0.95), 0 0 36px rgba(255, 220, 100, 0.9);
+  box-shadow:
+    0 0 0 6px rgba(255, 236, 150, 0.95),
+    0 0 36px rgba(255, 220, 100, 0.9);
 }
 
 .card.selected {
-  box-shadow: 0 0 0 6px rgba(140, 220, 255, 0.95), 0 0 30px rgba(120, 200, 255, 0.85);
+  box-shadow:
+    0 0 0 6px rgba(140, 220, 255, 0.95),
+    0 0 30px rgba(120, 200, 255, 0.85);
 }
 
 /* Highlight matches (spec 20 §8.3, D-108): what a dragged card would go onto pulses white, unlike
@@ -2034,10 +2069,14 @@ button:disabled {
 
 @keyframes match-pulse {
   from {
-    box-shadow: 0 0 0 11px #fff, 0 0 60px 16px rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 0 0 11px #fff,
+      0 0 60px 16px rgba(255, 255, 255, 0.95);
   }
   to {
-    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.9), 0 0 30px 6px rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 0 0 7px rgba(255, 255, 255, 0.9),
+      0 0 30px 6px rgba(255, 255, 255, 0.6);
   }
 }
 
@@ -2205,10 +2244,14 @@ button:disabled {
 @keyframes spot-glow {
   0%,
   100% {
-    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.08), 0 0 0 0 rgba(255, 233, 138, 0);
+    box-shadow:
+      inset 0 0 0 8px rgba(0, 0, 0, 0.08),
+      0 0 0 0 rgba(255, 233, 138, 0);
   }
   50% {
-    box-shadow: inset 0 0 0 8px rgba(0, 0, 0, 0.08), 0 0 26px 6px rgba(255, 233, 138, 0.45);
+    box-shadow:
+      inset 0 0 0 8px rgba(0, 0, 0, 0.08),
+      0 0 26px 6px rgba(255, 233, 138, 0.45);
   }
 }
 
@@ -2225,7 +2268,9 @@ button:disabled {
 .bj-shoe {
   background: linear-gradient(160deg, #5a3a22, #2e1d10);
   border: 3px solid #1d120a;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.12);
 }
 
 .bj-shoe-card {
@@ -2249,7 +2294,10 @@ button:disabled {
   width: 84px;
   transform: rotate(8deg);
   border-radius: 6px;
-  box-shadow: 3px 4px 0 #ddd, 6px 8px 0 #bbb, 0 8px 14px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    3px 4px 0 #ddd,
+    6px 8px 0 #bbb,
+    0 8px 14px rgba(0, 0, 0, 0.45);
   visibility: hidden;
 }
 

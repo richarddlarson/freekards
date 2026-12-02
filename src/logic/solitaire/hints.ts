@@ -25,9 +25,7 @@ function goesToFoundation(s: SolitaireState, card: CardKey | undefined): boolean
 /** FreeCell: how many cards sit on top of the shallowest card in this column that a foundation needs next. */
 function neededDepth(s: SolitaireState, col: Pile): number | null {
   if (col.kind !== 'tableau') return null;
-  const next = new Set(
-    pilesOf(s, 'foundation').map((f) => (top(f) === undefined ? null : `${suit(top(f)!)}${rank(top(f)!) + 1}`)),
-  );
+  const next = new Set(pilesOf(s, 'foundation').map((f) => (top(f) === undefined ? null : `${suit(top(f)!)}${rank(top(f)!) + 1}`)));
   const aceNeeded = pilesOf(s, 'foundation').some((f) => f.cards.length === 0);
   let best: number | null = null;
   col.cards.forEach((k, i) => {
@@ -148,7 +146,8 @@ export function isStuck(s: SolitaireState): boolean {
 export function canFinish(s: SolitaireState): boolean {
   if (s.won) return false;
   const cols = pilesOf(s, 'tableau');
-  if (s.game === 'klondike') return pile(s, 'stock').cards.length === 0 && pile(s, 'waste').cards.length === 0 && cols.every((c) => c.down === 0);
+  if (s.game === 'klondike')
+    return pile(s, 'stock').cards.length === 0 && pile(s, 'waste').cards.length === 0 && cols.every((c) => c.down === 0);
   if (s.game === 'freecell') return cols.every((c) => c.cards.every((k, i) => i === 0 || rank(k) <= rank(c.cards[i - 1]!)));
   return false;
 }
@@ -160,7 +159,8 @@ export function finishMove(s: SolitaireState): SolitaireMove | null {
     if (src.kind === 'foundation' || src.cards.length === 0) continue;
     const card = top(src)!;
     for (const f of pilesOf(s, 'foundation')) {
-      if (moveError(s, src.id, 1, f.id) === null && (best === null || rank(card) < best.r)) best = { move: { kind: 'move', from: src.id, count: 1, to: f.id }, r: rank(card) };
+      if (moveError(s, src.id, 1, f.id) === null && (best === null || rank(card) < best.r))
+        best = { move: { kind: 'move', from: src.id, count: 1, to: f.id }, r: rank(card) };
     }
   }
   return best?.move ?? null;
@@ -179,10 +179,18 @@ export function tapMove(s: SolitaireState, pileId: string, index: number): Solit
   for (const dst of s.piles) {
     if (moveError(s, pileId, count, dst.id) !== null) continue;
     const move: SolitaireMove = { kind: 'move', from: pileId, count, to: dst.id };
-    const order = dst.kind === 'foundation' ? 0 : dst.kind === 'waste' ? 0 : dst.kind === 'tableau' && dst.cards.length > 0 ? 1 : dst.kind === 'tableau' ? 2 : 3;
+    const order =
+      dst.kind === 'foundation'
+        ? 0
+        : dst.kind === 'waste'
+          ? 0
+          : dst.kind === 'tableau' && dst.cards.length > 0
+            ? 1
+            : dst.kind === 'tableau'
+              ? 2
+              : 3;
     options.push({ move, rankOrder: order, score: moveScore(s, move) });
   }
   options.sort((a, b) => a.rankOrder - b.rankOrder || b.score - a.score);
   return options[0]?.move ?? null;
 }
-

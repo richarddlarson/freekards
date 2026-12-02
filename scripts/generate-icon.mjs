@@ -81,11 +81,7 @@ const DESIGNS = {
         card(512, 512, 360, 504, 0, PAPER, suit('H', 0, 6, 250)),
     ),
   /** One ace of hearts, slightly tilted, on the felt. */
-  ace: () =>
-    svg(
-      TILE +
-        card(512, 520, 470, 658, -8, PAPER, suit('H', 0, 10, 300) + suit('H', -158, -248, 72) + suit('H', 158, 268, 72)),
-    ),
+  ace: () => svg(TILE + card(512, 520, 470, 658, -8, PAPER, suit('H', 0, 10, 300) + suit('H', -158, -248, 72) + suit('H', 158, 268, 72))),
   /** The four suits on a cream disc, in the hearts-first hand order (D-065). */
   suits: () =>
     svg(
