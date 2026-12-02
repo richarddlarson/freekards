@@ -15,7 +15,7 @@ interface Sim {
   events: GinEvent[];
 }
 
-export function simulateGin(seed: number, profiles: { skill: number; risk: number }[], targetScore = 100): Sim {
+function simulateGin(seed: number, profiles: { skill: number; risk: number }[], targetScore = 100): Sim {
   let state = createGinGame({ seed, targetScore });
   const players = profiles.map((p, i) => createGinAi(p, seed * 31 + i + 1));
   const events: GinEvent[] = [];
@@ -47,7 +47,7 @@ describe('AI-only Gin games', () => {
       const r = state.result!;
       expect(state.scores[r.winner]).toBeGreaterThanOrEqual(100);
       expect(state.scores[1 - r.winner]).toBeLessThan(100);
-      let total: [number, number] = [0, 0];
+      const total: [number, number] = [0, 0];
       for (const e of events) {
         if (e.type !== 'hand_scored') continue;
         const h = e.result;
@@ -98,7 +98,7 @@ describe.runIf(process.env['MEASURE'])('Gin measurements', () => {
         }
       }
       const pct = (k: string) => `${Math.round((100 * kinds[k]!) / hands)}%`;
-      process.stderr.write('\n' + `skill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, knock ${pct('knock')} gin ${pct('gin')} undercut ${pct('undercut')} dead ${pct('dead')}`);
+      process.stderr.write(`\nskill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, knock ${pct('knock')} gin ${pct('gin')} undercut ${pct('undercut')} dead ${pct('dead')}`);
     }
     for (const [a, b] of [[0.95, 0.1], [0.8, 0.55], [0.8, 0.3]]) {
       let wins = 0;
@@ -107,7 +107,7 @@ describe.runIf(process.env['MEASURE'])('Gin measurements', () => {
         const { state } = simulateGin(seed + 5000, first ? [{ skill: a!, risk: 0.3 }, { skill: b!, risk: 0.3 }] : [{ skill: b!, risk: 0.3 }, { skill: a!, risk: 0.3 }]);
         if (state.result!.winner === (first ? 0 : 1)) wins++;
       }
-      process.stderr.write('\n' + `skill ${a} vs ${b}: ${Math.round(wins / 3)}% wins`);
+      process.stderr.write(`\nskill ${a} vs ${b}: ${Math.round(wins / 3)}% wins`);
     }
   });
 });

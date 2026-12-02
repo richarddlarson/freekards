@@ -1,17 +1,14 @@
 /**
  * Hearts (spec 06, spec 12): setup screen and starting a game.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
-import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
+import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
+import { clearTable, demoFrom, menu, showTable, stage, } from '../app.js';
+import { portraitBadge, rulesButton, } from './common.js';
 import { loadSettings, saveSettings, type Settings } from '../settings.js';
 import { HeartsTable, type HeartsGameResult } from '../table/hearts-table.js';
-
-type CharacterDef = dialogue.CharacterDef;
 
 const SEAT_LABELS = ['West', 'North', 'East'];
 
@@ -80,7 +77,7 @@ export function showHeartsSetup(
       tile.classList.toggle('selected', i >= 0);
       tile.querySelector('.seat-badge')!.textContent = i >= 0 ? SEAT_LABELS[i]! : '';
     }
-    hint.textContent = s.opponents === null ? 'Three random opponents' : `Pick ${3 - chosen.length} more` + (chosen.length === 3 ? '' : '');
+    hint.textContent = s.opponents === null ? 'Three random opponents' : `Pick ${3 - chosen.length} more${chosen.length === 3 ? '' : ''}`;
     if (chosen.length === 3) hint.textContent = 'Ready!';
     start.disabled = s.opponents !== null && chosen.length !== 3;
   }
@@ -140,7 +137,10 @@ export function playHearts(settings: Settings, demo: { seed?: number; autoplay?:
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('setup')) return (heartsSetup(), true);
+  if (hash.has('setup')) {
+    heartsSetup();
+    return true;
+  }
   if (!hash.has('hearts')) return false;
   playHearts({ ...loadSettings(), ...(activeProfile()?.prefs.hearts ?? {}) }, demoFrom(hash));
   return true;

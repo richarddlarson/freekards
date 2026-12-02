@@ -19,7 +19,7 @@ interface Sim {
   events: SpadesEvent[];
 }
 
-export function simulateSpades(seed: number, profiles: { skill: number; risk: number }[], targetScore = 500): Sim {
+function simulateSpades(seed: number, profiles: { skill: number; risk: number }[], targetScore = 500): Sim {
   let state = createSpadesGame({ seed, targetScore });
   const players = profiles.map((p, i) => createSpadesAi(p, seed * 31 + i + 1));
   const events: SpadesEvent[] = [];

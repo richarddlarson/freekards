@@ -15,7 +15,7 @@ interface Sim {
   events: Rummy500Event[];
 }
 
-export function simulateRummy500(seed: number, profiles: { skill: number; risk: number }[], targetScore = 500): Sim {
+function simulateRummy500(seed: number, profiles: { skill: number; risk: number }[], targetScore = 500): Sim {
   let state = createRummy500Game({ seed, targetScore });
   const players = profiles.map((p, i) => createRummy500Ai(p, seed * 31 + i + 1));
   const events: Rummy500Event[] = [];

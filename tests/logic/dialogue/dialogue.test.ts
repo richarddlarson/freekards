@@ -142,10 +142,10 @@ describe('dialogue director', () => {
 });
 
 describe('hearts triggers', () => {
-  const after = (): HeartsState => createHeartsGame({ ruleSet: 'standard', seed: 1 });
+  const stateAfter = (): HeartsState => createHeartsGame({ ruleSet: 'standard', seed: 1 });
 
   it('maps the queen of spades to perspectives and credits the giver', () => {
-    const s = after();
+    const s = stateAfter();
     s.tricks = [{ leader: 0, winner: 0, plays: [{ seat: 0, card: 'AS' }, { seat: 1, card: 'QS' }, { seat: 2, card: '2S' }, { seat: 3, card: '3S' }] }];
     const ev: HeartsEvent[] = [{ type: 'queen_of_spades_taken', seat: 0, cards: ['QS'], scores }];
     const c = heartsCandidates(ev, s);
@@ -156,17 +156,17 @@ describe('hearts triggers', () => {
 
   it('maps moon blocks to victim, blocker, and the human perspective', () => {
     const ev: HeartsEvent[] = [{ type: 'moon_shot_blocked', seat: 0, blocker: 2, cards: [], scores }];
-    const c = heartsCandidates(ev, after());
+    const c = heartsCandidates(ev, stateAfter());
     expect(c).toContainEqual({ seat: 2, trigger: 'hearts.moon_block.self', weight: 0.8 });
     expect(c).toContainEqual({ seat: 1, trigger: 'hearts.moon_blocked.human', weight: 0.8 });
   });
 
   it('marks best and worst hands only when unique, and skips them after a moon event', () => {
     const scored: HeartsEvent = { type: 'hand_scored', handPoints: [0, 20, 3, 3], seat: null, cards: [], scores };
-    const c = heartsCandidates([scored], after());
+    const c = heartsCandidates([scored], stateAfter());
     expect(c).toContainEqual({ seat: 1, trigger: 'hand.bad.self', weight: 0.4 });
     expect(c).toContainEqual({ seat: 3, trigger: 'hand.good.human', weight: 0.3 });
-    expect(heartsCandidates([{ type: 'moon_shot', seat: 1, cards: [], scores }, scored], after())
+    expect(heartsCandidates([{ type: 'moon_shot', seat: 1, cards: [], scores }, scored], stateAfter())
       .some((x) => x.trigger.startsWith('hand.'))).toBe(false);
   });
 
@@ -175,7 +175,7 @@ describe('hearts triggers', () => {
       { type: 'cards_passed', seat: 0, from: 0, to: 1, direction: 'left', cards: ['2C', '3C', '4C'], scores },
       { type: 'cards_passed', seat: 1, from: 1, to: 2, direction: 'left', cards: ['5C', '6C', '7C'], scores },
     ];
-    expect(heartsCandidates(ev, after())).toEqual([{ seat: 1, trigger: 'hearts.pass.received', weight: 0.2 }]);
+    expect(heartsCandidates(ev, stateAfter())).toEqual([{ seat: 1, trigger: 'hearts.pass.received', weight: 0.2 }]);
   });
 });
 

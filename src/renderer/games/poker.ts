@@ -1,11 +1,11 @@
 /**
  * Poker (spec 19): setup screen, the KardCoins behind the table, and starting a session.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { casino, poker, profile, Rng, type Difficulty, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
+import { activeProfile, activeSettings, REGULARS, replaceProfile, } from '../profiles.js';
 import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
 import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
 import { PokerTable, type PokerBank } from '../table/poker-table.js';
@@ -139,7 +139,10 @@ export function pokerSetup(): void {
 function pokerBank(useProfile: boolean, stakes: poker.Stakes, start: profile.Profile): { bank: PokerBank; get(): profile.Profile } {
   let guest = start;
   const get = () => (useProfile ? (activeProfile() ?? guest) : guest);
-  const put = (p: profile.Profile) => (useProfile && activeProfile() ? replaceProfile(p) : (guest = p));
+  const put = (p: profile.Profile): void => {
+    if (useProfile && activeProfile()) replaceProfile(p);
+    else guest = p;
+  };
   const now = () => new Date().toISOString();
   const bank: PokerBank = {
     balance: () => get().coins,
@@ -208,7 +211,10 @@ export function playPoker(prefs: profile.PokerPrefs, demo: Demo = {}): void {
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('poker-setup')) return (pokerSetup(), true);
+  if (hash.has('poker-setup')) {
+    pokerSetup();
+    return true;
+  }
   if (!hash.has('poker')) return false;
   const stakes = hash.get('stakes');
   playPoker({ ...pokerPrefs(), stakes: stakes === 'medium' || stakes === 'high' ? stakes : 'low' }, demoFrom(hash));

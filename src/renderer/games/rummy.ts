@@ -1,17 +1,14 @@
 /**
  * Gin Rummy and Rummy 500 (spec 18): the 2-player setup screen and starting a game.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
-import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
+import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
+import { clearTable, demoFrom, menu, showTable, stage, type Demo } from '../app.js';
+import { portraitBadge, rulesButton, } from './common.js';
 import { GinTable, type GinGameResult } from '../table/gin-table.js';
 import { Rummy500Table, type Rummy500GameResult } from '../table/rummy500-table.js';
-
-type CharacterDef = dialogue.CharacterDef;
 
 /** Setup for a 2-player game (Gin Rummy, Rummy 500; spec 18 §4.1): difficulty and one opponent (or Random). */
 export function showTwoPlayerSetup(
@@ -142,8 +139,14 @@ export function playTwoPlayer(game: TwoPlayerGame, prefs: profile.TwoPlayerPrefs
 
 export function route(hash: URLSearchParams): boolean {
   for (const game of ['gin', 'rummy500'] as const) {
-    if (hash.has(`${game}-setup`)) return (twoPlayerSetup(game), true);
-    if (hash.has(game)) return (playTwoPlayer(game, twoPlayerPrefs(game), demoFrom(hash)), true);
+    if (hash.has(`${game}-setup`)) {
+    twoPlayerSetup(game);
+    return true;
+  }
+    if (hash.has(game)) {
+      playTwoPlayer(game, twoPlayerPrefs(game), demoFrom(hash));
+      return true;
+    }
   }
   return false;
 }

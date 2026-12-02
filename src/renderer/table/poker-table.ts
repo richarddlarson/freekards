@@ -5,7 +5,7 @@
  * the seat. Leaving the table cashes everyone out through the bank (spec 15 §6.3). Game state is only
  * changed through engine actions.
  */
-import { dialogue, layout, poker, pokerLayout, rankOf, suitOf, DISPLAY_SUIT_ORDER, type Card, type casino } from '../../logic/index.js';
+import { dialogue, layout, poker, pokerLayout, rankOf, Rng, suitOf, DISPLAY_SUIT_ORDER, type Card, type casino } from '../../logic/index.js';
 import { preloadChipImages } from '../content.js';
 import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
@@ -13,7 +13,6 @@ import { CardSprite } from './card-sprite.js';
 import { ChipPile, flyChips } from './chips.js';
 import { ChipMeter } from './chip-meter.js';
 import { Cancelled, T, TableBase, type TableOptions } from './table-base.js';
-import { cardName } from './gin-table.js';
 
 type CharacterDef = dialogue.CharacterDef;
 type DrawState = poker.DrawState;
@@ -107,8 +106,8 @@ export class PokerTable extends TableBase {
     this.state = poker.createDrawGame({ seed: opts.seed, stakes: opts.stakes, chips: SEATS.map((s) => opts.chips[s] ?? null) });
     for (const s of SEATS) this.ais[s] = s === 0 && !opts.autoplay ? null : this.seatAi(s);
     this.session = { broughtIn: opts.chips[0]!, handsPlayed: 0, handsWon: 0, biggestPot: null, bestHand: null, regularIds: opts.opponents.map((c) => c.id) };
-    let r = (opts.seed ^ 0x51e47) >>> 0;
-    this.seatRng = () => ((r = (Math.imul(r ^ (r >>> 15), 2246822519) + 1) >>> 0) / 4294967296);
+    const seatRng = new Rng((opts.seed ^ 0x51e47) >>> 0);
+    this.seatRng = () => seatRng.next();
     this.init();
   }
 
@@ -269,10 +268,20 @@ export class PokerTable extends TableBase {
       const human = seat === 0 && !this.opts.autoplay;
       let action: poker.DrawAction;
       if (this.state.phase === 'draw') {
-        const discards = human ? await this.humanDraw() : (await this.think(), this.ais[seat]!.chooseDiscards(this.state, seat));
+        let discards: Card[];
+        if (human) discards = await this.humanDraw();
+        else {
+          await this.think();
+          discards = this.ais[seat]!.chooseDiscards(this.state, seat);
+        }
         action = { type: 'draw', seat, discards };
       } else {
-        const kind = human ? await this.humanBet() : (await this.think(), this.ais[seat]!.chooseBet(this.state, seat));
+        let kind: BetKind;
+        if (human) kind = await this.humanBet();
+        else {
+          await this.think();
+          kind = this.ais[seat]!.chooseBet(this.state, seat);
+        }
         action = { type: kind, seat };
       }
       this.setTurn(null);

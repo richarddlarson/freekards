@@ -4,7 +4,7 @@ import { kings } from '../../../src/logic/index.js';
 type Opts = { players: number; draw?: kings.DrawTiming; mustPlay?: boolean; targetScore?: number | null };
 
 /** One AI-only game; checks that all 52 cards are always somewhere, exactly once. */
-export function simulateKings(seed: number, skills: readonly number[], o: Opts) {
+function simulateKings(seed: number, skills: readonly number[], o: Opts) {
   let state = kings.createKingsGame({ seed, ...o });
   const ais = skills.map((skill, i) => kings.createKingsAi({ skill, risk: 0.3 }, seed * 31 + i + 1));
   const events: kings.KingsEvent[] = [];

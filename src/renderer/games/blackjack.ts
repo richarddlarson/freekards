@@ -1,11 +1,11 @@
 /**
  * Blackjack (spec 23): setup screen, the KardCoins behind the table, and starting a session.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { blackjack, casino, profile, Rng, type Difficulty, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
+import { activeProfile, activeSettings, REGULARS, replaceProfile, } from '../profiles.js';
 import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
 import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
 import { BlackjackTable, type BlackjackBank } from '../table/blackjack-table.js';
@@ -154,7 +154,10 @@ export function blackjackSetup(): void {
 function blackjackBank(useProfile: boolean, stakes: blackjack.BlackjackStakes, start: profile.Profile): BlackjackBank {
   let guest = start;
   const get = () => (useProfile ? (activeProfile() ?? guest) : guest);
-  const put = (p: profile.Profile) => (useProfile && activeProfile() ? replaceProfile(p) : (guest = p));
+  const put = (p: profile.Profile): void => {
+    if (useProfile && activeProfile()) replaceProfile(p);
+    else guest = p;
+  };
   const now = () => new Date().toISOString();
   return {
     balance: () => get().coins,
@@ -223,7 +226,10 @@ export function playBlackjack(prefs: profile.BlackjackPrefs, demo: Demo = {}): v
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('blackjack-setup')) return (blackjackSetup(), true);
+  if (hash.has('blackjack-setup')) {
+    blackjackSetup();
+    return true;
+  }
   if (hash.has('blackjack')) {
     const stakes = hash.get('stakes');
     const regulars = Number(hash.get('regulars') ?? 4);

@@ -130,6 +130,423 @@
   "components": [
     {
       "type": "library",
+      "name": "biome",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/biome@2.6.7",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/biome@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d9b4f5144e85bd96603cb170e018dc0f24701bc472f736256b85fe2f0f288f64b1bea8971e2624904a6372bb1642b8a4ea2607ca001afc3ebb6312db573f4fd5"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/biome"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-android-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-android-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7f87f245397ead6e90669fa21dd66b2802a9b46ff19880e28d39f15a1a42d479f3afccaf8da066fda27df0988cbf998cc7b8cbd4c3aee3ecf09905337dca0a06"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-android-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-android-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-android-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "79475e37e9a1d9bc1e9fe072d5f78ace916414601f2c6dcfc62ead6f0a7332f78f07014631de269c4ea06b10d1322589d5e32e73e5e1b60dc4adb2cb6ed2f9c1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-android-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-darwin-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-darwin-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "19ec0b72c9c2b156e5827598c39411cf9c9dcbdc69842b6514fdfb4e92ca6ab7b3ab064cac7daac6b61b96163a0cf3a2af88272b26aa0e74bfc595881958da2b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-darwin-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-darwin-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-darwin-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "00c3e5f90f9b1e345c354067f20c0197e749027291516199ed9889a3653cb50b5da6a277d8eaaf220e1cc131fec6fd23adc355914484ebd9e3e7bcec1d9d5604"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-darwin-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-arm64-musl",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64-musl@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "04803ba953b53b5e43db054ac4b4dcbc45acce03aa255651521964b20d4a43d37456d6026ef927575bf28c5892af3b814f9efecf9f606f38584028a7c3d95149"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-arm64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "41ad9e77140294a9f5ef2d4049690e3ae4fde8adac8b59d32e23db5cc38c8a5349efd78db1ad5ab3591a49b831397cb5911504370efab29e2901d7677aade5f1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-x64-musl",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64-musl@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f80390c82b0f4789c7e4be078f3a7c4f489a1e6e14c58dee9e32ff29424a73ff3388b9db91b98bdda76d5a6416e44441d738ba2d10357ec8da4ae7ffc469cb69"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-x64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-linux-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5691d0df708f358ae5227d2fc837514b5294952dc088cd7b162c84136830534d34370cf26383208f354712fd8aae631be43f4ab26de0164c20f883b1fd42c935"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-linux-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-win32-arm64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-win32-arm64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "da72e2bd97e07063085cffdb23cc351593f9244d8c7ad3fe5d9227c8c43b4af2412a50e81ab9bf9d18cdeee522f5d39a6929696d15a41d27dbecfa9c411de75e"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-win32-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cli-win32-x64",
+      "group": "@biomejs",
+      "version": "2.6.7",
+      "bom-ref": "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0",
+          "acknowledgement": "declared"
+        }
+      ],
+      "purl": "pkg:npm/%40biomejs/cli-win32-x64@2.6.7",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.7.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b987c7fa7f8802d573de587b9ba271763c5f277582bc0243137b291c851b53de79578da82b29a5862422bbdd9f0215d96fb28e8ef45cadf226c9241b73530516"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@biomejs/cli-win32-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "cyclonedx-library",
       "group": "@cyclonedx",
       "version": "10.5.1",
@@ -15071,6 +15488,7 @@
     {
       "ref": "cardtable@1.2.0",
       "dependsOn": [
+        "cardtable@1.2.0|@biomejs/biome@2.6.7",
         "cardtable@1.2.0|@cyclonedx/cyclonedx-npm@7.0.1",
         "cardtable@1.2.0|@types/node@26.6.6",
         "cardtable@1.2.0|electron-builder@26.18.0",
@@ -15081,6 +15499,51 @@
         "cardtable@1.2.0|vite@8.3.8",
         "cardtable@1.2.0|vitest@5.1.1"
       ]
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/biome@2.6.7",
+      "dependsOn": [
+        "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7",
+        "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7"
+      ]
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-android-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-android-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-darwin-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-darwin-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64-musl@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-x64-musl@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-linux-x64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-win32-arm64@2.6.7"
+    },
+    {
+      "ref": "cardtable@1.2.0|@biomejs/cli-win32-x64@2.6.7"
     },
     {
       "ref": "cardtable@1.2.0|@cyclonedx/cyclonedx-library@10.5.1",

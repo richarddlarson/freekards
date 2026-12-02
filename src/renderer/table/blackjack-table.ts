@@ -5,7 +5,7 @@
  * more or leave, and another regular may take the seat. Leaving cashes everyone out through the bank
  * (spec 15 §6.3). Game state is only changed through engine actions.
  */
-import { blackjack, blackjackLayout as BL, dialogue, layout, type Card, type casino } from '../../logic/index.js';
+import { blackjack, blackjackLayout as BL, dialogue, Rng, type layout, type Card, type casino } from '../../logic/index.js';
 import { cardBackUrl, chipUrl, preloadChipImages } from '../content.js';
 import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
@@ -125,8 +125,8 @@ export class BlackjackTable extends TableBase {
     });
     for (const s of SEATS) this.ais[s] = this.seatAi(s);
     this.session = { broughtIn: opts.chips[0]!, roundsPlayed: 0, roundsWon: 0, blackjacks: 0, biggestWin: null, regularIds: opts.opponents.map((c) => c.id) };
-    let r = (opts.seed ^ 0xb1ac) >>> 0;
-    this.seatRng = () => ((r = (Math.imul(r ^ (r >>> 15), 2246822519) + 1) >>> 0) / 4294967296);
+    const seatRng = new Rng((opts.seed ^ 0xb1ac) >>> 0);
+    this.seatRng = () => seatRng.next();
     this.init();
   }
 
@@ -473,11 +473,21 @@ export class BlackjackTable extends TableBase {
       const human = seat === 0 && !this.opts.autoplay;
       let action: blackjack.BjAction;
       if (this.state.phase === 'insurance') {
-        const take = human ? await this.humanInsurance() : (await this.think(), this.ais[seat]!.wantsInsurance(this.state, seat));
+        let take: boolean;
+        if (human) take = await this.humanInsurance();
+        else {
+          await this.think();
+          take = this.ais[seat]!.wantsInsurance(this.state, seat);
+        }
         action = { type: 'insurance', seat, take };
       } else {
         this.markActive();
-        const move = human ? await this.humanMove() : (await this.think(), this.ais[seat]!.chooseMove(this.state, seat));
+        let move: BjMove;
+        if (human) move = await this.humanMove();
+        else {
+          await this.think();
+          move = this.ais[seat]!.chooseMove(this.state, seat);
+        }
         action = { type: move, seat };
       }
       this.setTurn(null);
@@ -604,7 +614,9 @@ export class BlackjackTable extends TableBase {
       sp.setZ(10 + n);
       return Promise.all([...others, sp.moveTo(BL.dealerCardPlacement(this.bl, n - 1, n), { duration: this.ms(flight), delay: this.ms(delay) })]);
     }
-    const hs = (this.sprites[e.seat]![e.hand] ??= []);
+    const seatSprites = this.sprites[e.seat]!;
+    const hs = seatSprites[e.hand] ?? [];
+    seatSprites[e.hand] = hs;
     hs.push(sp);
     this.later(delay + flight * 0.4, () => sp.setFaceUp(true));
     const n = Math.max(1, this.state.hands[e.seat]!.length);

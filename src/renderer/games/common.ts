@@ -1,5 +1,5 @@
 /** Helpers the setup screens share (spec 12 §1). */
-import { poker, type dialogue, type rules } from '../../logic/index.js';
+import type { poker, dialogue, rules } from '../../logic/index.js';
 import { characterFace } from '../portrait.js';
 import { h, onTap } from '../stage.js';
 import { openRules } from '../rules-panel.js';

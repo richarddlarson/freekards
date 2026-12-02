@@ -173,7 +173,7 @@ export class Rummy500Table extends RummyTable {
   protected updateScores(): void {
     const s = this.state;
     for (const p of [0, 1] as const) {
-      this.rows[p]!.table.textContent = String(rummy.valueOf(s.played[p], rummy500.rummy500Value));
+      this.rows[p]!.table.textContent = String(rummy.cardsValue(s.played[p], rummy500.rummy500Value));
       this.rows[p]!.score.textContent = String(s.scores[p]);
     }
     this.scoreInfo.textContent = s.handNumber === 0 ? '' : `Hand ${s.handNumber} · Stock ${s.stock.length}`;

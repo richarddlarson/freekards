@@ -10,7 +10,6 @@ import {
   evaluate5,
   handName,
   splitPot,
-  STAKES,
   type DrawAction,
   type DrawState,
 } from '../../../src/logic/poker/index.js';

@@ -1,16 +1,13 @@
 /**
  * Spades (spec 17): setup screen and starting a game.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
-import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
+import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
+import { clearTable, demoFrom, menu, showTable, stage, } from '../app.js';
+import { portraitBadge, rulesButton, } from './common.js';
 import { SpadesTable, type SpadesGameResult } from '../table/spades-table.js';
-
-type CharacterDef = dialogue.CharacterDef;
 
 const SPADES_SEAT_LABELS = ['Partner', 'West', 'East'];
 
@@ -143,7 +140,10 @@ export function playSpades(prefs: profile.SpadesPrefs, demo: { seed?: number; au
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('spades-setup')) return (spadesSetup(), true);
+  if (hash.has('spades-setup')) {
+    spadesSetup();
+    return true;
+  }
   if (hash.has('spades')) {
     const target = hash.get('target') === '500' ? 500 : 300;
     playSpades({ ...spadesPrefs(), targetScore: target }, demoFrom(hash));

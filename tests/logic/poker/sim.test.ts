@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { STAKES } from '../../../src/logic/poker/index.js';
 import { simulateDraw, TEST_STAKES } from './helpers.js';
 
 describe('Five-Card Draw simulation (spec 19 §5.3)', () => {

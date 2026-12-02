@@ -515,7 +515,7 @@ ${line(flecks, C.fleck, 3)}
   const swirl = (c) => line(`M${f(c.x - c.r * 0.4)} ${f(c.y + c.r * 0.1)} q ${f(c.r * 0.3)} ${f(-c.r * 0.5)} ${f(c.r * 0.6)} ${f(-c.r * 0.1)}`, c.gray ? '#a8a09a' : C.hairShade, 3);
   const cloud = curls.map((c) => `<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${c.r + 4}" fill="${LINE}"/>`).join('') +
     `<ellipse cx="256" cy="250" rx="92" ry="90" fill="${C.hair}"/>` + curls.map(curl).join('') + curls.filter((_, i) => i % 2 === 0).map(swirl).join('');
-  const stuck = pencil(150, 100, 38, 96) + `<circle cx="222" cy="152" r="32" fill="${LINE}"/><circle cx="222" cy="152" r="28" fill="${C.hair}"/>` + swirl({ x: 222, y: 152, r: 28 });
+  const stuck = `${pencil(150, 100, 38, 96)}<circle cx="222" cy="152" r="32" fill="${LINE}"/><circle cx="222" cy="152" r="28" fill="${C.hair}"/>${swirl({ x: 222, y: 152, r: 28 })}`;
   const head = `<path d="M174 262 C174 194 212 164 256 164 C300 164 338 194 338 262 C338 338 302 402 256 402 C210 402 174 338 174 262 Z" fill="${C.skin}"${stroke()}/>
 <path d="M176 300 C178 344 202 384 238 398 C208 384 188 350 184 300 Z" fill="${C.skinShade}" opacity="0.5"/>`;
   const bangs = [

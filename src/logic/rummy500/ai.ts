@@ -5,7 +5,7 @@
 import { rankOf, suitOf, type Card } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
 import type { AiProfile } from '../core/skill.js';
-import { allMelds, bestArrangement, canLayOff, layOff, valueOf, type Meld } from '../rummy/melds.js';
+import { allMelds, bestArrangement, canLayOff, layOff, cardsValue, type Meld } from '../rummy/melds.js';
 import { legalDiscards, rummy500Value, takeableIndexes } from './engine.js';
 import type { Player, Rummy500Action, Rummy500Event, Rummy500State, TableMeld } from './types.js';
 
@@ -56,7 +56,7 @@ export function planMelds(hand: readonly Card[], table: readonly Meld[]): MeldPl
       break;
     }
   }
-  const points = valueOf(hand, val) - valueOf(rest, val);
+  const points = cardsValue(hand, val) - cardsValue(rest, val);
   return { melds: a.melds, layoffs, rest, points };
 }
 
@@ -66,7 +66,7 @@ function forcedPlan(card: Card, hand: readonly Card[], table: readonly Meld[]): 
   for (const m of allMelds(hand, 'both')) {
     if (!m.cards.includes(card)) continue;
     const p = planMelds(hand.filter((c) => !m.cards.includes(c)), [...table, m]);
-    const plan = { melds: [m, ...p.melds], layoffs: p.layoffs, rest: p.rest, points: p.points + valueOf(m.cards, val) };
+    const plan = { melds: [m, ...p.melds], layoffs: p.layoffs, rest: p.rest, points: p.points + cardsValue(m.cards, val) };
     if (!best || plan.points > best.points) best = plan;
   }
   const t = table.findIndex((m) => canLayOff(card, m, 'both'));
@@ -141,7 +141,7 @@ export function createRummy500Ai(profile: AiProfile, seed: number): Rummy500AiPl
         const plan = i === top ? planMelds(h, state.melds) : forcedPlan(taken[0]!, h, state.melds);
         if (!plan) continue;
         const left = taken.filter((c) => plan.rest.includes(c));
-        let score = plan.points - base - stuck * valueOf(left, val);
+        let score = plan.points - base - stuck * cardsValue(left, val);
         if (state.stock.length >= T.deepStock) score += T.extraCardCredit * (taken.length - 1);
         if (i < top) score -= T.minGain;
         if (score > bestScore) {

@@ -27,7 +27,7 @@ export interface BlackjackAiPlayer {
 }
 
 /** A careful hunch: never risk busting from 12 up, double only 11, split only Aces and 8s. */
-export function cautiousMove(s: BjState, seat: number, legal: readonly BjMove[]): BjMove {
+export function cautiousMove(s: BjState, legal: readonly BjMove[]): BjMove {
   const h = activeHand(s)!;
   const { total, soft } = handValue(h.cards);
   const pair = h.cards.length === 2 && cardPoints(h.cards[0]!) === cardPoints(h.cards[1]!);
@@ -38,7 +38,7 @@ export function cautiousMove(s: BjState, seat: number, legal: readonly BjMove[])
 }
 
 /** A bold hunch: hit anything under 17, double 9 to 11 and soft hands against anything, split any pair but 5s. */
-export function boldMove(s: BjState, seat: number, legal: readonly BjMove[]): BjMove {
+export function boldMove(s: BjState, legal: readonly BjMove[]): BjMove {
   const h = activeHand(s)!;
   const { total, soft } = handValue(h.cards);
   const pair = h.cards.length === 2 && cardPoints(h.cards[0]!) === cardPoints(h.cards[1]!);
@@ -65,7 +65,7 @@ export function createBlackjackAi(profile: AiProfile, seed: number): BlackjackAi
       const legal = legalMoves(s, seat);
       if (legal.length === 0) throw new Error("not this player's turn");
       const h = activeHand(s)!;
-      const move = rng.next() < skill ? basicStrategy(h.cards, dealerUpCard(s)!, s.rules, legal) : rng.next() < risk ? boldMove(s, seat, legal) : cautiousMove(s, seat, legal);
+      const move = rng.next() < skill ? basicStrategy(h.cards, dealerUpCard(s)!, s.rules, legal) : rng.next() < risk ? boldMove(s, legal) : cautiousMove(s, legal);
       return legal.includes(move) ? move : handValue(h.cards).total >= 17 ? 'stand' : 'hit';
     },
   };

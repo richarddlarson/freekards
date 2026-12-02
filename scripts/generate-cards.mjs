@@ -290,7 +290,7 @@ function courtCard(kind, suit) {
 <g clip-path="url(#p)">${half}<g transform="rotate(180 125 175)">${half}</g></g>
 <line x1="48" y1="175" x2="202" y2="175" stroke="${robe.accent}" stroke-width="2.5"/>`;
   const s = COURT_SCALE;
-  return frame(index(kind, suit) + `<g transform="translate(${125 - 125 * s} ${175 - 175 * s}) scale(${s})">${panel}</g>`);
+  return frame(`${index(kind, suit)}<g transform="translate(${125 - 125 * s} ${175 - 175 * s}) scale(${s})">${panel}</g>`);
 }
 
 // ---------------------------------------------------------------- backs

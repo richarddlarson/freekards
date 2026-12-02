@@ -4,7 +4,7 @@
  * Each game (Hearts, Spades) subclasses it and adds its own phases, score panel, and dialogs.
  * Game state is only changed through engine actions.
  */
-import { dialogue, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
+import { type dialogue, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
 import { audio } from '../audio.js';

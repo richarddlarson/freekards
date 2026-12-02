@@ -15,6 +15,9 @@
     "start": "npm run build && electron .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "lint": "biome lint",
+    "format": "biome format --write",
+    "format:check": "biome format",
     "licenses": "node scripts/check-licenses.mjs",
     "dist": "npm run build && npm run licenses && electron-builder",
     "dist:win": "npm run build && npm run licenses && electron-builder --win --x64 --arm64",
@@ -28,6 +31,7 @@
     "voices": "python3 scripts/build-voices.py"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.7",
     "@cyclonedx/cyclonedx-npm": "7.0.1",
     "@types/node": "26.6.6",
     "electron": "45.4.1",

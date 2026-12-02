@@ -1,16 +1,13 @@
 /**
  * Kings Corners (spec 21): setup screen and starting a game.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
-import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
+import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
+import { clearTable, demoFrom, menu, showTable, stage, type Demo } from '../app.js';
+import { portraitBadge, rulesButton, } from './common.js';
 import { KingsTable, type KingsGameResult } from '../table/kings-table.js';
-
-type CharacterDef = dialogue.CharacterDef;
 
 const KINGS_SEAT_NAMES: Record<2 | 3 | 4, string[]> = { 2: ['Opponent'], 3: ['West', 'East'], 4: ['West', 'North', 'East'] };
 
@@ -177,7 +174,10 @@ export function playKings(prefs: profile.KingsPrefs, demo: Demo = {}): void {
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('kings-setup')) return (kingsSetup(), true);
+  if (hash.has('kings-setup')) {
+    kingsSetup();
+    return true;
+  }
   if (hash.has('kings')) {
     const players = Number(hash.get('players') ?? 4);
     const target = hash.get('target');

@@ -5,7 +5,7 @@
  * after each action the game lays all cards out again (`layoutCards`) and the sprites fly there.
  * Gin Rummy and Rummy 500 subclass it. Game state is only changed through engine actions.
  */
-import { DISPLAY_SUIT_ORDER, layout, rankOf, rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
+import { DISPLAY_SUIT_ORDER, layout, rankOf, type rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
 import { audio } from '../audio.js';

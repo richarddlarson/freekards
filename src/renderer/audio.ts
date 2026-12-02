@@ -74,7 +74,6 @@ class AudioEngine {
 
   private playlist: AudioManifest['music'] = [];
   private current: { source: AudioBufferSourceNode; gain: GainNode; id: string } | null = null;
-  private musicTimer = 0;
   /** Audio-clock time at which the next crossfade starts (the clock stops while the app is hidden). */
   private crossfadeAt = Infinity;
   private musicStarted = false;
@@ -255,7 +254,7 @@ class AudioEngine {
     if (this.musicStarted || manifest.music.length === 0 || !this.ensure()) return;
     this.musicStarted = true;
     void this.nextTrack(TUNING.firstFadeInS);
-    this.musicTimer = window.setInterval(() => {
+    window.setInterval(() => {
       if (this.ctx && this.ctx.currentTime >= this.crossfadeAt) {
         this.crossfadeAt = Infinity;
         void this.nextTrack(TUNING.crossfadeS);

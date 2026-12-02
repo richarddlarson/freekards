@@ -292,7 +292,7 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
       const nil = spades.teamSeats(t).some((st) => this.state.bids[st] === 0);
       return `${r.contract}${nil ? ' + Nil' : ''}`;
     }));
-    row('Won', both((r, t) => String(spades.teamSeats(t).reduce<number>((sum, st) => sum + this.state.won[st], 0))));
+    row('Won', both((_r, t) => String(spades.teamSeats(t).reduce<number>((sum, st) => sum + this.state.won[st], 0))));
     row('Contract', both((r) => (r.contract === 0 ? '—' : `${signed(r.contractPoints)}${r.made ? '' : ' (set)'}`)));
     row('Bags', both((r) => signed(r.bags)));
     if (results.some((r) => r.nils.length > 0)) {

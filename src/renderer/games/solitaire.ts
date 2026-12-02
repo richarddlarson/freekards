@@ -1,13 +1,12 @@
 /**
  * Solitaire (spec 20): setup screen and starting a game.
  */
-import { blackjack, casino, poker, profile, Rng, solitaire, type Difficulty, type dialogue, type hearts } from '../../logic/index.js';
+import { profile, Rng, solitaire, } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
-import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
+import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
+import { clearTable, demoFrom, menu, showTable, stage, type Demo } from '../app.js';
+import { portraitBadge, rulesButton, } from './common.js';
 import { SolitaireTable, type SolitaireGameResult, type SolitaireRecord } from '../table/solitaire-table.js';
 
 const SOLITAIRE_GAME_TEXT: Record<solitaire.SolitaireGame, [string, string]> = {
@@ -173,7 +172,10 @@ export function playSolitaire(prefs: profile.SolitairePrefs, demo: Demo = {}): v
 }
 
 export function route(hash: URLSearchParams): boolean {
-  if (hash.has('solitaire-setup')) return (solitaireSetup(), true);
+  if (hash.has('solitaire-setup')) {
+    solitaireSetup();
+    return true;
+  }
   if (hash.has('solitaire')) {
     const game = hash.get('game') as solitaire.SolitaireGame | null;
     const option = Number(hash.get('option') ?? 1);

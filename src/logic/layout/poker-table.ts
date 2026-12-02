@@ -80,7 +80,7 @@ export interface PokerLayout {
 export function pokerLayout(vp: Viewport): PokerLayout {
   const P = POKER_LAYOUT;
   const base = baseLayout(vp);
-  const { width, height } = base;
+  const { height } = base;
   const c = base.center;
   const handY = height - LAYOUT.margin - CARD_H / 2;
   const portrait = (s: 1 | 2 | 3) => base.seats[s].portrait;
