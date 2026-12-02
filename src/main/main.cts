@@ -4,7 +4,7 @@
  * and opening the runtime's license notices for the Credits screen.
  * The game itself runs entirely in the renderer.
  */
-import { app, BrowserWindow, ipcMain, Menu, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, session, shell } from 'electron';
 import * as path from 'node:path';
 import { promises as fs } from 'node:fs';
 
@@ -115,9 +115,10 @@ function createWindow(): BrowserWindow {
     win.show();
   });
 
-  // Never navigate away from the app or open new windows; external links go to the system browser.
+  // Never navigate away from the app or open new windows; external https links go to the system
+  // browser (D-129). Anything else (http, file, custom schemes) is simply refused.
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//.test(url)) void shell.openExternal(url);
+    if (/^https:\/\//.test(url)) void shell.openExternal(url);
     return { action: 'deny' };
   });
   win.webContents.on('will-navigate', (event, url) => {
@@ -158,6 +159,12 @@ if (!app.requestSingleInstanceLock()) {
 
   registerStore();
   registerNotices();
+  void app.whenReady().then(() => {
+    // The game never needs the camera, microphone, location, notifications, or any other device
+    // permission, so every request and check is refused (D-129).
+    session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
+    session.defaultSession.setPermissionCheckHandler(() => false);
+  });
 
   void app.whenReady().then(() => {
     mainWindow = createWindow();

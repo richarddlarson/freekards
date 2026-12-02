@@ -148,6 +148,20 @@
       "usedIn": ".github/workflows/pages.yml"
     },
     {
+      "name": "actions/attest-build-provenance",
+      "version": "v4.2.2",
+      "commit": "4d101475d8b20a2381f78447822ac1eab6504dd8",
+      "title": "GitHub Action actions/attest-build-provenance",
+      "kind": "ci-action",
+      "origin": "third-party",
+      "author": "GitHub",
+      "source": "https://github.com/actions/attest-build-provenance",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/LICENSE",
+      "scope": "build",
+      "usedIn": ".github/workflows/build.yml"
+    },
+    {
       "name": "dmgbuild bundle (electron-builder-binaries dmg-builder@1.2.5)",
       "version": "dmgbuild cc96fa2 (base v1.6.7) with Python 3.14.10; bundles dmgbuild-bundle-arm64-75c8a6c.tar.gz and dmgbuild-bundle-x86_64-75c8a6c.tar.gz",
       "source": "https://github.com/electron-userland/electron-builder-binaries/releases/tag/dmg-builder%401.2.5",

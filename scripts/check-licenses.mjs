@@ -177,6 +177,20 @@ tools.forEach((t, idx) => {
   for (const f of ['name', 'source', 'license']) if (!t[f]) errors.push(`build-tools.json entry ${idx} is missing "${f}"`);
 });
 
+// Every action a workflow uses must be in build-tools.json with the same pinned commit (D-128), so a
+// Dependabot bump can't change a build tool without its register entry and license being checked.
+const workflowDir = join(root, '.github', 'workflows');
+for (const wf of readdirSync(workflowDir).filter((f) => /\.ya?ml$/.test(f))) {
+  const text = readFileSync(join(workflowDir, wf), 'utf8');
+  for (const m of text.matchAll(/uses:\s*([\w.-]+\/[\w./-]+)@([0-9a-f]{40})/g)) {
+    const [, name, commit] = m;
+    const entry = tools.find((t) => t.name === name && t.kind === 'ci-action');
+    if (!entry) errors.push(`${wf}: action ${name} is not in sbom/build-tools.json`);
+    else if (entry.commit !== commit) errors.push(`${wf}: action ${name}@${commit} doesn't match build-tools.json (${entry.commit})`);
+  }
+  for (const m of text.matchAll(/uses:\s*([\w.-]+\/[\w./-]+)@(?![0-9a-f]{40}\b)(\S+)/g)) errors.push(`${wf}: action ${m[1]}@${m[2]} is not pinned to a full commit SHA`);
+}
+
 // ---------------------------------------------------------------- report
 
 console.log(`License check: ${shipped.length} shipped component(s), ${dev.length} development component(s), ${entries.length} asset entr(ies), ${tools.length} build tool(s).`);
@@ -186,4 +200,5 @@ if (errors.length > 0) {
   console.error(`License check FAILED with ${errors.length} error(s).`);
   process.exit(1);
 }
+
 console.log('License check passed.');

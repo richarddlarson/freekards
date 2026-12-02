@@ -95,6 +95,10 @@ Status: **[Confirmed]** built 2026-11-25 (D-066). Layout in spec 12 §1.
 
 ## 6. Process rules
 - **Adding a dependency or asset** means updating the SBOM or asset register **in the same commit**.
+- **CI Actions are build tools too** (D-128): every `uses:` in `.github/workflows/` must be pinned to a
+  full commit SHA and listed in `sbom/build-tools.json` with that same commit; `npm run licenses`
+  fails otherwise. So an Action update (by hand or by Dependabot) can't land without its register
+  entry and license being checked.
 - Before adding anything third-party, check its license against §2 and record its source URL.
   If the license is unclear, it is not used.
 - **Author wishes count.** Even when a license technically allows use, we do not use work whose

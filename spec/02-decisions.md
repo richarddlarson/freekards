@@ -1611,3 +1611,35 @@ Template:
   jobs. A job's `timeout-minutes` only counts once the job is running, so it can't shorten that wait;
   offered the alternatives, the owner chose the automatic retry. Matching GitHub's own annotation
   means a run cancelled because a newer push replaced it, or a real failure, is never retried.
+
+## D-128 — Repository protection on GitHub
+- Date: 2026-12-01
+- Status: Accepted (the owner chose each item)
+- Decision: Rulesets protect `main` (pull requests only, merge commits, every CI check required, no
+  force-push or deletion; the admin bypass works only through a pull request) and the `v*` tags (only
+  the owner creates them; none can be moved or deleted). Squash and rebase merging are off and merged
+  branches are deleted. Dependabot alerts, security updates, and weekly version updates; CodeQL
+  default setup; private vulnerability reporting; Actions pinned to commit SHAs (enforced); approval
+  for every outside contributor's workflows. Details: spec 04 §Repository protection.
+- Why: Owner, 2026-12-01: "with all the current cybersecurity alarms going on, are there things we can
+  change in the repo… to be more secure and locked-down". `main` had no protection at all, so one
+  leaked token or mistaken push could rewrite history or skip CI, and a moved tag could make a release
+  that doesn't match its reviewed code. Nobody was alerted to vulnerable dependencies. The admin bypass
+  stays usable only through a pull request, so even the owner's own token can't push around the checks.
+  Tags can no longer be moved, which D-084 once did for an unpublished tag; that now needs a deliberate
+  settings change.
+
+## D-129 — App and release hardening
+- Date: 2026-12-01
+- Status: Accepted (the owner chose each item)
+- Decision: Electron fuses lock the packaged app (no run-as-Node, NODE_OPTIONS, or inspector; only the
+  integrity-checked `app.asar` loads). The app refuses every device permission, opens only `https`
+  links, and ships a Content-Security-Policy without the dev server's websocket. Releases carry
+  `SHA256SUMS` and GitHub build-provenance attestations. The build-only tools with advisories were
+  updated (`cross-spawn`, `tar` by `npm audit fix`; `minimatch` 9 and 10 overridden to 11.0.10 in
+  `package.json`), leaving `npm audit` at 0. Details: runtimes/electron.md §Process model and §CI.
+- Why: The fuses stop the installed, trusted FreeKards program from being used to run someone else's
+  code, a common way malware hides. Checksums and attestations let anyone confirm an installer is the
+  one CI built, which matters more while the installers are unsigned (Q3). The tools with advisories
+  only run at build time, but they run on our build machines; minimatch 11 keeps the same API, and the
+  Mac universal build (its only user) is checked by CI's Mac jobs.

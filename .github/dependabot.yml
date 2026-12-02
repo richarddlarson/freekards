@@ -1,0 +1,24 @@
+# Dependency updates (D-128, spec 04 §Repository protection). Weekly and grouped, so there are a few
+# pull requests a week at most. Every update is a dependency change: CI's license gate checks it, and
+# an updated Action needs its sbom/build-tools.json entry (commit and license) updated in the same PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      build-tools:
+        dependency-type: development
+    labels: [dependencies]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
+    labels: [dependencies]

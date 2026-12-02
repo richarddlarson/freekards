@@ -786,82 +786,6 @@
     },
     {
       "type": "library",
-      "name": "balanced-match",
-      "version": "1.0.2",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/balanced-match@1.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@electron/universal/node_modules/balanced-match"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "brace-expansion",
-      "version": "2.1.8",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/brace-expansion@2.1.8",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@electron/universal/node_modules/brace-expansion"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "fs-extra",
       "version": "11.4.1",
       "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|fs-extra@11.4.1",
@@ -901,25 +825,25 @@
     {
       "type": "library",
       "name": "minimatch",
-      "version": "9.0.9",
-      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+      "version": "11.0.10",
+      "bom-ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
       "licenses": [
         {
           "license": {
-            "id": "ISC",
+            "id": "BlueOak-1.0.0",
             "acknowledgement": "declared"
           }
         }
       ],
-      "purl": "pkg:npm/minimatch@9.0.9",
+      "purl": "pkg:npm/minimatch@11.0.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "381c0137d00be1daa61139694b6cdab31faf4de59c956ce46e57d993b2930398f78de38e373fed4429d9a26532bcd83cdf02f966ff52b3a1cc2570202fc47662"
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1171,6 +1095,45 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@isaacs/fs-minipass"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nonrecursive-glob-match",
+      "group": "@isaacs",
+      "version": "1.1.0",
+      "bom-ref": "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@isaacs/nonrecursive-glob-match"
         }
       ]
     },
@@ -4283,6 +4246,44 @@
     },
     {
       "type": "library",
+      "name": "minimatch",
+      "version": "11.0.10",
+      "bom-ref": "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimatch@11.0.10",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/app-builder-lib/node_modules/minimatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "semver",
       "version": "7.7.4",
       "bom-ref": "cardtable@1.2.0|app-builder-lib@26.18.0|semver@7.7.4",
@@ -5692,8 +5693,8 @@
     {
       "type": "library",
       "name": "cross-spawn",
-      "version": "7.0.6",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6",
+      "version": "7.1.2",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2",
       "licenses": [
         {
           "license": {
@@ -5702,15 +5703,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "purl": "pkg:npm/cross-spawn@7.1.2",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+          "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b95d903963f69d6ceccb668ca7c69189b862f5d9731791e0879487681f4e893184c834e2249cb1d2ecb9d505ddc966ed00736e6b85c9cd429c6b73b3294777bc"
+              "content": "f013cadabfac2960bcb038a74702f0ac532ada55d3041c33618101f4b882ce77ccbab3a2e053af41f96add738b186f873dd3125697be93fb3debe02d0c43a03e"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -5731,7 +5732,7 @@
       "type": "library",
       "name": "isexe",
       "version": "2.0.0",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0",
       "licenses": [
         {
           "license": {
@@ -5769,7 +5770,7 @@
       "type": "library",
       "name": "which",
       "version": "2.0.2",
-      "bom-ref": "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+      "bom-ref": "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
       "licenses": [
         {
           "license": {
@@ -10274,44 +10275,6 @@
     },
     {
       "type": "library",
-      "name": "minimatch",
-      "version": "10.2.6",
-      "bom-ref": "cardtable@1.2.0|minimatch@10.2.6",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimatch@10.2.6",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimatch"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "minimist",
       "version": "1.2.8",
       "bom-ref": "cardtable@1.2.0|minimist@1.2.8",
@@ -13434,8 +13397,8 @@
     {
       "type": "library",
       "name": "tar",
-      "version": "7.5.23",
-      "bom-ref": "cardtable@1.2.0|tar@7.5.23",
+      "version": "7.5.21",
+      "bom-ref": "cardtable@1.2.0|tar@7.5.21",
       "licenses": [
         {
           "license": {
@@ -13444,15 +13407,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/tar@7.5.23",
+      "purl": "pkg:npm/tar@7.5.21",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/tar/-/tar-7.5.23.tgz",
+          "url": "https://registry.npmjs.org/tar/-/tar-7.5.21.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "964ba4cdda069e06472595f15b84bf138169f608530e5c995eb40644da09fcb5ef0ca717513ab6b20e7241eef8a68ed5a1e6ba9ff20dd3dfb013f42f24c8a27c"
+              "content": "5dd86d0af94ccb0c31a425bc604ab794e5c126950f4d1d8e1c77302cf3b71f0b09a8e1dad8e93fa09eebb86ce9f89acaa113d50b327001d123a8b5bfbcd44f1c"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -13473,7 +13436,7 @@
       "type": "library",
       "name": "yallist",
       "version": "5.0.0",
-      "bom-ref": "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0",
+      "bom-ref": "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0",
       "licenses": [
         {
           "license": {
@@ -14974,20 +14937,11 @@
       "dependsOn": [
         "cardtable@1.2.0|@electron/asar@3.4.1",
         "cardtable@1.2.0|@electron/universal@2.0.3|fs-extra@11.4.1",
-        "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+        "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
         "cardtable@1.2.0|@malept/cross-spawn-promise@2.0.0",
         "cardtable@1.2.0|debug@4.4.3",
         "cardtable@1.2.0|dir-compare@4.2.0",
         "cardtable@1.2.0|plist@3.1.0"
-      ]
-    },
-    {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2"
-    },
-    {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8",
-      "dependsOn": [
-        "cardtable@1.2.0|@electron/universal@2.0.3|balanced-match@1.0.2"
       ]
     },
     {
@@ -14999,9 +14953,10 @@
       ]
     },
     {
-      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@9.0.9",
+      "ref": "cardtable@1.2.0|@electron/universal@2.0.3|minimatch@11.0.10",
       "dependsOn": [
-        "cardtable@1.2.0|@electron/universal@2.0.3|brace-expansion@2.1.8"
+        "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+        "cardtable@1.2.0|brace-expansion@5.1.0"
       ]
     },
     {
@@ -15048,6 +15003,9 @@
       ]
     },
     {
+      "ref": "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0"
+    },
+    {
       "ref": "cardtable@1.2.0|@jridgewell/resolve-uri@3.1.3"
     },
     {
@@ -15063,7 +15021,7 @@
     {
       "ref": "cardtable@1.2.0|@malept/cross-spawn-promise@2.0.0",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6"
+        "cardtable@1.2.0|cross-spawn@7.1.2"
       ]
     },
     {
@@ -15373,6 +15331,7 @@
         "cardtable@1.2.0|ajv@8.20.0",
         "cardtable@1.2.0|app-builder-lib@26.18.0|@electron/get@3.1.0",
         "cardtable@1.2.0|app-builder-lib@26.18.0|ci-info@4.3.1",
+        "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
         "cardtable@1.2.0|app-builder-lib@26.18.0|semver@7.7.4",
         "cardtable@1.2.0|asn1js@3.1.0",
         "cardtable@1.2.0|async-exit-hook@2.0.1",
@@ -15393,12 +15352,11 @@
         "cardtable@1.2.0|js-yaml@4.3.2",
         "cardtable@1.2.0|json5@2.2.3",
         "cardtable@1.2.0|lazy-val@1.0.5",
-        "cardtable@1.2.0|minimatch@10.2.6",
         "cardtable@1.2.0|pkijs@3.4.3",
         "cardtable@1.2.0|plist@3.1.0",
         "cardtable@1.2.0|proper-lockfile@4.1.2",
         "cardtable@1.2.0|resedit@1.7.2",
-        "cardtable@1.2.0|tar@7.5.23",
+        "cardtable@1.2.0|tar@7.5.21",
         "cardtable@1.2.0|temp-file@3.4.0",
         "cardtable@1.2.0|tiny-async-pool@1.3.0",
         "cardtable@1.2.0|unzipper@0.12.5",
@@ -15439,6 +15397,13 @@
       "ref": "cardtable@1.2.0|app-builder-lib@26.18.0|jsonfile@4.0.0",
       "dependsOn": [
         "cardtable@1.2.0|graceful-fs@4.2.12"
+      ]
+    },
+    {
+      "ref": "cardtable@1.2.0|app-builder-lib@26.18.0|minimatch@11.0.10",
+      "dependsOn": [
+        "cardtable@1.2.0|@isaacs/nonrecursive-glob-match@1.1.0",
+        "cardtable@1.2.0|brace-expansion@5.1.0"
       ]
     },
     {
@@ -15510,7 +15475,7 @@
         "cardtable@1.2.0|@types/debug@4.1.13",
         "cardtable@1.2.0|builder-util-runtime@9.7.0",
         "cardtable@1.2.0|chalk@4.1.2",
-        "cardtable@1.2.0|cross-spawn@7.0.6",
+        "cardtable@1.2.0|cross-spawn@7.1.2",
         "cardtable@1.2.0|debug@4.4.3",
         "cardtable@1.2.0|fs-extra@10.1.0",
         "cardtable@1.2.0|http-proxy-agent@7.0.2",
@@ -15612,20 +15577,20 @@
       "ref": "cardtable@1.2.0|cross-dirname@0.1.0"
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6",
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+        "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
         "cardtable@1.2.0|path-key@3.1.1",
         "cardtable@1.2.0|shebang-command@2.0.0"
       ]
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0"
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0"
     },
     {
-      "ref": "cardtable@1.2.0|cross-spawn@7.0.6|which@2.0.2",
+      "ref": "cardtable@1.2.0|cross-spawn@7.1.2|which@2.0.2",
       "dependsOn": [
-        "cardtable@1.2.0|cross-spawn@7.0.6|isexe@2.0.0"
+        "cardtable@1.2.0|cross-spawn@7.1.2|isexe@2.0.0"
       ]
     },
     {
@@ -16246,12 +16211,6 @@
       "ref": "cardtable@1.2.0|mimic-response@1.0.1"
     },
     {
-      "ref": "cardtable@1.2.0|minimatch@10.2.6",
-      "dependsOn": [
-        "cardtable@1.2.0|brace-expansion@5.1.0"
-      ]
-    },
-    {
       "ref": "cardtable@1.2.0|minimist@1.2.8"
     },
     {
@@ -16298,7 +16257,7 @@
         "cardtable@1.2.0|nopt@9.0.0",
         "cardtable@1.2.0|proc-log@6.1.0",
         "cardtable@1.2.0|semver@7.8.6",
-        "cardtable@1.2.0|tar@7.5.23",
+        "cardtable@1.2.0|tar@7.5.21",
         "cardtable@1.2.0|tinyglobby@0.2.17"
       ]
     },
@@ -16673,17 +16632,17 @@
       ]
     },
     {
-      "ref": "cardtable@1.2.0|tar@7.5.23",
+      "ref": "cardtable@1.2.0|tar@7.5.21",
       "dependsOn": [
         "cardtable@1.2.0|@isaacs/fs-minipass@4.0.1",
         "cardtable@1.2.0|chownr@3.0.0",
         "cardtable@1.2.0|minipass@7.1.3",
         "cardtable@1.2.0|minizlib@3.1.0",
-        "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0"
+        "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0"
       ]
     },
     {
-      "ref": "cardtable@1.2.0|tar@7.5.23|yallist@5.0.0"
+      "ref": "cardtable@1.2.0|tar@7.5.21|yallist@5.0.0"
     },
     {
       "ref": "cardtable@1.2.0|temp-file@3.4.0",

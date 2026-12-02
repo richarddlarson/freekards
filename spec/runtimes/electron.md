@@ -245,8 +245,18 @@ To try the current checkout on a Linux desktop without installing it:
   written to `.tmp`, the old file copied to `.bak`, then renamed. Reads fall back to `.bak` if the
   main file is missing or not valid JSON.
 - **[Confirmed]** No remote content. A Content-Security-Policy in `index.html` allows only `'self'`
-  (plus `ws://localhost:*` for the Vite dev server). In-app navigation is blocked. `window.open` is
-  denied, and http(s) links open in the system browser through `shell.openExternal`.
+  (plus `ws://localhost:*` for the Vite dev server, which the production build removes: the
+  `productionCsp` plugin in `vite.config.ts`, tested, D-129). In-app navigation is blocked.
+  `window.open` is denied, and only `https` links open in the system browser through
+  `shell.openExternal` (D-129).
+- **[Confirmed]** Device permissions (D-129): the default session refuses every permission request
+  and check (camera, microphone, location, notifications, and the rest); the game needs none.
+- **[Confirmed]** Electron fuses (D-129), set by electron-builder's `electronFuses` when packaging:
+  RunAsNode off, NODE_OPTIONS off, Node inspector flags off, embedded asar integrity validation on,
+  only load the app from `app.asar`, cookie encryption on. File-protocol privileges stay on, because
+  the renderer fetches its own sounds over `file://`. Checked on a packaged Linux build with
+  `npx @electron/fuses read --app …` (and `ELECTRON_RUN_AS_NODE=1` no longer runs code); the CI Mac
+  launch test checks the Mac build starts.
 
 ## Native feel
 - **[Confirmed]** Standard OS window frame, 1280×800 by default (minimum 960×600), shown maximized
@@ -329,7 +339,13 @@ To try the current checkout on a Linux desktop without installing it:
 - **Triggers:** push to `main` (that is, a merged PR), push of a `v*` tag, pull requests, and manual
   runs (`workflow_dispatch`). Session branches are built through their PR (D-059), not on every
   branch push, so each change isn't built twice. A concurrency group per workflow and ref cancels superseded runs.
-- **Permissions:** `contents: read` for the whole workflow. Only the `release` job gets `contents: write`.
+- **Permissions:** `contents: read` for the whole workflow. Only the `release` job gets
+  `contents: write`, plus `id-token: write` and `attestations: write` to sign the attestations.
+- **Release integrity (D-129):** the `release` job writes `SHA256SUMS` for the installers and
+  attaches it, and creates a GitHub build-provenance attestation for every installer
+  (`actions/attest-build-provenance`). Anyone can check a download with `sha256sum -c` against
+  `SHA256SUMS`, or with `gh attestation verify <file> --repo richarddlarson/freekards`, which proves it
+  was built by this workflow from the tagged commit.
 - **Retry when GitHub has no machine (D-127):** `.github/workflows/retry.yml` (name `retry`) runs
   when a `build` run finishes as a failure, on attempts 1 and 2 only (so at most 3 attempts in all).
   It lists the attempt's failed and cancelled jobs. If every one of them ran **zero steps** and carries
