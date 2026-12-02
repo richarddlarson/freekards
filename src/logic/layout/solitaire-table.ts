@@ -145,7 +145,8 @@ export function cardSpots(L: SolitaireLayout, s: SolitaireState): Map<CardKey, C
     } else if (p.kind === 'stock') {
       p.cards.forEach((c, i) => {
         // Spider shows each deal still to come as its own stack; other stocks are one slightly raised stack.
-        const x = s.game === 'spider' ? a.x - (Math.ceil(n / 10) - 1 - Math.floor(i / 10)) * S.stockDealStep : a.x - Math.floor(i / 6) * 0.6;
+        const x =
+          s.game === 'spider' ? a.x - (Math.ceil(n / 10) - 1 - Math.floor(i / 10)) * S.stockDealStep : a.x - Math.floor(i / 6) * 0.6;
         out.set(c, { p: { x, y: a.y - (s.game === 'spider' ? 0 : Math.floor(i / 6)), rot: 0, scale }, up: false, z: z++ });
       });
     } else if (p.kind === 'waste' && s.game === 'klondike' && s.option === 3) {

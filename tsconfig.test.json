@@ -1,23 +1,13 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "lib": [
-      "ES2023"
-    ],
-    "types": [
-      "node"
-    ],
+    "lib": ["ES2023"],
+    "types": ["node"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "noEmit": true,
     "resolveJsonModule": true
   },
-  "include": [
-    "tests/**/*.ts",
-    "src/logic/**/*.ts",
-    "spec/content/**/*.json"
-  ],
-  "exclude": [
-    "tests/renderer/**"
-  ]
+  "include": ["tests/**/*.ts", "src/logic/**/*.ts", "spec/content/**/*.json"],
+  "exclude": ["tests/renderer/**"]
 }

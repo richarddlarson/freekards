@@ -1,15 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": [
-      "src/**",
-      "tests/**",
-      "scripts/**",
-      "*.ts",
-      "*.json",
-      ".github/**/*.json",
-      "!**/*.d.ts"
-    ]
+    "includes": ["src/**", "tests/**", "scripts/**", "*.ts", "*.json", ".github/**/*.json", "!**/*.d.ts"]
   },
   "vcs": {
     "enabled": true,
@@ -55,6 +47,11 @@
       "source": {
         "organizeImports": "off"
       }
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
     }
   }
 }

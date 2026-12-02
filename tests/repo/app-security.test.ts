@@ -22,7 +22,9 @@ describe('app hardening (D-129)', () => {
 
   it('packages with the Electron fuses locked down', () => {
     const yml = readFileSync(join(root, 'electron-builder.yml'), 'utf8');
-    const fuses = Object.fromEntries([...yml.split('electronFuses:')[1]!.matchAll(/^ {2}(\w+): (true|false)$/gm)].map((m) => [m[1], m[2] === 'true']));
+    const fuses = Object.fromEntries(
+      [...yml.split('electronFuses:')[1]!.matchAll(/^ {2}(\w+): (true|false)$/gm)].map((m) => [m[1], m[2] === 'true']),
+    );
     expect(fuses).toMatchObject({
       runAsNode: false,
       enableNodeOptionsEnvironmentVariable: false,

@@ -41,7 +41,13 @@ import * as blackjack from './games/blackjack.js';
 
 // Native-app feel: no browser context menu, no ctrl+wheel zoom (spec runtimes/electron.md).
 window.addEventListener('contextmenu', (e) => e.preventDefault());
-window.addEventListener('wheel', (e) => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+window.addEventListener(
+  'wheel',
+  (e) => {
+    if (e.ctrlKey) e.preventDefault();
+  },
+  { passive: false },
+);
 
 audio.setVolumes(loadSettings().volumes);
 audio.setMusicChoice(loadSettings().musicTrack);
@@ -117,12 +123,16 @@ async function start(): Promise<void> {
   if (hash.has('who')) return whoIsPlaying();
   if (hash.has('stats')) {
     statsPage();
-    if (hash.has('regulars')) document.querySelectorAll<HTMLElement>('.stats-section:last-child .stats-tabs button')[1]?.dispatchEvent(new PointerEvent('pointerup', { button: 0 }));
+    if (hash.has('regulars'))
+      document
+        .querySelectorAll<HTMLElement>('.stats-section:last-child .stats-tabs button')[1]
+        ?.dispatchEvent(new PointerEvent('pointerup', { button: 0 }));
     return;
   }
   if (hash.has('about')) {
     aboutPage();
-    if (hash.has('licenses')) document.querySelectorAll('.about-tabs button')[1]?.dispatchEvent(new PointerEvent('pointerup', { button: 0 }));
+    if (hash.has('licenses'))
+      document.querySelectorAll('.about-tabs button')[1]?.dispatchEvent(new PointerEvent('pointerup', { button: 0 }));
     return;
   }
   if (hash.has('settings')) {

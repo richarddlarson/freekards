@@ -10,14 +10,7 @@
 import { rankOf, suitOf, type Card, type Suit } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
 import type { AiProfile } from '../core/skill.js';
-import {
-  JACK_OF_DIAMONDS,
-  QUEEN_OF_SPADES,
-  cardsPoints,
-  isPointCard,
-  legalPlays,
-  trickWinner,
-} from './engine.js';
+import { JACK_OF_DIAMONDS, QUEEN_OF_SPADES, cardsPoints, isPointCard, legalPlays, trickWinner } from './engine.js';
 import { SEATS, type HeartsState, type Seat } from './types.js';
 
 /** Tuning constants (documented in spec 06 §5). */
@@ -200,13 +193,7 @@ export function scorePlay(card: Card, ctx: PlayContext): number {
   return v;
 }
 
-export function choosePlayCard(
-  state: HeartsState,
-  seat: Seat,
-  profile: AiProfile,
-  rng: Rng,
-  moon = false,
-): Card {
+export function choosePlayCard(state: HeartsState, seat: Seat, profile: AiProfile, rng: Rng, moon = false): Card {
   const legal = legalPlays(state, seat);
   if (legal.length === 0) throw new Error(`Seat ${seat} has no legal play`);
   if (legal.length === 1) return legal[0]!;
@@ -214,10 +201,7 @@ export function choosePlayCard(
   // Skill roll: below skill → play the best-scored card.
   const roll = rng.next();
   const memory = rng.next() < profile.skill;
-  const played = new Set<Card>([
-    ...state.tricks.flatMap((t) => t.plays.map((p) => p.card)),
-    ...state.trick.plays.map((p) => p.card),
-  ]);
+  const played = new Set<Card>([...state.tricks.flatMap((t) => t.plays.map((p) => p.card)), ...state.trick.plays.map((p) => p.card)]);
   const hand = state.hands[seat];
   const ctx: PlayContext = {
     hand,

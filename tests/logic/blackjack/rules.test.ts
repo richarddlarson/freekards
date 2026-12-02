@@ -85,7 +85,11 @@ describe('a round (spec 23 §1.1)', () => {
     const stand = run(rigged('TH 6C 9S AD'), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }, { type: 'stand', seat: 0 }]);
     expect(stand.state.dealer).toHaveLength(2);
     expect(stand.state.lastRound!.hands[0]!.outcome).toBe('win');
-    const hit = run(rigged('TH 6C 9S AD', { rules: { dealerHitsSoft17: true } }), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }, { type: 'stand', seat: 0 }]);
+    const hit = run(rigged('TH 6C 9S AD', { rules: { dealerHitsSoft17: true } }), [
+      { type: 'bet', seat: 0, amount: 10 },
+      { type: 'deal' },
+      { type: 'stand', seat: 0 },
+    ]);
     // Soft 17 + 5H = 12, + 4H = 16, + 3H = 19.
     expect(hit.state.dealer).toHaveLength(5);
     expect(hit.state.lastRound!.hands[0]!.outcome).toBe('push');
@@ -104,9 +108,17 @@ describe('a round (spec 23 §1.1)', () => {
   });
 
   it('insurance pays 2 to 1 when the dealer has blackjack, and is lost otherwise', () => {
-    const won = run(rigged('TH AC 9S KD'), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }, { type: 'insurance', seat: 0, take: true }]);
+    const won = run(rigged('TH AC 9S KD'), [
+      { type: 'bet', seat: 0, amount: 10 },
+      { type: 'deal' },
+      { type: 'insurance', seat: 0, take: true },
+    ]);
     expect(won.state.lastRound!.net[0]).toBe(0); // lose 10, insurance 5 wins 10
-    const lost = run(rigged('TH AC 9S 7D'), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }, { type: 'insurance', seat: 0, take: true }]);
+    const lost = run(rigged('TH AC 9S 7D'), [
+      { type: 'bet', seat: 0, amount: 10 },
+      { type: 'deal' },
+      { type: 'insurance', seat: 0, take: true },
+    ]);
     expect(lost.state.chips[0]).toBe(85);
     expect(lost.events.some((e) => e.type === 'insurance_settled' && !e.won)).toBe(true);
   });
@@ -143,7 +155,11 @@ describe('a round (spec 23 §1.1)', () => {
   it('surrender gives back half the bet, only when the option is on', () => {
     const off = run(rigged('TH TC 6S 7D'), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }]).state;
     expect(legalMoves(off, 0)).not.toContain('surrender');
-    const on = run(rigged('TH TC 6S 7D', { rules: { surrender: true } }), [{ type: 'bet', seat: 0, amount: 10 }, { type: 'deal' }, { type: 'surrender', seat: 0 }]);
+    const on = run(rigged('TH TC 6S 7D', { rules: { surrender: true } }), [
+      { type: 'bet', seat: 0, amount: 10 },
+      { type: 'deal' },
+      { type: 'surrender', seat: 0 },
+    ]);
     expect(on.state.chips[0]).toBe(95);
     expect(on.state.lastRound!.hands[0]!.outcome).toBe('surrender');
   });

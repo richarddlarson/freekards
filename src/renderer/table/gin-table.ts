@@ -28,7 +28,11 @@ export interface TwoPlayerAward {
   profile: { coins: number };
 }
 
-type Choice = { type: 'take_upcard' } | { type: 'pass_upcard' } | { type: 'draw'; source: 'stock' | 'discard' } | { type: 'discard' | 'knock'; card: Card };
+type Choice =
+  | { type: 'take_upcard' }
+  | { type: 'pass_upcard' }
+  | { type: 'draw'; source: 'stock' | 'discard' }
+  | { type: 'discard' | 'knock'; card: Card };
 
 const SUIT_SYMBOL: Record<string, string> = { C: '♣', D: '♦', H: '♥', S: '♠' };
 /** A card as text, e.g. "7♥" or "10♠". */
@@ -48,10 +52,16 @@ export class GinTable extends RummyTable {
   private readonly scoreInfo = h('div', 'score-info');
   private readonly stats = { gins: 0, undercuts: 0 };
 
-  constructor(stage: ConstructorParameters<typeof RummyTable>[0], private readonly opts: GinTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof RummyTable>[0],
+    private readonly opts: GinTableOptions,
+  ) {
     super(stage, opts, 'gin');
     this.state = gin.createGinGame({ seed: opts.seed });
-    this.ais = [opts.autoplay ? gin.createGinAi(this.aiProfile(0), this.aiSeed(0)) : null, gin.createGinAi(this.aiProfile(1), this.aiSeed(1))];
+    this.ais = [
+      opts.autoplay ? gin.createGinAi(this.aiProfile(0), this.aiSeed(0)) : null,
+      gin.createGinAi(this.aiProfile(1), this.aiSeed(1)),
+    ];
     this.init();
   }
 
@@ -102,7 +112,10 @@ export class GinTable extends RummyTable {
       for (const p of [0, 1] as gin.Player[]) {
         const melds = r.melds[p].map((m) => ({ kind: m.kind, cards: [...m.cards] }));
         if (this.reveal === 2 && p === r.knocker) for (const l of r.layoffs) melds[l.meld] = rummy.layOff(melds[l.meld]!, l.card, 'low');
-        const dead = this.reveal === 2 && p !== r.knocker ? r.deadwood[p] : [...r.deadwood[p], ...(p !== r.knocker ? r.layoffs.map((l) => l.card) : [])];
+        const dead =
+          this.reveal === 2 && p !== r.knocker
+            ? r.deadwood[p]
+            : [...r.deadwood[p], ...(p !== r.knocker ? r.layoffs.map((l) => l.card) : [])];
         this.meldRowSpots(out, [...melds.map((m) => m.cards), ...(dead.length ? [dead] : [])], p === 1 ? 'opponent' : 'player');
       }
       return out;
@@ -260,8 +273,16 @@ export class GinTable extends RummyTable {
     const legal = gin.legalDiscards(s, 0);
     const now = Math.min(...legal.map((c) => gin.deadwoodValue(hand.filter((x) => x !== c))));
     const after = card ? gin.deadwoodValue(hand.filter((x) => x !== card)) : null;
-    const prompt = card ? `Discard the ${cardName(card)}? Deadwood after: ${after}` : `Choose a card to discard · Lowest deadwood after discard: ${now}`;
-    const buttons = [{ label: card ? `Discard ${cardName(card)}` : 'Discard', enabled: card !== null, onTap: () => card && this.pick({ type: 'discard', card }) }];
+    const prompt = card
+      ? `Discard the ${cardName(card)}? Deadwood after: ${after}`
+      : `Choose a card to discard · Lowest deadwood after discard: ${now}`;
+    const buttons = [
+      {
+        label: card ? `Discard ${cardName(card)}` : 'Discard',
+        enabled: card !== null,
+        onTap: () => card && this.pick({ type: 'discard', card }),
+      },
+    ];
     if (now <= gin.KNOCK_LIMIT) {
       const can = card !== null && gin.canKnockWith(s, 0, card);
       buttons.push({ label: can && after === 0 ? 'Gin!' : 'Knock', enabled: can, onTap: () => card && this.pick({ type: 'knock', card }) });
@@ -278,7 +299,10 @@ export class GinTable extends RummyTable {
     if (r.kind === 'dead') this.showToast('Dead hand: nobody scores', 2200);
     else {
       const who = r.knocker === 0 ? 'You' : this.nameOf(1);
-      this.showToast(r.kind === 'gin' ? `${who === 'You' ? 'You go' : `${who} goes`} gin!` : `${who} ${who === 'You' ? 'knock' : 'knocks'}!`, 2200);
+      this.showToast(
+        r.kind === 'gin' ? `${who === 'You' ? 'You go' : `${who} goes`} gin!` : `${who} ${who === 'You' ? 'knock' : 'knocks'}!`,
+        2200,
+      );
       if (r.kind === 'gin') audio.play('table.moon');
     }
     this.reveal = 1;
@@ -311,7 +335,12 @@ export class GinTable extends RummyTable {
     box.append(h('p', 'dialog-note', line));
     const grid = h('div', 'results-grid rummy');
     grid.style.gridTemplateColumns = '1fr repeat(3, auto)';
-    grid.append(h('span', 'results-head', 'Player'), h('span', 'results-head', 'Deadwood'), h('span', 'results-head', 'This hand'), h('span', 'results-head', 'Total'));
+    grid.append(
+      h('span', 'results-head', 'Player'),
+      h('span', 'results-head', 'Deadwood'),
+      h('span', 'results-head', 'This hand'),
+      h('span', 'results-head', 'Total'),
+    );
     for (const p of [0, 1] as gin.Player[]) {
       grid.append(
         h('span', 'results-name', name(p)),
@@ -328,13 +357,14 @@ export class GinTable extends RummyTable {
   private gameOver(): void {
     const g = this.state.result!;
     const won = g.winner === 0;
-    const award = this.opts.onGameFinished?.({
-      won,
-      finalTotal: g.finalTotals[0],
-      handsPlayed: this.state.handNumber,
-      handsWon: this.state.handsWon[0],
-      ...this.stats,
-    }) ?? null;
+    const award =
+      this.opts.onGameFinished?.({
+        won,
+        finalTotal: g.finalTotals[0],
+        handsPlayed: this.state.handNumber,
+        handsWon: this.state.handsWon[0],
+        ...this.stats,
+      }) ?? null;
     let view = null;
     if (award) {
       const p = award.payout;
@@ -345,7 +375,8 @@ export class GinTable extends RummyTable {
     const grid = h('div', 'results-grid rummy-final');
     grid.style.gridTemplateColumns = '1fr auto auto';
     grid.append(h('span', 'results-head', ''), h('span', 'results-head', 'You'), h('span', 'results-head', this.nameOf(1)));
-    const row = (label: string, a: string, b: string, cls = '') => grid.append(h('span', `results-name ${cls}`, label), h('span', `results-num ${cls}`, a), h('span', `results-num ${cls}`, b));
+    const row = (label: string, a: string, b: string, cls = '') =>
+      grid.append(h('span', `results-name ${cls}`, label), h('span', `results-num ${cls}`, a), h('span', `results-num ${cls}`, b));
     row('Score', String(this.state.scores[0]), String(this.state.scores[1]));
     row(`Hands won × ${gin.BOX_BONUS}`, `+${g.boxBonus[0]}`, `+${g.boxBonus[1]}`);
     row('Game bonus', won ? `+${g.gameBonus}` : '—', won ? '—' : `+${g.gameBonus}`);

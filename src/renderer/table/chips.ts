@@ -115,7 +115,14 @@ export class ChipPile {
  * arcing up a little on the way, like a hand pushing them across. Resolves when they arrive (and are
  * removed); the caller then adds them to the destination pile.
  */
-export async function flyChips(parent: HTMLElement, amount: number, from: layout.Point, to: layout.Point, duration: number, scale = 1): Promise<void> {
+export async function flyChips(
+  parent: HTMLElement,
+  amount: number,
+  from: layout.Point,
+  to: layout.Point,
+  duration: number,
+  scale = 1,
+): Promise<void> {
   if (amount <= 0) return;
   const pile = new ChipPile(parent, false, 'flying', 'fewest', scale);
   pile.set(amount);

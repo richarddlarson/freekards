@@ -65,7 +65,12 @@ describe('solitaire deals (spec 20)', () => {
 
 describe('Klondike (spec 20 §2)', () => {
   it('builds down in alternating colors, Kings only in an empty column, and turns over the card underneath', () => {
-    const s = setup('klondike-1', { t0: { cards: ['9C', '8H'], down: 1 }, t1: { cards: ['9D'] }, t2: { cards: [] }, t3: { cards: ['KS'] } });
+    const s = setup('klondike-1', {
+      t0: { cards: ['9C', '8H'], down: 1 },
+      t1: { cards: ['9D'] },
+      t2: { cards: [] },
+      t3: { cards: ['KS'] },
+    });
     expect(sol.moveError(s, 't0', 1, 't1')).toMatch(/alternate/);
     expect(sol.moveError(s, 't1', 1, 't2')).toMatch(/King/);
     const r = ok(s, { kind: 'move', from: 't3', count: 1, to: 't2' });
@@ -78,7 +83,12 @@ describe('Klondike (spec 20 §2)', () => {
   });
 
   it('foundations start with an Ace and go up in suit; a King completes the suit', () => {
-    const s = setup('klondike-1', { waste: { cards: ['2H'] }, t0: { cards: ['AH'] }, f1: { cards: ['AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', 'TS', 'JS', 'QS'] }, t1: { cards: ['KS'] } });
+    const s = setup('klondike-1', {
+      waste: { cards: ['2H'] },
+      t0: { cards: ['AH'] },
+      f1: { cards: ['AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', 'TS', 'JS', 'QS'] },
+      t1: { cards: ['KS'] },
+    });
     expect(sol.moveError(s, 'waste', 1, 'f0')).toMatch(/Ace/);
     const a = ok(s, { kind: 'move', from: 't0', count: 1, to: 'f0' });
     expect(sol.moveError(a.state, 'waste', 1, 'f0')).toBeNull();
@@ -101,7 +111,12 @@ describe('Klondike (spec 20 §2)', () => {
   });
 
   it('can finish by itself once every card is face up and the stock is empty', () => {
-    const s = setup('klondike-1', { t0: { cards: ['KH', 'QS'] }, t1: { cards: ['QH', 'JS'] }, f0: { cards: ['AH', '2H', '3H', '4H', '5H', '6H', '7H', '8H', '9H', 'TH', 'JH'] }, f1: { cards: ['AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', 'TS'] } });
+    const s = setup('klondike-1', {
+      t0: { cards: ['KH', 'QS'] },
+      t1: { cards: ['QH', 'JS'] },
+      f0: { cards: ['AH', '2H', '3H', '4H', '5H', '6H', '7H', '8H', '9H', 'TH', 'JH'] },
+      f1: { cards: ['AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', 'TS'] },
+    });
     expect(sol.canFinish(s)).toBe(true);
     let t = s;
     for (let m = sol.finishMove(t); m; m = sol.finishMove(t)) t = ok(t, m).state;
@@ -112,7 +127,17 @@ describe('Klondike (spec 20 §2)', () => {
 describe('FreeCell (spec 20 §3)', () => {
   it('moves as many cards as the free cells and empty columns allow', () => {
     const run = ['9H', '8S', '7H', '6S', '5H'];
-    const s = setup('freecell', { t0: { cards: run }, t1: { cards: ['TC'] }, t2: { cards: ['2D'] }, t3: { cards: ['3D'] }, t4: { cards: ['4D'] }, t5: { cards: ['5D'] }, t6: { cards: ['6D'] }, t7: { cards: ['7D'] }, c0: { cards: ['KD'] } });
+    const s = setup('freecell', {
+      t0: { cards: run },
+      t1: { cards: ['TC'] },
+      t2: { cards: ['2D'] },
+      t3: { cards: ['3D'] },
+      t4: { cards: ['4D'] },
+      t5: { cards: ['5D'] },
+      t6: { cards: ['6D'] },
+      t7: { cards: ['7D'] },
+      c0: { cards: ['KD'] },
+    });
     expect(sol.freecellCapacity(s, false)).toBe(4); // 3 free cells + 1, no empty columns
     expect(sol.moveError(s, 't0', 5, 't1')).toMatch(/free cells/);
     expect(sol.moveError(s, 't0', 4, 't1')).toMatch(/sequence|lower/);
@@ -188,7 +213,12 @@ describe('Golf (spec 20 §6)', () => {
 
 describe('hints, taps, and payouts (spec 20 §7, §9)', () => {
   it('prefers a foundation, then uncovering a card; a tap sends a card to its best place', () => {
-    const s = setup('klondike-1', { t0: { cards: ['AH'] }, t1: { cards: ['4C', '9S'], down: 1 }, t2: { cards: ['TH'] }, stock: { cards: ['2D'] } });
+    const s = setup('klondike-1', {
+      t0: { cards: ['AH'] },
+      t1: { cards: ['4C', '9S'], down: 1 },
+      t2: { cards: ['TH'] },
+      stock: { cards: ['2D'] },
+    });
     expect(sol.hint(s)).toEqual({ kind: 'move', from: 't0', count: 1, to: 'f0' });
     const after = ok(s, sol.hint(s)!).state;
     expect(sol.hint(after)).toEqual({ kind: 'move', from: 't1', count: 1, to: 't2' });

@@ -5,7 +5,13 @@ import * as gin from '../../../src/logic/gin/index.js';
 import * as hearts from '../../../src/logic/hearts/index.js';
 import * as rummy500 from '../../../src/logic/rummy500/index.js';
 import * as spades from '../../../src/logic/spades/index.js';
-import { KINGS_LENGTH_FACTOR, KINGS_OUT_BONUS, KINGS_PLACE_COINS, kingsPayout, twoPlayerPayout } from '../../../src/logic/profile/profile.js';
+import {
+  KINGS_LENGTH_FACTOR,
+  KINGS_OUT_BONUS,
+  KINGS_PLACE_COINS,
+  kingsPayout,
+  twoPlayerPayout,
+} from '../../../src/logic/profile/profile.js';
 import * as kings from '../../../src/logic/kings/index.js';
 import * as poker from '../../../src/logic/poker/index.js';
 import * as sol from '../../../src/logic/solitaire/index.js';
@@ -24,7 +30,22 @@ function plain(src: string): string {
 describe('rules text parser', () => {
   it('parses the title, intro, sections, lists, and bold', () => {
     const doc = parseRules(
-      ['# Game', '', 'Intro line one', 'and two.', '', '## Turn', '', '1. Draw **one**', '   card.', '2. Discard.', '', '- a', '- b', 'After.'].join('\n'),
+      [
+        '# Game',
+        '',
+        'Intro line one',
+        'and two.',
+        '',
+        '## Turn',
+        '',
+        '1. Draw **one**',
+        '   card.',
+        '2. Discard.',
+        '',
+        '- a',
+        '- b',
+        'After.',
+      ].join('\n'),
     );
     expect(doc.title).toBe('Game');
     expect(doc.intro).toEqual([{ kind: 'paragraph', text: [{ text: 'Intro line one and two.', bold: false }] }]);
@@ -70,7 +91,9 @@ describe('rules content (spec/content/rules)', () => {
   it('match the numbers Five-Card Draw uses', () => {
     const p = plain(load('five-card-draw').src);
     for (const st of Object.values(poker.STAKES)) {
-      expect(p).toContain(`ante ${st.ante}, bets of ${st.smallBet} and ${st.bigBet}. Buy-in ${st.buyIn.toLocaleString('en-US')} (at least ${st.minBuyIn})`);
+      expect(p).toContain(
+        `ante ${st.ante}, bets of ${st.smallBet} and ${st.bigBet}. Buy-in ${st.buyIn.toLocaleString('en-US')} (at least ${st.minBuyIn})`,
+      );
     }
     expect(p).toContain(`a bet and ${poker.RAISE_CAP} raises`);
     expect(p).toContain(`${poker.DRAW_HAND_SIZE} cards`);
@@ -125,9 +148,13 @@ describe('rules content (spec/content/rules)', () => {
     expect(k).toContain('24 cards are the face-down stock');
     expect(sol.pile(sol.deal('klondike-1', 1), 'stock').cards).toHaveLength(24);
     expect(plain(load('freecell').src)).toContain(`A win earns ${c.freecell} KardCoins`);
-    expect(plain(load('freecell').src)).toContain('With 4 empty free cells and no empty columns that\'s 5 cards; with one empty column it\'s 10');
+    expect(plain(load('freecell').src)).toContain(
+      "With 4 empty free cells and no empty columns that's 5 cards; with one empty column it's 10",
+    );
     const sp = plain(load('spider').src);
-    expect(sp).toContain(`A win earns ${c['spider-1']} KardCoins with 1 suit, ${c['spider-2']} with 2 suits, and ${c['spider-4']} with 4 suits`);
+    expect(sp).toContain(
+      `A win earns ${c['spider-1']} KardCoins with 1 suit, ${c['spider-2']} with 2 suits, and ${c['spider-4']} with 4 suits`,
+    );
     expect(sp).toContain(`all ${sol.SPIDER_RUNS} runs are cleared`);
     const py = plain(load('pyramid').src);
     expect(py).toContain(`A win earns ${c.pyramid} KardCoins`);
@@ -136,7 +163,8 @@ describe('rules content (spec/content/rules)', () => {
     const g = plain(load('golf').src);
     expect(g).toContain(`A win earns ${c.golf} KardCoins`);
     expect(g).toContain(`all ${sol.GOLF_COLUMNS * sol.GOLF_DEPTH} cards in the columns`);
-    for (const game of ['klondike', 'freecell', 'spider', 'pyramid', 'golf'] as const) expect(plain(load(game).src)).toContain('a quarter of that');
+    for (const game of ['klondike', 'freecell', 'spider', 'pyramid', 'golf'] as const)
+      expect(plain(load(game).src)).toContain('a quarter of that');
     expect(sol.GOOD_TRY_SHARE).toBe(0.25);
   });
 
@@ -149,7 +177,9 @@ describe('rules content (spec/content/rules)', () => {
     expect(kings.firstDealer(4)).toBe(3); // "The computer on your right deals the first hand"
     const [a, b, c, d] = KINGS_PLACE_COINS[4];
     expect(k).toContain(`4 players: ${a} for 1st, ${b} for 2nd, ${c} for 3rd, ${d} for 4th`);
-    expect(k).toContain(`3 players: ${KINGS_PLACE_COINS[3][0]} for 1st, ${KINGS_PLACE_COINS[3][1]} for 2nd, ${KINGS_PLACE_COINS[3][2]} for 3rd`);
+    expect(k).toContain(
+      `3 players: ${KINGS_PLACE_COINS[3][0]} for 1st, ${KINGS_PLACE_COINS[3][1]} for 2nd, ${KINGS_PLACE_COINS[3][2]} for 3rd`,
+    );
     expect(k).toContain(`2 players: ${KINGS_PLACE_COINS[2][0]} for a win and ${KINGS_PLACE_COINS[2][1]} for a loss`);
     expect(KINGS_LENGTH_FACTOR).toEqual({ 25: 1, 50: 1.5, single: 0.5 });
     expect(k).toContain('pays 1.5 times as much, and a one-hand game half');
@@ -160,7 +190,11 @@ describe('rules content (spec/content/rules)', () => {
 
   it('match the numbers Blackjack uses', () => {
     const t = plain(load('blackjack').src);
-    for (const [name, st] of [['Low', bj.BLACKJACK_STAKES.low], ['Medium', bj.BLACKJACK_STAKES.medium], ['High', bj.BLACKJACK_STAKES.high]] as const) {
+    for (const [name, st] of [
+      ['Low', bj.BLACKJACK_STAKES.low],
+      ['Medium', bj.BLACKJACK_STAKES.medium],
+      ['High', bj.BLACKJACK_STAKES.high],
+    ] as const) {
       expect(t).toContain(`${name}: bets of ${st.minBet} to ${st.maxBet}. Buy-in ${st.buyIn} (at least ${st.minBuyIn})`);
     }
     expect(t).toContain(`up to ${bj.MAX_HANDS === 4 ? 'four' : bj.MAX_HANDS} hands`);

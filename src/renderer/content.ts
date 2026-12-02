@@ -73,7 +73,10 @@ const portraits = import.meta.glob<string>('../../assets/themes/classic-casino/p
 export type Expression = dialogue.Face | 'blink';
 
 // Which face each dialogue trigger calls for (spec 08 §Faces, D-112).
-const expressionFiles = import.meta.glob<dialogue.ExpressionTable>('../../spec/content/expressions.json', { eager: true, import: 'default' });
+const expressionFiles = import.meta.glob<dialogue.ExpressionTable>('../../spec/content/expressions.json', {
+  eager: true,
+  import: 'default',
+});
 export const EXPRESSIONS: dialogue.ExpressionTable = Object.values(expressionFiles)[0]!;
 
 /** A character's portrait image, or null when the character has no portrait art yet. */

@@ -103,16 +103,19 @@ export class FaceAnimator {
 
   private scheduleBlink(): void {
     const [lo, hi] = FACE_TIMING.blinkGapMs;
-    this.blinkTimer = window.setTimeout(() => {
-      // Only the resting face blinks.
-      if (this.reaction || this.thinking) return this.scheduleBlink();
-      this.blinking = true;
-      this.show();
-      this.blinkTimer = window.setTimeout(() => {
-        this.blinking = false;
+    this.blinkTimer = window.setTimeout(
+      () => {
+        // Only the resting face blinks.
+        if (this.reaction || this.thinking) return this.scheduleBlink();
+        this.blinking = true;
         this.show();
-        this.scheduleBlink();
-      }, FACE_TIMING.blinkMs);
-    }, lo + Math.random() * (hi - lo));
+        this.blinkTimer = window.setTimeout(() => {
+          this.blinking = false;
+          this.show();
+          this.scheduleBlink();
+        }, FACE_TIMING.blinkMs);
+      },
+      lo + Math.random() * (hi - lo),
+    );
   }
 }

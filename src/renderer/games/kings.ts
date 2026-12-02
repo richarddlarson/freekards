@@ -1,12 +1,12 @@
 /**
  * Kings Corners (spec 21): setup screen and starting a game.
  */
-import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
 import { clearTable, demoFrom, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, } from './common.js';
+import { portraitBadge, rulesButton } from './common.js';
 import { KingsTable, type KingsGameResult } from '../table/kings-table.js';
 
 const KINGS_SEAT_NAMES: Record<2 | 3 | 4, string[]> = { 2: ['Opponent'], 3: ['West', 'East'], 4: ['West', 'North', 'East'] };
@@ -27,28 +27,74 @@ export function showKingsSetup(
   panel.append(h('h2', 'setup-title', 'Kings Corners'));
   const ruleNote = h('div', 'setup-note');
   const showRuleNote = () => {
-    const draw = s.draw === 'end' ? 'Play as many cards as you like, then draw one card to end your turn.' : 'Draw one card to start your turn, play what you like, then end your turn.';
+    const draw =
+      s.draw === 'end'
+        ? 'Play as many cards as you like, then draw one card to end your turn.'
+        : 'Draw one card to start your turn, play what you like, then end your turn.';
     ruleNote.textContent = `${draw} ${s.mustPlay ? 'Every card that can be played must be played.' : 'You may hold back cards that could be played.'}`;
   };
   panel.append(
-    choiceRow<'2' | '3' | '4'>('Players', [['2', '2'], ['3', '3'], ['4', '4']], String(s.players) as '2' | '3' | '4', (v) => {
-      s.players = Number(v) as 2 | 3 | 4;
-      if (s.opponents && s.opponents.length > s.players - 1) s.opponents = s.opponents.slice(0, s.players - 1);
-      refresh();
-    }),
-    choiceRow<'25' | '50' | 'one'>('Game to', [['25', '25 points'], ['50', '50 points'], ['one', 'One hand']], s.targetScore === null ? 'one' : (String(s.targetScore) as '25' | '50'), (v) => {
-      s.targetScore = v === 'one' ? null : v === '50' ? 50 : 25;
-    }),
-    choiceRow<'end' | 'start'>('Draw', [['end', 'End of turn'], ['start', 'Start of turn']], s.draw, (v) => {
-      s.draw = v;
-      showRuleNote();
-    }),
-    choiceRow<'optional' | 'must'>('Playable cards', [['optional', 'Optional'], ['must', 'Must be played']], s.mustPlay ? 'must' : 'optional', (v) => {
-      s.mustPlay = v === 'must';
-      showRuleNote();
-    }),
+    choiceRow<'2' | '3' | '4'>(
+      'Players',
+      [
+        ['2', '2'],
+        ['3', '3'],
+        ['4', '4'],
+      ],
+      String(s.players) as '2' | '3' | '4',
+      (v) => {
+        s.players = Number(v) as 2 | 3 | 4;
+        if (s.opponents && s.opponents.length > s.players - 1) s.opponents = s.opponents.slice(0, s.players - 1);
+        refresh();
+      },
+    ),
+    choiceRow<'25' | '50' | 'one'>(
+      'Game to',
+      [
+        ['25', '25 points'],
+        ['50', '50 points'],
+        ['one', 'One hand'],
+      ],
+      s.targetScore === null ? 'one' : (String(s.targetScore) as '25' | '50'),
+      (v) => {
+        s.targetScore = v === 'one' ? null : v === '50' ? 50 : 25;
+      },
+    ),
+    choiceRow<'end' | 'start'>(
+      'Draw',
+      [
+        ['end', 'End of turn'],
+        ['start', 'Start of turn'],
+      ],
+      s.draw,
+      (v) => {
+        s.draw = v;
+        showRuleNote();
+      },
+    ),
+    choiceRow<'optional' | 'must'>(
+      'Playable cards',
+      [
+        ['optional', 'Optional'],
+        ['must', 'Must be played'],
+      ],
+      s.mustPlay ? 'must' : 'optional',
+      (v) => {
+        s.mustPlay = v === 'must';
+        showRuleNote();
+      },
+    ),
     ruleNote,
-    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
   );
   showRuleNote();
 
@@ -114,7 +160,6 @@ export function showKingsSetup(
   stage.el.append(screen);
 }
 
-
 // ------------------------------------------------------------------ Kings Corners (spec 21)
 
 let guestKingsPrefs: profile.KingsPrefs = { ...profile.DEFAULT_KINGS_PREFS };
@@ -143,18 +188,33 @@ function pickKingsOpponents(prefs: profile.KingsPrefs, seed: number): dialogue.C
   return new Rng(seed ^ 0x6c6b).shuffle(CHARACTERS).slice(0, need);
 }
 
-function recordKings(prefs: profile.KingsPrefs, opponents: readonly dialogue.CharacterDef[], g: KingsGameResult): ReturnType<typeof profile.recordKingsGame> | null {
+function recordKings(
+  prefs: profile.KingsPrefs,
+  opponents: readonly dialogue.CharacterDef[],
+  g: KingsGameResult,
+): ReturnType<typeof profile.recordKingsGame> | null {
   const p = activeProfile();
   if (!p) return null;
-  const r = profile.recordKingsGame(p, { ...g, players: prefs.players, targetScore: prefs.targetScore, difficulty: prefs.difficulty }, new Date().toISOString());
+  const r = profile.recordKingsGame(
+    p,
+    { ...g, players: prefs.players, targetScore: prefs.targetScore, difficulty: prefs.difficulty },
+    new Date().toISOString(),
+  );
   replaceProfile(r.profile);
-  settleRegulars(casino.kingsCredits(g.finalScores, opponents.map((c) => c.id), prefs.targetScore, prefs.difficulty));
+  settleRegulars(
+    casino.kingsCredits(
+      g.finalScores,
+      opponents.map((c) => c.id),
+      prefs.targetScore,
+      prefs.difficulty,
+    ),
+  );
   return { ...r, profile: activeProfile()! };
 }
 
 export function playKings(prefs: profile.KingsPrefs, demo: Demo = {}): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const opponents = pickKingsOpponents(prefs, seed);
   const t = new KingsTable(stage, {
     players: prefs.players,

@@ -125,7 +125,10 @@ export class SolitaireTable extends TableBase {
   private readonly hintBtn = h('button', 'action-button inline secondary', 'Hint');
   private readonly finishBtn = h('button', 'action-button inline', 'Finish');
 
-  constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: SolitaireTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TableBase>[0],
+    private readonly opts: SolitaireTableOptions,
+  ) {
     super(stage, { ...opts, difficulty: 'medium', opponents: opts.commentator ? [opts.commentator] : [] });
     this.state = solitaire.deal(opts.variant, opts.seed);
     this.rulesGame = RULES[this.state.game];
@@ -148,7 +151,12 @@ export class SolitaireTable extends TableBase {
     for (const p of this.state.piles) {
       if (p.kind === 'pyramid' || (this.state.game === 'spider' && p.kind === 'foundation' && p.id !== 'f0')) continue;
       // Empty foundations show where an Ace goes; an empty Klondike column, that only a King fits (spec 20 §8.2).
-      const mark = p.kind === 'foundation' && this.state.game !== 'spider' && this.state.game !== 'pyramid' ? 'A' : p.kind === 'tableau' && this.state.game === 'klondike' ? 'K' : undefined;
+      const mark =
+        p.kind === 'foundation' && this.state.game !== 'spider' && this.state.game !== 'pyramid'
+          ? 'A'
+          : p.kind === 'tableau' && this.state.game === 'klondike'
+            ? 'K'
+            : undefined;
       const slot = h('div', `pile-slot ${p.kind}`, mark);
       slot.dataset['pile'] = p.id;
       this.slots.set(p.id, slot);
@@ -283,7 +291,8 @@ export class SolitaireTable extends TableBase {
     if (!this.started) this.startClock();
     this.sounds(r.events);
     const after = solitaire.progress(this.state);
-    const crossed = !this.almostSaid && after.done / after.total >= dialogue.ALMOST_THERE && before.done / before.total < dialogue.ALMOST_THERE;
+    const crossed =
+      !this.almostSaid && after.done / after.total >= dialogue.ALMOST_THERE && before.done / before.total < dialogue.ALMOST_THERE;
     if (crossed) this.almostSaid = true;
     this.say(dialogue.solitaireCandidates(r.events, crossed));
     void this.sync(this.response().playFlight);
@@ -382,7 +391,10 @@ export class SolitaireTable extends TableBase {
     this.stuckShown = true;
     this.say(dialogue.solitaireCandidate('solitaire.stuck'));
     const panel = h('div', 'dialog');
-    panel.append(h('h2', '', 'No more moves'), h('p', 'dialog-note', 'There are no helpful moves left. Undo some moves to try another way, or end this game.'));
+    panel.append(
+      h('h2', '', 'No more moves'),
+      h('p', 'dialog-note', 'There are no helpful moves left. Undo some moves to try another way, or end this game.'),
+    );
     const row = h('div', 'dialog-buttons');
     const undo = h('button', 'big-button secondary', 'Undo');
     const keep = h('button', 'big-button secondary', 'Keep playing');
@@ -411,12 +423,26 @@ export class SolitaireTable extends TableBase {
     clearTimeout(this.idle);
     this.refresh();
     const p = solitaire.progress(this.state);
-    const result: SolitaireGameResult = { variant: this.opts.variant, won, done: p.done, total: p.total, seconds: Math.floor(this.elapsedMs / 1000), moves: this.state.moves };
+    const result: SolitaireGameResult = {
+      variant: this.opts.variant,
+      won,
+      done: p.done,
+      total: p.total,
+      seconds: Math.floor(this.elapsedMs / 1000),
+      moves: this.state.moves,
+    };
     const rec = this.opts.onGameFinished(result);
     await this.sleep(won ? 500 : 300).catch(() => undefined);
     if (!this.alive) return;
     // A win is celebrated with fireworks before the dialog (spec 20 §8.5, D-107).
-    if (won) await playFireworks({ root: this.root, width: this.stage.vp.width, height: this.stage.vp.height, scale: this.stage.vp.scale, alive: () => this.alive });
+    if (won)
+      await playFireworks({
+        root: this.root,
+        width: this.stage.vp.width,
+        height: this.stage.vp.height,
+        scale: this.stage.vp.scale,
+        alive: () => this.alive,
+      });
     if (!this.alive) return;
     const box = h('div', 'solitaire-result');
     box.append(h('div', 'solitaire-result-line', `Time ${formatTime(result.seconds)} · ${result.moves} moves`));
@@ -475,7 +501,8 @@ export class SolitaireTable extends TableBase {
       stock.classList.toggle('redeal', redeal);
       stock.textContent = redeal ? '↻' : '';
     }
-    for (const sp of this.sprites.values()) sp.el.classList.toggle('selected', this.selected !== null && this.where.get(sp.el.dataset['key']!)?.pile === this.selected);
+    for (const sp of this.sprites.values())
+      sp.el.classList.toggle('selected', this.selected !== null && this.where.get(sp.el.dataset['key']!)?.pile === this.selected);
   }
 
   private sync(duration: number, only?: ReadonlySet<CardKey>): Promise<unknown> {
@@ -506,7 +533,8 @@ export class SolitaireTable extends TableBase {
     if (index < p.down) return [];
     if (p.kind === 'stock' || (p.kind === 'foundation' && this.state.game !== 'klondike')) return [];
     if (p.kind !== 'tableau' && index !== p.cards.length - 1) return [];
-    if (p.kind === 'pyramid' || (p.kind === 'waste' && this.state.game === 'pyramid')) return solitaire.pyramidAvailable(this.state, pileId) ? [p.cards[index]!] : [];
+    if (p.kind === 'pyramid' || (p.kind === 'waste' && this.state.game === 'pyramid'))
+      return solitaire.pyramidAvailable(this.state, pileId) ? [p.cards[index]!] : [];
     if (this.state.game === 'golf' && (p.kind !== 'tableau' || index !== p.cards.length - 1)) return [];
     return p.cards.slice(index);
   }
@@ -652,4 +680,3 @@ export class SolitaireTable extends TableBase {
     this.refresh();
   }
 }
-

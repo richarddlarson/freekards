@@ -83,7 +83,11 @@ export function spreadPlacement(L: RummyLayout, i: number, count: number): Place
  * The player's hand, shown in groups (melds, then deadwood) with a gap between groups. Returns a
  * placement for every card, in group order. Lifted cards rise by the usual selection lift.
  */
-export function groupedHandPlacements(L: RummyLayout, groups: readonly (readonly Card[])[], lifted: ReadonlySet<Card>): Map<Card, Placement> {
+export function groupedHandPlacements(
+  L: RummyLayout,
+  groups: readonly (readonly Card[])[],
+  lifted: ReadonlySet<Card>,
+): Map<Card, Placement> {
   const R = RUMMY_LAYOUT;
   const cards = groups.flat();
   const n = cards.length;
@@ -123,7 +127,8 @@ export function meldRowPlacements(L: RummyLayout, melds: readonly (readonly Card
   let sp = R.meldSpacing;
   let gap = R.meldGap;
   if (width(sp, gap) > room) gap = R.meldMinGap;
-  if (width(sp, gap) > room && n > melds.length) sp = Math.max(R.meldMinSpacing, (room - melds.length * w - Math.max(0, melds.length - 1) * gap) / (n - melds.length));
+  if (width(sp, gap) > room && n > melds.length)
+    sp = Math.max(R.meldMinSpacing, (room - melds.length * w - Math.max(0, melds.length - 1) * gap) / (n - melds.length));
   // The computer's row is anchored to the top of the table, the player's to the bottom (above the hand).
   const y = row === 'opponent' ? R.oppMeldY : L.height - (1280 - R.myMeldY);
   let x = L.center.x - width(sp, gap) / 2 + w / 2;

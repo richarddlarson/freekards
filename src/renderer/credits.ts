@@ -104,7 +104,11 @@ function runtimeSection(): HTMLElement {
   section.append(h('h3', 'credit-heading', 'Software'));
   for (const c of CODE) {
     const item = h('div', 'credit-item');
-    const lic = c.licenses?.map((l) => l.license?.id).filter(Boolean).join(', ') ?? '';
+    const lic =
+      c.licenses
+        ?.map((l) => l.license?.id)
+        .filter(Boolean)
+        .join(', ') ?? '';
     item.append(h('div', 'credit-title', `${c.name === 'electron' ? 'Electron' : c.name} ${c.version ?? ''}`.trim()));
     item.append(h('div', 'credit-meta', `${lic}${c.description ? ` · ${c.description}` : ''}`));
     const web = c.externalReferences?.find((r) => r.type === 'website');
@@ -112,7 +116,10 @@ function runtimeSection(): HTMLElement {
     if (c.name === 'electron') {
       const row = h('div', 'credit-notice-row');
       const status = h('span', 'credit-notice-status', '');
-      for (const [which, label] of [['electron', 'Electron license'], ['chromium', 'Chromium licenses']] as const) {
+      for (const [which, label] of [
+        ['electron', 'Electron license'],
+        ['chromium', 'Chromium licenses'],
+      ] as const) {
         const b = h('button', 'choice', label);
         onTap(b, () => {
           const api = bridge()?.credits;
@@ -146,7 +153,11 @@ function creditsTab(): HTMLElement {
     for (const a of items) section.append(creditItem(a));
     body.append(section);
   }
-  const sbom = h('p', 'credit-note', 'The complete software bill of materials (SBOM) is in the "sbom" folder of the installed app and is attached to every release.');
+  const sbom = h(
+    'p',
+    'credit-note',
+    'The complete software bill of materials (SBOM) is in the "sbom" folder of the installed app and is attached to every release.',
+  );
   body.append(sbom);
   return body;
 }

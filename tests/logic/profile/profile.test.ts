@@ -58,11 +58,30 @@ describe('recording a Hearts game', () => {
     expect(r1.payout.total).toBe(200 + 25);
     expect(p.coins).toBe(500 + 225);
     expect(p.ledger[0]).toEqual({ at: NOW, amount: 225, reason: 'Hearts: 1st place (Hard) + 1 moon' });
-    expect(p.stats.hearts).toMatchObject({ gamesPlayed: 1, gamesWon: 1, placings: [1, 0, 0, 0], handsPlayed: 9, moonsShot: 1, queensTaken: 2, bestScore: 20, worstScore: 20, currentWinStreak: 1, bestWinStreak: 1, coinsEarned: 225 });
+    expect(p.stats.hearts).toMatchObject({
+      gamesPlayed: 1,
+      gamesWon: 1,
+      placings: [1, 0, 0, 0],
+      handsPlayed: 9,
+      moonsShot: 1,
+      queensTaken: 2,
+      bestScore: 20,
+      worstScore: 20,
+      currentWinStreak: 1,
+      bestWinStreak: 1,
+      coinsEarned: 225,
+    });
 
     p = recordHeartsGame(p, { ...win, moonsShot: 0, finalScores: [20, 10, 30, 101] }, NOW).profile;
     p = recordHeartsGame(p, { ...win, moonsShot: 0, finalScores: [5, 10, 30, 101] }, NOW).profile;
-    expect(p.stats.hearts).toMatchObject({ gamesPlayed: 3, gamesWon: 2, placings: [2, 1, 0, 0], currentWinStreak: 1, bestWinStreak: 1, bestScore: 5 });
+    expect(p.stats.hearts).toMatchObject({
+      gamesPlayed: 3,
+      gamesWon: 2,
+      placings: [2, 1, 0, 0],
+      currentWinStreak: 1,
+      bestWinStreak: 1,
+      bestScore: 5,
+    });
     expect(winRate(p.stats.hearts)).toBeCloseTo(2 / 3);
   });
 
@@ -84,7 +103,12 @@ describe('loading profiles from disk', () => {
     expect(normalizeProfilesFile(null).profiles).toEqual([]);
     const f = normalizeProfilesFile({
       activeProfileId: 'missing',
-      profiles: [{ id: 'a', name: 'Ann', coins: -5 }, { id: 'b', name: '' }, { name: 'no id' }, { id: 'c', name: 'Cy', coins: 12.7, stats: { hearts: { gamesWon: 3 } } }],
+      profiles: [
+        { id: 'a', name: 'Ann', coins: -5 },
+        { id: 'b', name: '' },
+        { name: 'no id' },
+        { id: 'c', name: 'Cy', coins: 12.7, stats: { hearts: { gamesWon: 3 } } },
+      ],
     });
     expect(f.profiles.map((p) => p.id)).toEqual(['a', 'c']);
     expect(f.activeProfileId).toBe('a');
@@ -106,9 +130,25 @@ describe('Spades stats and payout (D-073)', () => {
   it('records a game, streaks, and a ledger entry', async () => {
     const { recordSpadesGame } = await import('../../../src/logic/profile/profile.js');
     const p0 = createProfile('Ann', 'a', NOW);
-    const g = { won: true, teamScore: 312, handsPlayed: 8, contractsBid: 8, contractsMade: 7, nilsBid: 1, nilsMade: 1, difficulty: 'medium' as const };
+    const g = {
+      won: true,
+      teamScore: 312,
+      handsPlayed: 8,
+      contractsBid: 8,
+      contractsMade: 7,
+      nilsBid: 1,
+      nilsMade: 1,
+      difficulty: 'medium' as const,
+    };
     const r1 = recordSpadesGame(p0, g, NOW);
-    expect(r1.profile.stats.spades).toMatchObject({ gamesPlayed: 1, gamesWon: 1, currentWinStreak: 1, bestScore: 312, nilsMade: 1, coinsEarned: 145 });
+    expect(r1.profile.stats.spades).toMatchObject({
+      gamesPlayed: 1,
+      gamesWon: 1,
+      currentWinStreak: 1,
+      bestScore: 312,
+      nilsMade: 1,
+      coinsEarned: 145,
+    });
     expect(r1.profile.coins).toBe(WELCOME_COINS + 145);
     expect(r1.profile.ledger[0]!.reason).toBe('Spades: won (Medium) + 1 Nil');
     const r2 = recordSpadesGame(r1.profile, { ...g, won: false, teamScore: 150, nilsMade: 0 }, NOW);
@@ -139,7 +179,15 @@ describe('Gin Rummy and Rummy 500 stats and payout (D-079)', () => {
     const p0 = createProfile('Ann', 'a', NOW);
     const g = { won: true, finalTotal: 290, handsPlayed: 6, handsWon: 4, gins: 1, undercuts: 1, difficulty: 'hard' as const };
     const r1 = recordGinGame(p0, g, NOW);
-    expect(r1.profile.stats.gin).toMatchObject({ gamesPlayed: 1, gamesWon: 1, handsWon: 4, gins: 1, undercuts: 1, bestScore: 290, coinsEarned: 185 });
+    expect(r1.profile.stats.gin).toMatchObject({
+      gamesPlayed: 1,
+      gamesWon: 1,
+      handsWon: 4,
+      gins: 1,
+      undercuts: 1,
+      bestScore: 290,
+      coinsEarned: 185,
+    });
     expect(r1.profile.ledger[0]!.reason).toBe('Gin Rummy: won (Hard) + 1 gin');
     const r2 = recordGinGame(r1.profile, { ...g, won: false, finalTotal: 80, gins: 0 }, NOW);
     expect(r2.profile.stats.gin).toMatchObject({ gamesPlayed: 2, gamesWon: 1, currentWinStreak: 0, bestWinStreak: 1, bestScore: 290 });
@@ -148,16 +196,35 @@ describe('Gin Rummy and Rummy 500 stats and payout (D-079)', () => {
   it('records Rummy 500 games', async () => {
     const { recordRummy500Game } = await import('../../../src/logic/profile/profile.js');
     const p0 = createProfile('Ann', 'a', NOW);
-    const r1 = recordRummy500Game(p0, { won: false, finalScore: 410, handsPlayed: 5, wentOut: 2, bestHand: 140, difficulty: 'medium' }, NOW);
-    expect(r1.profile.stats.rummy500).toMatchObject({ gamesPlayed: 1, gamesWon: 0, wentOut: 2, bestHand: 140, bestScore: 410, coinsEarned: 15 });
+    const r1 = recordRummy500Game(
+      p0,
+      { won: false, finalScore: 410, handsPlayed: 5, wentOut: 2, bestHand: 140, difficulty: 'medium' },
+      NOW,
+    );
+    expect(r1.profile.stats.rummy500).toMatchObject({
+      gamesPlayed: 1,
+      gamesWon: 0,
+      wentOut: 2,
+      bestHand: 140,
+      bestScore: 410,
+      coinsEarned: 15,
+    });
     expect(r1.profile.ledger[0]!.reason).toBe('Rummy 500: lost (Medium)');
-    const r2 = recordRummy500Game(r1.profile, { won: true, finalScore: 520, handsPlayed: 4, wentOut: 3, bestHand: 90, difficulty: 'medium' }, NOW);
+    const r2 = recordRummy500Game(
+      r1.profile,
+      { won: true, finalScore: 520, handsPlayed: 4, wentOut: 3, bestHand: 90, difficulty: 'medium' },
+      NOW,
+    );
     expect(r2.profile.stats.rummy500).toMatchObject({ gamesPlayed: 2, gamesWon: 1, bestHand: 140, bestScore: 520, currentWinStreak: 1 });
   });
 
   it('repairs profiles saved before these games existed', () => {
     const p = createProfile('Old', 'o', NOW) as unknown as { stats: Record<string, unknown>; prefs: Record<string, unknown> };
-    const old = { ...p, stats: { hearts: p.stats['hearts'], spades: p.stats['spades'] }, prefs: { hearts: p.prefs['hearts'], spades: p.prefs['spades'] } };
+    const old = {
+      ...p,
+      stats: { hearts: p.stats['hearts'], spades: p.stats['spades'] },
+      prefs: { hearts: p.prefs['hearts'], spades: p.prefs['spades'] },
+    };
     const f = normalizeProfilesFile({ schemaVersion: 1, activeProfileId: 'o', profiles: [old] });
     expect(f.profiles[0]!.stats.gin.gamesPlayed).toBe(0);
     expect(f.profiles[0]!.stats.rummy500.bestHand).toBeNull();
@@ -188,21 +255,31 @@ describe('Solitaire stats and payout (spec 20 §9)', () => {
     const lost = recordSolitaireGame(won, { variant: 'golf', won: false, done: 14, total: 35, seconds: 60, moves: 20 }, NOW2);
     expect(lost.payout.coins).toBe(Math.round(SOLITAIRE_WIN_COINS.golf * 0.25 * 0.4));
     expect(lost.profile.ledger[0]!.reason).toBe('Golf: 14 of 35 cards cleared');
-    expect(lost.profile.stats.solitaire.golf).toMatchObject({ gamesPlayed: 2, gamesWon: 1, currentWinStreak: 0, bestWinStreak: 1, bestTime: 90 });
+    expect(lost.profile.stats.solitaire.golf).toMatchObject({
+      gamesPlayed: 2,
+      gamesWon: 1,
+      currentWinStreak: 0,
+      bestWinStreak: 1,
+      bestTime: 90,
+    });
     const none = recordSolitaireGame(won, { variant: 'golf', won: false, done: 0, total: 35, seconds: 5, moves: 0 }, NOW2);
     expect(none.profile.coins).toBe(won.coins);
     expect(none.profile.ledger).toEqual(won.ledger);
   });
 
   it('older profiles load with empty solitaire stats and the default choices; bad choices are repaired', () => {
-    const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { game: 'mahjong', klondikeDraw: 2, spiderSuits: 4, commentator: 'dot' } } }] });
+    const f = normalizeProfilesFile({
+      profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { game: 'mahjong', klondikeDraw: 2, spiderSuits: 4, commentator: 'dot' } } }],
+    });
     const p = f.profiles[0]!;
     expect(p.stats.solitaire.freecell.gamesPlayed).toBe(0);
     expect(p.prefs.solitaire).toEqual({ game: 'klondike', klondikeDraw: 1, spiderSuits: 4, commentator: 'dot', highlightMatches: false });
   });
 
   it('keeps Highlight matches only when it is exactly true (D-108)', () => {
-    const load = (v: unknown) => normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { highlightMatches: v } } }] }).profiles[0]!.prefs.solitaire.highlightMatches;
+    const load = (v: unknown) =>
+      normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann', prefs: { solitaire: { highlightMatches: v } } }] }).profiles[0]!.prefs
+        .solitaire.highlightMatches;
     expect(load(true)).toBe(true);
     expect(load(false)).toBe(false);
     expect(load('yes')).toBe(false);
@@ -223,22 +300,64 @@ describe('Kings Corners stats and payout (D-116)', () => {
   it('records games, streaks, hands out, Kings in corners, and the best score', async () => {
     const { recordKingsGame } = await import('../../../src/logic/profile/profile.js');
     const p0 = createProfile('Ann', 'a', NOW);
-    const g = { finalScores: [12, 27, 18, 30], players: 4 as const, targetScore: 25 as const, difficulty: 'medium' as const, handsPlayed: 4, handsWon: 2, kingsCornered: 3 };
+    const g = {
+      finalScores: [12, 27, 18, 30],
+      players: 4 as const,
+      targetScore: 25 as const,
+      difficulty: 'medium' as const,
+      handsPlayed: 4,
+      handsWon: 2,
+      kingsCornered: 3,
+    };
     const r1 = recordKingsGame(p0, g, NOW);
     expect(r1.payout.total).toBe(160);
     expect(r1.profile.coins).toBe(WELCOME_COINS + 160);
     expect(r1.profile.ledger[0]!.reason).toBe('Kings Corners: 1st place (Medium) + 2 hands out');
     const r2 = recordKingsGame(r1.profile, { ...g, finalScores: [20, 10, 26, 30], handsWon: 0, targetScore: null }, NOW);
     const s = r2.profile.stats.kingsCorners;
-    expect(s).toMatchObject({ gamesPlayed: 2, gamesWon: 1, currentWinStreak: 0, bestWinStreak: 1, handsPlayed: 8, handsWon: 2, kingsCornered: 6, bestScore: 12 });
+    expect(s).toMatchObject({
+      gamesPlayed: 2,
+      gamesWon: 1,
+      currentWinStreak: 0,
+      bestWinStreak: 1,
+      handsPlayed: 8,
+      handsWon: 2,
+      kingsCornered: 6,
+      bestScore: 12,
+    });
     // A tie for the lowest score shares first place.
     expect(recordKingsGame(p0, { ...g, finalScores: [12, 12, 30, 40] }, NOW).profile.stats.kingsCorners.gamesWon).toBe(1);
   });
 
   it('gives older profiles empty stats and the default choices, and repairs bad ones', () => {
-    const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann' }, { id: 'b', name: 'Bo', prefs: { kingsCorners: { players: 7, targetScore: null, draw: 'start', mustPlay: true, opponents: ['gus', 'dot', 'chad', 'bernie'] } } }] });
+    const f = normalizeProfilesFile({
+      profiles: [
+        { id: 'a', name: 'Ann' },
+        {
+          id: 'b',
+          name: 'Bo',
+          prefs: {
+            kingsCorners: { players: 7, targetScore: null, draw: 'start', mustPlay: true, opponents: ['gus', 'dot', 'chad', 'bernie'] },
+          },
+        },
+      ],
+    });
     expect(f.profiles[0]!.stats.kingsCorners.gamesPlayed).toBe(0);
-    expect(f.profiles[0]!.prefs.kingsCorners).toEqual({ difficulty: 'medium', players: 4, targetScore: 25, draw: 'end', mustPlay: false, opponents: null });
-    expect(f.profiles[1]!.prefs.kingsCorners).toEqual({ difficulty: 'medium', players: 4, targetScore: null, draw: 'start', mustPlay: true, opponents: null });
+    expect(f.profiles[0]!.prefs.kingsCorners).toEqual({
+      difficulty: 'medium',
+      players: 4,
+      targetScore: 25,
+      draw: 'end',
+      mustPlay: false,
+      opponents: null,
+    });
+    expect(f.profiles[1]!.prefs.kingsCorners).toEqual({
+      difficulty: 'medium',
+      players: 4,
+      targetScore: null,
+      draw: 'start',
+      mustPlay: true,
+      opponents: null,
+    });
   });
 });

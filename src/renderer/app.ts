@@ -44,7 +44,12 @@ export function menu(): void {
 export type Demo = { seed?: number; autoplay?: boolean; speed?: number; record?: boolean };
 
 export function demoFrom(hash: URLSearchParams): Demo {
-  return { seed: Number(hash.get('seed') ?? 1), autoplay: hash.has('autoplay'), speed: Number(hash.get('speed') ?? 1), record: hash.has('record') };
+  return {
+    seed: Number(hash.get('seed') ?? 1),
+    autoplay: hash.has('autoplay'),
+    speed: Number(hash.get('speed') ?? 1),
+    record: hash.has('record'),
+  };
 }
 
 /** Without a profile (browser preview, demos), the betting games use a throwaway guest with the usual 500. */

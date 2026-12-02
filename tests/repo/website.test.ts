@@ -41,9 +41,16 @@ describe('website', () => {
   it('each installer kind matches exactly one release file, and every file has a kind', () => {
     for (const [kind, src] of page) {
       const re = new RegExp(src);
-      expect(INSTALLERS.filter((f) => re.test(f)), kind).toHaveLength(1);
+      expect(
+        INSTALLERS.filter((f) => re.test(f)),
+        kind,
+      ).toHaveLength(1);
     }
-    for (const f of INSTALLERS) expect(page.filter(([, src]) => new RegExp(src).test(f)), f).toHaveLength(1);
+    for (const f of INSTALLERS)
+      expect(
+        page.filter(([, src]) => new RegExp(src).test(f)),
+        f,
+      ).toHaveLength(1);
   });
 
   it('every download row on the page is a known kind', () => {

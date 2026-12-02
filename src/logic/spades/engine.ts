@@ -242,7 +242,12 @@ function doPlay(s: SpadesState, seat: Seat, card: Card, emit: Emit): void {
 }
 
 /** One team's hand score (spec 17 §4), given the bags it carried in. Exported for tests. */
-export function scoreTeam(team: Team, bids: readonly number[], won: readonly number[], bagsBefore: number): { result: TeamHandResult; bagsAfter: number } {
+export function scoreTeam(
+  team: Team,
+  bids: readonly number[],
+  won: readonly number[],
+  bagsBefore: number,
+): { result: TeamHandResult; bagsAfter: number } {
   const seats = teamSeats(team);
   const bidders = seats.filter((st) => bids[st]! > 0);
   const nilSeats = seats.filter((st) => bids[st] === 0);
@@ -322,4 +327,3 @@ export function teamNeed(state: SpadesState, team: Team): number {
   }
   return need;
 }
-

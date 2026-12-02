@@ -21,12 +21,20 @@ export const SPADES_TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 
 /** Every Spades trigger name a character file may use (validated by tests). */
 export const SPADES_TRIGGERS: readonly string[] = [
-  'spades.bid_nil.self', 'spades.bid_nil.partner',
-  'spades.nil_made.self', 'spades.nil_made.partner', 'spades.nil_made.opponent',
-  'spades.nil_failed.self', 'spades.nil_failed.partner', 'spades.nil_failed.opponent',
-  'spades.set.us', 'spades.set.them',
-  'spades.bags.us', 'spades.bags.them',
-  'spades.trumped.self', 'spades.trumped.partner',
+  'spades.bid_nil.self',
+  'spades.bid_nil.partner',
+  'spades.nil_made.self',
+  'spades.nil_made.partner',
+  'spades.nil_made.opponent',
+  'spades.nil_failed.self',
+  'spades.nil_failed.partner',
+  'spades.nil_failed.opponent',
+  'spades.set.us',
+  'spades.set.them',
+  'spades.bags.us',
+  'spades.bags.them',
+  'spades.trumped.self',
+  'spades.trumped.partner',
 ];
 
 const COMPUTER_SEATS: readonly Seat[] = [1, 2, 3];
@@ -54,7 +62,8 @@ export function spadesCandidates(events: readonly SpadesEvent[]): DialogueCandid
         break;
       case 'nil_failed':
         if (e.seat === null) break;
-        for (const s of COMPUTER_SEATS) out.push({ seat: s, trigger: `spades.nil_failed.${relation(s, e.seat)}`, weight: w('spades.nil_failed') });
+        for (const s of COMPUTER_SEATS)
+          out.push({ seat: s, trigger: `spades.nil_failed.${relation(s, e.seat)}`, weight: w('spades.nil_failed') });
         break;
       case 'trick_won':
         if (!e.trumped || e.seat === null) break;
@@ -68,10 +77,12 @@ export function spadesCandidates(events: readonly SpadesEvent[]): DialogueCandid
           const r = e.results[team];
           for (const n of r.nils) {
             if (!n.made) continue;
-            for (const s of COMPUTER_SEATS) out.push({ seat: s, trigger: `spades.nil_made.${relation(s, n.seat)}`, weight: w('spades.nil_made') });
+            for (const s of COMPUTER_SEATS)
+              out.push({ seat: s, trigger: `spades.nil_made.${relation(s, n.seat)}`, weight: w('spades.nil_made') });
           }
           if (r.contract > 0 && !r.made) {
-            for (const s of COMPUTER_SEATS) out.push({ seat: s, trigger: `spades.set.${teamOf(s) === team ? 'us' : 'them'}`, weight: w('spades.set') });
+            for (const s of COMPUTER_SEATS)
+              out.push({ seat: s, trigger: `spades.set.${teamOf(s) === team ? 'us' : 'them'}`, weight: w('spades.set') });
           }
         }
         const [a, b] = [e.results[0].total, e.results[1].total];
@@ -89,7 +100,8 @@ export function spadesCandidates(events: readonly SpadesEvent[]): DialogueCandid
         break;
       }
       case 'bag_penalty':
-        for (const s of COMPUTER_SEATS) out.push({ seat: s, trigger: `spades.bags.${teamOf(s) === e.team ? 'us' : 'them'}`, weight: w('spades.bags') });
+        for (const s of COMPUTER_SEATS)
+          out.push({ seat: s, trigger: `spades.bags.${teamOf(s) === e.team ? 'us' : 'them'}`, weight: w('spades.bags') });
         break;
       case 'game_won':
         for (const s of COMPUTER_SEATS) {

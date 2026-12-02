@@ -7,7 +7,16 @@
 import { BLACKJACK_STAKES, type BlackjackStakes, type BlackjackStakesId } from '../blackjack/rules.js';
 import type { BlackjackStats, Profile } from '../profile/profile.js';
 import { afterGame, type Regular } from './economy.js';
-import { tableBuyIn, tableHandBack, tableRebuy, tableRegularLeaves, tableSave, tableSeatRegular, tableSitDown, type TableGame } from './table-bank.js';
+import {
+  tableBuyIn,
+  tableHandBack,
+  tableRebuy,
+  tableRegularLeaves,
+  tableSave,
+  tableSeatRegular,
+  tableSitDown,
+  type TableGame,
+} from './table-bank.js';
 
 export const BLACKJACK_GAME_NAME = 'Blackjack';
 const BLACKJACK: TableGame<BlackjackStakesId> = { key: 'blackjackTable', name: BLACKJACK_GAME_NAME, stakes: (id) => BLACKJACK_STAKES[id] };
@@ -29,7 +38,8 @@ export const blackjackRegularLeaves = (p: Profile, id: string): Profile => table
 export const blackjackRebuy = (p: Profile, now: string) => tableRebuy(p, BLACKJACK, now);
 
 /** Save everyone's chips after a round, so nothing is lost if the app closes. */
-export const blackjackSaveTable = (p: Profile, you: number, regulars: Record<string, number>): Profile => tableSave(p, BLACKJACK, you, regulars);
+export const blackjackSaveTable = (p: Profile, you: number, regulars: Record<string, number>): Profile =>
+  tableSave(p, BLACKJACK, you, regulars);
 
 /** What the table reports about a session when the player leaves (spec 15 §2). */
 export interface BlackjackSession {
@@ -47,7 +57,12 @@ export interface BlackjackSession {
  * The player leaves: everyone's chips go back to their balances, the statistics are updated, and the
  * regulars who weren't at the table play a background round (spec 15 §6.2).
  */
-export function blackjackCashOut(p: Profile, session: BlackjackSession, roster: readonly Regular[], now: string): { profile: Profile; net: number; cashed: number } {
+export function blackjackCashOut(
+  p: Profile,
+  session: BlackjackSession,
+  roster: readonly Regular[],
+  now: string,
+): { profile: Profile; net: number; cashed: number } {
   const back = tableHandBack(p, BLACKJACK, 'cashed out', now);
   const cashed = back.cashed;
   const net = cashed - session.broughtIn;
@@ -64,9 +79,14 @@ export function blackjackCashOut(p: Profile, session: BlackjackSession, roster: 
     bestSession: better(s.bestSession, net),
   };
   q = { ...q, stats: { ...q.stats, blackjack: stats } };
-  q = afterGame(q, roster, session.regularIds.map((id) => ({ id, amount: 0 })));
+  q = afterGame(
+    q,
+    roster,
+    session.regularIds.map((id) => ({ id, amount: 0 })),
+  );
   return { profile: q, net, cashed };
 }
 
 /** Chips left at a blackjack table when the app closed mid-session go back to everyone's balance (spec 15 §6.3). */
-export const blackjackRecoverTable = (p: Profile, now: string): Profile => tableHandBack(p, BLACKJACK, 'chips returned from an unfinished game', now).profile;
+export const blackjackRecoverTable = (p: Profile, now: string): Profile =>
+  tableHandBack(p, BLACKJACK, 'chips returned from an unfinished game', now).profile;

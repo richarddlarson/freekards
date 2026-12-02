@@ -113,8 +113,10 @@ waits on them.
    each CI job's result, whether it merged, and the cleanup done.
 
 ## Commit gate
-- Before every commit, run the license check, tests, and build (in that order, as CI does), and
-  commit **only if all three pass**. Chain them with `&&` (never `;`), so a failure stops the commit.
+- Before every commit, run the license check, lint, format check, tests, and build (in that order, as
+  CI does), and commit **only if all of them pass**. Chain them with `&&` (never `;`), so a failure
+  stops the commit: `npm run licenses && npm run lint && npm run format:check && npm test && npm run build`.
+  `npm run format` fixes formatting (D-133).
 - After pushing, confirm the CI run on GitHub is green. A local pass is not proof. The `ci-shipper`
   agent waits for the run and reports the result (§CI hand-off).
 - Stage files deliberately and check `git status` before committing. Never commit `.claude/`

@@ -41,12 +41,13 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
   private readonly scoreInfo = h('div', 'score-info');
   private readonly stats = { contractsBid: 0, contractsMade: 0, nilsBid: 0, nilsMade: 0 };
 
-  constructor(stage: ConstructorParameters<typeof TrickTable>[0], private readonly opts: SpadesTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TrickTable>[0],
+    private readonly opts: SpadesTableOptions,
+  ) {
     super(stage, opts);
     this.state = spades.createSpadesGame({ seed: opts.seed, targetScore: opts.targetScore });
-    this.ais = SEATS.map((seat) =>
-      seat === 0 && !opts.autoplay ? null : spades.createSpadesAi(this.aiProfile(seat), this.aiSeed(seat)),
-    );
+    this.ais = SEATS.map((seat) => (seat === 0 && !opts.autoplay ? null : spades.createSpadesAi(this.aiProfile(seat), this.aiSeed(seat))));
     for (const seat of SEATS) {
       const b = h('div', 'bid-badge');
       b.hidden = true;
@@ -285,23 +286,57 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
     grid.append(h('span', 'results-head', ''), h('span', 'results-head', this.teamName(0)), h('span', 'results-head', this.teamName(1)));
     const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
     const row = (label: string, cells: [string, string], cls = '') => {
-      grid.append(h('span', `results-name ${cls}`, label), h('span', `results-num ${cls}`, cells[0]), h('span', `results-num ${cls}`, cells[1]));
+      grid.append(
+        h('span', `results-name ${cls}`, label),
+        h('span', `results-num ${cls}`, cells[0]),
+        h('span', `results-num ${cls}`, cells[1]),
+      );
     };
     const both = (f: (r: spades.TeamHandResult, t: 0 | 1) => string): [string, string] => [f(results[0], 0), f(results[1], 1)];
-    row('Bid', both((r, t) => {
-      const nil = spades.teamSeats(t).some((st) => this.state.bids[st] === 0);
-      return `${r.contract}${nil ? ' + Nil' : ''}`;
-    }));
-    row('Won', both((_r, t) => String(spades.teamSeats(t).reduce<number>((sum, st) => sum + this.state.won[st], 0))));
-    row('Contract', both((r) => (r.contract === 0 ? '—' : `${signed(r.contractPoints)}${r.made ? '' : ' (set)'}`)));
-    row('Bags', both((r) => signed(r.bags)));
+    row(
+      'Bid',
+      both((r, t) => {
+        const nil = spades.teamSeats(t).some((st) => this.state.bids[st] === 0);
+        return `${r.contract}${nil ? ' + Nil' : ''}`;
+      }),
+    );
+    row(
+      'Won',
+      both((_r, t) => String(spades.teamSeats(t).reduce<number>((sum, st) => sum + this.state.won[st], 0))),
+    );
+    row(
+      'Contract',
+      both((r) => (r.contract === 0 ? '—' : `${signed(r.contractPoints)}${r.made ? '' : ' (set)'}`)),
+    );
+    row(
+      'Bags',
+      both((r) => signed(r.bags)),
+    );
     if (results.some((r) => r.nils.length > 0)) {
-      row('Nil', both((r) => (r.nils.length === 0 ? '—' : r.nils.map((n) => `${this.nameOf(n.seat)} ${n.made ? '+100' : '−100'}`).join(', '))));
+      row(
+        'Nil',
+        both((r) => (r.nils.length === 0 ? '—' : r.nils.map((n) => `${this.nameOf(n.seat)} ${n.made ? '+100' : '−100'}`).join(', '))),
+      );
     }
-    if (results.some((r) => r.bagPenalty !== 0)) row('Bag penalty', both((r) => (r.bagPenalty ? signed(r.bagPenalty) : '—')));
-    row('This hand', both((r) => signed(r.total)), 'strong');
-    row('Total', both((_r, t) => String(this.state.scores[t])), 'total');
-    row('Bags so far', both((_r, t) => String(this.state.bags[t])));
+    if (results.some((r) => r.bagPenalty !== 0))
+      row(
+        'Bag penalty',
+        both((r) => (r.bagPenalty ? signed(r.bagPenalty) : '—')),
+      );
+    row(
+      'This hand',
+      both((r) => signed(r.total)),
+      'strong',
+    );
+    row(
+      'Total',
+      both((_r, t) => String(this.state.scores[t])),
+      'total',
+    );
+    row(
+      'Bags so far',
+      both((_r, t) => String(this.state.bags[t])),
+    );
     return grid;
   }
 
@@ -321,12 +356,13 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
   private gameOver(): void {
     const team = this.state.winner ?? 0;
     const won = team === 0;
-    const award = this.opts.onGameFinished?.({
-      won,
-      teamScore: this.state.scores[0],
-      handsPlayed: this.state.handNumber,
-      ...this.stats,
-    }) ?? null;
+    const award =
+      this.opts.onGameFinished?.({
+        won,
+        teamScore: this.state.scores[0],
+        handsPlayed: this.state.handNumber,
+        ...this.stats,
+      }) ?? null;
     let view = null;
     if (award) {
       const p = award.payout;
@@ -336,7 +372,7 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
     }
     const standings = h('div', 'results-grid final');
     standings.append(h('span', 'results-head', 'Team'), h('span', 'results-head', 'Score'));
-    for (const t of ([team, 1 - team] as spades.Team[])) {
+    for (const t of [team, 1 - team] as spades.Team[]) {
       standings.append(h('span', 'results-name', this.teamName(t)), h('span', 'results-num total', String(this.state.scores[t])));
     }
     const [a, b] = spades.teamSeats(team);

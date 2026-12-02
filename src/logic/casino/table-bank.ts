@@ -44,7 +44,13 @@ function withTable<Id extends string>(p: Profile, g: TableGame<Id>, t: SavedTabl
  * The player and the chosen regulars sit down. Regulars who can't afford the minimum are left out
  * (the caller picks someone else). Throws if the player can't afford the minimum.
  */
-export function tableSitDown<Id extends string>(p: Profile, g: TableGame<Id>, stakesId: Id, regularIds: readonly string[], now: string): Profile {
+export function tableSitDown<Id extends string>(
+  p: Profile,
+  g: TableGame<Id>,
+  stakesId: Id,
+  regularIds: readonly string[],
+  now: string,
+): Profile {
   const stakes = g.stakes(stakesId);
   const you = tableBuyIn(p.coins, stakes);
   if (you === null) throw new RangeError('not enough KardCoins to sit down');
@@ -99,7 +105,12 @@ export function tableSave<Id extends string>(p: Profile, g: TableGame<Id>, you: 
  * Everyone's chips go back to their balances and the table is cleared. `reason` ends the player's
  * history entry ("cashed out", "chips returned from an unfinished game"); no entry if she has no chips.
  */
-export function tableHandBack<Id extends string>(p: Profile, g: TableGame<Id>, reason: string, now: string): { profile: Profile; cashed: number } {
+export function tableHandBack<Id extends string>(
+  p: Profile,
+  g: TableGame<Id>,
+  reason: string,
+  now: string,
+): { profile: Profile; cashed: number } {
   const t = tableOf(p, g);
   if (!t) return { profile: p, cashed: 0 };
   const regulars = { ...p.casino.regulars };

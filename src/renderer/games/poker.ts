@@ -1,11 +1,11 @@
 /**
  * Poker (spec 19): setup screen, the KardCoins behind the table, and starting a session.
  */
-import { casino, poker, profile, Rng, type Difficulty, } from '../../logic/index.js';
+import { casino, poker, profile, Rng, type Difficulty } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, } from '../profiles.js';
+import { activeProfile, activeSettings, REGULARS, replaceProfile } from '../profiles.js';
 import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
 import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
 import { PokerTable, type PokerBank } from '../table/poker-table.js';
@@ -32,12 +32,26 @@ export function showPokerSetup(
   const stakesNote = h('div', 'setup-note');
   panel.append(
     game,
-    choiceRow<poker.StakesId>('Stakes', poker.STAKES_IDS.map((id) => [id, STAKES_LABELS[id]] as [poker.StakesId, string]), s.stakes, (v) => {
-      s.stakes = v;
-      refresh();
-    }),
+    choiceRow<poker.StakesId>(
+      'Stakes',
+      poker.STAKES_IDS.map((id) => [id, STAKES_LABELS[id]] as [poker.StakesId, string]),
+      s.stakes,
+      (v) => {
+        s.stakes = v;
+        refresh();
+      },
+    ),
     stakesNote,
-    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
   );
 
   const row = h('div', 'setup-row');
@@ -106,14 +120,20 @@ export function showPokerSetup(
       tile.querySelector('.seat-badge')!.textContent = i >= 0 ? POKER_SEAT_LABELS[i]! : tile.disabled ? 'Short on coins' : '';
     }
     const able = CHARACTERS.filter((c) => can(c.id)).length;
-    hint.textContent = able === 0 ? 'Nobody can afford these stakes' : s.opponents === null ? `${Math.min(3, able)} random regulars` : chosen.length === 3 ? 'Ready!' : `${chosen.length} chosen · pick up to ${3 - chosen.length} more`;
+    hint.textContent =
+      able === 0
+        ? 'Nobody can afford these stakes'
+        : s.opponents === null
+          ? `${Math.min(3, able)} random regulars`
+          : chosen.length === 3
+            ? 'Ready!'
+            : `${chosen.length} chosen · pick up to ${3 - chosen.length} more`;
     start.disabled = short || able === 0;
   }
   refresh();
   screen.append(panel);
   stage.el.append(screen);
 }
-
 
 // ------------------------------------------------------------------ poker (spec 19)
 
@@ -124,15 +144,20 @@ function pokerPrefs(): profile.PokerPrefs {
 
 export function pokerSetup(): void {
   const p = activeProfile() ?? guestProfile();
-  showPokerSetup(stage, pokerPrefs(), { balance: p.coins, regularCoins: (id) => casino.regularBalance(p, id) }, {
-    back: menu,
-    start: (s) => {
-      const cur = activeProfile();
-      if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, poker: s } });
-      else guestPokerPrefs = s;
-      playPoker(s);
+  showPokerSetup(
+    stage,
+    pokerPrefs(),
+    { balance: p.coins, regularCoins: (id) => casino.regularBalance(p, id) },
+    {
+      back: menu,
+      start: (s) => {
+        const cur = activeProfile();
+        if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, poker: s } });
+        else guestPokerPrefs = s;
+        playPoker(s);
+      },
     },
-  });
+  );
 }
 
 /** The KardCoins behind the table: the active profile, or a guest kept in memory (spec 15 §6.3). */
@@ -181,7 +206,7 @@ function pokerBank(useProfile: boolean, stakes: poker.Stakes, start: profile.Pro
 
 export function playPoker(prefs: profile.PokerPrefs, demo: Demo = {}): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const stakes = poker.STAKES[prefs.stakes];
   // A computer-played demo never touches the player's coins.
   const useProfile = !!activeProfile() && (!demo.autoplay || !!demo.record);

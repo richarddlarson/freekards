@@ -1,12 +1,12 @@
 /**
  * Gin Rummy and Rummy 500 (spec 18): the 2-player setup screen and starting a game.
  */
-import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
 import { clearTable, demoFrom, menu, showTable, stage, type Demo } from '../app.js';
-import { portraitBadge, rulesButton, } from './common.js';
+import { portraitBadge, rulesButton } from './common.js';
 import { GinTable, type GinGameResult } from '../table/gin-table.js';
 import { Rummy500Table, type Rummy500GameResult } from '../table/rummy500-table.js';
 
@@ -22,7 +22,18 @@ export function showTwoPlayerSetup(
   const screen = h('div', 'screen setup-screen');
   const panel = h('div', 'setup-panel');
   panel.append(h('h2', 'setup-title', game === 'gin' ? 'Gin Rummy' : 'Rummy 500'));
-  panel.append(choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)));
+  panel.append(
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
+  );
 
   const row = h('div', 'setup-row');
   const random = h('button', 'choice', 'Random');
@@ -71,7 +82,6 @@ export function showTwoPlayerSetup(
   stage.el.append(screen);
 }
 
-
 const guestTwoPlayerPrefs: Record<TwoPlayerGame, profile.TwoPlayerPrefs> = {
   gin: { ...profile.DEFAULT_TWO_PLAYER_PREFS },
   rummy500: { ...profile.DEFAULT_TWO_PLAYER_PREFS },
@@ -108,7 +118,11 @@ function recordGin(prefs: profile.TwoPlayerPrefs, opponent: string, g: GinGameRe
   return { ...r, profile: activeProfile()! };
 }
 
-function recordRummy500(prefs: profile.TwoPlayerPrefs, opponent: string, g: Rummy500GameResult): ReturnType<typeof profile.recordRummy500Game> | null {
+function recordRummy500(
+  prefs: profile.TwoPlayerPrefs,
+  opponent: string,
+  g: Rummy500GameResult,
+): ReturnType<typeof profile.recordRummy500Game> | null {
   const p = activeProfile();
   if (!p) return null;
   const r = profile.recordRummy500Game(p, { ...g, difficulty: prefs.difficulty }, new Date().toISOString());
@@ -119,7 +133,7 @@ function recordRummy500(prefs: profile.TwoPlayerPrefs, opponent: string, g: Rumm
 
 export function playTwoPlayer(game: TwoPlayerGame, prefs: profile.TwoPlayerPrefs, demo: Demo = {}): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const opponent = pickOpponent(prefs, seed);
   const common = {
     difficulty: prefs.difficulty,
@@ -133,16 +147,19 @@ export function playTwoPlayer(game: TwoPlayerGame, prefs: profile.TwoPlayerPrefs
   const t =
     game === 'gin'
       ? new GinTable(stage, { ...common, onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordGin(prefs, opponent.id, g)) })
-      : new Rummy500Table(stage, { ...common, onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordRummy500(prefs, opponent.id, g)) });
+      : new Rummy500Table(stage, {
+          ...common,
+          onGameFinished: (g) => (demo.autoplay && !demo.record ? null : recordRummy500(prefs, opponent.id, g)),
+        });
   showTable(t);
 }
 
 export function route(hash: URLSearchParams): boolean {
   for (const game of ['gin', 'rummy500'] as const) {
     if (hash.has(`${game}-setup`)) {
-    twoPlayerSetup(game);
-    return true;
-  }
+      twoPlayerSetup(game);
+      return true;
+    }
     if (hash.has(game)) {
       playTwoPlayer(game, twoPlayerPrefs(game), demoFrom(hash));
       return true;

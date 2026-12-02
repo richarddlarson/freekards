@@ -152,6 +152,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-130](#d-130--standard-repository-files) Standard repository files
 - [D-131](#d-131--code-organized-by-game-with-shared-pieces-shared) Code organized by game, with shared pieces shared
 - [D-132](#d-132--spec-and-test-housekeeping-a-decision-index-a-session-log-tests-by-area-screen-tests) Spec and test housekeeping: a decision index, a session log, tests by area, screen tests
+- [D-133](#d-133--biome-for-linting-and-formatting-enforced-in-ci) Biome for linting and formatting, enforced in CI
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1827,3 +1828,22 @@ entries below are in the order they were written, which is almost, but not quite
   (1,600 lines) had no way in but scrolling, and the roadmap, meant as the to-do list, had become
   mostly a diary. A test keeps the index honest, so it can't silently go stale. A flat folder of 38
   test files is hard to find your way in, and until now the screens were checked only by eye.
+
+## D-133 — Biome for linting and formatting, enforced in CI
+- Date: 2026-12-01
+- Status: Accepted (the owner chose lint and format checks; the tool chosen by the assistant)
+- Decision: Biome 2.6.7 (MIT or Apache-2.0, dev only) lints and formats `src/`, `tests/`, `scripts/`,
+  and the root configs (`biome.json`): 2-space indents, lines up to 140, single quotes, semicolons,
+  trailing commas. The linter uses Biome's recommended rules except four that clash with deliberate
+  conventions: non-null `!` after indexed access (required by `noUncheckedIndexedAccess`), bracket
+  access for index signatures, `return f()` in functions returning nothing, and CSS selector order.
+  `.editorconfig` matches it for other files. `npm run lint` and `npm run format:check` run in the CI
+  `check` job and in the commit gate (spec 04 §Commit gate). The whole codebase was reformatted once,
+  in a commit of its own.
+- Why: The owner chose "ESLint + Prettier + .editorconfig, enforced in CI" (2026-12-01). ESLint's
+  TypeScript support (typescript-eslint 8.74) only works with TypeScript below 6.1, and the project
+  uses TypeScript 7, so ESLint couldn't check the code properly. Biome does the same two jobs in one
+  tool with its own TypeScript parser, so it doesn't depend on the TypeScript version, and it adds a
+  single dev dependency instead of five. Its first run found real clean-ups: 32 unused imports, unused
+  variables and parameters, an unused field, built-in names shadowed, and comma expressions. The
+  2.6.7 release was chosen because the latest (2.6.9) was under two weeks old.

@@ -7,7 +7,16 @@
 import { STAKES, type Stakes, type StakesId } from '../poker/betting.js';
 import type { PokerStats, Profile } from '../profile/profile.js';
 import { afterGame, type Regular } from './economy.js';
-import { tableBuyIn, tableHandBack, tableRebuy, tableRegularLeaves, tableSave, tableSeatRegular, tableSitDown, type TableGame } from './table-bank.js';
+import {
+  tableBuyIn,
+  tableHandBack,
+  tableRebuy,
+  tableRegularLeaves,
+  tableSave,
+  tableSeatRegular,
+  tableSitDown,
+  type TableGame,
+} from './table-bank.js';
 
 export const POKER_GAME_NAME = 'Five-Card Draw';
 const POKER: TableGame<StakesId> = { key: 'pokerTable', name: POKER_GAME_NAME, stakes: (id) => STAKES[id] };
@@ -16,7 +25,8 @@ const POKER: TableGame<StakesId> = { key: 'pokerTable', name: POKER_GAME_NAME, s
 export const buyInAmount = (balance: number, stakes: Stakes): number | null => tableBuyIn(balance, stakes);
 
 /** The player and the chosen regulars sit down (regulars short of the minimum are left out). Throws if the player can't afford it. */
-export const sitDown = (p: Profile, stakesId: StakesId, regularIds: readonly string[], now: string): Profile => tableSitDown(p, POKER, stakesId, regularIds, now);
+export const sitDown = (p: Profile, stakesId: StakesId, regularIds: readonly string[], now: string): Profile =>
+  tableSitDown(p, POKER, stakesId, regularIds, now);
 
 /** A regular takes an empty seat mid-session. Returns null if they can't afford it. */
 export const seatRegular = (p: Profile, id: string) => tableSeatRegular(p, POKER, id);
@@ -46,7 +56,12 @@ export interface PokerSession {
  * The player leaves: everyone's chips go back to their balances, the statistics are updated, and the
  * regulars who weren't at the table play a background round (spec 15 §6.2).
  */
-export function cashOut(p: Profile, session: PokerSession, roster: readonly Regular[], now: string): { profile: Profile; net: number; cashed: number } {
+export function cashOut(
+  p: Profile,
+  session: PokerSession,
+  roster: readonly Regular[],
+  now: string,
+): { profile: Profile; net: number; cashed: number } {
   const back = tableHandBack(p, POKER, 'cashed out', now);
   const cashed = back.cashed;
   const net = cashed - session.broughtIn;
@@ -58,14 +73,20 @@ export function cashOut(p: Profile, session: PokerSession, roster: readonly Regu
     handsPlayed: s.handsPlayed + session.handsPlayed,
     handsWon: s.handsWon + session.handsWon,
     biggestPot: better(s.biggestPot, session.biggestPot),
-    bestHand: !s.bestHand || (session.bestHand && session.bestHand.score > s.bestHand.score) ? (session.bestHand ?? s.bestHand) : s.bestHand,
+    bestHand:
+      !s.bestHand || (session.bestHand && session.bestHand.score > s.bestHand.score) ? (session.bestHand ?? s.bestHand) : s.bestHand,
     netCoins: s.netCoins + net,
     bestSession: better(s.bestSession, net),
   };
   q = { ...q, stats: { ...q.stats, fiveCardDraw: stats } };
-  q = afterGame(q, roster, session.regularIds.map((id) => ({ id, amount: 0 })));
+  q = afterGame(
+    q,
+    roster,
+    session.regularIds.map((id) => ({ id, amount: 0 })),
+  );
   return { profile: q, net, cashed };
 }
 
 /** Chips left at a table when the app closed mid-session go back to everyone's balance (spec 15 §6.3). */
-export const recoverTable = (p: Profile, now: string): Profile => tableHandBack(p, POKER, 'chips returned from an unfinished game', now).profile;
+export const recoverTable = (p: Profile, now: string): Profile =>
+  tableHandBack(p, POKER, 'chips returned from an unfinished game', now).profile;

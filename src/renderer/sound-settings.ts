@@ -43,7 +43,7 @@ export function soundSettingsPanel(onDone: () => void): HTMLElement {
 
   // Music track chooser (spec 13 §3): custom drop-down with finger-sized rows.
   const SHUFFLE = 'Shuffle all tracks';
-  const labelFor = (id: string | null) => (id === null ? SHUFFLE : audio.tracks.find((t) => t.id === id)?.title ?? SHUFFLE);
+  const labelFor = (id: string | null) => (id === null ? SHUFFLE : (audio.tracks.find((t) => t.id === id)?.title ?? SHUFFLE));
   const trackRow = h('div', 'track-row');
   trackRow.append(h('span', 'sound-label', 'Music track'));
   const picker = h('div', 'track-picker');

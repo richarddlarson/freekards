@@ -19,7 +19,10 @@ function tap(el: Element | null | undefined): void {
 const buttons = (root: ParentNode, selector = 'button') => [...root.querySelectorAll<HTMLButtonElement>(selector)];
 const byText = (root: ParentNode, text: string) => buttons(root).find((b) => b.textContent?.trim() === text);
 /** The choice buttons in the setup row with this label. */
-const row = (label: string) => [...document.querySelectorAll('.setup-row')].find((r) => r.querySelector('.setup-label')?.textContent === label) as HTMLElement | undefined;
+const row = (label: string) =>
+  [...document.querySelectorAll('.setup-row')].find((r) => r.querySelector('.setup-label')?.textContent === label) as
+    | HTMLElement
+    | undefined;
 
 async function stage() {
   const { Stage } = await import('../../src/renderer/stage.js');
@@ -30,12 +33,31 @@ describe('main menu (spec 12 §1)', () => {
   it('has a play button for every game, in two columns, and each starts its game', async () => {
     const { showMainMenu } = await import('../../src/renderer/main-menu.js');
     const actions = {
-      playHearts: vi.fn(), playSpades: vi.fn(), playRummy500: vi.fn(), playGin: vi.fn(), playPoker: vi.fn(), playSolitaire: vi.fn(),
-      playKings: vi.fn(), playBlackjack: vi.fn(), quit: vi.fn(), stats: vi.fn(), switchPlayer: vi.fn(), about: vi.fn(),
+      playHearts: vi.fn(),
+      playSpades: vi.fn(),
+      playRummy500: vi.fn(),
+      playGin: vi.fn(),
+      playPoker: vi.fn(),
+      playSolitaire: vi.fn(),
+      playKings: vi.fn(),
+      playBlackjack: vi.fn(),
+      quit: vi.fn(),
+      stats: vi.fn(),
+      switchPlayer: vi.fn(),
+      about: vi.fn(),
     };
     showMainMenu(await stage(), actions, null);
     const plays = buttons(document, '.menu-list > .big-button.play').map((b) => b.textContent);
-    expect(plays).toEqual(['Play Hearts', 'Play Spades', 'Play Rummy 500', 'Play Gin Rummy', 'Play Kings Corners', 'Play Poker', 'Play Solitaire', 'Play Blackjack']);
+    expect(plays).toEqual([
+      'Play Hearts',
+      'Play Spades',
+      'Play Rummy 500',
+      'Play Gin Rummy',
+      'Play Kings Corners',
+      'Play Poker',
+      'Play Solitaire',
+      'Play Blackjack',
+    ]);
     expect(document.querySelector('.soon')).toBeNull();
     tap(byText(document, 'Play Blackjack'));
     expect(actions.playBlackjack).toHaveBeenCalledOnce();
@@ -47,7 +69,12 @@ describe('Blackjack setup (spec 23 §4.1)', () => {
     const { showBlackjackSetup } = await import('../../src/renderer/games/blackjack.js');
     const { DEFAULT_BLACKJACK_PREFS } = await import('../../src/logic/profile/profile.js');
     const start = vi.fn();
-    showBlackjackSetup(await stage(), { ...DEFAULT_BLACKJACK_PREFS }, { balance, regularCoins: () => regularCoins }, { start, back: vi.fn() });
+    showBlackjackSetup(
+      await stage(),
+      { ...DEFAULT_BLACKJACK_PREFS },
+      { balance, regularCoins: () => regularCoins },
+      { start, back: vi.fn() },
+    );
     return { start, sit: byText(document, 'Sit down')! };
   }
 
@@ -61,7 +88,9 @@ describe('Blackjack setup (spec 23 §4.1)', () => {
     tap(byText(row('Decks')!, '1'));
     tap(byText(row('Soft 17')!, 'Dealer hits'));
     tap(sit);
-    expect(start).toHaveBeenCalledWith(expect.objectContaining({ regulars: 0, decks: 1, dealerHitsSoft17: true, surrender: false, stakes: 'low' }));
+    expect(start).toHaveBeenCalledWith(
+      expect.objectContaining({ regulars: 0, decks: 1, dealerHitsSoft17: true, surrender: false, stakes: 'low' }),
+    );
   });
 
   it("won't sit down without the minimum buy-in", async () => {

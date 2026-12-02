@@ -61,7 +61,12 @@ describe('deal and bidding', () => {
     expect(() => applySpadesAction(s, { type: 'bid', seat: 1, bid: 14 })).toThrow();
     expect(() => applySpadesAction(s, { type: 'bid', seat: 1, bid: 2.5 })).toThrow();
     const events = [];
-    for (const [seat, bid] of [[1, 3], [2, 0], [3, 4], [0, 5]] as const) {
+    for (const [seat, bid] of [
+      [1, 3],
+      [2, 0],
+      [3, 4],
+      [0, 5],
+    ] as const) {
       const r = applySpadesAction(s, { type: 'bid', seat, bid });
       s = r.state;
       events.push(...r.events);
@@ -107,13 +112,23 @@ describe('play rules', () => {
 
   it('breaks spades, reports trumping, and announces a failed Nil once', () => {
     let s = playState({
-      hands: [['9H', '8H'], ['2S', '7D'], ['5H', '6H'], ['4H', '3H']],
+      hands: [
+        ['9H', '8H'],
+        ['2S', '7D'],
+        ['5H', '6H'],
+        ['4H', '3H'],
+      ],
       leader: 0,
       bids: [3, 0, 3, 3],
     });
     const types: string[] = [];
     let trumped: boolean | undefined;
-    for (const [seat, card] of [[0, '9H'], [1, '2S'], [2, '5H'], [3, '4H']] as const) {
+    for (const [seat, card] of [
+      [0, '9H'],
+      [1, '2S'],
+      [2, '5H'],
+      [3, '4H'],
+    ] as const) {
       const r = applySpadesAction(s, { type: 'play', seat, card });
       s = r.state;
       for (const e of r.events) {

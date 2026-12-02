@@ -18,9 +18,7 @@ const filler = (n: number, suit: 'C' | 'D' | 'S' | 'H', from = 2): Card[] =>
 
 describe('pass cycle', () => {
   it('goes left, right, across, none and repeats', () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8].map(passDirectionFor)).toEqual([
-      'left', 'right', 'across', 'none', 'left', 'right', 'across', 'none',
-    ]);
+    expect([1, 2, 3, 4, 5, 6, 7, 8].map(passDirectionFor)).toEqual(['left', 'right', 'across', 'none', 'left', 'right', 'across', 'none']);
   });
 
   it('maps directions to seats (left = next clockwise)', () => {
@@ -169,7 +167,12 @@ describe('legal plays', () => {
 describe('trick play', () => {
   it('Q♠ does not break hearts; a heart does, with one event', () => {
     let s = playState({
-      hands: [['3D', '9D'], ['QS', '5H'], ['4D', '6D'], ['5D', '7D']],
+      hands: [
+        ['3D', '9D'],
+        ['QS', '5H'],
+        ['4D', '6D'],
+        ['5D', '7D'],
+      ],
       leader: 0,
       firstTrick: false,
     });
@@ -199,7 +202,12 @@ describe('trick play', () => {
       firstTrick: false,
       heartsBroken: true,
     });
-    for (const [seat, card] of [[0, '4C'], [1, 'AH'], [2, '3C'], [3, 'AS']] as const) {
+    for (const [seat, card] of [
+      [0, '4C'],
+      [1, 'AH'],
+      [2, '3C'],
+      [3, 'AS'],
+    ] as const) {
       s = applyHeartsAction(s, { type: 'play', seat, card }).state;
     }
     expect(s.tricks.at(-1)!.winner).toBe(0);
@@ -207,9 +215,24 @@ describe('trick play', () => {
 
   it('emits jack_of_diamonds_taken only in the J♦ rule set', () => {
     for (const ruleSet of ['standard', 'jack-of-diamonds'] as const) {
-      let s = playState({ ruleSet, hands: [['JD', '2S'], ['3D', '3S'], ['4D', '4S'], ['5D', '5S']], leader: 0, firstTrick: false });
+      let s = playState({
+        ruleSet,
+        hands: [
+          ['JD', '2S'],
+          ['3D', '3S'],
+          ['4D', '4S'],
+          ['5D', '5S'],
+        ],
+        leader: 0,
+        firstTrick: false,
+      });
       let types: string[] = [];
-      for (const [seat, card] of [[0, 'JD'], [1, '3D'], [2, '4D'], [3, '5D']] as const) {
+      for (const [seat, card] of [
+        [0, 'JD'],
+        [1, '3D'],
+        [2, '4D'],
+        [3, '5D'],
+      ] as const) {
         const r = applyHeartsAction(s, { type: 'play', seat, card });
         s = r.state;
         types = r.events.map((e) => e.type);

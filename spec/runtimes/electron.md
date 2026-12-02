@@ -189,6 +189,8 @@ preload), `release/` (installers), `dist-site/` (the website, spec 22), `coverag
 | `npm run build` | Typecheck, then Vite build to `dist/renderer`, then tsc for main and preload to `dist-electron`. |
 | `npm start` | Build, then launch Electron. |
 | `npm test` | Vitest, run once. |
+| `npm run lint` | Biome's linter over the code (`biome.json`, D-133). |
+| `npm run format` / `npm run format:check` | Format the code with Biome, or only check it (CI). |
 | `npm run licenses` | Regenerate the SBOMs and run the license gate. |
 | `npm run voices` | Generate or refresh character voice clips (Python 3 + ffmpeg; sets up Piper in `.cache/`). `--force` regenerates all. |
 | `npm run music` | Rebuild `assets/audio/music/*.opus` from the verified originals (needs ffmpeg with libopus). |
@@ -377,8 +379,9 @@ To try the current checkout on a Linux desktop without installing it:
      `.vitest-cache`), which makes npm's hidden lockfile stale, so a later `npm ls` drops the package
      hashes and dev flags from the dev SBOM. The same applies locally: regenerate SBOMs right after
      `npm ci`;
-  4. `npm test`;
-  5. `npm run build`.
+  4. `npm run lint`, then `npm run format:check` (D-133);
+  5. `npm test`;
+  6. `npm run build`.
 - **Job `build`** (needs `check`), a matrix on **native runners**, with `fail-fast: false`:
 
   | Runner | OS / arch | electron-builder targets | Artifact name |

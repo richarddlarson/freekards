@@ -74,9 +74,18 @@ export class KingsTable extends TableBase {
   private readonly scoreInfo = h('div', 'score-info');
   private readonly stats = { handsWon: 0, kingsCornered: 0 };
 
-  constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: KingsTableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof TableBase>[0],
+    private readonly opts: KingsTableOptions,
+  ) {
     super(stage, opts);
-    this.state = kings.createKingsGame({ seed: opts.seed, players: opts.players, draw: opts.draw, mustPlay: opts.mustPlay, targetScore: opts.targetScore });
+    this.state = kings.createKingsGame({
+      seed: opts.seed,
+      players: opts.players,
+      draw: opts.draw,
+      mustPlay: opts.mustPlay,
+      targetScore: opts.targetScore,
+    });
     this.ais = Array.from({ length: opts.players }, (_, p) =>
       p === 0 && !opts.autoplay ? null : kings.createKingsAi(this.aiProfile(p), this.aiSeed(p)),
     );
@@ -184,7 +193,8 @@ export class KingsTable extends TableBase {
   private sortedHand(): Card[] {
     const dir = this.prefs().cardOrder === 'low-right' ? -1 : 1;
     return [...this.state.hands[0]!].sort(
-      (a, b) => DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)) || dir * (kings.kingsRank(a) - kings.kingsRank(b)),
+      (a, b) =>
+        DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)) || dir * (kings.kingsRank(a) - kings.kingsRank(b)),
     );
   }
 
@@ -242,7 +252,8 @@ export class KingsTable extends TableBase {
     this.sprites.clear();
     const at = kingsLayout.stockPlacement(this.kl, 0);
     const s = this.state;
-    for (const c of [...s.stock, ...s.hands.flat(), ...s.piles.flat()]) this.sprites.set(c, new CardSprite(c, this.cardLayer, at, this.prefs().cardDeck));
+    for (const c of [...s.stock, ...s.hands.flat(), ...s.piles.flat()])
+      this.sprites.set(c, new CardSprite(c, this.cardLayer, at, this.prefs().cardDeck));
   }
 
   // ------------------------------------------------------------------ phases
@@ -257,7 +268,8 @@ export class KingsTable extends TableBase {
     audio.play('card.shuffle');
     await this.sleep(audio.hasCue('card.shuffle') ? 1500 : 0);
     const order: Card[] = [];
-    for (let i = 0; i < kings.KINGS_HAND_SIZE; i++) for (let k = 0; k < s.players; k++) order.push(s.hands[(s.dealer + 1 + k) % s.players]![i]!);
+    for (let i = 0; i < kings.KINGS_HAND_SIZE; i++)
+      for (let k = 0; k < s.players; k++) order.push(s.hands[(s.dealer + 1 + k) % s.players]![i]!);
     order.push(...kings.FOUNDATIONS.map((f) => s.piles[f]![0]!));
     const moves = order.map((card, k) => {
       const sp = this.sprites.get(card)!;
@@ -353,7 +365,8 @@ export class KingsTable extends TableBase {
     if (this.selection && 'card' in this.selection) prompt = `Where does the ${cardName(this.selection.card)} go? Tap a glowing pile`;
     else if (this.selection) prompt = 'Move this pile where? Tap a glowing pile';
     else if (finish === 'draw') prompt = 'Play cards onto the piles, then draw a card to end your turn';
-    else prompt = s.stock.length === 0 ? 'The stock is empty. Play what you can, then end your turn' : 'Play what you can, then end your turn';
+    else
+      prompt = s.stock.length === 0 ? 'The stock is empty. Play what you can, then end your turn' : 'Play what you can, then end your turn';
     this.setActions(prompt, [{ label, onTap: () => this.tryFinish() }]);
   }
 
@@ -393,7 +406,10 @@ export class KingsTable extends TableBase {
       this.clearSelection();
       return this.afterSelect();
     }
-    const targets = kings.legalPlays(s, 0).filter((x) => x.card === card).map((x) => x.pile);
+    const targets = kings
+      .legalPlays(s, 0)
+      .filter((x) => x.card === card)
+      .map((x) => x.pile);
     if (targets.length === 0) {
       this.clearSelection();
       this.afterSelect();
@@ -420,14 +436,19 @@ export class KingsTable extends TableBase {
       this.clearSelection();
       return this.afterSelect();
     }
-    const targets = kings.legalMoves(this.state, 0).filter((m) => m.from === p).map((m) => m.to);
+    const targets = kings
+      .legalMoves(this.state, 0)
+      .filter((m) => m.from === p)
+      .map((m) => m.to);
     if (targets.length === 0) {
       const had = sel !== null;
       this.clearSelection();
       this.afterSelect();
       if (!had && this.state.piles[p]!.length > 0) {
         this.sprites.get(this.state.piles[p]![0]!)?.shake();
-        this.showToast(kings.isCorner(p) ? 'Corner piles stay put. Play cards onto them from your hand' : "This pile can't move anywhere right now");
+        this.showToast(
+          kings.isCorner(p) ? 'Corner piles stay put. Play cards onto them from your hand' : "This pile can't move anywhere right now",
+        );
       }
       return;
     }
@@ -471,7 +492,15 @@ export class KingsTable extends TableBase {
     if (!card || !sp) return;
     const at = this.toLogical(e);
     if (this.response().tapOn === 'press') return this.cardTapped(card);
-    this.gesture = { pointerId: e.pointerId, card, start: at, grab: { x: at.x - sp.place.x, y: at.y - sp.place.y }, dragging: false, pile: null, pileGrab: { x: 0, y: 0 } };
+    this.gesture = {
+      pointerId: e.pointerId,
+      card,
+      start: at,
+      grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
+      dragging: false,
+      pile: null,
+      pileGrab: { x: 0, y: 0 },
+    };
     try {
       this.cardLayer.setPointerCapture(e.pointerId);
     } catch {
@@ -487,7 +516,10 @@ export class KingsTable extends TableBase {
       if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart) return;
       if (!this.choose) return;
       if (this.state.hands[0]!.includes(g.card)) {
-        const targets = kings.legalPlays(this.state, 0).filter((x) => x.card === g.card).map((x) => x.pile);
+        const targets = kings
+          .legalPlays(this.state, 0)
+          .filter((x) => x.card === g.card)
+          .map((x) => x.pile);
         if (targets.length === 0) return;
         g.dragging = true;
         this.selection = { card: g.card };
@@ -498,7 +530,10 @@ export class KingsTable extends TableBase {
         // A foundation pile that can move: the whole pile follows the pointer (D-125).
         const p = this.state.piles.findIndex((pile) => pile.includes(g.card));
         if (p < 0) return;
-        const targets = kings.legalMoves(this.state, 0).filter((m) => m.from === p).map((m) => m.to);
+        const targets = kings
+          .legalMoves(this.state, 0)
+          .filter((m) => m.from === p)
+          .map((m) => m.to);
         if (targets.length === 0) return;
         g.dragging = true;
         g.pile = p as PileIndex;
@@ -561,7 +596,14 @@ export class KingsTable extends TableBase {
     const r = this.state.lastHand!;
     if (r.outPlayer === 0) this.stats.handsWon++;
     this.setActions(null);
-    this.showToast(r.endedBy === 'blocked' ? 'Nobody can play: the hand is over' : r.outPlayer === 0 ? 'You went out!' : `${this.nameOf(r.outPlayer!)} went out!`, 2200);
+    this.showToast(
+      r.endedBy === 'blocked'
+        ? 'Nobody can play: the hand is over'
+        : r.outPlayer === 0
+          ? 'You went out!'
+          : `${this.nameOf(r.outPlayer!)} went out!`,
+      2200,
+    );
     this.reveal = true;
     await this.sync(420);
     await this.sleep(this.paced(1600));
@@ -569,7 +611,13 @@ export class KingsTable extends TableBase {
     panel.append(h('h2', '', `Hand ${this.state.handNumber} results`));
     const grid = h('div', 'results-grid kings');
     grid.style.gridTemplateColumns = '1fr repeat(4, auto)';
-    grid.append(h('span', 'results-head', 'Player'), h('span', 'results-head', 'Cards left'), h('span', 'results-head', 'Kings'), h('span', 'results-head', 'This hand'), h('span', 'results-head', 'Total'));
+    grid.append(
+      h('span', 'results-head', 'Player'),
+      h('span', 'results-head', 'Cards left'),
+      h('span', 'results-head', 'Kings'),
+      h('span', 'results-head', 'This hand'),
+      h('span', 'results-head', 'Total'),
+    );
     for (let p = 0; p < this.state.players; p++) {
       const left = r.cardsLeft[p]!;
       const k = left.filter(kings.isKing).length;
@@ -595,7 +643,8 @@ export class KingsTable extends TableBase {
     if (award) {
       const p = award.payout;
       let detail = `${PLACE[p.place - 1]} place: ${p.placeCoins} × ${p.multiplier} (${DIFFICULTY_NAMES[this.opts.difficulty]})`;
-      if (p.lengthFactor !== 1) detail += ` × ${p.lengthFactor} (${this.opts.targetScore === null ? 'one hand' : `to ${this.opts.targetScore}`})`;
+      if (p.lengthFactor !== 1)
+        detail += ` × ${p.lengthFactor} (${this.opts.targetScore === null ? 'one hand' : `to ${this.opts.targetScore}`})`;
       if (p.bonus) detail += ` · Going out +${p.bonus}`;
       view = { total: p.total, detail, balance: award.profile.coins };
     }
@@ -604,10 +653,20 @@ export class KingsTable extends TableBase {
     standings.append(h('span', 'results-head', 'Place'), h('span', 'results-head', 'Player'), h('span', 'results-head', 'Score'));
     const order = [...Array(s.players).keys()].sort((a, b) => s.scores[a]! - s.scores[b]!);
     for (const p of order) {
-      standings.append(h('span', 'results-num', PLACE[res.places[p]! - 1]!), h('span', 'results-name', this.nameOf(p)), h('span', 'results-num total', String(s.scores[p])));
+      standings.append(
+        h('span', 'results-num', PLACE[res.places[p]! - 1]!),
+        h('span', 'results-name', this.nameOf(p)),
+        h('span', 'results-num total', String(s.scores[p])),
+      );
     }
     const others = res.winners.filter((w) => w !== 0).map((w) => this.nameOf(w));
-    const title = won ? (res.winners.length > 1 ? 'You tie for the win!' : 'You win!') : others.length > 1 ? `${others.join(' and ')} tie for the win!` : `${others[0]} wins!`;
+    const title = won
+      ? res.winners.length > 1
+        ? 'You tie for the win!'
+        : 'You win!'
+      : others.length > 1
+        ? `${others.join(' and ')} tie for the win!`
+        : `${others[0]} wins!`;
     this.showGameOver(title, standings, view, won);
   }
 }

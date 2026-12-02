@@ -2,16 +2,7 @@
 import { casino, profile, solitaire } from '../logic/index.js';
 import { CHARACTERS } from './content.js';
 import { characterFace } from './portrait.js';
-import {
-  activeProfile,
-  addProfile,
-  allProfiles,
-  coinText,
-  deleteProfile,
-  REGULARS,
-  renameProfile,
-  selectProfile,
-} from './profiles.js';
+import { activeProfile, addProfile, allProfiles, coinText, deleteProfile, REGULARS, renameProfile, selectProfile } from './profiles.js';
 import { h, onTap, type Stage } from './stage.js';
 
 type Profile = profile.Profile;
@@ -181,81 +172,113 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
   const kc = p.stats.kingsCorners;
   const signed = (n: number) => `${n >= 0 ? '+' : '−'}${coinText(Math.abs(n))}`;
   const games: [StatsTab, string, [string, string][]][] = [
-    ['hearts', 'Hearts', [
-      ['Games played', String(s.gamesPlayed)],
-      ['Games won', `${s.gamesWon} (${pct(profile.winRate(s))})`],
-      ['Finishes 1st · 2nd · 3rd · 4th', s.placings.join(' · ')],
-      ['Win streak (current · best)', `${s.currentWinStreak} · ${s.bestWinStreak}`],
-      ['Best · worst final score', s.bestScore === null ? '—' : `${s.bestScore} · ${s.worstScore}`],
-      ['Hands played', String(s.handsPlayed)],
-      ['Moons shot', String(s.moonsShot)],
-      ['Queens of Spades taken', String(s.queensTaken)],
-      ['KardCoins earned in Hearts', coinText(s.coinsEarned)],
-    ]],
-    ['spades', 'Spades', [
-      ['Games played', String(sp.gamesPlayed)],
-      ['Games won', `${sp.gamesWon} (${pct(profile.winRate(sp))})`],
-      ['Win streak (current · best)', `${sp.currentWinStreak} · ${sp.bestWinStreak}`],
-      ['Best final score', opt(sp.bestScore)],
-      ['Hands played', String(sp.handsPlayed)],
-      ['Contracts made', ratio(sp.contractsMade, sp.contractsBid)],
-      ['Nils made', ratio(sp.nilsMade, sp.nilsBid)],
-      ['KardCoins earned in Spades', coinText(sp.coinsEarned)],
-    ]],
-    ['rummy500', 'Rummy 500', [
-      ['Games played', String(r.gamesPlayed)],
-      ['Games won', `${r.gamesWon} (${pct(profile.winRate(r))})`],
-      ['Win streak (current · best)', `${r.currentWinStreak} · ${r.bestWinStreak}`],
-      ['Best final score', opt(r.bestScore)],
-      ['Best hand', opt(r.bestHand)],
-      ['Hands played', String(r.handsPlayed)],
-      ['Times you went out', String(r.wentOut)],
-      ['KardCoins earned in Rummy 500', coinText(r.coinsEarned)],
-    ]],
-    ['gin', 'Gin Rummy', [
-      ['Games played', String(g.gamesPlayed)],
-      ['Games won', `${g.gamesWon} (${pct(profile.winRate(g))})`],
-      ['Win streak (current · best)', `${g.currentWinStreak} · ${g.bestWinStreak}`],
-      ['Best winning total', opt(g.bestScore)],
-      ['Hands won', ratio(g.handsWon, g.handsPlayed)],
-      ['Gins', String(g.gins)],
-      ['Undercuts', String(g.undercuts)],
-      ['KardCoins earned in Gin Rummy', coinText(g.coinsEarned)],
-    ]],
-    ['kings', 'Kings Corners', [
-      ['Games played', String(kc.gamesPlayed)],
-      ['Games won', `${kc.gamesWon} (${pct(profile.winRate(kc))})`],
-      ['Win streak (current · best)', `${kc.currentWinStreak} · ${kc.bestWinStreak}`],
-      ['Best final score', opt(kc.bestScore)],
-      ['Hands you went out', ratio(kc.handsWon, kc.handsPlayed)],
-      ['Kings put in corners', String(kc.kingsCornered)],
-      ['KardCoins earned in Kings Corners', coinText(kc.coinsEarned)],
-    ]],
-    ['poker', 'Poker', [
-      ['Sessions', String(pk.sessions)],
-      ['Hands won', ratio(pk.handsWon, pk.handsPlayed)],
-      ['Biggest pot won', pk.biggestPot === null ? '—' : coinText(pk.biggestPot)],
-      ['Best hand', pk.bestHand?.name ?? '—'],
-      ['Best session', pk.bestSession === null ? '—' : signed(pk.bestSession)],
-      ['KardCoins won or lost', pk.sessions === 0 ? '—' : signed(pk.netCoins)],
-    ]],
-    ['solitaire', 'Solitaire', [
-      ...solitaire.SOLITAIRE_VARIANTS.map((v): [string, string] => {
-        const x = p.stats.solitaire[v];
-        if (x.gamesPlayed === 0) return [profile.SOLITAIRE_NAMES[v], '—'];
-        const best = x.bestTime === null ? '' : ` · best ${Math.floor(x.bestTime / 60)}:${String(x.bestTime % 60).padStart(2, '0')}`;
-        return [profile.SOLITAIRE_NAMES[v], `won ${ratio(x.gamesWon, x.gamesPlayed)}${best}`];
-      }),
-      ['KardCoins earned in Solitaire', coinText(solitaire.SOLITAIRE_VARIANTS.reduce((n, v) => n + p.stats.solitaire[v].coinsEarned, 0))],
-    ]],
-    ['blackjack', 'Blackjack', [
-      ['Sessions', String(bj.sessions)],
-      ['Rounds won', ratio(bj.roundsWon, bj.roundsPlayed)],
-      ['Blackjacks', String(bj.blackjacks)],
-      ['Biggest win', bj.biggestWin === null ? '—' : coinText(bj.biggestWin)],
-      ['Best session', bj.bestSession === null ? '—' : signed(bj.bestSession)],
-      ['KardCoins won or lost', bj.sessions === 0 ? '—' : signed(bj.netCoins)],
-    ]],
+    [
+      'hearts',
+      'Hearts',
+      [
+        ['Games played', String(s.gamesPlayed)],
+        ['Games won', `${s.gamesWon} (${pct(profile.winRate(s))})`],
+        ['Finishes 1st · 2nd · 3rd · 4th', s.placings.join(' · ')],
+        ['Win streak (current · best)', `${s.currentWinStreak} · ${s.bestWinStreak}`],
+        ['Best · worst final score', s.bestScore === null ? '—' : `${s.bestScore} · ${s.worstScore}`],
+        ['Hands played', String(s.handsPlayed)],
+        ['Moons shot', String(s.moonsShot)],
+        ['Queens of Spades taken', String(s.queensTaken)],
+        ['KardCoins earned in Hearts', coinText(s.coinsEarned)],
+      ],
+    ],
+    [
+      'spades',
+      'Spades',
+      [
+        ['Games played', String(sp.gamesPlayed)],
+        ['Games won', `${sp.gamesWon} (${pct(profile.winRate(sp))})`],
+        ['Win streak (current · best)', `${sp.currentWinStreak} · ${sp.bestWinStreak}`],
+        ['Best final score', opt(sp.bestScore)],
+        ['Hands played', String(sp.handsPlayed)],
+        ['Contracts made', ratio(sp.contractsMade, sp.contractsBid)],
+        ['Nils made', ratio(sp.nilsMade, sp.nilsBid)],
+        ['KardCoins earned in Spades', coinText(sp.coinsEarned)],
+      ],
+    ],
+    [
+      'rummy500',
+      'Rummy 500',
+      [
+        ['Games played', String(r.gamesPlayed)],
+        ['Games won', `${r.gamesWon} (${pct(profile.winRate(r))})`],
+        ['Win streak (current · best)', `${r.currentWinStreak} · ${r.bestWinStreak}`],
+        ['Best final score', opt(r.bestScore)],
+        ['Best hand', opt(r.bestHand)],
+        ['Hands played', String(r.handsPlayed)],
+        ['Times you went out', String(r.wentOut)],
+        ['KardCoins earned in Rummy 500', coinText(r.coinsEarned)],
+      ],
+    ],
+    [
+      'gin',
+      'Gin Rummy',
+      [
+        ['Games played', String(g.gamesPlayed)],
+        ['Games won', `${g.gamesWon} (${pct(profile.winRate(g))})`],
+        ['Win streak (current · best)', `${g.currentWinStreak} · ${g.bestWinStreak}`],
+        ['Best winning total', opt(g.bestScore)],
+        ['Hands won', ratio(g.handsWon, g.handsPlayed)],
+        ['Gins', String(g.gins)],
+        ['Undercuts', String(g.undercuts)],
+        ['KardCoins earned in Gin Rummy', coinText(g.coinsEarned)],
+      ],
+    ],
+    [
+      'kings',
+      'Kings Corners',
+      [
+        ['Games played', String(kc.gamesPlayed)],
+        ['Games won', `${kc.gamesWon} (${pct(profile.winRate(kc))})`],
+        ['Win streak (current · best)', `${kc.currentWinStreak} · ${kc.bestWinStreak}`],
+        ['Best final score', opt(kc.bestScore)],
+        ['Hands you went out', ratio(kc.handsWon, kc.handsPlayed)],
+        ['Kings put in corners', String(kc.kingsCornered)],
+        ['KardCoins earned in Kings Corners', coinText(kc.coinsEarned)],
+      ],
+    ],
+    [
+      'poker',
+      'Poker',
+      [
+        ['Sessions', String(pk.sessions)],
+        ['Hands won', ratio(pk.handsWon, pk.handsPlayed)],
+        ['Biggest pot won', pk.biggestPot === null ? '—' : coinText(pk.biggestPot)],
+        ['Best hand', pk.bestHand?.name ?? '—'],
+        ['Best session', pk.bestSession === null ? '—' : signed(pk.bestSession)],
+        ['KardCoins won or lost', pk.sessions === 0 ? '—' : signed(pk.netCoins)],
+      ],
+    ],
+    [
+      'solitaire',
+      'Solitaire',
+      [
+        ...solitaire.SOLITAIRE_VARIANTS.map((v): [string, string] => {
+          const x = p.stats.solitaire[v];
+          if (x.gamesPlayed === 0) return [profile.SOLITAIRE_NAMES[v], '—'];
+          const best = x.bestTime === null ? '' : ` · best ${Math.floor(x.bestTime / 60)}:${String(x.bestTime % 60).padStart(2, '0')}`;
+          return [profile.SOLITAIRE_NAMES[v], `won ${ratio(x.gamesWon, x.gamesPlayed)}${best}`];
+        }),
+        ['KardCoins earned in Solitaire', coinText(solitaire.SOLITAIRE_VARIANTS.reduce((n, v) => n + p.stats.solitaire[v].coinsEarned, 0))],
+      ],
+    ],
+    [
+      'blackjack',
+      'Blackjack',
+      [
+        ['Sessions', String(bj.sessions)],
+        ['Rounds won', ratio(bj.roundsWon, bj.roundsPlayed)],
+        ['Blackjacks', String(bj.blackjacks)],
+        ['Biggest win', bj.biggestWin === null ? '—' : coinText(bj.biggestWin)],
+        ['Best session', bj.bestSession === null ? '—' : signed(bj.bestSession)],
+        ['KardCoins won or lost', bj.sessions === 0 ? '—' : signed(bj.netCoins)],
+      ],
+    ],
   ];
   const stats = h('div', 'stats-section');
   const tabs = h('div', 'stats-tabs');
@@ -327,11 +350,17 @@ export function showProfilePage(stage: Stage, opts: { onBack(): void; onDeletedL
   const row = h('div', 'dialog-buttons');
   const del = h('button', 'big-button quiet', 'Delete player');
   onTap(del, () =>
-    confirmDialog(screen, `Delete ${p.name}?`, `This permanently removes ${p.name}'s statistics and ${coinText(p.coins)} KardCoins.`, 'Delete', () => {
-      deleteProfile(p.id);
-      if (allProfiles().length === 0) opts.onDeletedLast();
-      else opts.onBack();
-    }),
+    confirmDialog(
+      screen,
+      `Delete ${p.name}?`,
+      `This permanently removes ${p.name}'s statistics and ${coinText(p.coins)} KardCoins.`,
+      'Delete',
+      () => {
+        deleteProfile(p.id);
+        if (allProfiles().length === 0) opts.onDeletedLast();
+        else opts.onBack();
+      },
+    ),
   );
   const back = h('button', 'big-button', 'Back');
   onTap(back, opts.onBack);

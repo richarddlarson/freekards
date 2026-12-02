@@ -36,6 +36,9 @@ jobs:
       - run: npm run licenses
       - name: SBOMs must match the committed versions
         run: git diff --exit-code -- sbom/code.cdx.json sbom/dev.cdx.json
+      # Lint and formatting (Biome, D-133). The job keeps its name: the main-branch ruleset requires it.
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm test
       - run: npm run build
 

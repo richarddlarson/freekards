@@ -223,7 +223,8 @@ export function applyDrawAction(state: DrawState, action: DrawAction): DrawStep 
     }
     default: {
       const seat = action.seat;
-      if ((s.phase !== 'bet1' && s.phase !== 'bet2') || !s.round || s.round.toAct !== seat) throw new PokerRuleError('not your turn to bet');
+      if ((s.phase !== 'bet1' && s.phase !== 'bet2') || !s.round || s.round.toAct !== seat)
+        throw new PokerRuleError('not your turn to bet');
       if (!legalBets(s, s.round, seat).kinds.includes(action.type)) throw new PokerRuleError(`can't ${action.type} now`);
       const round = s.phase === 'bet1' ? 0 : 1;
       const r = applyBet(s, s.round, seat, action.type);
@@ -262,7 +263,10 @@ function deal(s: DrawState, events: DrawEvent[]): void {
     events.push({ type: 'ante', seat, amount, allIn: s.chips[seat] === 0 });
   }
   // One card at a time, starting left of the button.
-  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9].slice(0, n).map((k) => (s.button + k) % n).filter((x) => s.inHand[x]);
+  const order = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .slice(0, n)
+    .map((k) => (s.button + k) % n)
+    .filter((x) => s.inHand[x]);
   for (let i = 0; i < DRAW_HAND_SIZE; i++) for (const seat of order) s.hands[seat]!.push(s.stock.pop()!);
   events.push({ type: 'dealt' });
   s.phase = 'bet1';

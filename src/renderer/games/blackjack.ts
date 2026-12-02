@@ -1,11 +1,11 @@
 /**
  * Blackjack (spec 23): setup screen, the KardCoins behind the table, and starting a session.
  */
-import { blackjack, casino, profile, Rng, type Difficulty, } from '../../logic/index.js';
+import { blackjack, casino, profile, Rng, type Difficulty } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { coinBadge } from '../profile-screens.js';
-import { activeProfile, activeSettings, REGULARS, replaceProfile, } from '../profiles.js';
+import { activeProfile, activeSettings, REGULARS, replaceProfile } from '../profiles.js';
 import { clearTable, demoFrom, guestProfile, menu, showTable, stage, type Demo } from '../app.js';
 import { portraitBadge, rulesButton, STAKES_LABELS } from './common.js';
 import { BlackjackTable, type BlackjackBank } from '../table/blackjack-table.js';
@@ -29,21 +29,67 @@ export function showBlackjackSetup(
   panel.append(h('h2', 'setup-title', 'Blackjack'));
   const stakesNote = h('div', 'setup-note');
   panel.append(
-    choiceRow<blackjack.BlackjackStakesId>('Stakes', blackjack.BLACKJACK_STAKES_IDS.map((id) => [id, STAKES_LABELS[id]] as [blackjack.BlackjackStakesId, string]), s.stakes, (v) => {
-      s.stakes = v;
-      refresh();
-    }),
+    choiceRow<blackjack.BlackjackStakesId>(
+      'Stakes',
+      blackjack.BLACKJACK_STAKES_IDS.map((id) => [id, STAKES_LABELS[id]] as [blackjack.BlackjackStakesId, string]),
+      s.stakes,
+      (v) => {
+        s.stakes = v;
+        refresh();
+      },
+    ),
     stakesNote,
-    choiceRow<'1' | '2' | '6'>('Decks', blackjack.DECK_CHOICES.map((d) => [String(d), String(d)] as ['1' | '2' | '6', string]), String(s.decks) as '1' | '2' | '6', (v) => (s.decks = Number(v) as 1 | 2 | 6)),
-    choiceRow<'stands' | 'hits'>('Soft 17', [['stands', 'Dealer stands'], ['hits', 'Dealer hits']], s.dealerHitsSoft17 ? 'hits' : 'stands', (v) => (s.dealerHitsSoft17 = v === 'hits')),
-    choiceRow<'no' | 'yes'>('Surrender', [['no', 'Not allowed'], ['yes', 'Allowed']], s.surrender ? 'yes' : 'no', (v) => (s.surrender = v === 'yes')),
-    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
-    choiceRow<'0' | '1' | '2' | '3' | '4'>('Regulars', [['0', 'Just me'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], String(s.regulars) as '0', (v) => {
-      s.regulars = Number(v) as 0 | 1 | 2 | 3 | 4;
-      if (s.opponents && s.opponents.length > s.regulars) s.opponents = s.opponents.slice(0, s.regulars);
-      if (s.opponents?.length === 0) s.opponents = null;
-      refresh();
-    }),
+    choiceRow<'1' | '2' | '6'>(
+      'Decks',
+      blackjack.DECK_CHOICES.map((d) => [String(d), String(d)] as ['1' | '2' | '6', string]),
+      String(s.decks) as '1' | '2' | '6',
+      (v) => (s.decks = Number(v) as 1 | 2 | 6),
+    ),
+    choiceRow<'stands' | 'hits'>(
+      'Soft 17',
+      [
+        ['stands', 'Dealer stands'],
+        ['hits', 'Dealer hits'],
+      ],
+      s.dealerHitsSoft17 ? 'hits' : 'stands',
+      (v) => (s.dealerHitsSoft17 = v === 'hits'),
+    ),
+    choiceRow<'no' | 'yes'>(
+      'Surrender',
+      [
+        ['no', 'Not allowed'],
+        ['yes', 'Allowed'],
+      ],
+      s.surrender ? 'yes' : 'no',
+      (v) => (s.surrender = v === 'yes'),
+    ),
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
+    choiceRow<'0' | '1' | '2' | '3' | '4'>(
+      'Regulars',
+      [
+        ['0', 'Just me'],
+        ['1', '1'],
+        ['2', '2'],
+        ['3', '3'],
+        ['4', '4'],
+      ],
+      String(s.regulars) as '0',
+      (v) => {
+        s.regulars = Number(v) as 0 | 1 | 2 | 3 | 4;
+        if (s.opponents && s.opponents.length > s.regulars) s.opponents = s.opponents.slice(0, s.regulars);
+        if (s.opponents?.length === 0) s.opponents = null;
+        refresh();
+      },
+    ),
   );
 
   const row = h('div', 'setup-row');
@@ -139,15 +185,20 @@ function blackjackPrefs(): profile.BlackjackPrefs {
 
 export function blackjackSetup(): void {
   const p = activeProfile() ?? guestProfile();
-  showBlackjackSetup(stage, blackjackPrefs(), { balance: p.coins, regularCoins: (id) => casino.regularBalance(p, id) }, {
-    back: menu,
-    start: (s) => {
-      const cur = activeProfile();
-      if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, blackjack: s } });
-      else guestBlackjackPrefs = s;
-      playBlackjack(s);
+  showBlackjackSetup(
+    stage,
+    blackjackPrefs(),
+    { balance: p.coins, regularCoins: (id) => casino.regularBalance(p, id) },
+    {
+      back: menu,
+      start: (s) => {
+        const cur = activeProfile();
+        if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, blackjack: s } });
+        else guestBlackjackPrefs = s;
+        playBlackjack(s);
+      },
     },
-  });
+  );
 }
 
 /** The KardCoins behind the blackjack table: the active profile, or a guest kept in memory (spec 15 §6.3). */
@@ -176,7 +227,9 @@ function blackjackBank(useProfile: boolean, stakes: blackjack.BlackjackStakes, s
     regularLeaves: (id) => put(casino.blackjackRegularLeaves(get(), id)),
     seatRegular: (exclude) => {
       const p = get();
-      const free = CHARACTERS.filter((c) => !exclude.includes(c.id) && casino.blackjackBuyIn(casino.regularBalance(p, c.id), stakes) !== null);
+      const free = CHARACTERS.filter(
+        (c) => !exclude.includes(c.id) && casino.blackjackBuyIn(casino.regularBalance(p, c.id), stakes) !== null,
+      );
       if (free.length === 0) return null;
       const c = free[Math.floor(Math.random() * free.length)]!;
       const r = casino.blackjackSeatRegular(p, c.id);
@@ -195,7 +248,7 @@ function blackjackBank(useProfile: boolean, stakes: blackjack.BlackjackStakes, s
 
 export function playBlackjack(prefs: profile.BlackjackPrefs, demo: Demo = {}): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const stakes = blackjack.BLACKJACK_STAKES[prefs.stakes];
   // A computer-played demo never touches the player's coins.
   const useProfile = !!activeProfile() && (!demo.autoplay || !!demo.record);
@@ -203,7 +256,8 @@ export function playBlackjack(prefs: profile.BlackjackPrefs, demo: Demo = {}): v
   if (casino.blackjackBuyIn(start.coins, stakes) === null) return blackjackSetup();
   const affordable = (id: string) => casino.blackjackBuyIn(casino.regularBalance(start, id), stakes) !== null;
   const chosen = prefs.opponents?.filter(affordable) ?? [];
-  const ids = chosen.length > 0 ? chosen : new Rng(seed ^ 0xb1a).shuffle(CHARACTERS.map((c) => c.id).filter(affordable)).slice(0, prefs.regulars);
+  const ids =
+    chosen.length > 0 ? chosen : new Rng(seed ^ 0xb1a).shuffle(CHARACTERS.map((c) => c.id).filter(affordable)).slice(0, prefs.regulars);
   const seated = casino.blackjackSitDown(start, prefs.stakes, ids.slice(0, prefs.regulars), new Date().toISOString());
   const t0 = seated.casino.blackjackTable!;
   const opponents = ids.filter((id) => t0.regulars[id] !== undefined).map((id) => characterById(id)!);

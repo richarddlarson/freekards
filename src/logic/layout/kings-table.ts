@@ -50,8 +50,14 @@ export interface KingsLayout {
 
 /** Column and row of each pile: N, E, S, W, then the corners NE, SE, SW, NW. */
 const GRID: readonly [number, number][] = [
-  [0, -1], [1, 0], [0, 1], [-1, 0],
-  [1, -1], [1, 1], [-1, 1], [-1, -1],
+  [0, -1],
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+  [-1, -1],
 ];
 
 export function kingsLayout(vp: Viewport): KingsLayout {

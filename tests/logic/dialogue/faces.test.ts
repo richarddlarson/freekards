@@ -1,12 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_TRIGGERS, FACES, faceFor, reactionFaces, type CharacterDef, type ExpressionTable, type RosterDef } from '../../../src/logic/dialogue/index.js';
+import {
+  ALL_TRIGGERS,
+  FACES,
+  faceFor,
+  reactionFaces,
+  type CharacterDef,
+  type ExpressionTable,
+  type RosterDef,
+} from '../../../src/logic/dialogue/index.js';
 import table from '../../../spec/content/expressions.json';
 
 const T = table as ExpressionTable;
 
 async function loadRoster(): Promise<CharacterDef[]> {
   const roster = (await import('../../../spec/content/characters/roster.json')).default as RosterDef;
-  return Promise.all(roster.characters.map(async (id) => (await import(`../../../spec/content/characters/${id}.json`)).default as CharacterDef));
+  return Promise.all(
+    roster.characters.map(async (id) => (await import(`../../../spec/content/characters/${id}.json`)).default as CharacterDef),
+  );
 }
 
 describe('faces (spec 08 §Faces, D-112)', () => {

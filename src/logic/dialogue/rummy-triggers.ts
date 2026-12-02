@@ -23,16 +23,23 @@ export const RUMMY_TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 
 /** Every Gin Rummy and Rummy 500 trigger a character file may use (validated by tests). */
 export const RUMMY_TRIGGERS: readonly string[] = [
-  'gin.gin.self', 'gin.gin.human',
-  'gin.knock.self', 'gin.knock.human',
-  'gin.undercut.self', 'gin.undercut.human',
+  'gin.gin.self',
+  'gin.gin.human',
+  'gin.knock.self',
+  'gin.knock.human',
+  'gin.undercut.self',
+  'gin.undercut.human',
   'gin.dead_hand',
   'gin.took_discard.human',
-  'rummy.went_out.self', 'rummy.went_out.human',
-  'rummy.caught.self', 'rummy.caught.human',
-  'rummy.took_pile.self', 'rummy.took_pile.human',
+  'rummy.went_out.self',
+  'rummy.went_out.human',
+  'rummy.caught.self',
+  'rummy.caught.human',
+  'rummy.took_pile.self',
+  'rummy.took_pile.human',
   'rummy.layoff.human',
-  'rummy.big_meld.self', 'rummy.big_meld.human',
+  'rummy.big_meld.self',
+  'rummy.big_meld.human',
 ];
 
 /** The computer's dialogue seat. */

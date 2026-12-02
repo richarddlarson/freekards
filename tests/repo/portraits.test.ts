@@ -8,7 +8,9 @@ const EXPRESSIONS = ['annoyed', 'blink', 'happy', 'neutral', 'sad', 'smug', 'sur
 
 describe('character portraits (spec 07 §Character portraits, D-110)', () => {
   it('cover every roster character, each with every expression and no broken numbers', () => {
-    const roster = readdirSync(CHARACTERS).filter((f) => f !== 'roster.json').map((f) => f.replace(/\.json$/, ''));
+    const roster = readdirSync(CHARACTERS)
+      .filter((f) => f !== 'roster.json')
+      .map((f) => f.replace(/\.json$/, ''));
     const drawn = readdirSync(PORTRAITS);
     expect(drawn.sort()).toEqual(roster.sort());
     for (const id of drawn) {

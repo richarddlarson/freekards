@@ -58,7 +58,7 @@ describe('app icon (D-067, D-083)', () => {
     expect(alpha(512, 512)).toBe(255);
   });
 
-  it('build/icon-mac.png puts the tile on Apple\'s 824 px grid (D-119)', () => {
+  it("build/icon-mac.png puts the tile on Apple's 824 px grid (D-119)", () => {
     const { width, height, px } = decodePng(new URL('../../build/icon-mac.png', import.meta.url));
     expect([width, height]).toEqual([1024, 1024]);
     const alpha = (x: number, y: number) => px[(y * width + x) * 4 + 3]!;
@@ -70,7 +70,16 @@ describe('app icon (D-067, D-083)', () => {
     expect(alpha(512, 97)).toBeLessThan(200);
     expect(alpha(97, 512)).toBeLessThan(200);
     // The corners and outer edges are clear.
-    for (const [x, y] of [[0, 0], [1023, 0], [0, 1023], [1023, 1023], [512, 0], [0, 512], [1023, 512], [512, 1023]] as const) {
+    for (const [x, y] of [
+      [0, 0],
+      [1023, 0],
+      [0, 1023],
+      [1023, 1023],
+      [512, 0],
+      [0, 512],
+      [1023, 512],
+      [512, 1023],
+    ] as const) {
       expect(alpha(x, y)).toBe(0);
     }
   });

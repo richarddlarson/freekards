@@ -102,9 +102,7 @@ function cloneState(s: HeartsState): HeartsState {
     trick: { leader: s.trick.leader, plays: s.trick.plays.map((p) => ({ ...p })) },
     taken: four((i) => [...s.taken[i]]),
     scores: [...s.scores] as Four<number>,
-    lastHand: s.lastHand
-      ? { points: [...s.lastHand.points] as Four<number>, moonShooter: s.lastHand.moonShooter }
-      : null,
+    lastHand: s.lastHand ? { points: [...s.lastHand.points] as Four<number>, moonShooter: s.lastHand.moonShooter } : null,
   };
 }
 
@@ -301,8 +299,7 @@ export function computeHandResult(
 ): { result: { points: Four<number>; moonShooter: Seat | null }; nearMoon: { seat: Seat; blocker: Seat } | null } {
   const pointCardCounts = SEATS.map((seat) => taken[seat]!.filter(isPointCard).length);
   const shooter = SEATS.find((seat) => pointCardCounts[seat] === 14) ?? null;
-  const jdBonus = (seat: Seat): number =>
-    ruleSet === 'jack-of-diamonds' && taken[seat]!.includes(JACK_OF_DIAMONDS) ? -10 : 0;
+  const jdBonus = (seat: Seat): number => (ruleSet === 'jack-of-diamonds' && taken[seat]!.includes(JACK_OF_DIAMONDS) ? -10 : 0);
 
   let points: Four<number>;
   if (shooter !== null) {

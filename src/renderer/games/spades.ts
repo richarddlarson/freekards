@@ -1,12 +1,12 @@
 /**
  * Spades (spec 17): setup screen and starting a game.
  */
-import { casino, profile, Rng, type Difficulty, type dialogue, } from '../../logic/index.js';
+import { casino, profile, Rng, type Difficulty, type dialogue } from '../../logic/index.js';
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, menu, showTable, stage, } from '../app.js';
-import { portraitBadge, rulesButton, } from './common.js';
+import { clearTable, demoFrom, menu, showTable, stage } from '../app.js';
+import { portraitBadge, rulesButton } from './common.js';
 import { SpadesTable, type SpadesGameResult } from '../table/spades-table.js';
 
 const SPADES_SEAT_LABELS = ['Partner', 'West', 'East'];
@@ -23,8 +23,25 @@ export function showSpadesSetup(
   const panel = h('div', 'setup-panel');
   panel.append(h('h2', 'setup-title', 'Spades'));
   panel.append(
-    choiceRow<'300' | '500'>('Game to', [['300', '300 points'], ['500', '500 points']], String(s.targetScore) as '300' | '500', (v) => (s.targetScore = v === '500' ? 500 : 300)),
-    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
+    choiceRow<'300' | '500'>(
+      'Game to',
+      [
+        ['300', '300 points'],
+        ['500', '500 points'],
+      ],
+      String(s.targetScore) as '300' | '500',
+      (v) => (s.targetScore = v === '500' ? 500 : 300),
+    ),
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
   );
 
   const row = h('div', 'setup-row');
@@ -76,14 +93,18 @@ export function showSpadesSetup(
       tile.querySelector('.seat-badge')!.textContent = i >= 0 ? SPADES_SEAT_LABELS[i]! : '';
     }
     const next = SPADES_SEAT_LABELS[chosen.length];
-    hint.textContent = s.players === null ? 'A random partner and opponents' : chosen.length === 3 ? 'Ready!' : `Pick your ${next === 'Partner' ? 'partner' : `${next} opponent`}`;
+    hint.textContent =
+      s.players === null
+        ? 'A random partner and opponents'
+        : chosen.length === 3
+          ? 'Ready!'
+          : `Pick your ${next === 'Partner' ? 'partner' : `${next} opponent`}`;
     start.disabled = s.players !== null && chosen.length !== 3;
   }
   refresh();
   screen.append(panel);
   stage.el.append(screen);
 }
-
 
 /** Spades choices when no profile is active (browser preview); profiles keep their own (spec 15 §2). */
 let guestSpadesPrefs: profile.SpadesPrefs = { ...profile.DEFAULT_SPADES_PREFS };
@@ -111,7 +132,11 @@ function pickSpadesPlayers(prefs: profile.SpadesPrefs, seed: number): dialogue.C
   return [west!, north!, east!];
 }
 
-function recordSpades(prefs: profile.SpadesPrefs, players: readonly dialogue.CharacterDef[], g: SpadesGameResult): ReturnType<typeof profile.recordSpadesGame> | null {
+function recordSpades(
+  prefs: profile.SpadesPrefs,
+  players: readonly dialogue.CharacterDef[],
+  g: SpadesGameResult,
+): ReturnType<typeof profile.recordSpadesGame> | null {
   const p = activeProfile();
   if (!p) return null;
   const r = profile.recordSpadesGame(p, { ...g, difficulty: prefs.difficulty }, new Date().toISOString());
@@ -121,9 +146,12 @@ function recordSpades(prefs: profile.SpadesPrefs, players: readonly dialogue.Cha
   return { ...r, profile: activeProfile()! };
 }
 
-export function playSpades(prefs: profile.SpadesPrefs, demo: { seed?: number; autoplay?: boolean; speed?: number; record?: boolean } = {}): void {
+export function playSpades(
+  prefs: profile.SpadesPrefs,
+  demo: { seed?: number; autoplay?: boolean; speed?: number; record?: boolean } = {},
+): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const players = pickSpadesPlayers(prefs, seed);
   const t = new SpadesTable(stage, {
     targetScore: prefs.targetScore,

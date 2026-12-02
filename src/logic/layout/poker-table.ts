@@ -145,7 +145,11 @@ export function shownCardPlacement(l: PokerLayout, seat: number, i: number, coun
  */
 export const CHIP_VALUES: readonly number[] = [1000, 500, 100, 25, 5, 1];
 
-export function chipStacks(amount: number, maxPerStack = POKER_LAYOUT.maxPerStack, style: ChipStyle = 'fewest'): { value: number; count: number }[] {
+export function chipStacks(
+  amount: number,
+  maxPerStack = POKER_LAYOUT.maxPerStack,
+  style: ChipStyle = 'fewest',
+): { value: number; count: number }[] {
   const total = Math.max(0, Math.floor(amount));
   const counts = new Map<number, number>();
   let left = total;

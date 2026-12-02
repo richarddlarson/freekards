@@ -18,11 +18,17 @@ export const KINGS_TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 
 /** Every Kings Corners trigger a character file may use (validated by tests). */
 export const KINGS_TRIGGERS: readonly string[] = [
-  'kings.corner.self', 'kings.corner.human',
-  'kings.big_turn.self', 'kings.big_turn.human',
-  'kings.last_card.self', 'kings.last_card.human',
-  'kings.went_out.self', 'kings.went_out.human', 'kings.went_out.other',
-  'kings.stuck_king.self', 'kings.stuck_king.human',
+  'kings.corner.self',
+  'kings.corner.human',
+  'kings.big_turn.self',
+  'kings.big_turn.human',
+  'kings.last_card.self',
+  'kings.last_card.human',
+  'kings.went_out.self',
+  'kings.went_out.human',
+  'kings.went_out.other',
+  'kings.stuck_king.self',
+  'kings.stuck_king.human',
   'kings.blocked',
 ];
 

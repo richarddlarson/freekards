@@ -75,4 +75,10 @@ export function basicStrategy(cards: readonly Card[], up: Card, rules: Blackjack
 }
 
 /** How the Hint and the move buttons name a move. */
-export const MOVE_NAMES: Readonly<Record<BjMove, string>> = { hit: 'Hit', stand: 'Stand', double: 'Double', split: 'Split', surrender: 'Surrender' };
+export const MOVE_NAMES: Readonly<Record<BjMove, string>> = {
+  hit: 'Hit',
+  stand: 'Stand',
+  double: 'Double',
+  split: 'Split',
+  surrender: 'Surrender',
+};

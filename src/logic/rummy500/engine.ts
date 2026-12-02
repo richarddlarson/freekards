@@ -199,7 +199,13 @@ export function applyRummy500Action(state: Rummy500State, action: Rummy500Action
       s.hands[action.player] = hand.filter((c) => !meld.cards.includes(c));
       s.melds.push({ ...meld, owner: action.player });
       s.played[action.player].push(...meld.cards);
-      ev({ type: 'melded', player: action.player, cards: meld.cards, meld: s.melds.length - 1, points: cardsValue(meld.cards, rummy500Value) });
+      ev({
+        type: 'melded',
+        player: action.player,
+        cards: meld.cards,
+        meld: s.melds.length - 1,
+        points: cardsValue(meld.cards, rummy500Value),
+      });
       afterPlay(action.player);
       break;
     }
@@ -214,7 +220,14 @@ export function applyRummy500Action(state: Rummy500State, action: Rummy500Action
       s.hands[action.player] = hand.filter((c) => c !== action.card);
       s.melds[action.meld] = { ...layOff(target, action.card, 'both'), owner: target.owner };
       s.played[action.player].push(action.card);
-      ev({ type: 'laid_off', player: action.player, cards: [action.card], meld: action.meld, meldOwner: target.owner, points: rummy500Value(action.card) });
+      ev({
+        type: 'laid_off',
+        player: action.player,
+        cards: [action.card],
+        meld: action.meld,
+        meldOwner: target.owner,
+        points: rummy500Value(action.card),
+      });
       afterPlay(action.player);
       break;
     }

@@ -4,7 +4,17 @@
  */
 import { makeCard, newDeck, rankOf, type Card, type Suit } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
-import type { ApplyResult, CardKey, Pile, PileKind, SolitaireEvent, SolitaireGame, SolitaireMove, SolitaireState, SolitaireVariant } from './types.js';
+import type {
+  ApplyResult,
+  CardKey,
+  Pile,
+  PileKind,
+  SolitaireEvent,
+  SolitaireGame,
+  SolitaireMove,
+  SolitaireState,
+  SolitaireVariant,
+} from './types.js';
 
 export const KLONDIKE_COLUMNS = 7;
 export const FREECELL_COLUMNS = 8;
@@ -104,7 +114,10 @@ export function deal(variant: SolitaireVariant, seed: number): SolitaireState {
     const cols = ids('t', SPIDER_COLUMNS).map((id) => mk(id, 'tableau'));
     for (let i = 0; i < SPIDER_FIRST_DEAL; i++) cols[i % SPIDER_COLUMNS]!.cards.push(deck[i]!);
     for (const c of cols) c.down = c.cards.length - 1;
-    return { ...base, piles: [mk('stock', 'stock', deck.slice(SPIDER_FIRST_DEAL)), ...ids('f', SPIDER_RUNS).map((id) => mk(id, 'foundation')), ...cols] };
+    return {
+      ...base,
+      piles: [mk('stock', 'stock', deck.slice(SPIDER_FIRST_DEAL)), ...ids('f', SPIDER_RUNS).map((id) => mk(id, 'foundation')), ...cols],
+    };
   }
   const deck: CardKey[] = rng.shuffle(newDeck());
   if (game === 'klondike') {
@@ -112,12 +125,18 @@ export function deal(variant: SolitaireVariant, seed: number): SolitaireState {
     let k = 0;
     for (let r = 0; r < KLONDIKE_COLUMNS; r++) for (let c = r; c < KLONDIKE_COLUMNS; c++) cols[c]!.cards.push(deck[k++]!);
     cols.forEach((c, i) => (c.down = i));
-    return { ...base, piles: [mk('stock', 'stock', deck.slice(k)), mk('waste', 'waste'), ...ids('f', 4).map((id) => mk(id, 'foundation')), ...cols] };
+    return {
+      ...base,
+      piles: [mk('stock', 'stock', deck.slice(k)), mk('waste', 'waste'), ...ids('f', 4).map((id) => mk(id, 'foundation')), ...cols],
+    };
   }
   if (game === 'freecell') {
     const cols = ids('t', FREECELL_COLUMNS).map((id) => mk(id, 'tableau'));
     deck.forEach((c, i) => cols[i % FREECELL_COLUMNS]!.cards.push(c));
-    return { ...base, piles: [...ids('c', FREE_CELLS).map((id) => mk(id, 'cell')), ...ids('f', 4).map((id) => mk(id, 'foundation')), ...cols] };
+    return {
+      ...base,
+      piles: [...ids('c', FREE_CELLS).map((id) => mk(id, 'cell')), ...ids('f', 4).map((id) => mk(id, 'foundation')), ...cols],
+    };
   }
   if (game === 'pyramid') {
     const places = ids('p', PYRAMID_CARDS).map((id, i) => mk(id, 'pyramid', [deck[i]!]));
@@ -169,7 +188,8 @@ export function moveError(s: SolitaireState, from: string, count: number, to: st
   }
   if (game === 'pyramid') return 'use a pair';
 
-  const movable: PileKind[] = game === 'klondike' ? ['waste', 'foundation', 'tableau'] : game === 'freecell' ? ['cell', 'tableau'] : ['tableau'];
+  const movable: PileKind[] =
+    game === 'klondike' ? ['waste', 'foundation', 'tableau'] : game === 'freecell' ? ['cell', 'tableau'] : ['tableau'];
   if (!movable.includes(src.kind)) return 'cards cannot move from there';
   if (src.kind !== 'tableau' && count !== 1) return 'only one card';
   if (src.kind === dst.kind && src.kind !== 'tableau') return 'cards cannot move there';
@@ -240,8 +260,13 @@ export function isWon(s: SolitaireState): boolean {
 
 /** Cards cleared so far and the number to clear for a win (spec 20 §7: progress). */
 export function progress(s: SolitaireState): { done: number; total: number } {
-  if (s.game === 'pyramid') return { done: PYRAMID_CARDS - pilesOf(s, 'pyramid').filter((p) => p.cards.length > 0).length, total: PYRAMID_CARDS };
-  if (s.game === 'golf') return { done: GOLF_COLUMNS * GOLF_DEPTH - pilesOf(s, 'tableau').reduce((n, p) => n + p.cards.length, 0), total: GOLF_COLUMNS * GOLF_DEPTH };
+  if (s.game === 'pyramid')
+    return { done: PYRAMID_CARDS - pilesOf(s, 'pyramid').filter((p) => p.cards.length > 0).length, total: PYRAMID_CARDS };
+  if (s.game === 'golf')
+    return {
+      done: GOLF_COLUMNS * GOLF_DEPTH - pilesOf(s, 'tableau').reduce((n, p) => n + p.cards.length, 0),
+      total: GOLF_COLUMNS * GOLF_DEPTH,
+    };
   const total = s.game === 'spider' ? 104 : 52;
   return { done: pilesOf(s, 'foundation').reduce((n, p) => n + p.cards.length, 0), total };
 }

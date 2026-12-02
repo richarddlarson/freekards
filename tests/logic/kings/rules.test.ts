@@ -11,7 +11,13 @@ function dealt(o: Partial<kings.KingsOptions> = {}): kings.KingsState {
 function table(piles: Card[][], hand: Card[], o: Partial<kings.KingsOptions> & { stock?: Card[] } = {}): kings.KingsState {
   const s = dealt(o);
   const padded = [...piles, ...Array.from({ length: 8 - piles.length }, () => [] as Card[])];
-  return { ...s, turn: 0, piles: padded, hands: ([hand, ['2C'], ['3C'], ['4C']] as Card[][]).slice(0, s.players), stock: o.stock ?? s.stock };
+  return {
+    ...s,
+    turn: 0,
+    piles: padded,
+    hands: ([hand, ['2C'], ['3C'], ['4C']] as Card[][]).slice(0, s.players),
+    stock: o.stock ?? s.stock,
+  };
 }
 
 const rejects = (s: kings.KingsState, a: kings.KingsAction) => expect(() => act(s, a)).toThrow(kings.KingsRuleError);
@@ -146,7 +152,8 @@ describe('Kings Corners: ending a hand and the game', () => {
   });
 
   it('ends after the hand in which someone reaches the target; lowest score wins, ties share', () => {
-    const over = (scores: number[], targetScore: number | null, handNumber = 3) => act({ ...dealt({ players: 3, targetScore }), phase: 'hand_over', scores, handNumber }, { type: 'continue' }).state;
+    const over = (scores: number[], targetScore: number | null, handNumber = 3) =>
+      act({ ...dealt({ players: 3, targetScore }), phase: 'hand_over', scores, handNumber }, { type: 'continue' }).state;
     expect(over([10, 24, 20], 25).phase).toBe('deal');
     expect(over([10, 26, 20], 25).result).toEqual({ winners: [0], places: [1, 3, 2] });
     expect(over([12, 12, 50], 50).result).toEqual({ winners: [0, 1], places: [1, 1, 3] });

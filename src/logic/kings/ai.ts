@@ -76,7 +76,9 @@ export function createKingsAi(profile: AiProfile, seed: number): KingsAi {
 
       // 3. Build onto a pile, preferring a card that the hand can keep building on.
       const canSkip = !s.mustPlay;
-      const builds = plays.filter((x) => s.piles[x.pile]!.length > 0 && !(canSkip && missed(`b${x.card}${x.pile}`, KINGS_AI_TUNING.overlookPlay * weak)));
+      const builds = plays.filter(
+        (x) => s.piles[x.pile]!.length > 0 && !(canSkip && missed(`b${x.card}${x.pile}`, KINGS_AI_TUNING.overlookPlay * weak)),
+      );
       if (builds.length > 0) {
         const score = (x: { card: Card; pile: PileIndex }) => chainBelow(x.card, hand) * 2 + (isCorner(x.pile) ? 0.5 : 0);
         builds.sort((a, b) => score(b) - score(a));

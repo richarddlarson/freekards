@@ -17,5 +17,4 @@ export function rulesButton(screen: HTMLElement, game: rules.RulesGame): HTMLEle
   return b;
 }
 
-
 export const STAKES_LABELS: Record<poker.StakesId, string> = { low: 'Low', medium: 'Medium', high: 'High' };

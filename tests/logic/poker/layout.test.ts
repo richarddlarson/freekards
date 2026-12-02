@@ -1,11 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { CARD_H, CARD_W, fitViewport, LAYOUT, tableLayout } from '../../../src/logic/layout/table.js';
-import { chipStacks, playerCardPlacement, pokerLayout, POKER_LAYOUT, shownCardPlacement, stackPositions } from '../../../src/logic/layout/poker-table.js';
+import {
+  chipStacks,
+  playerCardPlacement,
+  pokerLayout,
+  POKER_LAYOUT,
+  shownCardPlacement,
+  stackPositions,
+} from '../../../src/logic/layout/poker-table.js';
 
 describe('poker table layout (spec 19 §4.2)', () => {
-  for (const [w, h] of [[1920, 1280], [1920, 1080], [2560, 1440]] as const) {
+  for (const [w, h] of [
+    [1920, 1280],
+    [1920, 1080],
+    [2560, 1440],
+  ] as const) {
     const L = pokerLayout(fitViewport(w, h));
-    const inside = (p: { x: number; y: number }, margin = 40) => p.x > margin && p.x < L.base.width - margin && p.y > margin && p.y < L.base.height - margin;
+    const inside = (p: { x: number; y: number }, margin = 40) =>
+      p.x > margin && p.x < L.base.width - margin && p.y > margin && p.y < L.base.height - margin;
 
     it(`keeps every stack, bet, button, and shown hand on the table (${w}×${h})`, () => {
       for (const p of [...L.stacks, ...L.bets, ...L.buttons, L.pot]) expect(inside(p)).toBe(true);
@@ -21,7 +33,8 @@ describe('poker table layout (spec 19 §4.2)', () => {
       // A full stack's top must clear the nameplate under the portrait (side seats) and the table edge.
       const tall = 58.8 + (POKER_LAYOUT.maxPerStack - 1) * POKER_LAYOUT.chipStep;
       const base = tableLayout(fitViewport(w, h));
-      for (const s of [1, 3] as const) expect(L.stacks[s]!.y - tall).toBeGreaterThan(base.seats[s].portrait.y + LAYOUT.portraitSize / 2 + 40);
+      for (const s of [1, 3] as const)
+        expect(L.stacks[s]!.y - tall).toBeGreaterThan(base.seats[s].portrait.y + LAYOUT.portraitSize / 2 + 40);
       expect(L.stacks[2]!.y - tall).toBeGreaterThan(0);
       const half = (3 * POKER_LAYOUT.chipWidth + 2 * POKER_LAYOUT.stackGap) / 2;
       const fanEdge = LAYOUT.margin + CARD_H * LAYOUT.opponentCardScale;
@@ -57,7 +70,8 @@ describe('chip stacks (spec 19 §4.3)', () => {
     expect(stackPositions(4).map((p) => p.y)).toEqual([36, 36, 0, 0]);
     expect(stackPositions(5).map((p) => p.y)).toEqual([36, 36, 36, 0, 0]);
     const widest = (3 * POKER_LAYOUT.chipWidth + 2 * POKER_LAYOUT.stackGap) / 2;
-    for (const n of [1, 2, 3, 4, 5, 6, 7]) for (const p of stackPositions(n)) expect(Math.abs(p.x) + POKER_LAYOUT.chipWidth / 2).toBeLessThanOrEqual(widest + 0.01);
+    for (const n of [1, 2, 3, 4, 5, 6, 7])
+      for (const p of stackPositions(n)) expect(Math.abs(p.x) + POKER_LAYOUT.chipWidth / 2).toBeLessThanOrEqual(widest + 0.01);
   });
 
   it("breaks a player's stack down like a cashier's buy-in, keeping some small chips", () => {

@@ -88,7 +88,17 @@ describe('melds', () => {
 
 function ginState(hands: [string, string], extra: Partial<GinState> = {}): GinState {
   const s = createGinGame({ seed: 1 });
-  return { ...s, phase: 'discard', handNumber: 1, dealer: 1, turn: 0, hands: [c(hands[0]), c(hands[1])], stock: c('2D 3D 4D 5D 6D 7D'), discard: c('KC'), ...extra };
+  return {
+    ...s,
+    phase: 'discard',
+    handNumber: 1,
+    dealer: 1,
+    turn: 0,
+    hands: [c(hands[0]), c(hands[1])],
+    stock: c('2D 3D 4D 5D 6D 7D'),
+    discard: c('KC'),
+    ...extra,
+  };
 }
 
 describe('Gin Rummy', () => {
@@ -165,7 +175,17 @@ describe('Gin Rummy', () => {
 
 function r5State(hands: [string, string], extra: Partial<Rummy500State> = {}): Rummy500State {
   const s = createRummy500Game({ seed: 1 });
-  return { ...s, phase: 'draw', handNumber: 1, dealer: 1, turn: 0, hands: [c(hands[0]), c(hands[1])], stock: c('2D 3D 4D 5D'), discard: [], ...extra };
+  return {
+    ...s,
+    phase: 'draw',
+    handNumber: 1,
+    dealer: 1,
+    turn: 0,
+    hands: [c(hands[0]), c(hands[1])],
+    stock: c('2D 3D 4D 5D'),
+    discard: [],
+    ...extra,
+  };
 }
 
 describe('Rummy 500', () => {

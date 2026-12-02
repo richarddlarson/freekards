@@ -79,7 +79,11 @@ export async function loadProfiles(): Promise<void> {
 }
 
 /** The computer characters as casino regulars (spec 15 §6). */
-export const REGULARS: readonly casino.Regular[] = CHARACTERS.map((c) => ({ id: c.id, skillAdjust: c.traits.skillAdjust, risk: c.traits.risk }));
+export const REGULARS: readonly casino.Regular[] = CHARACTERS.map((c) => ({
+  id: c.id,
+  skillAdjust: c.traits.skillAdjust,
+  risk: c.traits.risk,
+}));
 
 /** After the player finishes a game: pay the regulars who played and run a background round (spec 15 §6.2). */
 export function settleRegulars(credits: readonly casino.Credit[]): void {

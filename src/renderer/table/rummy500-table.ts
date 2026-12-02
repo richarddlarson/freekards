@@ -42,7 +42,10 @@ export class Rummy500Table extends RummyTable {
   private readonly scoreInfo = h('div', 'score-info');
   private readonly stats = { wentOut: 0, bestHand: null as number | null };
 
-  constructor(stage: ConstructorParameters<typeof RummyTable>[0], private readonly opts: Rummy500TableOptions) {
+  constructor(
+    stage: ConstructorParameters<typeof RummyTable>[0],
+    private readonly opts: Rummy500TableOptions,
+  ) {
     super(stage, opts, 'rummy500');
     this.state = rummy500.createRummy500Game({ seed: opts.seed });
     this.ais = [
@@ -98,13 +101,25 @@ export class Rummy500Table extends RummyTable {
       const chosen = this.pileChoice !== null && i >= this.pileChoice;
       out.set(c, { p: chosen ? { ...p, y: p.y - 26 } : p, up: true, z: 100 + i });
     });
-    this.meldRowSpots(out, s.melds.filter((m) => m.owner === 1).map((m) => m.cards), 'opponent');
-    this.meldRowSpots(out, s.melds.filter((m) => m.owner === 0).map((m) => m.cards), 'player');
+    this.meldRowSpots(
+      out,
+      s.melds.filter((m) => m.owner === 1).map((m) => m.cards),
+      'opponent',
+    );
+    this.meldRowSpots(
+      out,
+      s.melds.filter((m) => m.owner === 0).map((m) => m.cards),
+      'player',
+    );
     if (this.reveal) {
       // The computer's leftover cards, face up in a small fan at the top.
       s.hands[1].forEach((c, i) => {
         const p = rummyLayout.opponentHandPlacement(this.rl, i, s.hands[1].length);
-        out.set(c, { p: { ...p, rot: 0, scale: 0.55, x: this.rl.center.x + (i - (s.hands[1].length - 1) / 2) * 44 }, up: true, z: 300 + i });
+        out.set(c, {
+          p: { ...p, rot: 0, scale: 0.55, x: this.rl.center.x + (i - (s.hands[1].length - 1) / 2) * 44 },
+          up: true,
+          z: 300 + i,
+        });
       });
     } else this.opponentHandSpots(out, s.hands[1]);
     this.playerHandSpots(out, this.handGroups(s.hands[0]));
@@ -209,13 +224,22 @@ export class Rummy500Table extends RummyTable {
     if (choice.type === 'lay_off') {
       for (const l of choice.plays) events.push(...this.apply({ type: 'lay_off', player: p, card: l.card, meld: l.meld }));
     } else {
-      events.push(...this.apply(choice.type === 'take_discard' ? { type: 'take_discard', player: p, index: choice.index } : choice.type === 'draw_stock' ? { type: 'draw_stock', player: p } : { ...choice, player: p }));
+      events.push(
+        ...this.apply(
+          choice.type === 'take_discard'
+            ? { type: 'take_discard', player: p, index: choice.index }
+            : choice.type === 'draw_stock'
+              ? { type: 'draw_stock', player: p }
+              : { ...choice, player: p },
+        ),
+      );
     }
     if (this.state.phase !== 'draw' && this.state.phase !== 'play') this.setTurn(null);
     for (const e of events) {
       if (e.type === 'drew_stock' || e.type === 'took_discard') audio.play('card.deal');
       if (e.type === 'melded' || e.type === 'laid_off' || e.type === 'discarded') audio.play('card.place');
-      if (e.type === 'took_discard' && e.cards.length > 1) this.showToast(`${e.player === 0 ? 'You take' : `${this.nameOf(1)} takes`} ${e.cards.length} cards`);
+      if (e.type === 'took_discard' && e.cards.length > 1)
+        this.showToast(`${e.player === 0 ? 'You take' : `${this.nameOf(1)} takes`} ${e.cards.length} cards`);
     }
     await this.sync(human ? this.response().playFlight : T.playFlight + 120, { stagger: 20 });
   }
@@ -248,14 +272,22 @@ export class Rummy500Table extends RummyTable {
       return;
     }
     const n = s.discard.length - this.pileChoice;
-    this.setActions(`Take the ${cardName(s.discard[this.pileChoice]!)} and the ${n - 1} card${n > 2 ? 's' : ''} above it? You must meld it right away.`, [
-      { label: `Take ${n} cards`, enabled: true, onTap: () => this.pick({ type: 'take_discard', index: this.pileChoice! }) },
-      { label: 'Cancel', enabled: true, primary: false, onTap: () => {
-        this.pileChoice = null;
-        this.drawActions();
-        void this.sync(this.response().passToggle);
-      } },
-    ]);
+    this.setActions(
+      `Take the ${cardName(s.discard[this.pileChoice]!)} and the ${n - 1} card${n > 2 ? 's' : ''} above it? You must meld it right away.`,
+      [
+        { label: `Take ${n} cards`, enabled: true, onTap: () => this.pick({ type: 'take_discard', index: this.pileChoice! }) },
+        {
+          label: 'Cancel',
+          enabled: true,
+          primary: false,
+          onTap: () => {
+            this.pileChoice = null;
+            this.drawActions();
+            void this.sync(this.response().passToggle);
+          },
+        },
+      ],
+    );
   }
 
   /** The play-phase prompt and buttons for the cards selected (spec 18 §4.5). */
@@ -277,7 +309,11 @@ export class Rummy500Table extends RummyTable {
     this.setActions(prompt, [
       { label: 'Meld', enabled: canMeld, onTap: () => this.pick({ type: 'meld', cards: sel }) },
       { label: 'Lay off', enabled: canLay, onTap: () => lay && this.pick({ type: 'lay_off', plays: lay }) },
-      { label: canDiscard ? `Discard ${cardName(sel[0]!)}` : 'Discard', enabled: canDiscard, onTap: () => this.pick({ type: 'discard', card: sel[0]! }) },
+      {
+        label: canDiscard ? `Discard ${cardName(sel[0]!)}` : 'Discard',
+        enabled: canDiscard,
+        onTap: () => this.pick({ type: 'discard', card: sel[0]! }),
+      },
     ]);
   }
 
@@ -294,7 +330,11 @@ export class Rummy500Table extends RummyTable {
       const first = s.melds.findIndex((m) => rummy.canLayOff(must, m, 'both'));
       if (first < 0) return null;
       const melds = s.melds.map((m, i) => (i === first ? rummy.layOff(m, must, 'both') : m));
-      const rest = rummy.layOffAll(sel.filter((c) => c !== must), melds, 'both');
+      const rest = rummy.layOffAll(
+        sel.filter((c) => c !== must),
+        melds,
+        'both',
+      );
       return rest.rest.length === 0 ? [{ card: must, meld: first }, ...rest.layoffs] : null;
     }
     const all = rummy.layOffAll(sel, s.melds, 'both');
@@ -307,7 +347,10 @@ export class Rummy500Table extends RummyTable {
     const r = this.state.lastHand!;
     if (r.outPlayer === 0) this.stats.wentOut++;
     this.stats.bestHand = this.stats.bestHand === null ? r.total[0] : Math.max(this.stats.bestHand, r.total[0]);
-    this.showToast(r.endedBy === 'stock' ? 'The stock is empty' : r.outPlayer === 0 ? 'You went out!' : `${this.nameOf(1)} went out!`, 2200);
+    this.showToast(
+      r.endedBy === 'stock' ? 'The stock is empty' : r.outPlayer === 0 ? 'You went out!' : `${this.nameOf(1)} went out!`,
+      2200,
+    );
     this.reveal = true;
     await this.sync(420);
     await this.sleep(this.paced(1600));
@@ -315,7 +358,13 @@ export class Rummy500Table extends RummyTable {
     panel.append(h('h2', '', `Hand ${this.state.handNumber} results`));
     const grid = h('div', 'results-grid rummy');
     grid.style.gridTemplateColumns = '1fr repeat(4, auto)';
-    grid.append(h('span', 'results-head', 'Player'), h('span', 'results-head', 'Melded'), h('span', 'results-head', 'In hand'), h('span', 'results-head', 'This hand'), h('span', 'results-head', 'Total'));
+    grid.append(
+      h('span', 'results-head', 'Player'),
+      h('span', 'results-head', 'Melded'),
+      h('span', 'results-head', 'In hand'),
+      h('span', 'results-head', 'This hand'),
+      h('span', 'results-head', 'Total'),
+    );
     const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
     for (const p of [0, 1] as rummy500.Player[]) {
       grid.append(
@@ -338,7 +387,11 @@ export class Rummy500Table extends RummyTable {
     let view = null;
     if (award) {
       const p = award.payout;
-      view = { total: p.total, detail: `${p.won ? 'Win' : 'Good try'}: ${p.resultCoins} × ${p.multiplier} (${DIFFICULTY_NAMES[this.opts.difficulty]})`, balance: award.profile.coins };
+      view = {
+        total: p.total,
+        detail: `${p.won ? 'Win' : 'Good try'}: ${p.resultCoins} × ${p.multiplier} (${DIFFICULTY_NAMES[this.opts.difficulty]})`,
+        balance: award.profile.coins,
+      };
     }
     const standings = h('div', 'results-grid final');
     standings.append(h('span', 'results-head', 'Player'), h('span', 'results-head', 'Score'));

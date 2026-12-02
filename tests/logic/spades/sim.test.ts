@@ -72,7 +72,10 @@ describe('AI-only Spades games', () => {
     const games = 120;
     for (let seed = 1; seed <= games; seed++) {
       // Team 1 (West + East) strong, team 0 weak.
-      const { state } = simulateSpades(seed, [0.1, 0.95, 0.1, 0.95].map((skill) => ({ skill, risk: 0.4 })));
+      const { state } = simulateSpades(
+        seed,
+        [0.1, 0.95, 0.1, 0.95].map((skill) => ({ skill, risk: 0.4 })),
+      );
       if (state.winner === 1) strongWins++;
     }
     expect(strongWins / games).toBeGreaterThan(0.65);
@@ -131,7 +134,14 @@ describe('Spades AI heuristics', () => {
     s.bids = [3, 3, 3, 3];
     s.hands = [[], ['2D', 'KD'], [], []];
     // Seat 1 plays last: leader 2 (W's partner is East, seat 3).
-    s.trick = { leader: 2, plays: [{ seat: 2, card: '5D' }, { seat: 3, card: 'QD' }, { seat: 0, card: '7D' }] };
+    s.trick = {
+      leader: 2,
+      plays: [
+        { seat: 2, card: '5D' },
+        { seat: 3, card: 'QD' },
+        { seat: 0, card: '7D' },
+      ],
+    };
     let low = 0;
     for (let seed = 1; seed <= 50; seed++) if (choosePlayCard(s, 1, expert, new Rng(seed)) === '2D') low++;
     expect(low).toBeGreaterThan(40);

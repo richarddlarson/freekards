@@ -39,11 +39,7 @@ export function newDeck(): Card[] {
 }
 
 export function isCard(value: string): value is Card {
-  return (
-    value.length === 2 &&
-    (RANK_CHARS as readonly string[]).includes(value[0]!) &&
-    (SUITS as readonly string[]).includes(value[1]!)
-  );
+  return value.length === 2 && (RANK_CHARS as readonly string[]).includes(value[0]!) && (SUITS as readonly string[]).includes(value[1]!);
 }
 
 /**

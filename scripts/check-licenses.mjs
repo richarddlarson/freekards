@@ -32,20 +32,36 @@ const notes = [];
 
 /** Evaluate an SPDX license expression against the allowed set. "A OR B" passes if either passes. */
 export function spdxAllowed(expression, allowed) {
-  const tokens = expression.replace(/[()]/g, (m) => ` ${m} `).trim().split(/\s+/);
+  const tokens = expression
+    .replace(/[()]/g, (m) => ` ${m} `)
+    .trim()
+    .split(/\s+/);
   let i = 0;
   const parseOr = () => {
     let v = parseAnd();
-    while (tokens[i] === 'OR') { i++; const r = parseAnd(); v = v || r; }
+    while (tokens[i] === 'OR') {
+      i++;
+      const r = parseAnd();
+      v = v || r;
+    }
     return v;
   };
   const parseAnd = () => {
     let v = parseAtom();
-    while (tokens[i] === 'AND') { i++; const r = parseAtom(); v = v && r; }
+    while (tokens[i] === 'AND') {
+      i++;
+      const r = parseAtom();
+      v = v && r;
+    }
     return v;
   };
   const parseAtom = () => {
-    if (tokens[i] === '(') { i++; const v = parseOr(); i++; return v; }
+    if (tokens[i] === '(') {
+      i++;
+      const v = parseOr();
+      i++;
+      return v;
+    }
     const id = tokens[i++] ?? '';
     if (tokens[i] === 'WITH') i += 2; // license exceptions (e.g. LLVM-exception) don't restrict further
     return allowed.has(id.replace(/\+$/, ''));
@@ -54,9 +70,7 @@ export function spdxAllowed(expression, allowed) {
 }
 
 function componentLicense(c) {
-  const parts = (c.licenses ?? [])
-    .map((l) => l.expression ?? l.license?.id ?? l.license?.name)
-    .filter(Boolean);
+  const parts = (c.licenses ?? []).map((l) => l.expression ?? l.license?.id ?? l.license?.name).filter(Boolean);
   if (parts.length === 0) return null;
   return parts.length === 1 ? parts[0] : parts.map((p) => `(${p})`).join(' AND ');
 }
@@ -68,7 +82,17 @@ const fullName = (c) => `${c.group ? `${c.group}/` : ''}${c.name}@${c.version}`;
 function runCycloneDx(outFile, omitDev) {
   // --package-lock-only: read package-lock.json, not node_modules, so the SBOM is identical however
   // node_modules was produced or touched by builds (D-046).
-  const args = ['--spec-version', '1.6', '--output-format', 'JSON', '--output-reproducible', '--flatten-components', '--package-lock-only', '--output-file', outFile];
+  const args = [
+    '--spec-version',
+    '1.6',
+    '--output-format',
+    'JSON',
+    '--output-reproducible',
+    '--flatten-components',
+    '--package-lock-only',
+    '--output-file',
+    outFile,
+  ];
   if (omitDev) args.push('--omit', 'dev');
   execFileSync(cyclonedx, args, { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
 }
@@ -137,8 +161,11 @@ function globToRegExp(glob) {
   let re = '';
   for (let i = 0; i < glob.length; i++) {
     const ch = glob[i];
-    if (ch === '*' && glob[i + 1] === '*') { re += '.*'; i++; if (glob[i + 1] === '/') i++; }
-    else if (ch === '*') re += '[^/]*';
+    if (ch === '*' && glob[i + 1] === '*') {
+      re += '.*';
+      i++;
+      if (glob[i + 1] === '/') i++;
+    } else if (ch === '*') re += '[^/]*';
     else if (ch === '?') re += '[^/]';
     else re += ch.replace(/[.+^${}()|[\]\\]/g, '\\$&');
   }
@@ -167,7 +194,11 @@ entries.forEach((a, idx) => {
 const patterns = entries.filter((a) => a.path).map((a) => globToRegExp(a.path));
 // Canonical content data (spec/content, D-031) is covered by the register just like assets/.
 // So are the website's images (spec 22).
-for (const file of [...listFiles(join(root, 'assets')), ...listFiles(join(root, 'spec', 'content')), ...listFiles(join(root, 'site', 'img'))]) {
+for (const file of [
+  ...listFiles(join(root, 'assets')),
+  ...listFiles(join(root, 'spec', 'content')),
+  ...listFiles(join(root, 'site', 'img')),
+]) {
   const rel = relative(root, file).split(sep).join('/');
   if (!patterns.some((re) => re.test(rel))) errors.push(`asset not in sbom/assets.json: ${rel}`);
 }
@@ -188,12 +219,15 @@ for (const wf of readdirSync(workflowDir).filter((f) => /\.ya?ml$/.test(f))) {
     if (!entry) errors.push(`${wf}: action ${name} is not in sbom/build-tools.json`);
     else if (entry.commit !== commit) errors.push(`${wf}: action ${name}@${commit} doesn't match build-tools.json (${entry.commit})`);
   }
-  for (const m of text.matchAll(/uses:\s*([\w.-]+\/[\w./-]+)@(?![0-9a-f]{40}\b)(\S+)/g)) errors.push(`${wf}: action ${m[1]}@${m[2]} is not pinned to a full commit SHA`);
+  for (const m of text.matchAll(/uses:\s*([\w.-]+\/[\w./-]+)@(?![0-9a-f]{40}\b)(\S+)/g))
+    errors.push(`${wf}: action ${m[1]}@${m[2]} is not pinned to a full commit SHA`);
 }
 
 // ---------------------------------------------------------------- report
 
-console.log(`License check: ${shipped.length} shipped component(s), ${dev.length} development component(s), ${entries.length} asset entr(ies), ${tools.length} build tool(s).`);
+console.log(
+  `License check: ${shipped.length} shipped component(s), ${dev.length} development component(s), ${entries.length} asset entr(ies), ${tools.length} build tool(s).`,
+);
 for (const n of notes) console.log(`  note: ${n}`);
 if (errors.length > 0) {
   for (const e of errors) console.error(`  ERROR: ${e}`);

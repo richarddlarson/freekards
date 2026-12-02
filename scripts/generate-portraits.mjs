@@ -73,9 +73,27 @@ const GUS = {
 /** A bushy brow: a chain of overlapping circles along a curve, with wisps on top. side −1 = our left. */
 function gusBrow(side, e) {
   const C = GUS;
-  const lift = { neutral: 0, happy: 12, annoyed: -6, smug: side === 1 ? 18 : -2, surprised: 22, sad: 2, thinking: side === 1 ? 14 : -4, blink: 0 }[e];
+  const lift = {
+    neutral: 0,
+    happy: 12,
+    annoyed: -6,
+    smug: side === 1 ? 18 : -2,
+    surprised: 22,
+    sad: 2,
+    thinking: side === 1 ? 14 : -4,
+    blink: 0,
+  }[e];
   // How far the inner end sits below the outer: annoyed pulls the inner ends down hard.
-  const innerDrop = { neutral: 8, happy: -4, annoyed: 22, smug: side === 1 ? -6 : 10, surprised: -4, sad: -12, thinking: side === 1 ? 0 : 14, blink: 8 }[e];
+  const innerDrop = {
+    neutral: 8,
+    happy: -4,
+    annoyed: 22,
+    smug: side === 1 ? -6 : 10,
+    surprised: -4,
+    sad: -12,
+    thinking: side === 1 ? 0 : 14,
+    blink: 8,
+  }[e];
   const y0 = 256 - lift;
   const outer = { x: 256 + side * 84, y: y0 + 6 };
   const inner = { x: 256 + side * 22, y: y0 + innerDrop };
@@ -90,7 +108,9 @@ function gusBrow(side, e) {
   const ew = LW * 0.8;
   let out = pts.map((p) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(p.r + ew)}" fill="${LINE}"/>`).join('');
   out += pts.map((p) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(p.r)}" fill="${C.hair}"/>`).join('');
-  out += pts.map((p) => `<circle cx="${f(p.x)}" cy="${f(p.y + p.r * 0.45)}" r="${f(p.r * 0.55)}" fill="${C.hairShade}" opacity="0.7"/>`).join('');
+  out += pts
+    .map((p) => `<circle cx="${f(p.x)}" cy="${f(p.y + p.r * 0.45)}" r="${f(p.r * 0.55)}" fill="${C.hairShade}" opacity="0.7"/>`)
+    .join('');
   out += [1, 3, 5]
     .map((i) => {
       const p = pts[i];
@@ -106,7 +126,8 @@ function gusEye(side, e) {
   const x = 256 + side * 42;
   const y = 291;
   const bag = `<path d="M${x - 15} ${y + 13} Q ${x} ${y + 21} ${x + 15} ${y + 12}" fill="none" stroke="${C.skinShade}" stroke-width="3" stroke-linecap="round"/>`;
-  if (e === 'blink') return `<path d="M${x - 14} ${y + 1} Q ${x} ${y + 7} ${x + 14} ${y + 1}" fill="none" stroke="${C.eye}" stroke-width="5" stroke-linecap="round"/>${bag}`;
+  if (e === 'blink')
+    return `<path d="M${x - 14} ${y + 1} Q ${x} ${y + 7} ${x + 14} ${y + 1}" fill="none" stroke="${C.eye}" stroke-width="5" stroke-linecap="round"/>${bag}`;
   if (e === 'surprised') {
     // Eyes wide open, for once.
     return `<ellipse cx="${x}" cy="${y}" rx="9.5" ry="12.5" fill="${C.eye}"/><circle cx="${x + 3}" cy="${y - 5}" r="3" fill="#fff"/>
@@ -222,8 +243,10 @@ const INK = '#2b1f17';
 /** Mirror absolute path data left-to-right about x = 256 (only M, L, C, Q, Z with x y pairs). */
 const mirror = (d) => d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (_, x, y) => `${f(512 - Number(x))} ${y}`);
 /** A shape and its mirror image, both filled and outlined. */
-const pair = (d, fill, k = 1, extra = '') => `<path d="${d}" fill="${fill}"${stroke(k)}${extra}/><path d="${mirror(d)}" fill="${fill}"${stroke(k)}${extra}/>`;
-const line = (d, color, w, extra = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
+const pair = (d, fill, k = 1, extra = '') =>
+  `<path d="${d}" fill="${fill}"${stroke(k)}${extra}/><path d="${mirror(d)}" fill="${fill}"${stroke(k)}${extra}/>`;
+const line = (d, color, w, extra = '') =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
 
 /** Brow poses per expression: how far a brow lifts and how far its inner end drops. side 1 = our right. */
 const BROW_POSE = {
@@ -258,7 +281,11 @@ function eye(side, kind, o, opt = {}) {
   const rx0 = o.rx ?? 8.5;
   const ry0 = o.ry ?? 10.5;
   const lashes = o.lashes
-    ? line(`M${f(x + side * (rx0 - 2))} ${f(y - ry0 + 3)} l ${side * 8} -6 M${f(x + side * rx0)} ${f(y - ry0 + 8)} l ${side * 9} -2`, INK, 3)
+    ? line(
+        `M${f(x + side * (rx0 - 2))} ${f(y - ry0 + 3)} l ${side * 8} -6 M${f(x + side * rx0)} ${f(y - ry0 + 8)} l ${side * 9} -2`,
+        INK,
+        3,
+      )
     : '';
   if (kind === 'closed') return line(`M${x - 14} ${y + 3} Q ${x} ${y - 11} ${x + 14} ${y + 3}`, INK, 5.5) + lashes;
   if (kind === 'blink') return line(`M${x - 13} ${y + 1} Q ${x} ${y + 6} ${x + 13} ${y + 1}`, INK, 5) + lashes;
@@ -297,7 +324,8 @@ const mouth = {
 <path d="${d}" fill="none" stroke="${o.lips ?? LINE}" stroke-width="${o.lips ? 6 : 4.5}" stroke-linejoin="round"/>`;
   },
   /** An open "O" of surprise. */
-  o: (y, rx, ry, o = {}) => `<ellipse cx="256" cy="${y}" rx="${rx}" ry="${ry}" fill="${o.mouth ?? '#6b2a22'}" stroke="${o.lips ?? LINE}" stroke-width="${o.lips ? 6 : 4.5}"/>`,
+  o: (y, rx, ry, o = {}) =>
+    `<ellipse cx="256" cy="${y}" rx="${rx}" ry="${ry}" fill="${o.mouth ?? '#6b2a22'}" stroke="${o.lips ?? LINE}" stroke-width="${o.lips ? 6 : 4.5}"/>`,
   frown: (y, w, d, color = LINE) => line(`M${256 - w} ${y + d} Q 256 ${y - d} ${256 + w} ${y + d}`, color, 5.5),
   smirk: (y, w, up, color = LINE) =>
     line(`M${256 - w} ${y + 2} Q ${256 + w * 0.2} ${y + 6} ${256 + w} ${y - up}`, color, 5.5) +
@@ -306,7 +334,8 @@ const mouth = {
 
 const ear = (x, y, rx, ry, skin, shade) =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${skin}"${stroke()}/><ellipse cx="${x + Math.sign(x - 256) * 3}" cy="${y}" rx="${f(rx * 0.45)}" ry="${f(ry * 0.52)}" fill="${shade}"/>`;
-const blush = (x, y, color) => `<ellipse cx="${256 - x}" cy="${y}" rx="20" ry="12" fill="${color}"/><ellipse cx="${256 + x}" cy="${y}" rx="20" ry="12" fill="${color}"/>`;
+const blush = (x, y, color) =>
+  `<ellipse cx="${256 - x}" cy="${y}" rx="20" ry="12" fill="${color}"/><ellipse cx="${256 + x}" cy="${y}" rx="20" ry="12" fill="${color}"/>`;
 /** A four-pointed sparkle. */
 const sparkle = (x, y, r) =>
   `<path d="M${x} ${y - r} Q ${x} ${y} ${x + r} ${y} Q ${x} ${y} ${x} ${y + r} Q ${x} ${y} ${x - r} ${y} Q ${x} ${y} ${x} ${y - r} Z" fill="#fff"${stroke(0.4)}/>`;
@@ -334,7 +363,8 @@ function lettering(text, x, y, height, fill) {
   const size = (height * FONT.unitsPerEm) / capH;
   const b = FONT.getPath(text, 0, 0, size).getBoundingBox();
   const path = FONT.getPath(text, x - (b.x1 + b.x2) / 2, y - (b.y1 + b.y2) / 2, size);
-  for (const c of path.commands) for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2']) if (c[k] !== undefined && Math.abs(c[k]) < 1e-9) c[k] = 0;
+  for (const c of path.commands)
+    for (const k of ['x', 'y', 'x1', 'y1', 'x2', 'y2']) if (c[k] !== undefined && Math.abs(c[k]) < 1e-9) c[k] = 0;
   const d = path.toPathData(2);
   if (/NaN|Infinity/.test(d)) throw new Error(`bad path data for ${text}`);
   return `<path d="${d}" fill="${fill}"/>`;
@@ -374,7 +404,9 @@ ${line('M232 142 Q 256 122 280 146 M238 162 Q 258 150 276 164', C.hairShade, 3.5
   const ears = ear(170, 302, 15, 23, C.skin, C.skinShade) + ear(342, 302, 15, 23, C.skin, C.skinShade);
   const head = `<path d="M172 266 C172 200 210 172 256 172 C302 172 340 200 340 266 C340 342 302 402 256 402 C210 402 172 342 172 266 Z" fill="${C.skin}"${stroke()}/>
 <path d="M174 300 C176 344 200 384 236 398 C206 384 186 350 182 300 Z" fill="${C.skinShade}" opacity="0.5"/>`;
-  const pearls = [170, 342].map((x) => `<circle cx="${x}" cy="328" r="8" fill="${C.pearl}"${stroke(0.6)}/><circle cx="${x - 2}" cy="325" r="2.5" fill="#fff"/>`).join('');
+  const pearls = [170, 342]
+    .map((x) => `<circle cx="${x}" cy="328" r="8" fill="${C.pearl}"${stroke(0.6)}/><circle cx="${x - 2}" cy="325" r="2.5" fill="#fff"/>`)
+    .join('');
   const hairFront = `<path d="M166 268 C156 206 198 166 256 166 C314 166 356 206 346 268 C338 238 320 218 298 210 C280 222 244 224 224 212 C202 218 178 238 166 268 Z" fill="${C.hair}"${stroke()}/>
 ${line('M196 206 Q 222 192 250 200 M266 194 Q 296 190 322 206 M184 232 Q 196 216 214 214', C.hairShade, 3.5)}`;
   const face = blush(50, 338, C.blush) + line('M254 302 Q 246 322 252 330 Q 258 334 266 328', LINE, 4);
@@ -397,7 +429,8 @@ ${line('M196 206 Q 222 192 250 200 M266 194 Q 296 190 322 206 M184 232 Q 196 216
   const ex = {
     neutral: () => eyes(eo, 'open', { gleam: true }) + sparkle(326, 268, 9) + mouth.smile(360, 22, 14),
     happy: () => eyes(eo, 'closed') + mouth.grin(356, 26, 20, 'm'),
-    annoyed: () => eyes(eo, 'open', { lid: 0.42, tilt: 3 }) + mouth.frown(366, 14, 4) + line('M250 376 l 0 4 M262 376 l 0 4', C.skinShade, 2.5),
+    annoyed: () =>
+      eyes(eo, 'open', { lid: 0.42, tilt: 3 }) + mouth.frown(366, 14, 4) + line('M250 376 l 0 4 M262 376 l 0 4', C.skinShade, 2.5),
     smug: () => eyes(eo, 'open', { lid: 0.5, look: [5, 1] }) + mouth.smirk(362, 22, 9),
     surprised: () => eyes(eo, 'open', { wide: true }) + mouth.o(368, 9, 12),
     sad: () => eyes(eo, 'open', { lid: 0.3, tilt: -3, look: [0, 2] }) + mouth.frown(366, 16, 5),
@@ -496,7 +529,14 @@ function marguerite(e) {
   const eo = { dx: 40, y: 294, rx: 8, ry: 10, skin: C.skin, crease: C.skinShade, lashes: true };
   const bo = { dx: 40, len: 36, y: 262, arch: 9, w: 6, color: '#7a3a1e' };
   const neck = `<path d="M228 372 L 228 436 L 284 436 L 284 372 Z" fill="${C.skin}"${stroke()}/><path d="M228 392 Q 256 414 284 392 L 284 410 Q 256 432 228 410 Z" fill="${C.skinShade}"/>`;
-  const flecks = [[120, 470], [150, 454], [178, 444], [136, 492], [168, 476], [198, 462]]
+  const flecks = [
+    [120, 470],
+    [150, 454],
+    [178, 444],
+    [136, 492],
+    [168, 476],
+    [198, 462],
+  ]
     .flatMap(([x, y]) => [`M${x} ${y} l 6 -2`, mirror(`M${x} ${y} L ${x + 6} ${y - 2}`)])
     .join(' ');
   const body = `<path d="M74 512 C84 450 156 426 210 420 L 302 420 C356 426 428 450 438 512 Z" fill="${C.blouse}"${stroke()}/>
@@ -512,9 +552,20 @@ ${line(flecks, C.fleck, 3)}
   }
   curls.push({ x: 344, y: 340, r: 26 }, { x: 168, y: 340, r: 26 }, { x: 336, y: 374, r: 22 }, { x: 176, y: 374, r: 22 });
   const curl = (c) => `<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${c.r}" fill="${c.gray ? C.gray : C.hair}"/>`;
-  const swirl = (c) => line(`M${f(c.x - c.r * 0.4)} ${f(c.y + c.r * 0.1)} q ${f(c.r * 0.3)} ${f(-c.r * 0.5)} ${f(c.r * 0.6)} ${f(-c.r * 0.1)}`, c.gray ? '#a8a09a' : C.hairShade, 3);
-  const cloud = curls.map((c) => `<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${c.r + 4}" fill="${LINE}"/>`).join('') +
-    `<ellipse cx="256" cy="250" rx="92" ry="90" fill="${C.hair}"/>` + curls.map(curl).join('') + curls.filter((_, i) => i % 2 === 0).map(swirl).join('');
+  const swirl = (c) =>
+    line(
+      `M${f(c.x - c.r * 0.4)} ${f(c.y + c.r * 0.1)} q ${f(c.r * 0.3)} ${f(-c.r * 0.5)} ${f(c.r * 0.6)} ${f(-c.r * 0.1)}`,
+      c.gray ? '#a8a09a' : C.hairShade,
+      3,
+    );
+  const cloud =
+    curls.map((c) => `<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${c.r + 4}" fill="${LINE}"/>`).join('') +
+    `<ellipse cx="256" cy="250" rx="92" ry="90" fill="${C.hair}"/>` +
+    curls.map(curl).join('') +
+    curls
+      .filter((_, i) => i % 2 === 0)
+      .map(swirl)
+      .join('');
   const stuck = `${pencil(150, 100, 38, 96)}<circle cx="222" cy="152" r="32" fill="${LINE}"/><circle cx="222" cy="152" r="28" fill="${C.hair}"/>${swirl({ x: 222, y: 152, r: 28 })}`;
   const head = `<path d="M174 262 C174 194 212 164 256 164 C300 164 338 194 338 262 C338 338 302 402 256 402 C210 402 174 338 174 262 Z" fill="${C.skin}"${stroke()}/>
 <path d="M176 300 C178 344 202 384 238 398 C208 384 188 350 184 300 Z" fill="${C.skinShade}" opacity="0.5"/>`;
@@ -525,12 +576,16 @@ ${line(flecks, C.fleck, 3)}
     { x: 296, y: 186, r: 26 },
     { x: 324, y: 204, r: 24 },
   ];
-  const fringe = bangs.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r + 4}" fill="${LINE}"/>`).join('') + bangs.map(curl).join('') + bangs.map(swirl).join('');
+  const fringe =
+    bangs.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r + 4}" fill="${LINE}"/>`).join('') +
+    bangs.map(curl).join('') +
+    bangs.map(swirl).join('');
   const topGlasses = `<g transform="rotate(-8 256 146)">${rim(circlePath(232, 146, 17), C.frames2)}${rim(circlePath(280, 146, 17), C.frames2)}${line('M249 144 Q 256 138 263 144', C.frames2, 4)}</g>`;
   const face = blush(52, 340, C.blush) + line('M256 304 Q 248 326 252 332 Q 258 336 264 330', LINE, 4);
   const glasses = `${rim(circlePath(216, 294, 23), C.frames)}${rim(circlePath(296, 294, 23), C.frames)}${line('M239 290 Q 256 282 273 290', C.frames, 4.5)}${line('M193 290 L 176 284 M319 290 L 336 284', C.frames, 4)}`;
   const ex = {
-    neutral: () => eyes(eo, 'open', { look: [4, -4] }) + line('M244 370 Q 258 364 272 370', LINE, 5) + line('M256 380 q 5 2 10 0', C.skinShade, 3),
+    neutral: () =>
+      eyes(eo, 'open', { look: [4, -4] }) + line('M244 370 Q 258 364 272 370', LINE, 5) + line('M256 380 q 5 2 10 0', C.skinShade, 3),
     happy: () => eyes(eo, 'closed') + mouth.grin(362, 30, 26, 'm'),
     annoyed: () => eyes(eo, 'open', { lid: 0.38, tilt: 3 }) + mouth.frown(368, 20, 6),
     smug: () => eyes(eo, 'open', { lid: 0.5, look: [5, 1] }) + mouth.smirk(366, 22, 9),
@@ -573,7 +628,16 @@ function bernie(e) {
 <path d="M212 420 L 256 452 L 300 420 Z" fill="${C.skin}"${stroke(0.8)}/>
 ${pair('M210 418 L 256 452 L 236 446 L 206 432 Z', C.white, 0.8)}
 <rect x="286" y="428" width="50" height="20" rx="4" fill="${C.white}"${stroke(0.7)}/>${lettering('BERNIE', 311, 438, 9, '#7a2230')}`;
-  const puffs = [[256, 132, 66], [194, 156, 54], [318, 156, 54], [166, 214, 44], [346, 214, 44], [158, 270, 34], [354, 270, 34], [256, 190, 70]];
+  const puffs = [
+    [256, 132, 66],
+    [194, 156, 54],
+    [318, 156, 54],
+    [166, 214, 44],
+    [346, 214, 44],
+    [158, 270, 34],
+    [354, 270, 34],
+    [256, 190, 70],
+  ];
   const hairBack =
     puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="${LINE}"/>`).join('') +
     puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.hair}"/>`).join('') +
@@ -586,14 +650,26 @@ ${pair('M210 418 L 256 452 L 236 446 L 206 432 Z', C.white, 0.8)}
   const fringe = `<path d="M166 270 C158 208 200 166 258 166 C314 166 354 204 348 262 C336 230 312 212 284 210 C248 210 214 222 194 246 C184 250 172 258 166 270 Z" fill="${C.hair}"/>
 ${line('M348 262 C336 230 312 212 284 210 C248 210 214 222 194 246 C184 250 172 258 166 270', LINE, LW)}
 ${line('M196 226 Q 236 196 300 198 M214 186 Q 262 172 316 190', C.hairShade, 3.5)}`;
-  const freckles = [[-60, 322], [-48, 330], [-66, 334], [-52, 316], [60, 322], [48, 330], [66, 334], [52, 316]]
+  const freckles = [
+    [-60, 322],
+    [-48, 330],
+    [-66, 334],
+    [-52, 316],
+    [60, 322],
+    [48, 330],
+    [66, 334],
+    [52, 316],
+  ]
     .map(([dx, y]) => `<circle cx="${256 + dx}" cy="${y}" r="2" fill="${C.freckle}"/>`)
     .join('');
   const face = blush(56, 340, C.blush) + freckles + line('M256 302 Q 248 324 252 330 Q 258 334 266 328', LINE, 4);
   const catEye = (side) => {
     const x = 256 + side * 42;
     const p = (dx, dy) => `${f(x + side * dx)} ${f(292 + dy)}`;
-    return rim(`M${p(-22, -10)} Q ${p(4, -18)} ${p(34, -24)} Q ${p(30, 6)} ${p(18, 14)} Q ${p(0, 22)} ${p(-16, 14)} Q ${p(-26, 4)} ${p(-22, -10)} Z`, C.frames);
+    return rim(
+      `M${p(-22, -10)} Q ${p(4, -18)} ${p(34, -24)} Q ${p(30, 6)} ${p(18, 14)} Q ${p(0, 22)} ${p(-16, 14)} Q ${p(-26, 4)} ${p(-22, -10)} Z`,
+      C.frames,
+    );
   };
   const glasses = catEye(-1) + catEye(1) + line('M234 286 Q 256 278 278 286', C.frames, 4.5);
   const lip = { lips: C.lips, mouth: '#7a2230' };
@@ -646,7 +722,15 @@ ${pair('M206 420 C218 452 236 480 246 512 L 214 512 C204 480 190 450 176 434 Z',
 ${line('M196 442 C208 462 220 484 228 508', 'rgba(255,255,255,0.18)', 4)}${line(mirror('M196 442 C208 462 220 484 228 508'), 'rgba(255,255,255,0.18)', 4)}
 ${pair('M224 410 L 252 436 L 230 448 Z', C.shirt, 0.8)}
 <path d="M236 430 C222 452 232 470 256 472 C280 470 290 452 276 430 Z" fill="${C.ascot}"${stroke(0.8)}/>
-${[[248, 446], [264, 452], [252, 462], [270, 438], [240, 456]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="${C.ascotDot}"/>`).join('')}
+${[
+  [248, 446],
+  [264, 452],
+  [252, 462],
+  [270, 438],
+  [240, 456],
+]
+  .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="${C.ascotDot}"/>`)
+  .join('')}
 <ellipse cx="256" cy="428" rx="22" ry="14" fill="${C.ascot}"${stroke(0.8)}/>${line('M244 424 Q 256 432 268 424', C.ascotDot, 2.5)}`;
   const ears = ear(178, 292, 15, 30, C.skin, C.skinShade) + ear(334, 292, 15, 30, C.skin, C.skinShade);
   const head = `<path d="M180 244 C180 172 214 138 256 138 C298 138 332 172 332 244 C334 312 324 368 304 396 C290 416 274 426 256 426 C238 426 222 416 208 396 C188 368 178 312 180 244 Z" fill="${C.skin}"${stroke()}/>
@@ -657,7 +741,11 @@ ${pair('M176 254 C176 230 182 216 192 210 C188 228 186 244 188 262 Z', C.gray, 0
   // A long nose, seen a little from below (nostrils showing): his nose is in the air.
   const nose = `<path d="M252 288 C250 310 242 328 236 340 C240 350 252 352 258 348 C264 352 274 350 278 342 C270 330 262 310 260 288" fill="${C.skin}"${stroke(0.8)}/>
 <ellipse cx="248" cy="344" rx="4" ry="2.5" fill="#8a4a3a"/><ellipse cx="266" cy="344" rx="4" ry="2.5" fill="#8a4a3a"/>`;
-  const stache = pair('M256 356 C238 350 216 354 206 366 C200 372 192 370 192 362 C192 354 200 352 204 358 C212 366 236 366 256 368 Z', C.stache, 0.6);
+  const stache = pair(
+    'M256 356 C238 350 216 354 206 366 C200 372 192 370 192 362 C192 354 200 352 204 358 C212 366 236 366 256 368 Z',
+    C.stache,
+    0.6,
+  );
   const monocle =
     e === 'surprised'
       ? `${line('M330 444 C344 420 346 400 336 386', C.gold, 3, ' stroke-dasharray="5 3"')}${rim(circlePath(330, 410, 19), C.gold)}`

@@ -40,7 +40,10 @@ export interface MeldPlan {
 /** The plan with the most points. Lay-off targets are the table melds followed by the new melds. */
 export function planMelds(hand: readonly Card[], table: readonly Meld[]): MeldPlan {
   const a = bestArrangement(hand, val, 'both');
-  const targets: Meld[] = [...table.map((m) => ({ kind: m.kind, cards: [...m.cards] })), ...a.melds.map((m) => ({ kind: m.kind, cards: [...m.cards] }))];
+  const targets: Meld[] = [
+    ...table.map((m) => ({ kind: m.kind, cards: [...m.cards] })),
+    ...a.melds.map((m) => ({ kind: m.kind, cards: [...m.cards] })),
+  ];
   let rest = [...a.deadwood];
   const layoffs: { card: Card; meld: number }[] = [];
   for (let changed = true; changed; ) {
@@ -65,7 +68,10 @@ function forcedPlan(card: Card, hand: readonly Card[], table: readonly Meld[]): 
   let best: MeldPlan | null = null;
   for (const m of allMelds(hand, 'both')) {
     if (!m.cards.includes(card)) continue;
-    const p = planMelds(hand.filter((c) => !m.cards.includes(c)), [...table, m]);
+    const p = planMelds(
+      hand.filter((c) => !m.cards.includes(c)),
+      [...table, m],
+    );
     const plan = { melds: [m, ...p.melds], layoffs: p.layoffs, rest: p.rest, points: p.points + cardsValue(m.cards, val) };
     if (!best || plan.points > best.points) best = plan;
   }
@@ -73,7 +79,10 @@ function forcedPlan(card: Card, hand: readonly Card[], table: readonly Meld[]): 
   if (t >= 0) {
     const ext = [...table];
     ext[t] = layOff(ext[t]!, card, 'both');
-    const p = planMelds(hand.filter((c) => c !== card), ext);
+    const p = planMelds(
+      hand.filter((c) => c !== card),
+      ext,
+    );
     const plan = { melds: p.melds, layoffs: [{ card, meld: t }, ...p.layoffs], rest: p.rest, points: p.points + val(card) };
     if (!best || plan.points > best.points) best = plan;
   }
@@ -167,7 +176,9 @@ export function createRummy500Ai(profile: AiProfile, seed: number): Rummy500AiPl
       const plan = planMelds(hand, state.melds);
       const options: Rummy500Action[] = [
         ...plan.melds.map((m): Rummy500Action => ({ type: 'meld', player: me, cards: m.cards })),
-        ...plan.layoffs.filter((l) => l.meld < state.melds.length).map((l): Rummy500Action => ({ type: 'lay_off', player: me, card: l.card, meld: l.meld })),
+        ...plan.layoffs
+          .filter((l) => l.meld < state.melds.length)
+          .map((l): Rummy500Action => ({ type: 'lay_off', player: me, card: l.card, meld: l.meld })),
       ];
       for (const a of options) {
         const key = a.type === 'meld' ? a.cards.join() : a.type === 'lay_off' ? `${a.card}@${a.meld}` : '';

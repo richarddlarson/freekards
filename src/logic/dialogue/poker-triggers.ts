@@ -20,15 +20,23 @@ export const POKER_TRIGGER_WEIGHTS: Readonly<Record<string, number>> = {
 
 /** Every poker trigger a character file may use (validated by tests). */
 export const POKER_TRIGGERS: readonly string[] = [
-  'poker.won_pot.self', 'poker.won_pot.human', 'poker.won_pot.other',
-  'poker.big_pot.self', 'poker.big_pot.human',
+  'poker.won_pot.self',
+  'poker.won_pot.human',
+  'poker.won_pot.other',
+  'poker.big_pot.self',
+  'poker.big_pot.human',
   'poker.bluff.self',
-  'poker.stood_pat.self', 'poker.stood_pat.human',
-  'poker.raise.self', 'poker.raise.human',
+  'poker.stood_pat.self',
+  'poker.stood_pat.human',
+  'poker.raise.self',
+  'poker.raise.human',
   'poker.fold.self',
-  'poker.bad_beat.self', 'poker.bad_beat.human',
-  'poker.big_hand.self', 'poker.big_hand.human',
-  'poker.busted.self', 'poker.busted.human',
+  'poker.bad_beat.self',
+  'poker.bad_beat.human',
+  'poker.big_hand.self',
+  'poker.big_hand.human',
+  'poker.busted.self',
+  'poker.busted.human',
   'poker.sit_down.self',
 ];
 
@@ -89,7 +97,8 @@ export function pokerCandidates(events: readonly DrawEvent[], ctx: PokerTalkCont
           const best = showdown.hands.find((h) => h.seat === winner);
           if (best && best.value.category >= BIG_HAND_CATEGORY) out.push(...forSubject('poker.big_hand', winner, ctx, false));
           for (const h of showdown.hands) {
-            if (!e.winners.includes(h.seat) && h.value.category >= BAD_BEAT_CATEGORY) out.push(...forSubject('poker.bad_beat', h.seat, ctx, false));
+            if (!e.winners.includes(h.seat) && h.value.category >= BAD_BEAT_CATEGORY)
+              out.push(...forSubject('poker.bad_beat', h.seat, ctx, false));
           }
         }
         break;

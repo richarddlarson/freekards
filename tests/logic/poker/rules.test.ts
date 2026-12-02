@@ -35,7 +35,18 @@ describe('hand ranking (spec 19 §1)', () => {
     expect(name('AC JD 8H 5S 2C')).toBe('Ace high');
   });
   it('orders categories and breaks ties by kickers', () => {
-    const ladder = ['AC JD 8H 5S 2C', '2C 2D 3H 4S 5C', '3C 3D 2H 2S 4C', '2C 2D 2H 3S 4C', '5C 4D 3H 2S AC', '6C 5D 4H 3S 2C', '2D 3D 4D 5D 7D', '2C 2D 2H 3S 3C', '2C 2D 2H 2S 3C', '5H 4H 3H 2H AH'];
+    const ladder = [
+      'AC JD 8H 5S 2C',
+      '2C 2D 3H 4S 5C',
+      '3C 3D 2H 2S 4C',
+      '2C 2D 2H 3S 4C',
+      '5C 4D 3H 2S AC',
+      '6C 5D 4H 3S 2C',
+      '2D 3D 4D 5D 7D',
+      '2C 2D 2H 3S 3C',
+      '2C 2D 2H 2S 3C',
+      '5H 4H 3H 2H AH',
+    ];
     for (let i = 1; i < ladder.length; i++) expect(score(ladder[i]!)).toBeGreaterThan(score(ladder[i - 1]!));
     expect(score('KC KD 9H 5S 3C')).toBeGreaterThan(score('KH KS 9C 5D 2C')); // kicker
     expect(score('AC AD 3H 3S KC')).toBeGreaterThan(score('KH KS QC QD AH')); // higher top pair
@@ -66,7 +77,8 @@ describe('pots (spec 19 §2.5)', () => {
 });
 
 describe('Five-Card Draw engine (spec 19 §2)', () => {
-  const start = (chips: (number | null)[] = [200, 200, 200, 200], seed = 3) => applyDrawAction(createDrawGame({ seed, stakes: TEST_STAKES, chips }), { type: 'deal' });
+  const start = (chips: (number | null)[] = [200, 200, 200, 200], seed = 3) =>
+    applyDrawAction(createDrawGame({ seed, stakes: TEST_STAKES, chips }), { type: 'deal' });
   const total = (s: DrawState) => s.chips.reduce((a, b) => a + b, 0) + s.committed.reduce((a, b) => a + b, 0);
 
   it('antes, deals five each, and opens betting left of the button', () => {
@@ -159,7 +171,9 @@ describe('Five-Card Draw engine (spec 19 §2)', () => {
     let state = createDrawGame({ seed: 1, stakes: TEST_STAKES, chips: [200, null, 200, 0] });
     state = applyDrawAction(state, { type: 'deal' }).state;
     expect(state.inHand).toEqual([true, false, true, false]);
-    expect(() => applyDrawAction(createDrawGame({ seed: 1, stakes: TEST_STAKES, chips: [200, null, null, null] }), { type: 'deal' })).toThrow();
+    expect(() =>
+      applyDrawAction(createDrawGame({ seed: 1, stakes: TEST_STAKES, chips: [200, null, null, null] }), { type: 'deal' }),
+    ).toThrow();
     let idle = createDrawGame({ seed: 1, stakes: TEST_STAKES, chips: [200, null, 200, 0] });
     idle = applyDrawAction(idle, { type: 'sit', seat: 1, chips: 150 }).state;
     idle = applyDrawAction(idle, { type: 'leave', seat: 3 }).state;
@@ -187,7 +201,11 @@ describe('poker dialogue triggers (spec 08 §Poker triggers)', () => {
     pokerCandidates(events, c).map((x) => `${x.seat}:${x.trigger}`);
 
   it('maps raises, folds, and standing pat to the right perspectives', () => {
-    expect(triggers([{ type: 'bet_action', seat: 0, kind: 'raise', amount: 20, allIn: false, round: 0 }])).toEqual(['1:poker.raise.human', '2:poker.raise.human', '3:poker.raise.human']);
+    expect(triggers([{ type: 'bet_action', seat: 0, kind: 'raise', amount: 20, allIn: false, round: 0 }])).toEqual([
+      '1:poker.raise.human',
+      '2:poker.raise.human',
+      '3:poker.raise.human',
+    ]);
     expect(triggers([{ type: 'bet_action', seat: 2, kind: 'fold', amount: 0, allIn: false, round: 0 }])).toEqual(['2:poker.fold.self']);
     expect(triggers([{ type: 'drew', seat: 3, count: 0 }])).toEqual(['3:poker.stood_pat.self']);
   });
@@ -197,7 +215,13 @@ describe('poker dialogue triggers (spec 08 §Poker triggers)', () => {
     const trips = evaluate5(hand('7C 7D 7H QS 2C'));
     const out = triggers(
       [
-        { type: 'showdown', hands: [{ seat: 1, cards: full.cards, value: full }, { seat: 0, cards: trips.cards, value: trips }] },
+        {
+          type: 'showdown',
+          hands: [
+            { seat: 1, cards: full.cards, value: full },
+            { seat: 0, cards: trips.cards, value: trips },
+          ],
+        },
         { type: 'pot_won', potIndex: 0, amount: 140, winners: [1], shares: [[1, 140]], handName: 'Full house, Kings full of 4s' },
       ],
       ctx,
@@ -206,7 +230,10 @@ describe('poker dialogue triggers (spec 08 §Poker triggers)', () => {
     expect(out).toContain('2:poker.won_pot.other');
     expect(out).toContain('1:poker.big_hand.self');
     expect(out).toContain('2:poker.bad_beat.human');
-    const bluff = triggers([{ type: 'pot_won', potIndex: 0, amount: 30, winners: [2], shares: [[2, 30]], handName: null }], { ...ctx, bluffing: new Set([2]) });
+    const bluff = triggers([{ type: 'pot_won', potIndex: 0, amount: 30, winners: [2], shares: [[2, 30]], handName: null }], {
+      ...ctx,
+      bluffing: new Set([2]),
+    });
     expect(bluff).toContain('2:poker.bluff.self');
     expect(bluff).not.toContain('2:poker.big_pot.self');
   });

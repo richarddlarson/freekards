@@ -7,7 +7,11 @@ import { groupedHandPlacements, meldRowPlacements, spreadPlacement, tableLayout 
 const deck = newDeck();
 
 describe('rummy table layout (spec 18 §4.2)', () => {
-  for (const [w, h] of [[1920, 1280], [1920, 1080], [2560, 1440]] as const) {
+  for (const [w, h] of [
+    [1920, 1280],
+    [1920, 1080],
+    [2560, 1440],
+  ] as const) {
     const L = tableLayout(fitViewport(w, h), 'rummy500');
 
     it(`keeps a big hand on screen with each card's corner visible (${w}×${h})`, () => {

@@ -38,7 +38,16 @@ describe('player settings', () => {
   });
   it('repairs each field on its own', () => {
     expect(normalizePlayerSettings(undefined)).toEqual(DEFAULT_PLAYER_SETTINGS);
-    expect(normalizePlayerSettings({ cardOrder: 'low-right', cardResponse: 'warp', gameSpeed: 3, cardDeck: 'tarot', tableFelt: 'plaid', solitaireCommentator: 'loud' })).toEqual({
+    expect(
+      normalizePlayerSettings({
+        cardOrder: 'low-right',
+        cardResponse: 'warp',
+        gameSpeed: 3,
+        cardDeck: 'tarot',
+        tableFelt: 'plaid',
+        solitaireCommentator: 'loud',
+      }),
+    ).toEqual({
       cardOrder: 'low-right',
       cardResponse: 'standard',
       gameSpeed: 'normal',
@@ -51,7 +60,12 @@ describe('player settings', () => {
     for (const felt of TABLE_FELTS) expect(normalizePlayerSettings({ tableFelt: felt }).tableFelt).toBe(felt);
   });
   it('profiles saved before settings existed load with the defaults', () => {
-    const f = normalizeProfilesFile({ profiles: [{ id: 'a', name: 'Ann' }, { id: 'b', name: 'Bo', settings: { cardResponse: 'instant' } }] });
+    const f = normalizeProfilesFile({
+      profiles: [
+        { id: 'a', name: 'Ann' },
+        { id: 'b', name: 'Bo', settings: { cardResponse: 'instant' } },
+      ],
+    });
     expect(f.profiles[0]!.settings).toEqual(DEFAULT_PLAYER_SETTINGS);
     expect(f.profiles[1]!.settings.cardResponse).toBe('instant');
   });
@@ -92,7 +106,8 @@ describe('table felts (D-086)', () => {
     expect(DEFAULT_PLAYER_SETTINGS.tableFelt).toBe('green');
     for (const felt of TABLE_FELTS.filter((f) => f !== 'green')) {
       const block = css.split(`:root[data-felt='${felt}'] {`)[1]?.split('}')[0] ?? '';
-      for (const token of ['--felt:', '--felt-mid:', '--felt-dark:', '--panel:', '--dialog:', '--list:']) expect(block, `${felt} ${token}`).toContain(token);
+      for (const token of ['--felt:', '--felt-mid:', '--felt-dark:', '--panel:', '--dialog:', '--list:'])
+        expect(block, `${felt} ${token}`).toContain(token);
     }
   });
 });

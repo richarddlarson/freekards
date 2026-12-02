@@ -5,27 +5,40 @@ import { casino, profile, Rng, type Difficulty, type dialogue, type hearts } fro
 import { CHARACTERS, characterById } from '../content.js';
 import { choiceRow, h, onTap, type Stage } from '../stage.js';
 import { activeProfile, activeSettings, replaceProfile, settleRegulars } from '../profiles.js';
-import { clearTable, demoFrom, menu, showTable, stage, } from '../app.js';
-import { portraitBadge, rulesButton, } from './common.js';
+import { clearTable, demoFrom, menu, showTable, stage } from '../app.js';
+import { portraitBadge, rulesButton } from './common.js';
 import { loadSettings, saveSettings, type Settings } from '../settings.js';
 import { HeartsTable, type HeartsGameResult } from '../table/hearts-table.js';
 
 const SEAT_LABELS = ['West', 'North', 'East'];
 
 /** Hearts setup: rule set, difficulty, and opponents (D-008, D-010). */
-export function showHeartsSetup(
-  stage: Stage,
-  initial: Settings,
-  actions: { start(s: Settings): void; back(): void },
-): void {
+export function showHeartsSetup(stage: Stage, initial: Settings, actions: { start(s: Settings): void; back(): void }): void {
   stage.clear();
   const s: Settings = { ...initial, opponents: initial.opponents ? [...initial.opponents] : null };
   const screen = h('div', 'screen setup-screen');
   const panel = h('div', 'setup-panel');
   panel.append(h('h2', 'setup-title', 'Hearts'));
   panel.append(
-    choiceRow<hearts.HeartsRuleSet>('Rules', [['standard', 'Standard'], ['jack-of-diamonds', 'Jack of Diamonds −10']], s.ruleSet, (v) => (s.ruleSet = v)),
-    choiceRow<Difficulty>('Difficulty', [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']], s.difficulty, (v) => (s.difficulty = v)),
+    choiceRow<hearts.HeartsRuleSet>(
+      'Rules',
+      [
+        ['standard', 'Standard'],
+        ['jack-of-diamonds', 'Jack of Diamonds −10'],
+      ],
+      s.ruleSet,
+      (v) => (s.ruleSet = v),
+    ),
+    choiceRow<Difficulty>(
+      'Difficulty',
+      [
+        ['easy', 'Easy'],
+        ['medium', 'Medium'],
+        ['hard', 'Hard'],
+      ],
+      s.difficulty,
+      (v) => (s.difficulty = v),
+    ),
   );
 
   const oppRow = h('div', 'setup-row');
@@ -86,7 +99,6 @@ export function showHeartsSetup(
   stage.el.append(screen);
 }
 
-
 function pickHeartsOpponents(settings: Settings, seed: number): dialogue.CharacterDef[] {
   const chosen = settings.opponents?.map((id) => characterById(id)).filter((c): c is dialogue.CharacterDef => !!c);
   if (chosen && chosen.length === 3) return chosen;
@@ -100,7 +112,11 @@ export function heartsSetup(): void {
     back: menu,
     start: (s) => {
       const cur = activeProfile();
-      if (cur) replaceProfile({ ...cur, prefs: { ...cur.prefs, hearts: { difficulty: s.difficulty, ruleSet: s.ruleSet, opponents: s.opponents } } });
+      if (cur)
+        replaceProfile({
+          ...cur,
+          prefs: { ...cur.prefs, hearts: { difficulty: s.difficulty, ruleSet: s.ruleSet, opponents: s.opponents } },
+        });
       else saveSettings(s);
       playHearts(s);
     },
@@ -108,18 +124,28 @@ export function heartsSetup(): void {
 }
 
 /** Record a finished game for the active player and return the award to show (D-050). */
-function recordHearts(settings: Settings, opponents: readonly dialogue.CharacterDef[], g: HeartsGameResult): ReturnType<typeof profile.recordHeartsGame> | null {
+function recordHearts(
+  settings: Settings,
+  opponents: readonly dialogue.CharacterDef[],
+  g: HeartsGameResult,
+): ReturnType<typeof profile.recordHeartsGame> | null {
   const p = activeProfile();
   if (!p) return null;
   const r = profile.recordHeartsGame(p, { ...g, difficulty: settings.difficulty }, new Date().toISOString());
   replaceProfile(r.profile);
-  settleRegulars(casino.heartsCredits(g.finalScores, opponents.map((c) => c.id), settings.difficulty));
+  settleRegulars(
+    casino.heartsCredits(
+      g.finalScores,
+      opponents.map((c) => c.id),
+      settings.difficulty,
+    ),
+  );
   return { ...r, profile: activeProfile()! };
 }
 
 export function playHearts(settings: Settings, demo: { seed?: number; autoplay?: boolean; speed?: number; record?: boolean } = {}): void {
   clearTable();
-  const seed = demo.seed ?? (Date.now() >>> 0);
+  const seed = demo.seed ?? Date.now() >>> 0;
   const opponents = pickHeartsOpponents(settings, seed);
   const t = new HeartsTable(stage, {
     ruleSet: settings.ruleSet,

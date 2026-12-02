@@ -33,7 +33,8 @@ export function cautiousMove(s: BjState, legal: readonly BjMove[]): BjMove {
   const pair = h.cards.length === 2 && cardPoints(h.cards[0]!) === cardPoints(h.cards[1]!);
   if (pair && legal.includes('split') && (h.cards[0]![0] === 'A' || cardPoints(h.cards[0]!) === 8)) return 'split';
   if (soft) return total >= 18 ? 'stand' : 'hit';
-  if (total === 11 && legal.includes('double') && cardPoints(dealerUpCard(s)!) !== 1 && cardPoints(dealerUpCard(s)!) !== 10) return 'double';
+  if (total === 11 && legal.includes('double') && cardPoints(dealerUpCard(s)!) !== 1 && cardPoints(dealerUpCard(s)!) !== 10)
+    return 'double';
   return total >= 12 ? 'stand' : 'hit';
 }
 
@@ -65,7 +66,12 @@ export function createBlackjackAi(profile: AiProfile, seed: number): BlackjackAi
       const legal = legalMoves(s, seat);
       if (legal.length === 0) throw new Error("not this player's turn");
       const h = activeHand(s)!;
-      const move = rng.next() < skill ? basicStrategy(h.cards, dealerUpCard(s)!, s.rules, legal) : rng.next() < risk ? boldMove(s, legal) : cautiousMove(s, legal);
+      const move =
+        rng.next() < skill
+          ? basicStrategy(h.cards, dealerUpCard(s)!, s.rules, legal)
+          : rng.next() < risk
+            ? boldMove(s, legal)
+            : cautiousMove(s, legal);
       return legal.includes(move) ? move : handValue(h.cards).total >= 17 ? 'stand' : 'hit';
     },
   };

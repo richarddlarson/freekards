@@ -29,10 +29,10 @@ The other scripts (installers, voices, art) are listed in
 Run the same checks CI runs, in this order, and commit only if all three pass:
 
 ```sh
-npm run licenses && npm test && npm run build
+npm run licenses && npm run lint && npm run format:check && npm test && npm run build
 ```
 
-`npm run lint` and `npm run format:check` must pass too (CI runs them in the first job).
+`npm run format` fixes formatting. Your editor can follow `.editorconfig`.
 
 ## Rules worth knowing
 

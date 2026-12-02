@@ -44,7 +44,10 @@ function simulateRummy500(seed: number, profiles: { skill: number; risk: number 
 describe('AI-only Rummy 500 games', () => {
   it('always finish with legal moves and consistent scoring (100 seeds)', { timeout: 120000 }, () => {
     for (let seed = 1; seed <= 100; seed++) {
-      const { state, events } = simulateRummy500(seed, [{ skill: [0.3, 0.55, 0.8][seed % 3]!, risk: 0.3 }, { skill: 0.55, risk: 0.9 }]);
+      const { state, events } = simulateRummy500(seed, [
+        { skill: [0.3, 0.55, 0.8][seed % 3]!, risk: 0.3 },
+        { skill: 0.55, risk: 0.9 },
+      ]);
       expect(state.winner).not.toBeNull();
       expect(state.scores[state.winner!]).toBeGreaterThanOrEqual(500);
       expect(state.scores[state.winner!]).toBeGreaterThan(state.scores[1 - state.winner!]!);
@@ -84,7 +87,10 @@ describe.runIf(process.env['MEASURE'])('Rummy 500 measurements', () => {
       let bigPick = 0;
       const N = 150;
       for (let seed = 1; seed <= N; seed++) {
-        const { events } = simulateRummy500(seed, [{ skill, risk: 0.3 }, { skill, risk: 0.6 }]);
+        const { events } = simulateRummy500(seed, [
+          { skill, risk: 0.3 },
+          { skill, risk: 0.6 },
+        ]);
         for (const e of events) {
           if (e.type === 'hand_scored') {
             hands++;
@@ -95,14 +101,31 @@ describe.runIf(process.env['MEASURE'])('Rummy 500 measurements', () => {
           if (e.type === 'took_discard' && e.cards.length >= 3) bigPick++;
         }
       }
-      process.stderr.write(`\nskill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, went out ${Math.round((100 * out) / hands)}%, ${(points / hands / 2).toFixed(0)} pts/player/hand, ${(bigPick / hands).toFixed(2)} pick-ups of 3+ per hand`);
+      process.stderr.write(
+        `\nskill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, went out ${Math.round((100 * out) / hands)}%, ${(points / hands / 2).toFixed(0)} pts/player/hand, ${(bigPick / hands).toFixed(2)} pick-ups of 3+ per hand`,
+      );
     }
-    for (const [a, b] of [[0.95, 0.1], [0.8, 0.55], [0.8, 0.3]]) {
+    for (const [a, b] of [
+      [0.95, 0.1],
+      [0.8, 0.55],
+      [0.8, 0.3],
+    ]) {
       let wins = 0;
       const N = 150;
       for (let seed = 1; seed <= N; seed++) {
         const first = seed % 2 === 0;
-        const { state } = simulateRummy500(seed + 5000, first ? [{ skill: a!, risk: 0.3 }, { skill: b!, risk: 0.3 }] : [{ skill: b!, risk: 0.3 }, { skill: a!, risk: 0.3 }]);
+        const { state } = simulateRummy500(
+          seed + 5000,
+          first
+            ? [
+                { skill: a!, risk: 0.3 },
+                { skill: b!, risk: 0.3 },
+              ]
+            : [
+                { skill: b!, risk: 0.3 },
+                { skill: a!, risk: 0.3 },
+              ],
+        );
         if (state.winner === (first ? 0 : 1)) wins++;
       }
       process.stderr.write(`\nskill ${a} vs ${b}: ${Math.round((100 * wins) / N)}% wins`);

@@ -131,7 +131,8 @@ export interface BlackjackOptions {
 
 export function createBlackjackGame(o: BlackjackOptions): BjState {
   const n = o.chips.length;
-  if ([...o.order].sort((a, b) => a - b).join() !== [...Array(n).keys()].join()) throw new BlackjackRuleError('order must list every seat once');
+  if ([...o.order].sort((a, b) => a - b).join() !== [...Array(n).keys()].join())
+    throw new BlackjackRuleError('order must list every seat once');
   return {
     rules: o.rules,
     stakes: o.stakes,
@@ -259,7 +260,8 @@ export function applyBlackjackAction(state: BjState, action: BjAction): BjStep {
       if (!s.present[seat]) throw new BlackjackRuleError('seat is empty');
       const amount = action.amount;
       if (!Number.isInteger(amount) || amount < 0) throw new BlackjackRuleError('bets are whole KardCoins');
-      if (amount > 0 && (amount < s.stakes.minBet || amount > maxBetFor(s, seat))) throw new BlackjackRuleError(`bet must be ${s.stakes.minBet} to ${maxBetFor(s, seat)}`);
+      if (amount > 0 && (amount < s.stakes.minBet || amount > maxBetFor(s, seat)))
+        throw new BlackjackRuleError(`bet must be ${s.stakes.minBet} to ${maxBetFor(s, seat)}`);
       const previous = s.bets[seat]!;
       s.chips[seat] = s.chips[seat]! + previous - amount;
       s.bets[seat] = amount;

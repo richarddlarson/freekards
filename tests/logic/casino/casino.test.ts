@@ -1,5 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { afterGame, backgroundRound, blackjackCashOut, blackjackRebuy, blackjackRecoverTable, blackjackRegularLeaves, blackjackSaveTable, blackjackSeatRegular, blackjackSitDown, cashOut, heartsCredits, leaderboard, rebuy, recoverTable, regularLeaves, saveTable, seatRegular, sitDown, spadesCredits, syncRegulars, twoPlayerCredits, type Regular } from '../../../src/logic/casino/index.js';
+import {
+  afterGame,
+  backgroundRound,
+  blackjackCashOut,
+  blackjackRebuy,
+  blackjackRecoverTable,
+  blackjackRegularLeaves,
+  blackjackSaveTable,
+  blackjackSeatRegular,
+  blackjackSitDown,
+  cashOut,
+  heartsCredits,
+  leaderboard,
+  rebuy,
+  recoverTable,
+  regularLeaves,
+  saveTable,
+  seatRegular,
+  sitDown,
+  spadesCredits,
+  syncRegulars,
+  twoPlayerCredits,
+  type Regular,
+} from '../../../src/logic/casino/index.js';
 import { createProfile, normalizeProfilesFile, type Profile } from '../../../src/logic/profile/profile.js';
 
 const NOW = '2026-11-27T12:00:00.000Z';
@@ -14,7 +37,9 @@ const ROSTER: Regular[] = [
 const fresh = (): Profile => syncRegulars(createProfile('Ann', 'ann-id', NOW), ROSTER);
 /** Every coin on the books: the player, the regulars, and the table. */
 const allCoins = (p: Profile) =>
-  p.coins + Object.values(p.casino.regulars).reduce((a, b) => a + b, 0) + (p.casino.pokerTable ? p.casino.pokerTable.you + Object.values(p.casino.pokerTable.regulars).reduce((a, b) => a + b, 0) : 0);
+  p.coins +
+  Object.values(p.casino.regulars).reduce((a, b) => a + b, 0) +
+  (p.casino.pokerTable ? p.casino.pokerTable.you + Object.values(p.casino.pokerTable.regulars).reduce((a, b) => a + b, 0) : 0);
 
 describe('casino regulars (spec 15 §6)', () => {
   it('start everyone at 500, like the player', () => {
@@ -91,11 +116,30 @@ describe('poker chips and KardCoins (spec 15 §6.3)', () => {
     p = r.profile;
     expect(r.chips).toBe(200);
     expect(allCoins(p)).toBe(total);
-    const out = cashOut(p, { broughtIn: 200, handsPlayed: 10, handsWon: 4, biggestPot: 90, bestHand: { score: 5, name: 'Flush, Ace high' }, regularIds: ['gus', 'dot', 'chad', 'bernie'] }, ROSTER, NOW);
+    const out = cashOut(
+      p,
+      {
+        broughtIn: 200,
+        handsPlayed: 10,
+        handsWon: 4,
+        biggestPot: 90,
+        bestHand: { score: 5, name: 'Flush, Ace high' },
+        regularIds: ['gus', 'dot', 'chad', 'bernie'],
+      },
+      ROSTER,
+      NOW,
+    );
     expect(out.net).toBe(150);
     expect(out.profile.coins).toBe(650);
     expect(out.profile.casino.pokerTable).toBeNull();
-    expect(out.profile.stats.fiveCardDraw).toMatchObject({ sessions: 1, handsPlayed: 10, handsWon: 4, netCoins: 150, bestSession: 150, biggestPot: 90 });
+    expect(out.profile.stats.fiveCardDraw).toMatchObject({
+      sessions: 1,
+      handsPlayed: 10,
+      handsWon: 4,
+      netCoins: 150,
+      bestSession: 150,
+      biggestPot: 90,
+    });
     expect(out.profile.ledger[0]).toMatchObject({ amount: 350, reason: 'Five-Card Draw: cashed out' });
   });
 
@@ -131,7 +175,11 @@ describe('poker chips and KardCoins (spec 15 §6.3)', () => {
 describe('blackjack chips and KardCoins (spec 15 §6.3, D-124)', () => {
   const bjCoins = (p: Profile) => {
     const t = p.casino.blackjackTable;
-    return p.coins + Object.values(p.casino.regulars).reduce((a, b) => a + b, 0) + (t ? t.you + Object.values(t.regulars).reduce((a, b) => a + b, 0) : 0);
+    return (
+      p.coins +
+      Object.values(p.casino.regulars).reduce((a, b) => a + b, 0) +
+      (t ? t.you + Object.values(t.regulars).reduce((a, b) => a + b, 0) : 0)
+    );
   };
 
   it('moves coins to the table and back; only the house results change the total', () => {
@@ -147,11 +195,24 @@ describe('blackjack chips and KardCoins (spec 15 §6.3, D-124)', () => {
     p = blackjackRegularLeaves(p, 'gus');
     expect(p.casino.regulars['gus']).toBe(400);
     expect(leaderboard(p, ROSTER).find((r) => r.id === null)!.coins).toBe(560);
-    const out = blackjackCashOut(p, { broughtIn: 500, roundsPlayed: 12, roundsWon: 6, blackjacks: 1, biggestWin: 50, regularIds: ['gus', 'dot'] }, ROSTER, NOW);
+    const out = blackjackCashOut(
+      p,
+      { broughtIn: 500, roundsPlayed: 12, roundsWon: 6, blackjacks: 1, biggestWin: 50, regularIds: ['gus', 'dot'] },
+      ROSTER,
+      NOW,
+    );
     expect(out.net).toBe(60);
     expect(out.profile.coins).toBe(560);
     expect(out.profile.casino.blackjackTable).toBeNull();
-    expect(out.profile.stats.blackjack).toMatchObject({ sessions: 1, roundsPlayed: 12, roundsWon: 6, blackjacks: 1, biggestWin: 50, netCoins: 60, bestSession: 60 });
+    expect(out.profile.stats.blackjack).toMatchObject({
+      sessions: 1,
+      roundsPlayed: 12,
+      roundsWon: 6,
+      blackjacks: 1,
+      biggestWin: 50,
+      netCoins: 60,
+      bestSession: 60,
+    });
     expect(out.profile.ledger[0]).toMatchObject({ amount: 560, reason: 'Blackjack: cashed out' });
   });
 
@@ -170,7 +231,8 @@ describe('blackjack chips and KardCoins (spec 15 §6.3, D-124)', () => {
   it('returns chips from a game the app closed in the middle of, and survives a save and load', () => {
     let p = blackjackSitDown(fresh(), 'medium', ['gus', 'dot'], NOW);
     p = blackjackSaveTable(p, 260, { gus: 140, dot: 200 });
-    const loaded = normalizeProfilesFile(JSON.parse(JSON.stringify({ schemaVersion: 1, activeProfileId: p.id, profiles: [p] }))).profiles[0]!;
+    const loaded = normalizeProfilesFile(JSON.parse(JSON.stringify({ schemaVersion: 1, activeProfileId: p.id, profiles: [p] })))
+      .profiles[0]!;
     expect(loaded.casino.blackjackTable).toEqual(p.casino.blackjackTable);
     const q = blackjackRecoverTable(loaded, NOW);
     expect(q.casino.blackjackTable).toBeNull();

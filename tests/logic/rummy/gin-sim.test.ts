@@ -30,7 +30,8 @@ function simulateGin(seed: number, profiles: { skill: number; risk: number }[], 
     const p = state.turn;
     const ai = players[p]!;
     if (state.phase === 'deal') step({ type: 'deal' });
-    else if (state.phase === 'upcard') step(ai.takeUpcard(state, p) ? { type: 'take_upcard', player: p } : { type: 'pass_upcard', player: p });
+    else if (state.phase === 'upcard')
+      step(ai.takeUpcard(state, p) ? { type: 'take_upcard', player: p } : { type: 'pass_upcard', player: p });
     else if (state.phase === 'draw') step({ type: 'draw', player: p, source: ai.chooseDraw(state, p) });
     else if (state.phase === 'discard') {
       const d = ai.chooseDiscard(state, p);
@@ -43,7 +44,10 @@ function simulateGin(seed: number, profiles: { skill: number; risk: number }[], 
 describe('AI-only Gin games', () => {
   it('always finish with legal moves and consistent scoring (200 seeds)', { timeout: 60000 }, () => {
     for (let seed = 1; seed <= 200; seed++) {
-      const { state, events } = simulateGin(seed, [{ skill: [0.3, 0.55, 0.8][seed % 3]!, risk: 0.3 }, { skill: 0.55, risk: 0.9 }]);
+      const { state, events } = simulateGin(seed, [
+        { skill: [0.3, 0.55, 0.8][seed % 3]!, risk: 0.3 },
+        { skill: 0.55, risk: 0.9 },
+      ]);
       const r = state.result!;
       expect(state.scores[r.winner]).toBeGreaterThanOrEqual(100);
       expect(state.scores[1 - r.winner]).toBeLessThan(100);
@@ -88,7 +92,10 @@ describe.runIf(process.env['MEASURE'])('Gin measurements', () => {
       let turns = 0;
       const N = 300;
       for (let seed = 1; seed <= N; seed++) {
-        const { events } = simulateGin(seed, [{ skill, risk: 0.3 }, { skill, risk: 0.6 }]);
+        const { events } = simulateGin(seed, [
+          { skill, risk: 0.3 },
+          { skill, risk: 0.6 },
+        ]);
         for (const e of events) {
           if (e.type === 'hand_scored') {
             hands++;
@@ -98,13 +105,30 @@ describe.runIf(process.env['MEASURE'])('Gin measurements', () => {
         }
       }
       const pct = (k: string) => `${Math.round((100 * kinds[k]!) / hands)}%`;
-      process.stderr.write(`\nskill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, knock ${pct('knock')} gin ${pct('gin')} undercut ${pct('undercut')} dead ${pct('dead')}`);
+      process.stderr.write(
+        `\nskill ${skill}: ${(hands / N).toFixed(1)} hands/game, ${(turns / hands).toFixed(1)} turns/hand, knock ${pct('knock')} gin ${pct('gin')} undercut ${pct('undercut')} dead ${pct('dead')}`,
+      );
     }
-    for (const [a, b] of [[0.95, 0.1], [0.8, 0.55], [0.8, 0.3]]) {
+    for (const [a, b] of [
+      [0.95, 0.1],
+      [0.8, 0.55],
+      [0.8, 0.3],
+    ]) {
       let wins = 0;
       for (let seed = 1; seed <= 300; seed++) {
         const first = seed % 2 === 0;
-        const { state } = simulateGin(seed + 5000, first ? [{ skill: a!, risk: 0.3 }, { skill: b!, risk: 0.3 }] : [{ skill: b!, risk: 0.3 }, { skill: a!, risk: 0.3 }]);
+        const { state } = simulateGin(
+          seed + 5000,
+          first
+            ? [
+                { skill: a!, risk: 0.3 },
+                { skill: b!, risk: 0.3 },
+              ]
+            : [
+                { skill: b!, risk: 0.3 },
+                { skill: a!, risk: 0.3 },
+              ],
+        );
         if (state.result!.winner === (first ? 0 : 1)) wins++;
       }
       process.stderr.write(`\nskill ${a} vs ${b}: ${Math.round(wins / 3)}% wins`);

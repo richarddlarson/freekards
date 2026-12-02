@@ -184,7 +184,11 @@ export interface LayOff {
  * fit only after another extends a run). Run extensions are tried before sets, because a set card
  * never lets another card fit. Returns the lay-offs, the extended melds, and what is left.
  */
-export function layOffAll(cards: readonly Card[], targets: readonly Meld[], aceMode: AceMode): { layoffs: LayOff[]; melds: Meld[]; rest: Card[] } {
+export function layOffAll(
+  cards: readonly Card[],
+  targets: readonly Meld[],
+  aceMode: AceMode,
+): { layoffs: LayOff[]; melds: Meld[]; rest: Card[] } {
   const melds = targets.map((m) => ({ kind: m.kind, cards: [...m.cards] }));
   let rest = [...cards];
   const layoffs: LayOff[] = [];

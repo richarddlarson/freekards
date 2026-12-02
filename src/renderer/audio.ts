@@ -133,15 +133,16 @@ class AudioEngine {
       const url = urlFor(path);
       const ctx = this.ensure();
       if (!url) console.warn(`audio: no bundled file for ${path}`);
-      p = !url || !ctx
-        ? Promise.resolve(null)
-        : fetch(url)
-            .then((r) => r.arrayBuffer())
-            .then((b) => ctx.decodeAudioData(b))
-            .catch((e: unknown) => {
-              console.warn(`audio: could not load ${path}`, e);
-              return null;
-            });
+      p =
+        !url || !ctx
+          ? Promise.resolve(null)
+          : fetch(url)
+              .then((r) => r.arrayBuffer())
+              .then((b) => ctx.decodeAudioData(b))
+              .catch((e: unknown) => {
+                console.warn(`audio: could not load ${path}`, e);
+                return null;
+              });
       this.buffers.set(path, p);
     }
     return p;

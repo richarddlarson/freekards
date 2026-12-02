@@ -7,7 +7,20 @@ import { settingsPanel } from './settings-panel.js';
 
 export function showMainMenu(
   stage: Stage,
-  actions: { playHearts(): void; playSpades(): void; playRummy500(): void; playGin(): void; playPoker(): void; playSolitaire(): void; playKings(): void; playBlackjack(): void; quit(): void; stats(): void; switchPlayer(): void; about(): void },
+  actions: {
+    playHearts(): void;
+    playSpades(): void;
+    playRummy500(): void;
+    playGin(): void;
+    playPoker(): void;
+    playSolitaire(): void;
+    playKings(): void;
+    playBlackjack(): void;
+    quit(): void;
+    stats(): void;
+    switchPlayer(): void;
+    about(): void;
+  },
   player: profile.Profile | null,
 ): void {
   stage.clear();
