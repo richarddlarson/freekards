@@ -31,16 +31,16 @@
     "voices": "python3 scripts/build-voices.py"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
+    "@biomejs/biome": "2.6.9",
     "@cyclonedx/cyclonedx-npm": "7.0.1",
-    "@types/node": "26.6.6",
-    "electron": "45.4.1",
+    "@types/node": "26.6.11",
+    "electron": "45.5.0",
     "electron-builder": "26.18.0",
     "happy-dom": "21.0.4",
     "opentype.js": "2.0.0",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   },
   "allowScripts": {
     "electron-winstaller": false
