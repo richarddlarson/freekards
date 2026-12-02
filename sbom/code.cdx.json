@@ -131,8 +131,8 @@
     {
       "type": "framework",
       "name": "electron",
-      "version": "45.4.1",
-      "bom-ref": "runtime:electron@45.4.1",
+      "version": "45.5.0",
+      "bom-ref": "runtime:electron@45.5.0",
       "description": "Electron application runtime, bundling Chromium and its third-party components (some under other licenses, e.g. LGPL FFmpeg). Shipped unmodified.",
       "licenses": [
         {
@@ -141,7 +141,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron@45.4.1",
+      "purl": "pkg:npm/electron@45.5.0",
       "externalReferences": [
         {
           "type": "website",
