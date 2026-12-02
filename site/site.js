@@ -65,7 +65,7 @@
     if (!kind) {
       hero.textContent = 'See the downloads';
       hero.href = '#download';
-      if (os) note.insertAdjacentHTML('afterbegin', `FreeKards runs on ${$('[data-release="platforms"]').textContent} computers. `);
+      if (os) note.prepend(document.createTextNode(`FreeKards runs on ${$('[data-release="platforms"]').textContent} computers. `));
       return;
     }
     const row = $(`.dl[data-asset="${kind}"]`);

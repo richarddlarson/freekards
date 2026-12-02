@@ -51,7 +51,10 @@ Set on GitHub (Settings → Rules, Code security, Actions), not in files:
   replace a tag whose build failed, delete the ruleset's protection deliberately in Settings first.
 - **Dependabot** alerts and security updates are on, with weekly grouped version updates for npm and
   the pinned Actions (`.github/dependabot.yml`). Every Dependabot PR is a dependency change: it goes
-  through the license check like any other (spec 09 §6).
+  through the license check like any other (spec 09 §6). Dependabot can't regenerate the SBOMs, so its
+  npm PRs fail the "SBOMs must match" step until someone checks the branch out, runs `npm ci` and
+  `npm run licenses` (which also checks the new versions' licenses), and pushes the updated
+  `sbom/*.cdx.json` to it (D-134). A Dependabot PR made obsolete by another change is closed.
 - **Code scanning:** CodeQL default setup (JavaScript/TypeScript, Python, and the Actions workflows).
 - **Secret scanning** with push protection is on. **Private vulnerability reporting** is on
   (`SECURITY.md`).
