@@ -330,6 +330,16 @@ To try the current checkout on a Linux desktop without installing it:
   runs (`workflow_dispatch`). Session branches are built through their PR (D-059), not on every
   branch push, so each change isn't built twice. A concurrency group per workflow and ref cancels superseded runs.
 - **Permissions:** `contents: read` for the whole workflow. Only the `release` job gets `contents: write`.
+- **Retry when GitHub has no machine (D-127):** `.github/workflows/retry.yml` (name `retry`) runs
+  when a `build` run finishes as a failure, on attempts 1 and 2 only (so at most 3 attempts in all).
+  It lists the attempt's failed and cancelled jobs. If every one of them ran **zero steps** and carries
+  GitHub's annotation "The job was not acquired by Runner of type hosted…", it runs
+  `gh run rerun <run> --failed`. Otherwise it leaves a notice and does nothing, so a real failure
+  always waits for a person. It uses only the preinstalled `gh` (no third-party actions), checks
+  nothing out, and has `actions: write` and `checks: read` only. Like every `workflow_run` workflow,
+  it runs from the copy on `main`, so it can't be exercised on a pull request. Its logic was checked
+  by a dry run against past runs (the two runner shortages re-run; real test and launch failures and
+  successful runs are left alone).
 - **Job `check`** (`ubuntu-latest`), in this order:
   1. checkout, then setup-node with `node-version-file: .nvmrc` and the npm cache;
   2. `npm ci`;

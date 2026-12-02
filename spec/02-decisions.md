@@ -1597,3 +1597,17 @@ Template:
   Kings Corners 349, Gin Rummy 355, Rummy 500 373; Spades, Poker, and Blackjack fit in 330 and don't
   change. Growing from the right edge keeps the corner where it was, and the widest panel still clears
   every portrait, pile, and hand (checked on screenshots of each table).
+
+## D-127 — CI re-runs jobs that never got a machine
+- Date: 2026-12-01
+- Status: Accepted (the owner chose it)
+- Decision: A small `retry` workflow re-runs a failed `build` run's failed jobs, at most twice, when
+  every failure was a job GitHub never found a machine for (zero steps, and GitHub's "was not
+  acquired by Runner" annotation). Any other failure is left alone (runtimes/electron.md §CI).
+- Why: On 2026-12-01, GitHub's hosted Apple Silicon Mac runners were short ("Due to capacity
+  constraints, jobs targeting macOS arm64 runners may experience longer queue times"). The Mac
+  installer job was cancelled after 15 minutes without a machine on both the Blackjack PR and the
+  v1.2.0 tag, and each needed a re-run by hand. The owner first asked for a short time limit on the Mac
+  jobs. A job's `timeout-minutes` only counts once the job is running, so it can't shorten that wait;
+  offered the alternatives, the owner chose the automatic retry. Matching GitHub's own annotation
+  means a run cancelled because a newer push replaced it, or a real failure, is never retried.
