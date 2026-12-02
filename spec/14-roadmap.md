@@ -20,8 +20,9 @@ repository files (D-130), the renderer organized by game (D-131), a decision ind
 by area and screen tests (D-132), and Biome lint and format in CI (D-133). Finally PR #26 fixed CodeQL's one
 warning and recorded how Dependabot PRs get their SBOMs regenerated (D-134), and Dependabot's first
 build-tools update (Electron 45.5.0 and four tools) was finished that way and merged as PR #25. GitHub is
-clean: no open PRs or alerts (CodeQL's alert closes with the next scan of `main`). Waiting on the owner:
-play-test Blackjack and confirm or change D-121 to D-124.
+clean: no open PRs or alerts (CodeQL's alert closes with the next scan of `main`). The owner then
+play-tested Blackjack and approved the assistant's details (D-121 to D-124 Accepted, 2026-12-02).
+Nothing is waiting on the owner.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
