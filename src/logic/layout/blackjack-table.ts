@@ -4,7 +4,7 @@
  * Logical units on the reference table (spec 11), element centers. The spots are measured from the
  * bottom of the window, so a taller window adds felt in the middle.
  */
-import { CARD_H, CARD_W, REF_H, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, REF_H, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './table.js';
 
 /** Spots by position: 0 the player (middle), 1 near right, 2 near left, 3 far right, 4 far left. */
 export const SPOT_COUNT = 5;

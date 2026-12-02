@@ -1,9 +1,9 @@
 /**
  * Kings Corners table layout (spec 21 §6.2). Engine-neutral, pure math. Logical units on the
- * reference table (spec 11), element centers, as in hearts-table.ts.
+ * reference table (spec 11), element centers, as in table.ts.
  */
 import type { PileIndex } from '../kings/types.js';
-import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './table.js';
 
 export const KINGS_LAYOUT = {
   /** The stock (the middle of the cross) sits at this fraction of the height. */

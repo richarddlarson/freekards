@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitViewport, CARD_H, CARD_W, LAYOUT } from '../../src/logic/layout/hearts-table.js';
+import { fitViewport, CARD_H, CARD_W, LAYOUT } from '../../src/logic/layout/table.js';
 import * as SL from '../../src/logic/layout/solitaire-table.js';
 import * as sol from '../../src/logic/solitaire/index.js';
 

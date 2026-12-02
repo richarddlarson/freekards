@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_H, CARD_W, fitViewport, LAYOUT, tableLayout } from '../../src/logic/layout/hearts-table.js';
+import { CARD_H, CARD_W, fitViewport, LAYOUT, tableLayout } from '../../src/logic/layout/table.js';
 import { chipStacks, playerCardPlacement, pokerLayout, POKER_LAYOUT, shownCardPlacement, stackPositions } from '../../src/logic/layout/poker-table.js';
 
 describe('poker table layout (spec 19 §4.2)', () => {

@@ -11,6 +11,7 @@ import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
 import { CardSprite, transformFor } from './card-sprite.js';
 import { ChipPile, flyChips } from './chips.js';
+import { ChipMeter } from './chip-meter.js';
 import { Cancelled, TableBase, type TableOptions } from './table-base.js';
 
 type CharacterDef = dialogue.CharacterDef;
@@ -92,11 +93,8 @@ export class BlackjackTable extends TableBase {
   private readonly dealerBadge = h('div', 'bj-badge dealer');
   private readonly prompt = h('div', 'rummy-prompt bj-prompt');
   private readonly buttonRow = h('div', 'rummy-actions bj-buttons');
-  private readonly meter = h('div', 'chip-meter');
-  private readonly meterLabel = h('div', 'meter-label', 'Your chips');
-  private readonly meterAmount = h('span', 'meter-amount', '0');
-  private readonly meterBank = h('div', 'meter-bank');
-  private meterShown: number | null = null;
+  /** The player's chip meter (D-098), quiet while she builds a bet. */
+  private readonly meter: ChipMeter;
   private stacksBuilt = false;
   /** The dealer's hole card has been turned over this round. */
   private holeFlipped = false;
@@ -116,6 +114,7 @@ export class BlackjackTable extends TableBase {
   constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: BlackjackTableOptions) {
     super(stage, opts);
     this.bank = opts.bank;
+    this.meter = new ChipMeter({ balance: () => opts.bank.balance(), isLow: (n) => n < opts.stakes.minBet * 3, ms: (t) => this.ms(t) });
     this.bl = BL.blackjackLayout(stage.vp);
     this.state = blackjack.createBlackjackGame({
       seed: opts.seed,
@@ -173,14 +172,12 @@ export class BlackjackTable extends TableBase {
     this.felt.append(this.shoe, this.discard);
     this.dealerBadge.hidden = true;
     this.root.append(this.dealerPlate, this.dealerBadge);
-    this.stacks[0]!.onChange = (n) => this.updateMeter(n);
-    const amountRow = h('div', 'meter-row');
-    amountRow.append(h('span', 'coin-icon large', 'K'), this.meterAmount);
-    this.meter.append(this.meterLabel, amountRow, this.meterBank);
-    this.meter.hidden = true;
+    this.stacks[0]!.onChange = (n) => {
+      if (this.stacksBuilt || n > 0) this.meter.update(n);
+    };
     this.prompt.hidden = true;
     this.buttonRow.hidden = true;
-    this.root.append(this.meter, this.prompt, this.buttonRow);
+    this.root.append(this.meter.el, this.prompt, this.buttonRow);
     this.syncChips();
   }
 
@@ -220,7 +217,7 @@ export class BlackjackTable extends TableBase {
     this.bl = BL.blackjackLayout(this.stage.vp);
     const L = this.bl;
     this.place(this.youPlate, L.you);
-    this.place(this.meter, L.meter);
+    this.place(this.meter.el, L.meter);
     this.place(this.prompt, L.prompt);
     this.place(this.buttonRow, L.buttons);
     this.place(this.dealerPlate, L.dealerPlate);
@@ -370,6 +367,7 @@ export class BlackjackTable extends TableBase {
   private humanBet(): Promise<number> {
     this.pending = 0;
     this.betting = true;
+    this.meter.quiet = true;
     this.spotEls[0]!.classList.add('open');
     return this.waitForPlayer<string>((resolve) => {
       this.choose = resolve;
@@ -378,6 +376,7 @@ export class BlackjackTable extends TableBase {
       .then((c) => (c === 'leave' ? 0 : this.pending))
       .finally(() => {
         this.betting = false;
+        this.meter.quiet = false;
         this.spotEls[0]!.classList.remove('open');
         this.setActions(null);
       });
@@ -714,32 +713,6 @@ export class BlackjackTable extends TableBase {
       this.stacks[seat]!.set(here ? s.chips[seat]! - (seat === 0 ? this.pending : 0) : 0);
     }
     this.updateScores();
-  }
-
-  /** Show the player's chips in the meter, warn when low, and float the change (D-098). */
-  private updateMeter(chips: number): void {
-    if (!this.stacksBuilt && chips === 0) return;
-    this.meter.hidden = false;
-    const prev = this.meterShown;
-    this.meterShown = chips;
-    this.meterAmount.textContent = chips.toLocaleString('en-US');
-    const low = chips < this.opts.stakes.minBet * 3;
-    this.meter.classList.toggle('low', low && !this.betting);
-    this.meterLabel.textContent = chips === 0 && !this.betting ? 'Out of chips' : low && !this.betting ? 'Running low!' : 'Your chips';
-    this.meterBank.textContent = `${this.bank.balance().toLocaleString('en-US')} more KardCoins away from the table`;
-    if (prev !== null && prev !== chips && !this.betting) {
-      const d = chips - prev;
-      const float = h('div', `meter-delta ${d > 0 ? 'plus' : 'minus'}`, `${d > 0 ? '+' : '−'}${Math.abs(d).toLocaleString('en-US')}`);
-      this.meter.append(float);
-      float.animate(
-        [
-          { transform: 'translate(-50%, 0)', opacity: 0 },
-          { transform: 'translate(-50%, -24px)', opacity: 1, offset: 0.2 },
-          { transform: 'translate(-50%, -70px)', opacity: 0 },
-        ],
-        { duration: this.ms(1400), easing: 'ease-out', fill: 'forwards' },
-      ).finished.then(() => float.remove(), () => float.remove());
-    }
   }
 
   /** Chips between a pile and the house's tray. */

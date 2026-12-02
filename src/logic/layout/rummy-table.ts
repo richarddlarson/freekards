@@ -1,9 +1,9 @@
 /**
  * 2-player rummy table layout (spec 18 §4.2): Gin Rummy and Rummy 500. Engine-neutral, pure math.
- * Logical units on the reference table (spec 11), element centers, as in hearts-table.ts.
+ * Logical units on the reference table (spec 11), element centers, as in table.ts.
  */
 import type { Card } from '../core/cards.js';
-import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, LAYOUT, type Placement, type Point, type Viewport } from './table.js';
 
 export const RUMMY_LAYOUT = {
   /** The center row (stock and discard pile) sits at this fraction of the height. */

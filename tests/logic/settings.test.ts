@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { sortHand } from '../../src/logic/core/cards.js';
-import { GAME_SPEED_FACTOR, RESPONSE_TIMING, TIMING } from '../../src/logic/layout/hearts-table.js';
+import { GAME_SPEED_FACTOR, RESPONSE_TIMING, TIMING } from '../../src/logic/layout/table.js';
 import { createProfile, normalizeProfilesFile } from '../../src/logic/profile/profile.js';
 import { CARD_DECKS, DEFAULT_PLAYER_SETTINGS, normalizePlayerSettings, TABLE_FELTS } from '../../src/logic/settings/player-settings.js';
 

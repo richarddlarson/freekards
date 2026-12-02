@@ -66,7 +66,9 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
   rummy500/                 Rummy 500 types, engine, computer player (spec 18 §3)
   poker/                    Hand ranking, pots, fixed-limit betting, draw strategy, Five-Card Draw engine and
                             computer player (spec 19)
-  casino/                   The regulars' KardCoins: background rounds, credits, poker and blackjack buy-ins and cash-outs (spec 15 §6)
+  casino/                   The regulars' KardCoins: background rounds and credits (economy.ts); chips at a table,
+                            shared by poker and blackjack (table-bank.ts), with each game's stats and cash-out
+                            (poker-bank.ts, blackjack-bank.ts) (spec 15 §6)
   solitaire/                Klondike, FreeCell, Spider, Pyramid, Golf (spec 20): types, engine (deal, rules, apply,
                             legal moves), hints (move scores, Hint, stuck, Finish, tap target), coins, autoplay
   blackjack/                Blackjack rules and stakes, engine (shoe, insurance and the peek, hit / stand / double /
@@ -74,7 +76,7 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
   kings/                    Kings Corners types, engine (deal, moves, the two rule options, scoring), computer player (spec 21)
   dialogue/                 Character types, dialogue director, event→trigger mappings for every game (spec 08, D-036, D-074, D-080,
                             D-106 solitaire commentator, D-116 Kings Corners, D-124 Blackjack)
-  layout/hearts-table.ts    Viewport fitting, table positions, timing, Card response / Game speed tables (spec 11, 12, 16)
+  layout/table.ts           Viewport fitting, table positions, timing, Card response / Game speed tables (spec 11, 12, 16)
   layout/rummy-table.ts     2-player table: stock, discard pile (stacked or spread), meld rows, grouped hand (spec 18 §4.2)
   layout/poker-table.ts     Poker table: stacks, bets, pot, dealer button, shown hands, chip stacks (spec 19 §4.2–4.3)
   layout/solitaire-table.ts Solitaire table: pile anchors per game, column fans that shrink above the bar, card spots (spec 20 §8.2)
@@ -86,7 +88,7 @@ src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node
 src/main/main.cts           Electron main process
 src/main/preload.cts        Preload bridge (window.freekards)
 src/renderer/               Presentation (DOM + CSS):
-  main.ts                   Screen flow and demo hashes (#setup, #settings, #about[&licenses], #hearts&seed=N&autoplay&speed=N,
+  main.ts                   The main menu's actions, the player screens, and routing demo hashes to each game (#setup, #settings, #about[&licenses], #hearts&seed=N&autoplay&speed=N,
                             #spades-setup, #spades&seed=N&autoplay&speed=N[&target=500], #gin-setup, #rummy500-setup,
                             #gin&seed=N&autoplay&speed=N, #rummy500&seed=N&autoplay&speed=N, #poker-setup,
                             #poker&seed=N&autoplay&speed=N[&stakes=medium|high], #solitaire-setup,
@@ -94,6 +96,13 @@ src/renderer/               Presentation (DOM + CSS):
                             #kings-setup, #kings&seed=N[&autoplay&speed=N][&players=2|3|4][&draw=start][&must][&target=50|one],
                             #blackjack-setup, #blackjack&seed=N[&autoplay&speed=N][&stakes=…][&regulars=0-4][&decks=1|2|6][&h17][&surrender],
                             #stats&regulars; &felt=<id> with any)
+  app.ts                    Shared by every game's screens: the stage, the one table on it, back to the menu,
+                            demo options from the hash, the guest profile
+  main-menu.ts              The main menu (spec 12 §1)
+  games/<game>.ts           One per game (hearts, spades, rummy for Gin and Rummy 500, kings, poker, solitaire,
+                            blackjack): its setup screen, starting a table (with the KardCoins bank for the betting
+                            games), recording the result, and its demo-hash route; games/common.ts has the shared
+                            setup helpers (portrait badge, Rules button, stakes names)
   stage.ts                  Stage scaled to the window (spec 11 §2), DOM helpers, tap handling, choice rows
   content.ts                Loads spec/content characters and assets/themes images via import.meta.glob
   portrait.ts               A character's face in its round frame: portrait art (D-110), or the placeholder circle;
@@ -108,8 +117,6 @@ src/renderer/               Presentation (DOM + CSS):
   sound-settings.ts         Sound panel (sliders, Mute all)
   settings-panel.ts         Per-player Settings panel (spec 16)
   rules-panel.ts            Rules panel (spec 12 §10, D-082): bundles spec/content/rules/*.md (?raw), contents list + scrolling text
-  screens.ts                Main menu, Hearts setup, Spades setup, the 2-player setup (Gin Rummy, Rummy 500), Poker setup,
-                            Solitaire setup (spec 20 §8.1), Kings Corners setup (spec 21 §7.1), and Blackjack setup (spec 23 §4.1)
   table/card-sprite.ts      One element per card, moved with the Web Animations API
   table/table-base.ts       What every table shares (D-081): portraits, bubbles, score panel, menu button, toasts,
                             pacing and pause, idle comments, dialogs, game-over dialog with coin award, pause menu
@@ -126,6 +133,7 @@ src/renderer/               Presentation (DOM + CSS):
                             the profile, or a guest profile in memory for demos), out of chips, leaving
   table/blackjack-table.ts  Blackjack table (spec 23 §4), extends TableBase: chip tray betting, deal from the shoe, hole-card flip,
                             move buttons with Hint, hand badges, payouts, regulars coming and going (BlackjackBank in main.ts)
+  table/chip-meter.ts       The player's chip meter at the poker and blackjack tables (D-098)
   table/chips.ts            Chip piles (stacks of chip images with an amount, optionally drawn smaller) and flying chips
   table/fireworks.ts        Suit fireworks over the table when a solitaire game is won (spec 20 §8.5): a canvas, a dimmer, and a tap catcher
   table/kings-table.ts      Kings Corners table (spec 21 §7), extends TableBase: sprites laid out from the state after each

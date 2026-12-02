@@ -337,7 +337,7 @@ Template:
   table (deal, pass, play, collect, score, hand results, game over, pause), with the generated
   Classic Casino deck, placeholder portraits, toasts, and speech bubbles driven by the dialogue
   director. No audio yet. Screens, layout numbers, timings, and interaction are in
-  `12-hearts-table.md`. Notable choices: **a single tap plays a legal card** (illegal cards are
+  `12-screens-and-table.md`. Notable choices: **a single tap plays a legal card** (illegal cards are
   dimmed and shake if tapped); **trick cards are shown upright**; dialogs sit below center so speech
   bubbles never cover them.
 - Why: It proves every shared system except audio, so it can go in front of the main player early.
@@ -349,7 +349,7 @@ Template:
 - Status: Accepted
 - Decision: Two pieces of presentation logic live in the engine-neutral logic layer (no DOM), so
   every runtime shares them and they are unit-tested:
-  1. `layout` (`src/logic/layout/hearts-table.ts`): viewport fitting, every table position and
+  1. `layout` (`src/logic/layout/table.ts`): viewport fitting, every table position and
      hand placement, and the timing table.
   2. `dialogue` (`src/logic/dialogue/`): character types, the dialogue director (speaker choice,
      cooldown, queueing, repeat avoidance, bubble duration), and the mapping from Hearts events to
@@ -611,7 +611,7 @@ Template:
 - Status: Accepted
 - Decision: On the Hearts table, Esc opens the pause menu like ☰. Pressing it again closes the
   topmost panel: Sound or Settings first, then the pause menu itself (resuming play). It is ignored
-  on the Hand results and Game over dialogs. Details in `12-hearts-table.md` §4.
+  on the Hand results and Game over dialogs. Details in `12-screens-and-table.md` §4.
 - Why: Owner request while play-testing: players with a keyboard expect Esc to pause. Having it
   also back out of panels follows the usual desktop convention.
 
@@ -654,7 +654,7 @@ Template:
   cards were 0.9 scale; they are now 1, and the trick slots move out to ±195 / ±140 so the cards
   don't overlap. Opponents' face-down fans keep their old size (scale 0.45 of the new card).
   The hand fans tighter: spacing is 60–80 instead of 40–86, which always leaves the corner index
-  visible. Details in `12-hearts-table.md` §2.
+  visible. Details in `12-screens-and-table.md` §2.
 - Why: Owner request after his wife's play-testing: the cards were too small (R-006). The owner
   chose to enlarge only her own cards and the trick. Card height = 20% of the table and full-size
   trick cards follow the proportions of the reference photo (D-060).
@@ -1656,3 +1656,20 @@ Template:
   should be?" These are the files people and GitHub look for first. A bug report that always says
   which version and which kind of computer saves a round of questions, and the release history now
   lives in the repository, not only on GitHub's release pages.
+
+## D-131 — Code organized by game, with shared pieces shared
+- Date: 2026-12-01
+- Status: Accepted (the owner chose it)
+- Decision: Each game's setup screen and the code that starts its table live together in
+  `src/renderer/games/<game>.ts`. `app.ts` holds what they share (the stage, the current table, the
+  way back to the menu, demo options, the guest profile), `main-menu.ts` the menu, and `main.ts` only
+  the player screens and the routing of demo hashes. Poker and blackjack move chips through one table
+  bank (`casino/table-bank.ts`) and show one `ChipMeter`. The shared layout module is
+  `layout/table.ts`, and spec 12 is `12-screens-and-table.md`, since both now describe what every
+  table shares (runtimes/electron.md §Source tree).
+- Why: Owner, 2026-12-01, asking for a repository that is "a model of what a good well-thought-out
+  repository should be". `main.ts` (694 lines) and `screens.ts` (735) had grown a section per game, so
+  adding a game meant editing both; now it means adding one file and one line to the route list. The
+  two banks and the two chip meters were copies, which had already drifted apart once (blackjack's
+  regulars could top up, poker's couldn't). The names said "hearts" for things every game uses. No
+  behavior changed: every test passes and every screen was checked in screenshots.

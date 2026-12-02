@@ -3,7 +3,7 @@
  * panel, menu buttons) plus chip stacks, bets, the pot, the dealer button, and where hands are shown.
  * Engine-neutral, pure math. Logical units on the reference table (spec 11), element centers.
  */
-import { CARD_H, CARD_W, LAYOUT, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './hearts-table.js';
+import { CARD_H, CARD_W, LAYOUT, tableLayout as baseLayout, type Placement, type Point, type TableLayout, type Viewport } from './table.js';
 
 export const POKER_LAYOUT = {
   /** The player's 5 cards: spacing between card centers (they overlap a little). */

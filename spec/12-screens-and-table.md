@@ -1,7 +1,11 @@
-# 12 — Screens and the Hearts Table (core spec, engine-neutral)
+# 12 — Screens and the Shared Table (core spec, engine-neutral)
 
 Status: **[Confirmed]** first playable version (D-035, D-036). Values are implemented in the
 engine-neutral layout module and may be tuned after play-testing. Any tuning is recorded here.
+
+The screen flow and the table every game shares: its frame (portraits, score panel, menu and rules
+buttons, bubbles, toasts, dialogs, pause menu), timing, and interaction, with Hearts as the worked
+example. Each game's own table is in its spec (17 to 23).
 
 All coordinates are logical units on the reference table (spec 11): 1920×1280, origin top-left,
 positions are element **centers**. `W` and `H` are the window's logical width and height (W ≥ 1920,

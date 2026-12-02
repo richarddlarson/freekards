@@ -8,7 +8,7 @@ import {
   handPlacement,
   southSpacing,
   tableLayout,
-} from '../../src/logic/layout/hearts-table.js';
+} from '../../src/logic/layout/table.js';
 
 /** Window sizes in logical (CSS) pixels for the supported range (spec 11 §1). */
 const WINDOWS = {

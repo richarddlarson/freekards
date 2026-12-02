@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_H, CARD_W, fitViewport, LAYOUT } from '../../src/logic/layout/hearts-table.js';
+import { CARD_H, CARD_W, fitViewport, LAYOUT } from '../../src/logic/layout/table.js';
 import { badgeSide, blackjackLayout, BLACKJACK_LAYOUT, dealerCardPlacement, handBadgeSpot, handCardPlacement, SPOT_COUNT } from '../../src/logic/layout/blackjack-table.js';
 
 /** The widest badge text, "Blackjack! +375" at 26 px bold, is about this wide. */

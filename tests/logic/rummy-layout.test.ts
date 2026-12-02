@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Card } from '../../src/logic/core/cards.js';
 import { newDeck } from '../../src/logic/core/cards.js';
-import { CARD_W, fitViewport } from '../../src/logic/layout/hearts-table.js';
+import { CARD_W, fitViewport } from '../../src/logic/layout/table.js';
 import { groupedHandPlacements, meldRowPlacements, spreadPlacement, tableLayout } from '../../src/logic/layout/rummy-table.js';
 
 const deck = newDeck();

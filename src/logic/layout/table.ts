@@ -1,5 +1,7 @@
 /**
- * Hearts table layout and timing (spec 11 §2 and spec 12). Engine-neutral, pure math.
+ * The shared table layout and timing (spec 11 §2 and spec 12): the reference table, card size,
+ * seats, score panel, menu buttons, and the Hearts positions every 4-seat game builds on.
+ * Engine-neutral, pure math.
  * All coordinates are logical units on the reference table (1920×1280, 3:2), origin top-left,
  * positions are card/element CENTERS, rotations in degrees clockwise.
  */

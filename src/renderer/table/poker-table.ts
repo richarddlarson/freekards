@@ -11,6 +11,7 @@ import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
 import { CardSprite } from './card-sprite.js';
 import { ChipPile, flyChips } from './chips.js';
+import { ChipMeter } from './chip-meter.js';
 import { Cancelled, T, TableBase, type TableOptions } from './table-base.js';
 import { cardName } from './gin-table.js';
 
@@ -81,12 +82,8 @@ export class PokerTable extends TableBase {
   private readonly tags: HTMLElement[] = [];
   private readonly showLabels: HTMLElement[] = [];
   private readonly actionBar = h('div', 'rummy-actions poker-actions');
-  /** The player's chip meter (D-098): her chips in large type, warning when they run low. */
-  private readonly meter = h('div', 'chip-meter');
-  private readonly meterLabel = h('div', 'meter-label', 'Your chips');
-  private readonly meterAmount = h('span', 'meter-amount', '0');
-  private readonly meterBank = h('div', 'meter-bank');
-  private meterShown: number | null = null;
+  /** The player's chip meter (D-098). */
+  private readonly meter: ChipMeter;
   /** Cards the player chose to throw away. */
   private readonly selected = new Set<Card>();
   private drawing = false;
@@ -105,6 +102,7 @@ export class PokerTable extends TableBase {
   constructor(stage: ConstructorParameters<typeof TableBase>[0], private readonly opts: PokerTableOptions) {
     super(stage, opts);
     this.bank = opts.bank;
+    this.meter = new ChipMeter({ balance: () => opts.bank.balance(), isLow: (n) => n <= PL.lowBigBets * opts.stakes.bigBet, ms: (t) => this.ms(t) });
     this.pl = pokerLayout.pokerLayout(stage.vp);
     this.state = poker.createDrawGame({ seed: opts.seed, stakes: opts.stakes, chips: SEATS.map((s) => opts.chips[s] ?? null) });
     for (const s of SEATS) this.ais[s] = s === 0 && !opts.autoplay ? null : this.seatAi(s);
@@ -144,12 +142,10 @@ export class PokerTable extends TableBase {
     // The player's own stack has no amount pill: the chip meter shows it (D-098).
     this.stacks[0]!.remove();
     this.stacks[0] = new ChipPile(this.chipLayer, false, 'seat-stack', 'stack');
-    this.stacks[0].onChange = (n) => this.updateMeter(n);
-    const amountRow = h('div', 'meter-row');
-    amountRow.append(h('span', 'coin-icon large', 'K'), this.meterAmount);
-    this.meter.append(this.meterLabel, amountRow, this.meterBank);
-    this.meter.hidden = true;
-    this.root.append(this.meter);
+    this.stacks[0].onChange = (n) => {
+      if (this.stacksBuilt || n > 0) this.meter.update(n);
+    };
+    this.root.append(this.meter.el);
     this.dealerButton.hidden = true;
     this.chipLayer.append(this.dealerButton);
     this.actionBar.hidden = true;
@@ -170,7 +166,7 @@ export class PokerTable extends TableBase {
     const L = this.pl;
     this.place(this.youPlate, L.you);
     this.place(this.actionBar, L.actionBar);
-    this.place(this.meter, L.meter);
+    this.place(this.meter.el, L.meter);
     for (const s of SEATS) {
       this.stacks[s]!.placeAt(L.stacks[s]!);
       this.bets[s]!.placeAt(L.bets[s]!);
@@ -474,32 +470,6 @@ export class PokerTable extends TableBase {
     }
     this.pot.set(this.potShown());
     this.updateScores();
-  }
-
-  /** Show the player's chips in the meter, warn when low, and float the change (D-098). */
-  private updateMeter(chips: number): void {
-    if (!this.stacksBuilt && chips === 0) return;
-    this.meter.hidden = false;
-    const prev = this.meterShown;
-    this.meterShown = chips;
-    this.meterAmount.textContent = chips.toLocaleString('en-US');
-    const low = chips <= PL.lowBigBets * this.opts.stakes.bigBet;
-    this.meter.classList.toggle('low', low);
-    this.meterLabel.textContent = chips === 0 ? 'Out of chips' : low ? 'Running low!' : 'Your chips';
-    this.meterBank.textContent = `${this.bank.balance().toLocaleString('en-US')} more KardCoins away from the table`;
-    if (prev !== null && prev !== chips) {
-      const d = chips - prev;
-      const float = h('div', `meter-delta ${d > 0 ? 'plus' : 'minus'}`, `${d > 0 ? '+' : '−'}${Math.abs(d).toLocaleString('en-US')}`);
-      this.meter.append(float);
-      float.animate(
-        [
-          { transform: 'translate(-50%, 0)', opacity: 0 },
-          { transform: 'translate(-50%, -24px)', opacity: 1, offset: 0.2 },
-          { transform: 'translate(-50%, -70px)', opacity: 0 },
-        ],
-        { duration: this.ms(1400), easing: 'ease-out', fill: 'forwards' },
-      ).finished.then(() => float.remove(), () => float.remove());
-    }
   }
 
   private setTag(seat: number, text: string | null, kind = ''): void {
