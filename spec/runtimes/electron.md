@@ -406,7 +406,8 @@ To try the current checkout on a Linux desktop without installing it:
 ### How to cut a release (D-041, D-069)
 1. On the session branch, set `version` in `package.json` and run `npm install --package-lock-only`
    so the lockfile matches. Bring the root `README.md` up to date (the current release, games, and
-   features). Commit with the spec updates for the release. The owner merges the
+   features), and add the release to `CHANGELOG.md` (the same items as its "What's new", in brief,
+   under Added / Changed / Fixed). Commit with the spec updates for the release. The owner merges the
    session PR as usual (D-059).
 2. After the merge, with the owner's go-ahead, tag the merge commit on an up-to-date `main`:
    `git tag -a vX.Y.Z -m "FreeKards vX.Y.Z"`, then `git push origin vX.Y.Z`. The tag must match the

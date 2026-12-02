@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in a game or the app doesn't work right.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for the report! For a security problem, please use [private reporting](https://github.com/richarddlarson/freekards/security/advisories/new) instead."
+  - type: input
+    id: version
+    attributes:
+      label: FreeKards version
+      description: Shown on the About screen (main menu → About).
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Computer
+      options:
+        - Windows (Intel or AMD)
+        - Windows on ARM (Surface Pro, Snapdragon)
+        - Mac (Apple Silicon)
+        - Mac (Intel)
+        - Linux (x64)
+        - Linux (ARM64)
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Which game or screen?
+      placeholder: "Kings Corners, setup screen, My stats, …"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+      description: Steps, and a screenshot if you have one.

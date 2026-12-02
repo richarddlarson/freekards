@@ -80,6 +80,10 @@ npm run licenses  # regenerate SBOMs and run the license check
 npm run dist      # build installers for the current platform
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how changes are made, [CHANGELOG.md](CHANGELOG.md) for what
+each release added, and [SECURITY.md](SECURITY.md) for reporting a security problem and checking a
+download.
+
 ## License and third-party content
 FreeKards is MIT-licensed ([LICENSE](LICENSE)). Everything bundled with it uses permissive or
 public-domain licenses, and is listed in a software bill of materials in [`sbom/`](sbom/).

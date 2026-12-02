@@ -1643,3 +1643,16 @@ Template:
   one CI built, which matters more while the installers are unsigned (Q3). The tools with advisories
   only run at build time, but they run on our build machines; minimatch 11 keeps the same API, and the
   Mac universal build (its only user) is checked by CI's Mac jobs.
+
+## D-130 — Standard repository files
+- Date: 2026-12-01
+- Status: Accepted (the owner chose it)
+- Decision: Add `CHANGELOG.md` (all releases so far, from their "What's new" notes, and kept up as part
+  of cutting a release), `CONTRIBUTING.md`, issue forms (bug report asking for the version and
+  computer; idea), and a pull request template matching spec 04 §Git step 3 (spec 04 §Repository
+  files). `SECURITY.md` came with D-128.
+- Why: Owner, 2026-12-01: "what other changes and/or reorganizations… would help us make this
+  repository cleaner or more organized and make it a model of what a good well-thought-out repository
+  should be?" These are the files people and GitHub look for first. A bug report that always says
+  which version and which kind of computer saves a round of questions, and the release history now
+  lives in the repository, not only on GitHub's release pages.

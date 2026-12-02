@@ -31,6 +31,14 @@ These rules apply to everyone working on FreeKards, including the AI coding assi
   code change with its spec update.
 - Commits made by the AI assistant end with its `Co-Authored-By` attribution line.
 
+### Repository files (D-130)
+The root has the usual files for an open-source project: `README.md` (what it is, downloads,
+features), `CHANGELOG.md` (each release, newest first; updated when a release is cut),
+`CONTRIBUTING.md` (how to build, the commit gate, and the rules that matter, pointing here),
+`SECURITY.md` (private reporting and checking a download), and `LICENSE`. `.github/` holds issue forms
+(bug report, idea; blank issues off, with a link to private security reporting) and a pull request
+template with the sections of §Git step 3.
+
 ### Repository protection (D-128)
 Set on GitHub (Settings → Rules, Code security, Actions), not in files:
 - **`main`** (ruleset "Protect main"): changes only through pull requests, merged with a **merge

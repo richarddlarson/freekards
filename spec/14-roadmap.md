@@ -23,6 +23,11 @@ long names (D-126), and asked to push, merge once CI was green, and release **v1
 added, with a new screenshot and a fresh main-menu image); the site changes go live when this merges,
 alongside the release. After the merge, the merge commit is tagged `v1.2.0`, CI builds the draft
 release, and its notes get a "What's new in v1.2.0" section; the owner publishes it.
+**v1.2.0 was published on 2026-12-01**, after GitHub's Mac runners ran short twice (both re-run; a
+`retry` workflow now does that by itself, D-127). The owner then asked for a security review and a
+tidier repository and chose every recommendation: GitHub protection settings (D-128), app and release
+hardening (D-129), standard repository files (D-130), and the code, spec, test, and lint clean-ups
+that follow (D-131 onward), on `session/2026-12-01-mac-retry`.
 
 **2026-11-30 (eleventh session):** v0.5.0 (Kings Corners) was published on 2026-11-30. The owner asked
 for a **website** for freekards.org, hosted on GitHub Pages, in the game's look, with links to the
