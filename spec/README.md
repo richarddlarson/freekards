@@ -36,6 +36,7 @@ look, feel, behavior, build, packaging, install, runtime, or development process
 | [21-kings-corners.md](21-kings-corners.md) | Kings Corners: rules and the two rule options, events, computer player, screens, and variants for later. |
 | [23-blackjack.md](23-blackjack.md) | Blackjack: rules and the three rule options, stakes, basic strategy and the Hint, table and screens, computer players, stats, and dialogue. |
 | [22-website.md](22-website.md) | The freekards.org website: look, content, latest-release download links, and deployment to GitHub Pages. |
+| [session-log.md](session-log.md) | What each working session did, newest first (the latest is at the top of 14-roadmap.md). |
 | [runtimes/electron.md](runtimes/electron.md) | Electron-specific stack, versions, source tree, scripts, packaging, installers, SBOM tooling, and CI. |
 
 Every document except those in `runtimes/` is **engine-neutral** (see 05). Later documents get the

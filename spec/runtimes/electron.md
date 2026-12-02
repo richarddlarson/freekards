@@ -142,8 +142,12 @@ src/renderer/               Presentation (DOM + CSS):
                             sprites keyed by card key (Spider's `QS:3`), empty-pile outlines, tap / drag / Pyramid pairing,
                             bottom bar (moves, clock, Undo, Hint, Finish), No more moves dialog, Give up, game over
   style.css                 Classic Casino styles, in logical px
-tests/logic/                Vitest suites + helpers (simulateGame, playState). `MEASURE=100 npx vitest run
-                            tests/logic/solitaire-measure.test.ts` prints the solitaire auto-player's win rates (spec 20 §7.4)
+tests/logic/<area>/         Vitest suites for the engine-neutral logic, one folder per src/logic area, with each game's helpers
+                            (simulateGame, playState, simulateDraw, simulateBlackjack). `MEASURE=100 npx vitest run
+                            tests/logic/solitaire/measure.test.ts` prints the solitaire auto-player's win rates (spec 20 §7.4)
+tests/renderer/             Screen tests in a simulated page (happy-dom, a dev-only tool): the main menu and setup screens,
+                            tapped like a player (D-132). Typechecked with the renderer's DOM types (tsconfig.renderer.json)
+tests/repo/                 Checks on files and configuration: art, icon, website, the spec's own index, app hardening
 scripts/check-licenses.mjs  SBOM generator + license gate (also scans assets/ and spec/content/)
 scripts/build-voices.py     Voice clips: Piper synthesis → Opus, incremental (D-048)
 scripts/build-music.mjs     Music: fetch originals, verify SHA-256, encode to Opus (D-045)
@@ -151,7 +155,7 @@ scripts/generate-icon.mjs   App icon generator → build/icon.svg (spec 07 §App
 scripts/render-icon.cjs     Renders build/icon.svg to build/icon.png (1024×1024, transparent) in an offscreen Electron window,
                             and build/icons/<n>x<n>.png for n = 16, 24, 32, 48, 64, 128, 256, 512 (Linux). The SVG is
                             shown as a block on a page that can't scroll, so no scrollbar gets into the capture (D-083);
-                            tests/logic/app-icon.test.ts checks that the icon's border is transparent
+                            tests/repo/app-icon.test.ts checks that the icon's border is transparent
 scripts/generate-cards.mjs  Classic Casino deck generator → assets/themes/classic-casino/decks/<deck> (D-027, D-062);
                             outlines each deck's index font from assets/fonts with opentype.js (D-060); near-zero
                             coordinates are snapped to 0 because opentype.js 2.0.0 writes values like 3.5e-15 as "NaN" (D-075).

@@ -16,6 +16,7 @@
   "include": [
     "src/renderer/**/*.ts",
     "src/logic/**/*.ts",
-    "src/shared/**/*.ts"
+    "src/shared/**/*.ts",
+    "tests/renderer/**/*.ts"
   ]
 }

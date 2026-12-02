@@ -15,6 +15,144 @@ Template:
 
 ---
 
+## Index
+
+Every decision by number (kept in step with the entries by `tests/repo/spec.test.ts`, D-132). The
+entries below are in the order they were written, which is almost, but not quite, numeric.
+
+- [D-001](#d-001--project-location-and-version-control) Project location and version control
+- [D-002](#d-002--the-spec-folder-is-the-source-of-truth) The spec folder is the source of truth
+- [D-003](#d-003--target-platforms) Target platforms
+- [D-004](#d-004--electron-as-the-first-runtime-with-an-engine-neutral-spec) Electron as the first runtime, with an engine-neutral spec
+- [D-005](#d-005--character-voices-are-pre-generated-text-to-speech-clips) Character voices are pre-generated text-to-speech clips
+- [D-006](#d-006--hearts-is-built-first) Hearts is built first
+- [D-007](#d-007--source-hosting-and-release-builds) Source hosting and release builds
+- [D-008](#d-008--hearts-rule-variants-chosen-per-game) Hearts rule variants chosen per game
+- [D-009](#d-009--the-app-supports-themes-from-the-start) The app supports themes from the start
+- [D-010](#d-010--opponent-roster-picked-by-the-player-with-layered-difficulty) Opponent roster, picked by the player, with layered difficulty
+- [D-011](#d-011--development-toolchain) Development toolchain
+- [D-012](#d-012--public-repository-from-day-one) Public repository from day one
+- [D-013](#d-013--mit-license) MIT license
+- [D-014](#d-014--third-party-code-and-assets-permissive-licenses-only) Third-party code and assets: permissive licenses only
+- [D-015](#d-015--sbom-shipped-in-the-app) SBOM shipped in the app
+- [D-016](#d-016--runtime-platform-license-exception) Runtime platform license exception
+- [D-017](#d-017--electron-toolchain-versions-pinned-exactly) Electron toolchain versions, pinned exactly
+- [D-018](#d-018--source-tree-layout-with-logic-isolation-enforced-by-the-compiler) Source tree layout, with logic isolation enforced by the compiler
+- [D-019](#d-019--electron-process-model-and-security-settings) Electron process model and security settings
+- [D-020](#d-020--sbom-generation-and-license-gate-tooling) SBOM generation and license gate tooling
+- [D-021](#d-021--npm-install-scripts-gated) npm install scripts gated
+- [D-022](#d-022--card-ids-deck-order-and-seat-numbering) Card ids, deck order, and seat numbering
+- [D-023](#d-023--mulberry32-random-generator-and-fisheryates-shuffle) Mulberry32 random generator and Fisher–Yates shuffle
+- [D-024](#d-024--how-the-hearts-engine-reads-the-rules) How the Hearts engine reads the rules
+- [D-025](#d-025--basic-hearts-ai) Basic Hearts AI
+- [D-026](#d-026--github-repository-and-commit-identity) GitHub repository and commit identity
+- [D-027](#d-027--card-art-generated-deck-now-public-domain-court-art-later) Card art: generated deck now, public-domain court art later
+- [D-028](#d-028--display-targets-and-resolution-scaling) Display targets and resolution scaling
+- [D-029](#d-029--landscape-only) Landscape only
+- [D-030](#d-030--first-character-roster) First character roster
+- [D-031](#d-031--canonical-content-data-lives-in-speccontent) Canonical content data lives in spec/content
+- [D-032](#d-032--linux-target-linux-mint-and-other-debianubuntu-derivatives) Linux target: Linux Mint and other Debian/Ubuntu derivatives
+- [D-033](#d-033--product-name-freekards-kept-with-trademark-precautions) Product name "FreeKards" kept, with trademark precautions
+- [D-034](#d-034--internal-identity-separate-from-the-brand) Internal identity separate from the brand
+- [D-035](#d-035--first-playable-hearts-table) First playable Hearts table
+- [D-036](#d-036--engine-neutral-presentation-logic-layout-math-and-dialogue-director) Engine-neutral presentation logic: layout math and dialogue director
+- [D-037](#d-037--development-screenshot-tool) Development screenshot tool
+- [D-038](#d-038--audio-system) Audio system
+- [D-039](#d-039--audio-sources-kenney-casino-audio-effects-and-freepd-music) Audio sources: Kenney Casino Audio (effects) and FreePD (music)
+- [D-040](#d-040--ci-workflow-check-job-plus-native-installer-matrix) CI workflow: check job plus native installer matrix
+- [D-041](#d-041--releases-are-drafts-created-from-version-tags) Releases are drafts created from version tags
+- [D-042](#d-042--ci-actions-pinned-by-sha-and-listed-in-the-build-tools-sbom) CI actions pinned by SHA and listed in the build-tools SBOM
+- [D-043](#d-043--the-deb-package-name-shows-the-brand) The .deb package name shows the brand
+- [D-044](#d-044--music-track-chooser) Music track chooser
+- [D-045](#d-045--all-10-music-tracks-re-encoded-to-opus-64-kbps) All 10 music tracks, re-encoded to Opus 64 kbps
+- [D-046](#d-046--sboms-are-generated-from-the-lockfile) SBOMs are generated from the lockfile
+- [D-047](#d-047--voice-engine-piper-with-a-clean-voice-model-shortlist) Voice engine: Piper, with a clean voice-model shortlist
+- [D-048](#d-048--voice-clip-pipeline-and-in-game-voice-playback) Voice clip pipeline and in-game voice playback
+- [D-049](#d-049--local-player-profiles-with-a-whos-playing-picker) Local player profiles with a "Who's playing?" picker
+- [D-050](#d-050--kardcoin-economy-first-version) KardCoin economy (first version)
+- [D-051](#d-051--profiles-stored-as-a-json-document-through-the-runtime) Profiles stored as a JSON document through the runtime
+- [D-052](#d-052--the-currency-is-named-kardcoins) The currency is named "KardCoins"
+- [D-053](#d-053--a-per-player-settings-panel) A per-player Settings panel
+- [D-054](#d-054--card-order-setting-low-cards-on-the-left-or-on-the-right) Card order setting: low cards on the left or on the right
+- [D-055](#d-055--card-response-setting-and-drag-to-play) Card response setting and drag to play
+- [D-056](#d-056--game-speed-setting) Game speed setting
+- [D-057](#d-057--one-ci-artifact-per-installer-type) One CI artifact per installer type
+- [D-058](#d-058--esc-opens-and-closes-the-pause-menu) Esc opens and closes the pause menu
+- [D-059](#d-059--one-pull-request-per-working-session) One pull request per working session
+- [D-060](#d-060--fira-sans-for-the-interface-jumbo-outlined-indices-on-the-cards) Fira Sans for the interface, jumbo outlined indices on the cards
+- [D-061](#d-061--bigger-cards-for-the-players-hand-and-the-trick) Bigger cards for the player's hand and the trick
+- [D-062](#d-062--card-decks-a-per-player-choice-starting-with-classic-and-rounded) Card decks: a per-player choice, starting with Classic and Rounded
+- [D-063](#d-063--run-local-builds-from-a-desktop-menu-entry) Run local builds from a desktop menu entry
+- [D-064](#d-064--card-order-never-reverses-the-suits) Card order never reverses the suits
+- [D-065](#d-065--face-up-hands-show-hearts-spades-diamonds-clubs) Face-up hands show hearts, spades, diamonds, clubs
+- [D-066](#d-066--about--credits-screen) About & Credits screen
+- [D-067](#d-067--app-icon-three-fanned-cards-on-the-felt) App icon: three fanned cards on the felt
+- [D-068](#d-068--windows-installers-stay-unsigned-for-now) Windows installers stay unsigned for now
+- [D-069](#d-069--first-release-v010-as-a-pre-release) First release: v0.1.0, as a pre-release
+- [D-070](#d-070--spades-rules-first-version) Spades rules (first version)
+- [D-071](#d-071--spades-computer-players) Spades computer players
+- [D-072](#d-072--spades-screens-and-a-shared-trick-taking-table) Spades screens, and a shared trick-taking table
+- [D-073](#d-073--spades-statistics-and-kardcoins) Spades statistics and KardCoins
+- [D-074](#d-074--spades-dialogue) Spades dialogue
+- [D-075](#d-075--card-generator-guards-against-invalid-path-numbers) Card generator guards against invalid path numbers
+- [D-076](#d-076--gin-rummy-rules-first-version) Gin Rummy rules (first version)
+- [D-077](#d-077--rummy-500-rules-first-version) Rummy 500 rules (first version)
+- [D-078](#d-078--gin-rummy-and-rummy-500-computer-players) Gin Rummy and Rummy 500 computer players
+- [D-079](#d-079--gin-rummy-and-rummy-500-statistics-and-kardcoins) Gin Rummy and Rummy 500 statistics and KardCoins
+- [D-080](#d-080--gin-rummy-and-rummy-500-dialogue) Gin Rummy and Rummy 500 dialogue
+- [D-081](#d-081--gin-rummy-and-rummy-500-screens-and-a-shared-base-for-every-table) Gin Rummy and Rummy 500 screens, and a shared base for every table
+- [D-082](#d-082--a-rules-screen-for-every-game) A Rules screen for every game
+- [D-083](#d-083--app-icon-renders-without-scrollbars) App icon renders without scrollbars
+- [D-084](#d-084--longer-test-time-limit-and-re-tagging-a-failed-release-build) Longer test time limit, and re-tagging a failed release build
+- [D-085](#d-085--gin-rummy-discard-prompt-says-lowest-deadwood-after-discard) Gin Rummy discard prompt says "Lowest deadwood after discard"
+- [D-086](#d-086--felt-texture-and-a-choice-of-table-colors) Felt texture and a choice of table colors *(proposed)*
+- [D-087](#d-087--felt-texture-that-holds-up-on-4k-screens) Felt texture that holds up on 4K screens *(proposed)*
+- [D-088](#d-088--poker-five-card-draw-fixed-limit-for-kardcoins) Poker: Five-Card Draw, fixed limit, for KardCoins *(proposed)*
+- [D-089](#d-089--five-card-draw-computer-players) Five-Card Draw computer players *(proposed)*
+- [D-090](#d-090--the-casino-regulars-computer-players-with-their-own-kardcoins) The casino regulars: computer players with their own KardCoins *(proposed)*
+- [D-091](#d-091--poker-chips-and-chip-sounds) Poker chips and chip sounds *(proposed)*
+- [D-092](#d-092--poker-screens-and-the-regulars-at-the-table) Poker screens and the regulars at the table *(proposed)*
+- [D-093](#d-093--poker-dialogue) Poker dialogue *(proposed)*
+- [D-094](#d-094--poker-chips-15-times-bigger) Poker chips 1.5 times bigger
+- [D-095](#d-095--chip-stacks-build-up-when-players-sit-down) Chip stacks build up when players sit down *(proposed)*
+- [D-096](#d-096--lower-poker-stakes) Lower poker stakes
+- [D-097](#d-097--chips-visibly-fly-when-players-ante-bet-and-win) Chips visibly fly when players ante, bet, and win
+- [D-098](#d-098--a-chip-meter-for-the-players-own-chips) A chip meter for the player's own chips *(proposed)*
+- [D-099](#d-099--the-pause-menu-is-centered-and-nobody-talks-while-the-game-is-paused) The pause menu is centered, and nobody talks while the game is paused
+- [D-100](#d-100--say-why-play-continues-after-a-tie-at-the-end-of-a-game) Say why play continues after a tie at the end of a game
+- [D-101](#d-101--pushes-merges-and-ci-waits-run-in-a-background-agent) Pushes, merges, and CI waits run in a background agent
+- [D-102](#d-102--solitaire-five-games-klondike-draw-by-choice-kardcoins-and-an-optional-commentator) Solitaire: five games, Klondike draw by choice, KardCoins, and an optional commentator
+- [D-103](#d-103--solitaire-rules-one-engine-for-all-five-games) Solitaire rules: one engine for all five games *(proposed)*
+- [D-104](#d-104--solitaire-help-hint-no-more-moves-finish-and-undo) Solitaire help: Hint, No more moves, Finish, and Undo *(proposed)*
+- [D-105](#d-105--the-solitaire-table-and-setup-screen) The solitaire table and setup screen *(proposed)*
+- [D-106](#d-106--solitaire-kardcoins-statistics-and-the-commentator) Solitaire KardCoins, statistics, and the commentator *(proposed)*
+- [D-107](#d-107--solitaire-win-suit-fireworks) Solitaire win: suit fireworks
+- [D-108](#d-108--solitaire-highlight-matches-when-dragging) Solitaire: Highlight matches when dragging *(proposed)*
+- [D-109](#d-109--voice-clips-respell-words-the-speech-engine-would-spell-out) Voice clips: respell words the speech engine would spell out
+- [D-110](#d-110--character-portraits-drawn-in-code-inked-cartoon-style) Character portraits: drawn in code, inked cartoon style
+- [D-111](#d-111--portraits-for-dot-coach-the-professor-bernie-and-reggie) Portraits for Dot, Coach, The Professor, Bernie, and Reggie *(proposed)*
+- [D-112](#d-112--faces-that-react-during-play) Faces that react during play *(proposed)*
+- [D-113](#d-113--kings-corners-the-rules-with-the-draw-and-must-play-rules-as-setup-options) Kings Corners: the rules, with the draw and must-play rules as setup options
+- [D-114](#d-114--kings-corners-computer-player) Kings Corners computer player
+- [D-115](#d-115--kings-corners-screens) Kings Corners screens
+- [D-116](#d-116--kings-corners-statistics-kardcoins-and-dialogue) Kings Corners statistics, KardCoins, and dialogue
+- [D-117](#d-117--v100-the-first-full-release) v1.0.0: the first full release
+- [D-118](#d-118--a-website-on-github-pages) A website on GitHub Pages
+- [D-119](#d-119--macos-builds-one-universal-app-signed-ad-hoc) macOS builds: one universal app, signed ad hoc
+- [D-120](#d-120--blackjack-regulars-at-the-table-chips-to-bet-a-hint-and-three-rule-options) Blackjack: regulars at the table, chips to bet, a Hint, and three rule options
+- [D-121](#d-121--blackjack-table-stakes-and-screens) Blackjack table, stakes, and screens *(proposed)*
+- [D-122](#d-122--blackjack-hint-basic-strategy-for-the-tables-rules) Blackjack Hint: basic strategy for the table's rules *(proposed)*
+- [D-123](#d-123--blackjack-computer-players) Blackjack computer players *(proposed)*
+- [D-124](#d-124--blackjack-statistics-kardcoins-and-dialogue) Blackjack statistics, KardCoins, and dialogue *(proposed)*
+- [D-125](#d-125--kings-corners-foundation-piles-can-be-dragged) Kings Corners: foundation piles can be dragged
+- [D-126](#d-126--the-score-panel-widens-to-fit-names) The score panel widens to fit names
+- [D-127](#d-127--ci-re-runs-jobs-that-never-got-a-machine) CI re-runs jobs that never got a machine
+- [D-128](#d-128--repository-protection-on-github) Repository protection on GitHub
+- [D-129](#d-129--app-and-release-hardening) App and release hardening
+- [D-130](#d-130--standard-repository-files) Standard repository files
+- [D-131](#d-131--code-organized-by-game-with-shared-pieces-shared) Code organized by game, with shared pieces shared
+- [D-132](#d-132--spec-and-test-housekeeping-a-decision-index-a-session-log-tests-by-area-screen-tests) Spec and test housekeeping: a decision index, a session log, tests by area, screen tests
+
 ## D-001 — Project location and version control
 - Date: 2026-11-23
 - Status: Accepted
@@ -863,7 +1001,7 @@ Template:
 - Status: Accepted (bug fix)
 - Decision: The card generator snaps outline coordinates within 1e-9 of zero to exactly 0 before
   writing them, and refuses to write path data containing `NaN` or `Infinity`. A test checks every
-  generated card (`tests/logic/card-art.test.ts`).
+  generated card (`tests/repo/card-art.test.ts`).
 - Why: The owner found cards with no rank in the corner, in both Hearts and Spades: every 8 in the
   Rounded deck. The Nunito "8" has its contours starting exactly on the line the index is centered
   on, so after centering those x-coordinates were float leftovers like 3.5e-15. opentype.js 2.0.0
@@ -1673,3 +1811,19 @@ Template:
   two banks and the two chip meters were copies, which had already drifted apart once (blackjack's
   regulars could top up, poker's couldn't). The names said "hearts" for things every game uses. No
   behavior changed: every test passes and every screen was checked in screenshots.
+
+## D-132 — Spec and test housekeeping: a decision index, a session log, tests by area, screen tests
+- Date: 2026-12-01
+- Status: Accepted (the owner chose it)
+- Decision: `02-decisions.md` opens with an index of every decision (number, title, and a mark for
+  Proposed or Superseded ones), linked to the entries. The roadmap's "Where we left off" keeps only the
+  latest session; earlier ones move to `spec/session-log.md`, newest first, and the R-items are in
+  number order. `tests/repo/spec.test.ts` fails if the index doesn't match the entries (or a number
+  is skipped), or if `spec/README.md` doesn't list a spec document.
+  The tests move into folders that mirror the source (`tests/logic/<area>/`), checks on files and
+  configuration go to `tests/repo/`, and new screen tests in `tests/renderer/` build the main menu and
+  setup screens in a simulated page (happy-dom 21.0.4, MIT, dev only) and tap through their rules.
+- Why: Owner, 2026-12-01, on making the repository a model of good organization. The decision log
+  (1,600 lines) had no way in but scrolling, and the roadmap, meant as the to-do list, had become
+  mostly a diary. A test keeps the index honest, so it can't silently go stale. A flat folder of 38
+  test files is hard to find your way in, and until now the screens were checked only by eye.

@@ -113,7 +113,7 @@ dealer's up card, for the table's rules (doubling after a split is always allowe
    against 2–9; 9 doubles against 3–6 (2–6 with 1–2 decks); 8 or less hits.
 5. When the chosen move isn't allowed: a double becomes a hit (a stand on soft 18 and 19).
 
-Measured (`tests/logic/blackjack-sim.test.ts`, 180,000 rounds, flat bets): basic strategy returns
+Measured (`tests/logic/blackjack/sim.test.ts`, 180,000 rounds, flat bets): basic strategy returns
 −0.45% with 6 decks (the house edge), −0.47% when the dealer hits soft 17, +0.15% with one deck (the
 3-to-2 rounding up helps a little), −0.53% with surrender.
 
