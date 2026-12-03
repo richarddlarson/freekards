@@ -160,6 +160,19 @@ main { padding: 0 24px; }
 .big-button:hover { color: var(--button-text); filter: brightness(1.05); }
 .big-button:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--gold-lo), 0 4px 12px rgba(0, 0, 0, 0.4); }
 .hero-note { margin: 16px 0 0 6px; color: var(--muted); font-size: 16px; }
+/* The suggested installer's steps, copied from its download group (spec 22 §5). */
+.hero-steps {
+  max-width: 520px;
+  margin: 22px 0 0;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  border-radius: 14px;
+  text-align: left;
+}
+.hero-steps .hint { margin: 0; color: var(--text); font-size: 16px; }
+.hero-steps .hint + .hint { margin-top: 6px; }
+.hero-steps[hidden] { display: none; }
 
 .hero-art { position: relative; padding: 0 0 40px 30px; }
 .table-frame {
@@ -361,7 +374,7 @@ dialog#lightbox .close {
 /* ------------------------------------------------------------- narrow screens */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; text-align: center; }
-  .lede { margin-left: auto; margin-right: auto; }
+  .lede, .hero-steps { margin-left: auto; margin-right: auto; }
   .hero-art { padding: 0 6px 30px; }
   .fan { transform: scale(0.75); transform-origin: 0 100%; }
   .games, .regulars { grid-template-columns: repeat(2, minmax(0, 1fr)); }

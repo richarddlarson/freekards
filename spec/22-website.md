@@ -27,7 +27,8 @@ motion.
 ## 3. Content, top to bottom
 1. **Title screen:** the title, the subtitle, a sentence on what FreeKards is ("Free for Windows and
    Linux. No ads, no accounts, no internet needed."), and one big download button. Beside it, a
-   screenshot of the main menu with a fanned hand of cards.
+   screenshot of the main menu with a fanned hand of cards. Under the button, the suggested
+   installer's install steps, when it has any (§5).
 2. **Eight games, one table:** a panel per game with a one-line description, four screenshots that
    open full size when clicked, and four feature lines (touch screens, talking opponents, KardCoins
    and stats, native on x64 and ARM). The platforms named here and in the opening sentence come from
@@ -73,6 +74,15 @@ The big button picks the installer for the visitor's computer:
   "See the downloads" and the note names the platforms FreeKards runs on.
 The suggested row in the download list gets a light outline. Without JavaScript the button jumps to
 the download list.
+
+**Install steps under the button (D-135).** Many visitors click the big button and never scroll to
+the download list, so the steps the suggested installer needs appear right under the button, in a
+dark felt panel with a brass border: the SmartScreen steps for Windows, and the macOS 13 minimum and
+"Open Anyway" steps for the Mac. Each download group marks those hints with `data-steps` (the Windows
+"System type" tip is a separate, unmarked hint), and the page script copies the suggested group's
+marked hints into the panel, so each set of steps is written once. A suggestion whose group has no
+marked hint (the Linux .deb) shows no panel, nor does "See the downloads". Any new installer with
+special steps gets its hint marked the same way.
 
 ## 6. Deploying
 `.github/workflows/pages.yml` runs:
