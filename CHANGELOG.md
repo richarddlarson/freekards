@@ -4,6 +4,18 @@ What's new in each FreeKards release, newest first. Each release's full notes an
 [GitHub release page](https://github.com/richarddlarson/freekards/releases). Version numbers follow
 [Semantic Versioning](https://semver.org/); `0.x` releases were pre-releases.
 
+## [1.2.1] — 2026-12-02
+### Added
+- **Checking a download:** each release now has a `SHA256SUMS` file, and every installer a GitHub
+  build-provenance attestation proving it was built from this release's code (see SECURITY.md). The
+  website links the checksums.
+### Changed
+- **Security hardening:** the app is locked against being used to run other code (Electron fuses),
+  refuses every device permission, opens only secure web links, and uses a stricter
+  Content-Security-Policy. Electron updated to 45.5.0.
+- **Website:** the steps for the "Windows protected your PC" and Mac "Open Anyway" prompts now
+  appear right under the big download button.
+
 ## [1.2.0] — 2026-12-01
 ### Added
 - **Blackjack** against the dealer, alone or with up to four regulars, played with KardCoins as chips:
@@ -56,6 +68,7 @@ website with direct downloads.
 The first release: **Hearts** against three computer characters with personalities and voices, player
 profiles, KardCoins, settings, and installers for Windows and Linux on x64 and ARM64.
 
+[1.2.1]: https://github.com/richarddlarson/freekards/releases/tag/v1.2.1
 [1.2.0]: https://github.com/richarddlarson/freekards/releases/tag/v1.2.0
 [1.1.0]: https://github.com/richarddlarson/freekards/releases/tag/v1.1.0
 [1.0.0]: https://github.com/richarddlarson/freekards/releases/tag/v1.0.0
