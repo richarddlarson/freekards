@@ -434,6 +434,12 @@ To try the current checkout on a Linux desktop without installing it:
 5. The owner reviews the draft (notes, files, a test install), then clicks **Publish release**.
    Publishing a full release redeploys the website with the new download links (spec 22 §6).
 
+**Tag a commit the website wasn't already deployed from (D-137).** If the session PR changed the site
+(`site/`, `scripts/build-site.mjs`, or `pages.yml`), its merge commit deploys the site when it lands
+on `main`, while the old release is still the latest. Tagging that same commit makes the release's
+redeploy do nothing (spec 22 §6). So when the session changed the site, put the version bump in a
+release PR of its own, merged after the session PR, and tag that PR's merge commit.
+
 If the tag build fails **before the draft release exists**, nothing has been published: delete the
 tag (`git push origin --delete vX.Y.Z` and `git tag -d vX.Y.Z`), fix the problem through a session PR
 as usual, then tag the new merge commit (D-084). Once a release has been published, never move its

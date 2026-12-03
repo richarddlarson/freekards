@@ -102,6 +102,15 @@ Repository settings (set once, 2026-11-30): Pages deploys from **GitHub Actions*
 `github-pages` environment allows deploys from the `main` branch and from `v*` tags. The tag rule is
 needed because a run started by publishing a release runs on the release's tag.
 
+**One deployment per commit (D-137).** GitHub Pages names each deployment after its commit. A second
+deploy from a commit that already has one keeps the first and still reports success, so the page
+doesn't change. This bites when a release is tagged on a commit whose push already deployed the site:
+the release's redeploy is skipped and the page keeps the previous release written in (visitors with
+JavaScript still get the new links, §4). Releases avoid it by tagging a commit that didn't deploy the
+site (runtimes/electron.md §How to cut a release). If it happens anyway, the fix is a new commit on
+`main` and a run of the `pages` workflow by hand (workflow_dispatch); re-running the release's run
+doesn't help, since it is the same commit.
+
 ## 7. Updating the site
 - New games or features: edit `site/index.html` alongside the README (the "How to cut a release"
   steps bring both up to date).
