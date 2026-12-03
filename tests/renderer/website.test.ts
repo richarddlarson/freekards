@@ -15,7 +15,10 @@ function page(): string {
     .replace(/\{\{href:([a-z0-9-]+)\}\}/g, 'https://example.invalid/$1')
     .replace(/\{\{platforms\}\}/g, 'Windows, Mac, and Linux')
     .replace(/\{\{[^}]+\}\}/g, 'x');
-  return /<body>([\s\S]*)<\/body>/.exec(html)![1]!.replace(/<script[\s\S]*?<\/script>/g, '');
+  // Parsed, not cut with a pattern: the page script is run by visit(), not by the page.
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  for (const s of doc.querySelectorAll('script')) s.remove();
+  return doc.body.innerHTML;
 }
 
 /** Loads the page as a visitor with this user-agent string and waits for the suggestion. */
