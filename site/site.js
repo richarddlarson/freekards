@@ -106,6 +106,10 @@
         $$('[data-release="platforms"]').forEach((el) => (el.textContent = 'Windows, Mac, and Linux'));
       }
     }
+    // The checksums file (D-129, D-136): releases before v1.2.1 have none.
+    const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
+    $('[data-release="sums"]').href = sums ? sums.browser_download_url : '#download';
+    $('[data-group="sums"]').hidden = !sums;
   }
 
   async function refresh() {

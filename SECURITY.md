@@ -16,8 +16,16 @@ Only the [latest release](https://github.com/richarddlarson/freekards/releases/l
 
 ## Checking a download
 
-Every release has a `SHA256SUMS` file, and every installer has a GitHub build-provenance attestation
-proving it was built by this repository's workflow from the release's code:
+Every release (from v1.2.1 on) has a `SHA256SUMS` file listing each installer's SHA-256 checksum. To
+compare your download with it, put both in one folder and run:
+
+- **Windows** (PowerShell): `Get-FileHash .\FreeKards-<version>-win-x64.exe`, then compare the hash
+  with that file's line in `SHA256SUMS` (case doesn't matter).
+- **Mac** (Terminal): `shasum -a 256 FreeKards-<version>-mac-universal.dmg`, then compare it the same way.
+- **Linux:** `sha256sum -c SHA256SUMS --ignore-missing`
+
+Every installer also has a GitHub build-provenance attestation proving it was built by this
+repository's workflow from the release's code. With the [GitHub CLI](https://cli.github.com/):
 
 ```sh
 gh attestation verify FreeKards-<version>-win-x64.exe --repo richarddlarson/freekards

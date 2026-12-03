@@ -5,7 +5,7 @@
  *
  * Copies site/ and the art it uses (fonts, icon, card faces, portraits), then writes GitHub's
  * latest release (the newest full release; drafts and pre-releases never count) into the page:
- * its version, date, and installer links, so the page works without JavaScript. The release comes
+ * its version, date, installer links, and checksums link, so the page works without JavaScript. The release comes
  * from the GitHub API (GITHUB_TOKEN is used when set), or from a saved API response given with
  * --release. The Pages workflow (.github/workflows/pages.yml) runs this on every published release.
  */
@@ -76,6 +76,10 @@ async function main() {
     values[`hidden:${kind}`] = asset ? '' : ' hidden';
   }
   values.platforms = platformsOf(present);
+  // The checksums file, in releases from v1.2.1 on (D-129); its line is hidden for older ones (D-136).
+  const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
+  values['href:sums'] = sums ? sums.browser_download_url : '#download';
+  values['hidden:sums'] = sums ? '' : ' hidden';
 
   rmSync(OUT, { recursive: true, force: true });
   cpSync(join(ROOT, 'site'), OUT, { recursive: true });
