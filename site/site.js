@@ -1,6 +1,7 @@
 /*
  * FreeKards website behavior:
- *  1. Suggest the right download for this computer (Windows, Mac, or Linux; x64 or ARM).
+ *  1. Suggest the right download for this computer (Windows, Mac, or Linux; x64 or ARM), with the
+ *     steps its installer needs shown under the button.
  *  2. Check GitHub's latest release, and if it is newer than the one baked into the page, update
  *     the links. The page works without this: scripts/build-site.mjs writes the links in.
  *  3. Screenshot lightbox, and the regulars' faces react to the pointer and blink.
@@ -72,6 +73,18 @@
     hero.textContent = LABELS[kind];
     hero.href = row.href;
     row.classList.add('suggested');
+    // Steps the installer needs (Windows SmartScreen, the Mac's "Open Anyway") go under the button
+    // too, since many visitors never scroll down to the download list.
+    const steps = $$('[data-steps]', row.closest('.dl-group'));
+    if (steps.length) {
+      const box = $('#hero-steps');
+      for (const p of steps) {
+        const copy = p.cloneNode(true);
+        copy.removeAttribute('data-steps');
+        box.append(copy);
+      }
+      box.hidden = false;
+    }
     if (!sure) note.insertAdjacentHTML('beforeend', ' · <a href="#download">Windows on ARM? Pick yours here</a>');
   }
 
@@ -93,6 +106,10 @@
         $$('[data-release="platforms"]').forEach((el) => (el.textContent = 'Windows, Mac, and Linux'));
       }
     }
+    // The checksums file (D-129, D-136): releases before v1.2.1 have none.
+    const sums = release.assets.find((a) => a.name === 'SHA256SUMS');
+    $('[data-release="sums"]').href = sums ? sums.browser_download_url : '#download';
+    $('[data-group="sums"]').hidden = !sums;
   }
 
   async function refresh() {

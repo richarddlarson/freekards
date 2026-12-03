@@ -10,19 +10,15 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-01/02 (twelfth session, continued):** Blackjack (D-120 to D-124), Kings Corners pile dragging
-(D-125), and wider score panels (D-126) were merged as PR #21, and **v1.2.0 was released** (PR #22, published
-2026-12-01) after GitHub's Mac runners ran short twice. Then, at the owner's request, a security review and
-clean-up, merged as PR #24: an automatic re-run for jobs GitHub never found a machine for (D-127), GitHub
-protection settings (rulesets for `main` and the `v*` tags, Dependabot, CodeQL, private vulnerability
-reporting; D-128), app and release hardening (Electron fuses, checksums and attestations; D-129), standard
-repository files (D-130), the renderer organized by game (D-131), a decision index, this session log, tests
-by area and screen tests (D-132), and Biome lint and format in CI (D-133). Finally PR #26 fixed CodeQL's one
-warning and recorded how Dependabot PRs get their SBOMs regenerated (D-134), and Dependabot's first
-build-tools update (Electron 45.5.0 and four tools) was finished that way and merged as PR #25. GitHub is
-clean: no open PRs or alerts (CodeQL's alert closes with the next scan of `main`). The owner then
-play-tested Blackjack and approved the assistant's details (D-121 to D-124 Accepted, 2026-12-02).
-Nothing is waiting on the owner.
+**2026-12-02 (thirteenth session):** Branch `session/2026-12-02-hero-install-steps`. Owner feedback:
+Mac users clicked the big download button at the top of the website and never saw the "Open Anyway"
+steps further down. The suggested installer's install steps now appear right under that button
+(D-135). The owner then asked for a new release so the checksums from the hardening (D-129) reach
+people: **v1.2.1** (D-136), with a "Checking a download" group on the website linking `SHA256SUMS`,
+checking steps for each system in SECURITY.md, and the README and CHANGELOG brought up to date. The
+PR was merged at the owner's request and the v1.2.1 tag pushed. Waiting on the owner: review the
+v1.2.1 draft release (with its "What's new" section) and publish it; the website then links v1.2.1
+and its checksums.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).

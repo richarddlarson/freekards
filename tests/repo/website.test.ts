@@ -86,6 +86,14 @@ describe('website', () => {
     for (const name of INSTALLERS) expect(html).toContain(`/releases/download/v1.0.0/${name}"`);
     expect(html).toContain('<div class="dl-group" data-group="mac">');
     expect(html).toContain('Free for <span data-release="platforms">Windows, Mac, and Linux</span>');
+    // No SHA256SUMS in this release: its line is hidden (D-136).
+    expect(html).toContain('<div class="dl-group" data-group="sums" hidden>');
+  });
+
+  it("links the release's SHA256SUMS when it has one (D-129, D-136)", () => {
+    const html = buildWith([...INSTALLERS, 'SHA256SUMS']);
+    expect(html).toContain('<div class="dl-group" data-group="sums">');
+    expect(html).toContain('href="https://github.com/richarddlarson/freekards/releases/download/v1.0.0/SHA256SUMS"');
   });
 
   it('hides the Mac download for a release without one (D-119)', () => {

@@ -7,7 +7,7 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, **Blackjack**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are
 playable. Coming later: more poker games.
 
-> **Status:** the current release is **v1.2.0**, which adds Blackjack. Hearts, Spades, Rummy 500,
+> **Status:** the current release is **v1.2.1**, a security update to v1.2.0 (which added Blackjack). Hearts, Spades, Rummy 500,
 > Gin Rummy, Kings Corners, Five-Card Draw, Blackjack, and five kinds of Solitaire are fully
 > playable, on Windows, Mac, and Linux. More games are coming.
 
@@ -24,6 +24,9 @@ file to download.
   **Open Anyway**.
 - **Linux Mint, Ubuntu, Debian:** open the `.deb` to install it. On other distributions, use the
   `.AppImage` (mark it executable, then run it).
+
+Each release has a `SHA256SUMS` file for checking a download, and every installer has a GitHub
+build-provenance attestation ([SECURITY.md](SECURITY.md#checking-a-download)).
 
 ## Features
 - **Eight games:**

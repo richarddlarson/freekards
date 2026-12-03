@@ -35,6 +35,8 @@
           who chat, gloat, and grumble. Free for <span data-release="platforms">{{platforms}}</span>. No ads, no accounts, no internet needed.</p>
         <div class="hero-actions">
           <a id="hero-download" class="big-button" href="#download">Download FreeKards</a>
+          <!-- site.js copies the suggested installer's steps here (its group's data-steps hints). -->
+          <div id="hero-steps" class="hero-steps" hidden></div>
           <p id="hero-note" class="hero-note">
             <span data-release="version">{{version}}</span> · <a href="#download">All downloads</a>
           </p>
@@ -144,15 +146,15 @@
           <h3>Windows 10 and 11</h3>
           <a class="dl" data-asset="win-x64" href="{{href:win-x64}}"><span class="dl-name">Intel or AMD PC <small>x64</small></span><span class="dl-file"><span data-file="win-x64">{{file:win-x64}}</span> · <span data-size="win-x64">{{size:win-x64}}</span></span></a>
           <a class="dl" data-asset="win-arm64" href="{{href:win-arm64}}"><span class="dl-name">ARM PC <small>Surface Pro 11, Snapdragon laptops</small></span><span class="dl-file"><span data-file="win-arm64">{{file:win-arm64}}</span> · <span data-size="win-arm64">{{size:win-arm64}}</span></span></a>
-          <p class="hint">Not sure which? Open <b>Settings → System → About</b> and look at <b>System type</b>.
-            The installer isn't code-signed yet, so Windows may say "Windows protected your PC": click
+          <p class="hint">Not sure which? Open <b>Settings → System → About</b> and look at <b>System type</b>.</p>
+          <p class="hint" data-steps>The installer isn't code-signed yet, so Windows may say "Windows protected your PC": click
             <b>More info</b>, then <b>Run anyway</b>.</p>
         </div>
 
         <div class="dl-group" data-group="mac"{{hidden:mac-universal}}>
           <h3>Mac</h3>
           <a class="dl" data-asset="mac-universal" href="{{href:mac-universal}}"><span class="dl-name">Disk image <small>Intel and Apple Silicon</small></span><span class="dl-file"><span data-file="mac-universal">{{file:mac-universal}}</span> · <span data-size="mac-universal">{{size:mac-universal}}</span></span></a>
-          <p class="hint">Needs macOS 13 Ventura or later. Drag FreeKards into Applications. FreeKards isn't
+          <p class="hint" data-steps>Needs macOS 13 Ventura or later. Drag FreeKards into Applications. FreeKards isn't
             notarized by Apple yet, so the first time the Mac says it can't verify it: click <b>Done</b>,
             then go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
         </div>
@@ -167,7 +169,15 @@
           <h3>Any other Linux</h3>
           <a class="dl" data-asset="appimage-x64" href="{{href:appimage-x64}}"><span class="dl-name">AppImage <small>x64</small></span><span class="dl-file"><span data-file="appimage-x64">{{file:appimage-x64}}</span> · <span data-size="appimage-x64">{{size:appimage-x64}}</span></span></a>
           <a class="dl" data-asset="appimage-arm64" href="{{href:appimage-arm64}}"><span class="dl-name">AppImage <small>ARM64</small></span><span class="dl-file"><span data-file="appimage-arm64">{{file:appimage-arm64}}</span> · <span data-size="appimage-arm64">{{size:appimage-arm64}}</span></span></a>
-          <p class="hint">Mark the AppImage as executable (right-click → Properties → Permissions), then run it.</p>
+          <p class="hint" data-steps>Mark the AppImage as executable (right-click → Properties → Permissions), then run it.</p>
+        </div>
+
+        <div class="dl-group" data-group="sums"{{hidden:sums}}>
+          <h3>Checking a download</h3>
+          <p class="hint"><a data-release="sums" href="{{href:sums}}">SHA256SUMS</a> lists each installer's SHA-256
+            checksum, to compare with your download. Every installer also has a
+            <a href="https://github.com/richarddlarson/freekards/blob/main/SECURITY.md#checking-a-download">build-provenance attestation</a>
+            proving GitHub built it from this release's code.</p>
         </div>
       </div>
     </section>
