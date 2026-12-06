@@ -159,6 +159,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-137](#d-137--tag-releases-on-a-commit-the-website-wasnt-deployed-from) Tag releases on a commit the website wasn't deployed from
 - [D-138](#d-138--kings-corners-no-draw-needed-after-playing-a-card) Kings Corners: no draw needed after playing a card
 - [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
+- [D-140](#d-140--dependabot-tar-alerts-the-build-tools-tar-updated) Dependabot tar alerts: the build tools' tar updated
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1949,3 +1950,15 @@ entries below are in the order they were written, which is almost, but not quite
   needed.
 - Why: Owner, 2026-12-06: "go ahead and merge the PR and generate a new release". A new setup option
   is new functionality, so the minor number goes up (Semantic Versioning), not the patch number.
+
+## D-140 — Dependabot tar alerts: the build tools' tar updated
+- Date: 2026-12-06
+- Status: Accepted (the owner approved the remediation plan)
+- Decision: Fourteen Dependabot alerts were open against `tar` 7.5.21, a build-only dependency of
+  `electron-builder` 26 (`app-builder-lib`, and `node-gyp` under `@electron/rebuild`). The lockfile
+  moves to `tar` **7.5.24**, the newest 7.x, which `electron-builder` already allows and which fixes
+  GHSA-ph3c-p786-j4rp. The other thirteen are fixed only in `tar` 8, a new API.
+- Why: Owner, 2026-12-06: "please look at the dependabot alerts and show me a remediation plan", then
+  "yes, please do all 4". Nothing in the shipped app uses `tar`; it runs only on build machines, where
+  `electron-builder` unpacks the tool archives it downloads, so the risk is a tampered upstream
+  archive. Updating within 7.x changes no API and is the safe first step.
