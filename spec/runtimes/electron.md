@@ -343,7 +343,8 @@ To try the current checkout on a Linux desktop without installing it:
 - **Security advisories in build tools** (D-129, D-140, D-141): fix by updating within the allowed
   range first (`npm update <pkg>`); if the fix is only in a newer major, override it in `package.json`
   `overrides` when the API the build tools use is unchanged, and check every installer in CI. Current
-  overrides: `minimatch` 9 and 10 → 11.0.10 (D-129). An alert that can't be fixed either way is
+  overrides: `minimatch` 9 and 10 → 11.0.10 (D-129); `tar` → 8.1.3 (D-140), whose new API still covers
+  the calls the build makes, until `electron-builder` 27 needs no override (R-015). An alert that can't be fixed either way is
   dismissed on GitHub as "tolerable risk" with the reason in the dismissal, and tracked in the roadmap
   (`glob`, until `electron-builder` 27: R-015).
 - **[Confirmed]** `scripts/license-policy.mjs` holds the allowed list and the runtime exceptions. It

@@ -10,15 +10,13 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-06 (fourteenth session):** Branch `session/2026-12-06-kings-optional-draw`. The owner asked
-for a Kings Corners option where a player who played at least one card from their hand doesn't have
-to draw, for Draw: End of turn only, on by default, with a button to end the turn. Built as the
-**Draw after playing** setup row (Optional, the default, or Required) and a **Done with turn** button
-beside **Draw a card** once a card is played; the computer players skip the optional draw, weaker ones
-sometimes drawing anyway (D-138). Hands now last longer by default (spec 21 §6). The setup panel's rows
-were tightened to keep it on a 3:2 screen, and hidden setup rows now really hide, which also fixes
-Blackjack's Who row with Just me. The owner asked to merge it (PR #30) and release it as **v1.3.0**
-(D-139), tagged on the merge commit; the owner publishes the draft release.
+**2026-12-06 (fifteenth session):** Branch `session/2026-12-06-dependabot-tar`. The owner asked for a
+remediation plan for the open Dependabot alerts, then approved all four steps. All 15 were in build-only
+tools under `electron-builder` 26. `tar` updated to 7.5.24, then overridden to 8.1.3, which fixes the
+other 13 `tar` alerts (D-140); a local Linux build with an empty tool cache passed. The `glob` alert was
+dismissed on GitHub with its reason (D-141), and R-015 tracks moving to `electron-builder` 27, which
+fixes both properly. Waiting for the owner to push and test the CI-built installers (step 2). The next
+release's CHANGELOG should list D-140 and D-141 under Changed.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
