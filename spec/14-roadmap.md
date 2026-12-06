@@ -326,3 +326,12 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Details:** universal `.dmg`, ad-hoc signed, launch-tested in CI on both processors. Waiting on a
   test on a real Mac (download, Open Anyway, play with a mouse or trackpad), which the owner is
   arranging. Later: an Apple Developer ID and notarization to remove the first-run prompt (Q3).
+
+## R-015 — Move to electron-builder 27 when it is stable
+- **Status:** Idea. **Origin:** the Dependabot remediation, 2026-12-06 (D-140, D-141). The owner:
+  "please look at the dependabot alerts and show me a remediation plan", then "yes, please do all 4".
+- **Details:** `electron-builder` 27 (27.0.0-alpha.17 on 2026-12-06) moves to `tar` 8 and
+  `@electron/asar` 4 (`glob` 14), which fixes the build-only alerts that 26 can't. When a stable 27 is
+  out: update it, check the license gate and all installers in CI, remove any `tar` override from
+  `package.json` (D-140), and re-check the dismissed `glob` alert (D-141). Note that `@electron/asar` 4
+  is ESM-only and needs Node 22.12 or later.

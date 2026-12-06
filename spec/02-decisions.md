@@ -160,6 +160,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-138](#d-138--kings-corners-no-draw-needed-after-playing-a-card) Kings Corners: no draw needed after playing a card
 - [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
 - [D-140](#d-140--dependabot-tar-alerts-the-build-tools-tar-updated) Dependabot tar alerts: the build tools' tar updated
+- [D-141](#d-141--a-build-only-glob-alert-dismissed-until-electron-builder-27) A build-only glob alert dismissed until electron-builder 27
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1962,3 +1963,18 @@ entries below are in the order they were written, which is almost, but not quite
   "yes, please do all 4". Nothing in the shipped app uses `tar`; it runs only on build machines, where
   `electron-builder` unpacks the tool archives it downloads, so the risk is a tampered upstream
   archive. Updating within 7.x changes no API and is the safe first step.
+
+## D-141 — A build-only glob alert dismissed until electron-builder 27
+- Date: 2026-12-06
+- Status: Accepted (the owner approved the remediation plan)
+- Decision: Dependabot alert #21 (`glob` ≤ 14.0.5, GHSA-c6wh-w8c3-cv3g) is **dismissed on GitHub as
+  "tolerable risk"**, with the reason written in the dismissal. `glob` 7.2.3 comes from `@electron/asar`
+  3.4.1, which `electron-builder` 26 pins exactly, and from an old `rimraf` under
+  `electron-winstaller`. The fix is in `glob` 14, which drops the callback API `@electron/asar` 3
+  uses, so it can't be overridden. The real fix is moving to **`electron-builder` 27** (which uses
+  `@electron/asar` 4 and `tar` 8) once it is stable: roadmap R-015. A build-tool alert that can't be
+  fixed or overridden is handled the same way: dismissed with its reason, and tracked in the roadmap
+  (runtimes/electron.md §Licensing and SBOM).
+- Why: The flaw needs an absolute `ignore` pattern while the folder path contains braces; our builds
+  pass neither, and `glob` never ships in the app. Leaving the alert open would hide new alerts among
+  ones nobody can act on.
