@@ -4,6 +4,14 @@ What's new in each FreeKards release, newest first. Each release's full notes an
 [GitHub release page](https://github.com/richarddlarson/freekards/releases). Version numbers follow
 [Semantic Versioning](https://semver.org/); `0.x` releases were pre-releases.
 
+## [1.3.0] — 2026-12-06
+### Added
+- **Kings Corners: Draw after playing.** A new setup option, for when you draw at the end of your
+  turn: once you have played a card from your hand, you may end your turn without drawing, using the
+  new **Done with turn** button. It's on by default; choose **Required** for the old rule.
+### Fixed
+- **Blackjack setup:** the Who row now disappears when you play with **Just me**.
+
 ## [1.2.1] — 2026-12-02
 ### Added
 - **Checking a download:** each release now has a `SHA256SUMS` file, and every installer a GitHub

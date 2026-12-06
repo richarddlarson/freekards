@@ -349,6 +349,7 @@ describe('Kings Corners stats and payout (D-116)', () => {
       targetScore: 25,
       draw: 'end',
       mustPlay: false,
+      mustDraw: false,
       opponents: null,
     });
     expect(f.profiles[1]!.prefs.kingsCorners).toEqual({
@@ -357,6 +358,7 @@ describe('Kings Corners stats and payout (D-116)', () => {
       targetScore: null,
       draw: 'start',
       mustPlay: true,
+      mustDraw: false,
       opponents: null,
     });
   });

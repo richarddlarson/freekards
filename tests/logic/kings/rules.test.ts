@@ -105,9 +105,47 @@ describe('Kings Corners: ending a turn', () => {
     expect(act(empty, { type: 'end_turn', player: 0 }).state.turn).toBe(1);
   });
 
+  it('end-of-turn timing, draw optional (the default, D-138): after playing a card, end the turn without drawing', () => {
+    const s = table([['8S']], ['7H', '2D'], { stock: ['3S', '4S'] });
+    expect(kings.mayEndWithoutDrawing(s)).toBe(false);
+    rejects(s, { type: 'end_turn', player: 0 }); // nothing played yet: draw to end the turn
+    const played = act(s, { type: 'play', player: 0, card: '7H', pile: 0 }).state;
+    expect(kings.mayEndWithoutDrawing(played)).toBe(true);
+    const r = act(played, { type: 'end_turn', player: 0 });
+    expect(r.state.turn).toBe(1);
+    expect(r.state.stock).toEqual(['3S', '4S']);
+    expect(r.state.hands[0]).toEqual(['2D']);
+    expect(r.events).toContainEqual(expect.objectContaining({ type: 'turn_ended', player: 0, played: 1 }));
+    // Drawing is still allowed, and still ends the turn.
+    const drew = act(played, { type: 'draw', player: 0 }).state;
+    expect(drew.hands[0]).toEqual(['2D', '4S']);
+    expect(drew.turn).toBe(1);
+    // A pile move isn't a card from the hand.
+    const moved = table([['8S'], ['7H']], ['2D'], { stock: ['3S'] });
+    rejects(act(moved, { type: 'move', player: 0, from: 1, to: 0 }).state, { type: 'end_turn', player: 0 });
+  });
+
+  it('end-of-turn timing, Draw after playing: Required: the draw is the only way to end the turn', () => {
+    const s = table([['8S']], ['7H', '2D'], { mustDraw: true, stock: ['3S', '4S'] });
+    const played = act(s, { type: 'play', player: 0, card: '7H', pile: 0 }).state;
+    expect(kings.mayEndWithoutDrawing(played)).toBe(false);
+    rejects(played, { type: 'end_turn', player: 0 });
+    expect(act(played, { type: 'draw', player: 0 }).state.turn).toBe(1);
+  });
+
+  it('the optional draw still obeys Must be played', () => {
+    const s = table([['8S'], ['AH'], ['AD'], ['AC']], ['7H', '6S', '2D'], { mustPlay: true, stock: ['3S'] });
+    const one = act(s, { type: 'play', player: 0, card: '7H', pile: 0 }).state;
+    expect(kings.mayEndWithoutDrawing(one)).toBe(true);
+    rejects(one, { type: 'end_turn', player: 0 }); // the 6♠ fits on the 7♥
+    const two = act(one, { type: 'play', player: 0, card: '6S', pile: 0 }).state;
+    expect(act(two, { type: 'end_turn', player: 0 }).state.turn).toBe(1);
+  });
+
   it('start-of-turn timing: draw first, then play, then End turn', () => {
     const s = table([['8S']], ['7H', '2D'], { draw: 'start', stock: ['3S', '4S'] });
     expect(kings.mustDrawFirst(s)).toBe(true);
+    expect(kings.mayEndWithoutDrawing(s)).toBe(false);
     rejects(s, { type: 'play', player: 0, card: '7H', pile: 0 });
     rejects(s, { type: 'end_turn', player: 0 });
     const drawn = act(s, { type: 'draw', player: 0 }).state;

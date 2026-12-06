@@ -17,6 +17,11 @@ export interface KingsOptions {
   draw?: DrawTiming;
   /** A card that can be played must be played before the turn ends (spec 21 §2). Default false. */
   mustPlay?: boolean;
+  /**
+   * Draw at end of turn only: a player must draw to end the turn even after playing a card (spec 21 §3,
+   * D-138). Default false: a player who played a card from the hand may end the turn without drawing.
+   */
+  mustDraw?: boolean;
   /** The game ends after the hand in which someone reaches this score; null = a single hand. Default 25. */
   targetScore?: number | null;
 }
@@ -56,6 +61,7 @@ export interface KingsState {
   players: number;
   draw: DrawTiming;
   mustPlay: boolean;
+  mustDraw: boolean;
   targetScore: number | null;
   phase: KingsPhase;
   handNumber: number;
@@ -87,7 +93,10 @@ export type KingsAction =
   | { type: 'play'; player: Player; card: Card; pile: PileIndex }
   /** Move a whole pile onto another pile, or a pile with a King at the bottom into an empty corner. */
   | { type: 'move'; player: Player; from: PileIndex; to: PileIndex }
-  /** End the turn without drawing (stock empty, or the card was already drawn at the start). */
+  /**
+   * End the turn without drawing: the stock is empty, the card was drawn at the start, or (draw at end
+   * of turn without mustDraw) a card from the hand was played this turn.
+   */
   | { type: 'end_turn'; player: Player }
   | { type: 'continue' };
 

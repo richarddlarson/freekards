@@ -10,16 +10,15 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-02 (thirteenth session):** Branch `session/2026-12-02-hero-install-steps`. Owner feedback:
-Mac users clicked the big download button at the top of the website and never saw the "Open Anyway"
-steps further down. The suggested installer's install steps now appear right under that button
-(D-135). The owner then asked for a new release so the checksums from the hardening (D-129) reach
-people: **v1.2.1** (D-136), with a "Checking a download" group on the website linking `SHA256SUMS`,
-checking steps for each system in SECURITY.md, and the README and CHANGELOG brought up to date. The
-PR was merged at the owner's request (PR #28), the v1.2.1 tag pushed, and the owner published
-v1.2.1 on 2026-12-03. The website's redeploy for the release did nothing, because the tag was on the
-same commit the merge had already deployed (D-137); a follow-up commit and a manual run of the
-`pages` workflow put v1.2.1 on the site. Nothing is waiting on the owner.
+**2026-12-06 (fourteenth session):** Branch `session/2026-12-06-kings-optional-draw`. The owner asked
+for a Kings Corners option where a player who played at least one card from their hand doesn't have
+to draw, for Draw: End of turn only, on by default, with a button to end the turn. Built as the
+**Draw after playing** setup row (Optional, the default, or Required) and a **Done with turn** button
+beside **Draw a card** once a card is played; the computer players skip the optional draw, weaker ones
+sometimes drawing anyway (D-138). Hands now last longer by default (spec 21 §6). The setup panel's rows
+were tightened to keep it on a 3:2 screen, and hidden setup rows now really hide, which also fixes
+Blackjack's Who row with Just me. The owner asked to merge it (PR #30) and release it as **v1.3.0**
+(D-139), tagged on the merge commit; the owner publishes the draft release.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).

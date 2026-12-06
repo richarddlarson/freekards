@@ -6,7 +6,7 @@
 import type { Card } from '../core/cards.js';
 import { Rng } from '../core/rng.js';
 import type { AiProfile } from '../core/skill.js';
-import { finishAction, fits, isCorner, isKing, kingsRank, legalMoves, legalPlays, mustDrawFirst } from './engine.js';
+import { finishAction, fits, isCorner, isKing, kingsRank, legalMoves, legalPlays, mayEndWithoutDrawing, mustDrawFirst } from './engine.js';
 import type { KingsAction, KingsState, PileIndex, Player } from './types.js';
 
 export const KINGS_AI_TUNING = {
@@ -14,6 +14,8 @@ export const KINGS_AI_TUNING = {
   overlookMove: 0.5,
   /** With Playable cards: Optional, chance to overlook a possible card play this turn, × (1 − skill). */
   overlookPlay: 0.2,
+  /** When the draw is optional (it played a card, D-138), chance to draw anyway, × (1 − skill). */
+  drawAnyway: 0.3,
 };
 
 export interface KingsAi {
@@ -100,7 +102,9 @@ export function createKingsAi(profile: AiProfile, seed: number): KingsAi {
         return { type: 'play', player, card, pile: space };
       }
 
-      // Nothing left to do (or nothing the player noticed): finish the turn.
+      // Nothing left to do (or nothing the player noticed): finish the turn. A drawn card is one more
+      // to get rid of, so skip an optional draw, though a weaker player sometimes draws anyway.
+      if (mayEndWithoutDrawing(s) && !missed('skip-draw', KINGS_AI_TUNING.drawAnyway * weak)) return { type: 'end_turn', player };
       return { type: finishAction(s), player };
     },
   };

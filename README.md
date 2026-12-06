@@ -7,7 +7,7 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, **Blackjack**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are
 playable. Coming later: more poker games.
 
-> **Status:** the current release is **v1.2.1**, a security update to v1.2.0 (which added Blackjack). Hearts, Spades, Rummy 500,
+> **Status:** the current release is **v1.3.0**, which makes the draw after playing a card optional in Kings Corners. Hearts, Spades, Rummy 500,
 > Gin Rummy, Kings Corners, Five-Card Draw, Blackjack, and five kinds of Solitaire are fully
 > playable, on Windows, Mac, and Linux. More games are coming.
 
@@ -34,7 +34,8 @@ build-provenance attestation ([SECURITY.md](SECURITY.md#checking-a-download)).
   - **Spades**, played with a partner, to 300 or 500 points.
   - **Rummy 500** and **Gin Rummy**, for two players.
   - **Kings Corners**, for 2 to 4 players: build down around a cross and fill the corners with
-    Kings. You choose when to draw and whether playable cards must be played.
+    Kings. You choose when to draw, whether a player who played a card must still draw, and whether
+    playable cards must be played.
   - **Five-Card Draw poker**, played with your KardCoins as chips, at three stakes from very casual
     (1-coin antes) up. Chips stack, slide, and pay out on the table.
   - **Blackjack** against the dealer, alone or with up to four of the regulars at the table, played

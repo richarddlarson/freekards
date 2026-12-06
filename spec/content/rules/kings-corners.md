@@ -18,7 +18,7 @@ On your turn, make as many of these moves as you like, in any order:
 3. **Move a whole pile onto another pile** if the bottom card of the pile you move fits on the other pile's top card. A foundation pile with a King at the bottom can also move into an empty corner.
 4. **Play any card into an empty foundation space**, north, east, south or west, once a pile has moved away from it.
 
-Then **draw one card** from the stock. That ends your turn. You may also draw without playing anything.
+Then **draw one card** from the stock. That ends your turn. You may also draw without playing anything. If you played at least one card from your hand, you may instead end your turn **without drawing** (unless the setup screen says drawing is required).
 
 ## Special rules
 
@@ -28,9 +28,10 @@ Then **draw one card** from the stock. That ends your turn. You may also draw wi
 
 ## FreeKards choices
 
-The setup screen offers two choices, because players disagree about them:
+The setup screen offers these choices, because players disagree about them:
 
 - **Draw: End of turn** (the usual way) draws one card after you play, which ends your turn. **Start of turn** draws one card first, then you play, then you end your turn.
+- **Draw after playing** (only with Draw: End of turn): **Optional** lets you end your turn without drawing once you have played a card from your hand. Moving a pile doesn't count. **Required** means you always draw to end your turn while the stock lasts.
 - **Playable cards: Optional** lets you hold back cards that could be played. **Must be played** means every card that fits somewhere has to be played before your turn can end. Filling an empty space counts, since any card fits there.
 
 ## Winning
@@ -54,4 +55,5 @@ A game to 50 points pays **1.5 times** as much, and a one-hand game **half**. Ea
 - **Tap** a card in your hand to play it. If it fits in only one place it goes straight there. Otherwise the places it fits **glow**: tap one. You can also **drag** a card onto a pile.
 - **Tap** a foundation pile to move it onto another pile; if there's a choice, tap one of the glowing places.
 - **Draw a card** (or tap the stock) ends your turn. When the stock is empty, or you drew at the start of your turn, the button reads **End turn**.
+- When drawing after playing is optional, a **Done with turn** button appears once you have played a card. It ends your turn without drawing.
 - The score panel shows how many cards each player holds. **☰** (or the Esc key) pauses the game, and the **?** button opens these rules.

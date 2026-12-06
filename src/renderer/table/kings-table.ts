@@ -18,6 +18,8 @@ export interface KingsTableOptions extends TableOptions {
   targetScore: 25 | 50 | null;
   draw: kings.DrawTiming;
   mustPlay: boolean;
+  /** Draw at end of turn: drawing is required even after playing a card (D-138). */
+  mustDraw: boolean;
   /** Called once when a game finishes (never for abandoned games). Returns the award to show, if any. */
   onGameFinished?(result: KingsGameResult): KingsAward | null;
 }
@@ -84,6 +86,7 @@ export class KingsTable extends TableBase {
       players: opts.players,
       draw: opts.draw,
       mustPlay: opts.mustPlay,
+      mustDraw: opts.mustDraw,
       targetScore: opts.targetScore,
     });
     this.ais = Array.from({ length: opts.players }, (_, p) =>
@@ -356,21 +359,27 @@ export class KingsTable extends TableBase {
     }
   }
 
-  /** The prompt and the finish button (spec 21 §6.3). */
+  /** The prompt and the finish buttons (spec 21 §7.3). */
   private refreshActions(): void {
     const s = this.state;
     const finish = kings.finishAction(s);
-    const label = finish === 'draw' ? 'Draw a card' : 'End turn';
+    // Draw at end of turn with the draw optional (D-138): once a card is played, the turn can end without drawing.
+    const optional = finish === 'draw' && !s.mustDraw;
+    const done = kings.mayEndWithoutDrawing(s);
     let prompt: string;
     if (this.selection && 'card' in this.selection) prompt = `Where does the ${cardName(this.selection.card)} go? Tap a glowing pile`;
     else if (this.selection) prompt = 'Move this pile where? Tap a glowing pile';
+    else if (done) prompt = 'Keep playing, or tap Done with turn. Drawing a card is up to you';
+    else if (optional) prompt = 'Play cards onto the piles, or draw a card to end your turn';
     else if (finish === 'draw') prompt = 'Play cards onto the piles, then draw a card to end your turn';
     else
       prompt = s.stock.length === 0 ? 'The stock is empty. Play what you can, then end your turn' : 'Play what you can, then end your turn';
-    this.setActions(prompt, [{ label, onTap: () => this.tryFinish() }]);
+    const buttons = [{ label: finish === 'draw' ? 'Draw a card' : 'End turn', onTap: () => this.tryFinish(finish) }];
+    if (done) buttons.push({ label: 'Done with turn', onTap: () => this.tryFinish('end_turn') });
+    this.setActions(prompt, buttons);
   }
 
-  private tryFinish(): void {
+  private tryFinish(how: 'draw' | 'end_turn'): void {
     if (!this.choose) return;
     const s = this.state;
     if (kings.cannotFinishReason(s, 0)) {
@@ -391,7 +400,7 @@ export class KingsTable extends TableBase {
       }
       return;
     }
-    this.pick({ type: kings.finishAction(s), player: 0 });
+    this.pick({ type: how, player: 0 });
   }
 
   /** A pile's targets, with several empty corners counted as one choice (any empty corner will do). */
@@ -470,7 +479,7 @@ export class KingsTable extends TableBase {
     const s = this.state;
     if (s.hands[0]!.includes(card)) return this.handCardTapped(card);
     if (s.stock.includes(card)) {
-      if (kings.finishAction(s) === 'draw') this.tryFinish();
+      if (kings.finishAction(s) === 'draw') this.tryFinish('draw');
       return;
     }
     const p = s.piles.findIndex((pile) => pile.includes(card));

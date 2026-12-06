@@ -157,6 +157,8 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-135](#d-135--install-steps-under-the-websites-suggested-download) Install steps under the website's suggested download
 - [D-136](#d-136--v121-a-security-release-with-checksums-linked-on-the-website) v1.2.1: a security release, with checksums linked on the website
 - [D-137](#d-137--tag-releases-on-a-commit-the-website-wasnt-deployed-from) Tag releases on a commit the website wasn't deployed from
+- [D-138](#d-138--kings-corners-no-draw-needed-after-playing-a-card) Kings Corners: no draw needed after playing a card
+- [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1912,3 +1914,38 @@ entries below are in the order they were written, which is almost, but not quite
   be given another name for a deployment, and writing our own deploy step would mean handling the
   OIDC token ourselves, which costs more than keeping the release commit separate (as v1.2.0 already
   was, PR #22). This commit is itself the new commit on `main` that redeploys v1.2.1.
+
+## D-138 — Kings Corners: no draw needed after playing a card
+- Date: 2026-12-06
+- Status: Accepted (the owner asked for the option, when it applies, its default, and a button to end
+  the turn; the assistant chose the row's wording, the prompts, and the computer player's habit)
+- Decision: A new Kings Corners setup row, **Draw after playing** (Optional | Required), shown only
+  with **Draw: End of turn**. **Optional** is the default: a player who has played at least one card
+  from their hand this turn may end it without drawing; one who played nothing (pile moves don't
+  count) still draws. **Required** keeps the sources' rule. On the table, a **Done with turn** button
+  appears beside **Draw a card** once a card has been played (spec 21 §3, §7.1, §7.3). The computer
+  player skips the optional draw, but a weaker one sometimes draws anyway (chance 0.3 × (1 − skill),
+  spec 21 §6). Profiles keep the choice (`mustDraw`, false when missing), and the in-app rules
+  describe it. The Kings setup panel's rows sit closer together so the extra row still fits a 3:2
+  screen (spec 21 §7.1). The setup screens' hidden rows now really hide (`.setup-row[hidden]`), which also
+  makes Blackjack's **Who** row disappear with **Just me**, as spec 23 §4.1 already said.
+- Why: Owner, 2026-12-06: "we need to modify the rules on the Kings Corners game to allow for a game
+  option where players are not required to pick up a card if they laid down at least one card from
+  their hand during their turn. this will only be applicable to games where the user has chosen the
+  "draw at end of turn" option, and should be the default behavior when that option is chosen. This
+  will most likely require some kind of additional method for the user to indicate they are done with
+  their turn, maybe a "Done With Turn" button that displays once they have played at least one card
+  during that turn?" A drawn card is one more to get rid of, so skipping it is always the better play;
+  a weaker player taking it now and then keeps Easy feeling different from Hard. With the draw optional,
+  hands last longer (spec 21 §6 has the measurements). The label **Required** mirrors **Must be
+  played** on the row below.
+
+## D-139 — v1.3.0: the Kings Corners optional draw
+- Date: 2026-12-06
+- Status: Accepted (the owner asked for the release; the version number chosen by the assistant)
+- Decision: Release **v1.3.0** with the Kings Corners **Draw after playing** option (D-138) and the
+  Blackjack setup's Who row hiding with Just me. The version bump rides in the session PR, and the tag
+  goes on its merge commit: the session didn't change the website, so D-137's separate release PR isn't
+  needed.
+- Why: Owner, 2026-12-06: "go ahead and merge the PR and generate a new release". A new setup option
+  is new functionality, so the minor number goes up (Semantic Versioning), not the patch number.

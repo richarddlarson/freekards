@@ -131,4 +131,22 @@ describe('Kings Corners setup (spec 21 §7.1)', () => {
     tap(byText(row('Players')!, '2'));
     expect(deal.disabled).toBe(false);
   });
+
+  it('offers Draw after playing only when drawing at the end of the turn, optional by default (D-138)', async () => {
+    const { showKingsSetup } = await import('../../src/renderer/games/kings.js');
+    const { DEFAULT_KINGS_PREFS } = await import('../../src/logic/profile/profile.js');
+    const start = vi.fn();
+    showKingsSetup(await stage(), { ...DEFAULT_KINGS_PREFS }, { start, back: vi.fn() });
+    const after = row('Draw after playing')!;
+    expect(after.hidden).toBe(false);
+    expect(after.querySelector('.selected')?.textContent).toBe('Optional');
+    expect(document.querySelector('.setup-note')?.textContent).toContain('You only have to draw a card if you played none');
+    tap(byText(row('Draw')!, 'Start of turn'));
+    expect(after.hidden).toBe(true);
+    tap(byText(row('Draw')!, 'End of turn'));
+    tap(byText(after, 'Required'));
+    expect(document.querySelector('.setup-note')?.textContent).toContain('then draw one card to end your turn');
+    tap(byText(document, 'Deal!'));
+    expect(start).toHaveBeenCalledWith(expect.objectContaining({ draw: 'end', mustDraw: true }));
+  });
 });

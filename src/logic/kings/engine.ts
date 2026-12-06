@@ -80,6 +80,7 @@ export function createKingsGame(o: KingsOptions): KingsState {
     players,
     draw: o.draw ?? 'end',
     mustPlay: o.mustPlay ?? false,
+    mustDraw: o.mustDraw ?? false,
     targetScore: o.targetScore === undefined ? DEFAULT_KINGS_TARGET : o.targetScore,
     phase: 'deal',
     handNumber: 0,
@@ -153,6 +154,14 @@ export function cannotFinishReason(s: KingsState, player: Player): string | null
 /** How the current player finishes their turn: by drawing (end-of-turn timing with stock left) or by ending it. */
 export function finishAction(s: KingsState): 'draw' | 'end_turn' {
   return s.draw === 'end' && s.stock.length > 0 ? 'draw' : 'end_turn';
+}
+
+/**
+ * Draw at end of turn, with stock left: the player has played a card from the hand this turn and the
+ * draw is optional (not mustDraw), so they may also end the turn without drawing (spec 21 §3, D-138).
+ */
+export function mayEndWithoutDrawing(s: KingsState): boolean {
+  return finishAction(s) === 'draw' && !s.mustDraw && s.playedThisTurn > 0;
 }
 
 /** Lowest score wins; standard competition ranking (ties share the better place). */
@@ -296,7 +305,7 @@ export function applyKingsAction(state: KingsState, action: KingsAction): KingsS
 
     case 'end_turn': {
       inTurn(action.player);
-      if (s.draw === 'end' && s.stock.length > 0) reject('draw a card to end your turn');
+      if (finishAction(s) === 'draw' && !mayEndWithoutDrawing(s)) reject('draw a card to end your turn');
       const why = cannotFinishReason(s, action.player);
       if (why) reject(why);
       passTurn(s, events, false);

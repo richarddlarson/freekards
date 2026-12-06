@@ -26,11 +26,27 @@ export function showKingsSetup(
   const panel = h('div', 'setup-panel kings-setup');
   panel.append(h('h2', 'setup-title', 'Kings Corners'));
   const ruleNote = h('div', 'setup-note');
+  // Only for Draw: End of turn (D-138): whether a player who played a card may skip the draw.
+  const afterPlaying = choiceRow<'optional' | 'required'>(
+    'Draw after playing',
+    [
+      ['optional', 'Optional'],
+      ['required', 'Required'],
+    ],
+    s.mustDraw ? 'required' : 'optional',
+    (v) => {
+      s.mustDraw = v === 'required';
+      showRuleNote();
+    },
+  );
+  afterPlaying.hidden = s.draw !== 'end';
   const showRuleNote = () => {
     const draw =
-      s.draw === 'end'
-        ? 'Play as many cards as you like, then draw one card to end your turn.'
-        : 'Draw one card to start your turn, play what you like, then end your turn.';
+      s.draw === 'start'
+        ? 'Draw one card to start your turn, play what you like, then end your turn.'
+        : s.mustDraw
+          ? 'Play as many cards as you like, then draw one card to end your turn.'
+          : 'Play as many cards as you like, then end your turn. You only have to draw a card if you played none.';
     ruleNote.textContent = `${draw} ${s.mustPlay ? 'Every card that can be played must be played.' : 'You may hold back cards that could be played.'}`;
   };
   panel.append(
@@ -69,9 +85,11 @@ export function showKingsSetup(
       s.draw,
       (v) => {
         s.draw = v;
+        afterPlaying.hidden = v !== 'end';
         showRuleNote();
       },
     ),
+    afterPlaying,
     choiceRow<'optional' | 'must'>(
       'Playable cards',
       [
@@ -221,6 +239,7 @@ export function playKings(prefs: profile.KingsPrefs, demo: Demo = {}): void {
     targetScore: prefs.targetScore,
     draw: prefs.draw,
     mustPlay: prefs.mustPlay,
+    mustDraw: prefs.mustDraw,
     difficulty: prefs.difficulty,
     opponents,
     seed,
@@ -248,6 +267,7 @@ export function route(hash: URLSearchParams): boolean {
         targetScore: target === 'one' ? null : target === '50' ? 50 : 25,
         draw: hash.get('draw') === 'start' ? 'start' : 'end',
         mustPlay: hash.has('must'),
+        mustDraw: hash.has('mustdraw'),
         opponents: null,
       },
       demoFrom(hash),
