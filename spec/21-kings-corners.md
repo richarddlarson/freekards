@@ -1,6 +1,6 @@
 # 21 — Kings Corners (core spec, engine-neutral)
 
-Status: rules **[Confirmed]** by the owner (D-113); the computer player, screens, stats, KardCoins,
+Status: rules **[Confirmed]** by the owner (D-113, and the optional draw after playing, D-138); the computer player, screens, stats, KardCoins,
 and dialogue were chosen by the assistant and **[Confirmed]** by the owner after play-testing
 (D-114 to D-116, 2026-11-30). Shared conventions (card ids,
 seats, random numbers, state-machine shape) are in `10-core-logic.md`.
@@ -9,6 +9,7 @@ seats, random numbers, state-machine shape) are in `10-core-logic.md`.
 Corner). **Sources:** the rules agree across Pagat ("Kings Corners", mainly from Sam Oppenheim),
 Wikipedia ("Kings in the Corner"), and Bicycle ("Kings Corner"). Where they disagree (when to draw,
 and whether a card that can be played must be played), FreeKards offers both as setup options (§3).
+The owner added a third: whether a player who played a card must still draw (D-138).
 
 ## 1. Players and cards
 - **2 to 4 players:** the player (player 0) and 1 to 3 computer players, in clockwise order (spec 10
@@ -38,14 +39,19 @@ On their turn a player may make **any number** of these moves, in any order:
    dealt into the cross reaches a corner). A pile never moves into an empty foundation space, and a
    corner pile never moves (nothing fits on a King).
 
-Then the turn ends. Two setup options decide how (the sources disagree, so the player chooses):
-- **Draw: End of turn** (default; Pagat, Wikipedia): after playing, the player **draws one card**,
-  which ends the turn. Drawing without playing is allowed.
+Then the turn ends. Setup options decide how (the sources disagree, so the player chooses):
+- **Draw: End of turn** (default; Pagat, Wikipedia): the player **draws one card** to end the turn.
+  Drawing without playing is allowed.
   **Start of turn** (Bicycle): the player draws one card **first** (no other move until then), then
   plays, then **ends the turn**.
   In both, once the stock is empty there is no draw, and the player simply ends the turn.
+- **Draw after playing** (only with Draw: End of turn; D-138): **Optional** (default): a player who
+  has played **at least one card from their hand** this turn may end the turn **without drawing**,
+  or draw a card, which ends it as usual. Moving a pile doesn't count as playing a card. A player who
+  played nothing must still draw. **Required** (the sources' rule): the draw is the only way to end
+  the turn while the stock lasts.
 - **Playable cards: Optional** (default; Pagat): a player may keep cards that could be played.
-  **Must be played** (Wikipedia): a player can't finish the turn (draw at the end, or end it) while
+  **Must be played** (Wikipedia): a player can't finish the turn (draw, or end it) while
   any card in their hand can be played anywhere, including into an empty space (any card fits
   there). Moving piles is never required.
 
@@ -70,7 +76,7 @@ Every event carries `type`, `player` (acting player, or none), `cards`, and `sco
 | `drew` | A draw | drawer | the card | |
 | `played` | A card from the hand | player | the card | `pile`, `kind` (`build`, `corner`, `space`), `left` (cards left in the hand) |
 | `moved` | A pile moved | player | the pile's cards | `from`, `to` |
-| `turn_ended` | The turn passes (after an end-of-turn draw, or End turn) | player | — | `played`: cards played from the hand this turn |
+| `turn_ended` | The turn passes (after an end-of-turn draw, or `end_turn`) | player | — | `played`: cards played from the hand this turn |
 | `went_out` | A hand emptied | player | — | |
 | `hand_blocked` | §4 | — | — | |
 | `hand_scored` | End of every hand | who went out, or none | — | `result`: how it ended, who went out, the cards left and the points, by player |
@@ -93,10 +99,13 @@ generator. It returns one action at a time, in this order of preference:
 5. **Fill an empty foundation space**: a skilled turn (a roll below skill, once per turn) picks the
    card with the longest chain below it, then the highest rank (never a King, which has a corner);
    otherwise a random card.
-6. Otherwise finish the turn (draw, or end it).
+6. Otherwise finish the turn (draw, or end it). When the draw is optional (Draw after playing:
+   Optional, and it played a card), it ends the turn **without drawing**, since a drawn card is one
+   more to get rid of; but once per turn, with chance **0.3 × (1 − skill)**, it draws anyway.
 
 **Measured** (AI-only games to 25, 150 per row, all players at the same skill; very few hands are
-ever blocked):
+ever blocked). Draw at the end of the turn, with the draw after playing **Required**, and at the
+start of the turn:
 
 | Players | Skill | Hands per game (draw at end / start) | Turns per hand (end / start) |
 |---------|-------|--------------------------------------|------------------------------|
@@ -104,22 +113,41 @@ ever blocked):
 | 3 | 0.30 / 0.55 / 0.80 | 6.3 / 6.2 / 5.9 and 9.8 / 9.5 / 9.6 | 18.1 / 16.3 / 14.8 and 16.8 / 14.7 / 13.3 |
 | 4 | 0.30 / 0.55 / 0.80 | 5.5 / 5.2 / 5.3 and 8.4 / 8.4 / 7.8 | 13.2 / 11.6 / 10.5 and 11.5 / 10.3 / 8.7 |
 
-Head to head (2 players, 400 games, seats alternating): skill 0.95 beats 0.1 in 99% of games (94%
-with Must be played), 0.8 beats 0.55 in 68% (68%), and 0.8 beats 0.3 in 89% (82%). With 4 players,
-one 0.8 player against three 0.3 players wins 51% (25% would be no edge). Drawing at the start of the
-turn makes hands go to more cards, so games last more hands. The simulation test checks that games
-with every player count and option finish with all 52 cards accounted for and consistent scores, and
-that a strong player beats a weak one more than 55% of the time.
+Draw at the end of the turn with the draw after playing **Optional** (the default, D-138; measured
+2026-12-06): fewer cards are drawn, so the stock lasts longer, hands take more turns, and hands end
+with fewer points, so games last more hands:
+
+| Players | Skill | Hands per game | Turns per hand |
+|---------|-------|----------------|----------------|
+| 2 | 0.30 / 0.55 / 0.80 | 10.2 / 10.3 / 10.5 | 36.4 / 34.6 / 33.4 |
+| 3 | 0.30 / 0.55 / 0.80 | 7.4 / 7.4 / 7.5 | 24.6 / 22.7 / 21.5 |
+| 4 | 0.30 / 0.55 / 0.80 | 6.5 / 6.6 / 6.7 | 17.0 / 15.7 / 14.2 |
+
+Head to head (2 players, 400 games, seats alternating, draw at the end of the turn; Required, with
+Must be played in brackets): skill 0.95 beats 0.1 in 99% of games (94%), 0.8 beats 0.55 in 68% (68%),
+and 0.8 beats 0.3 in 89% (82%). With the draw after playing Optional: 97% (97%), 74% (72%), and 90%
+(90%). With 4 players, one 0.8 player against three 0.3 players wins 51% (41%) with Required and 55%
+(48%) with Optional (25% would be no edge). Drawing at the start of the turn makes hands go to more
+cards, so games last more hands. The simulation test checks that games with every player count and
+option finish with all 52 cards accounted for and consistent scores, that a strong player beats a
+weak one more than 55% of the time, and that a strong player always skips an optional draw while a
+weak one sometimes takes it.
 
 ## 7. Screens (D-115)
 ### 7.1 Setup
 Titled **Kings Corners**. Rows: **Players** (2 | 3 | 4, default 4), **Game to** (25 points | 50 points
-| One hand), **Draw** (End of turn | Start of turn), **Playable cards** (Optional | Must be played),
-then a note explaining the two choices in a sentence each ("Play as many cards as you like, then draw
-one card to end your turn. You may hold back cards that could be played."), **Difficulty** (Easy |
+| One hand), **Draw** (End of turn | Start of turn), **Draw after playing** (Optional | Required,
+default Optional; shown only while Draw is End of turn, D-138), **Playable cards** (Optional | Must be
+played), then a note explaining the choices in a sentence each ("Play as many cards as you like, then
+end your turn. You only have to draw a card if you played none. You may hold back cards that could
+be played."; with Required, the first sentence reads "Play as many cards as you like, then draw one
+card to end your turn."; with Start of turn, "Draw one card to start your turn, play what you like,
+then end your turn."), **Difficulty** (Easy |
 Medium | Hard), and **Opponents**: **Random** and the roster grid, as on the Hearts setup. Picks are
 labeled with their seat (Opponent; West, East; West, North, East); with 2 players a tap replaces the
-pick. Fewer players drops the extra picks. **Deal!** needs Random or a full set of picks.
+pick. Fewer players drops the extra picks. **Deal!** needs Random or a full set of picks. With one more
+rule row than the other setups, this panel is tighter so it fits a 3:2 screen: rows 12 apart (26 on
+the others), the note 8 above the next row, and 28 of padding above and below (D-138).
 **Back** | **Rules** | **Deal!**. The choices are saved in the active profile (spec 15 §2).
 
 ### 7.2 Table layout
@@ -156,12 +184,16 @@ button, score panel, portraits, and the computer players' face-down hands are as
   empty corner it was dropped on, not the first one); anywhere else it slides back. A pile that can't
   move doesn't lift, and the release counts as a tap (it shakes, as above). Like dragging a hand card,
   this needs a Card response that plays on release.
-- **The button:** **Draw a card** (or tap the stock) while the draw ends the turn; **End turn** when
-  the stock is empty or the card was drawn at the start. With **Must be played**, tapping it while a
-  card can still be played shakes that card ("Play the 7♥ first: every card that can be played must
-  be"), or makes the empty spaces glow.
-- **Prompt:** "Play cards onto the piles, then draw a card to end your turn", or "Play what you can,
-  then end your turn" (prefixed "The stock is empty." when it is).
+- **The buttons:** **Draw a card** (or tap the stock) while the draw ends the turn; **End turn** when
+  the stock is empty or the card was drawn at the start. With Draw after playing: Optional (D-138),
+  once the player has played a card from their hand this turn, a second button, **Done with turn**,
+  appears beside Draw a card and ends the turn without drawing. With **Must be played**, tapping
+  either while a card can still be played shakes that card ("Play the 7♥ first: every card that can be
+  played must be"), or makes the empty spaces glow.
+- **Prompt:** with the draw optional, "Play cards onto the piles, or draw a card to end your turn",
+  then, once a card is played, "Keep playing, or tap Done with turn. Drawing a card is up to you";
+  with it required, "Play cards onto the piles, then draw a card to end your turn"; otherwise "Play
+  what you can, then end your turn" (prefixed "The stock is empty." when it is).
 - **Start-of-turn draw:** the player's card is drawn for them when their turn starts.
 - **Computer turns:** a short think, then each move 450 ms (× Game speed) apart, flying 400 ms. A
   pile move shows a toast ("Coach moves a pile").

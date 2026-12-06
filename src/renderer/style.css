@@ -283,6 +283,10 @@ button:disabled {
   margin-bottom: 26px;
   flex-wrap: wrap;
 }
+/* A row a setup screen hides (Blackjack's Who with Just me, Kings Corners' Draw after playing). */
+.setup-row[hidden] {
+  display: none;
+}
 
 .setup-label {
   width: 230px;
@@ -1885,6 +1889,21 @@ button:disabled {
   margin: -6px 0 18px 290px;
   font-size: 24px;
   opacity: 0.85;
+}
+
+/* Kings Corners has one more rule row than the other setups (D-138): tighter rows keep it on a 3:2 screen. */
+.kings-setup {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.kings-setup .setup-row {
+  margin-bottom: 12px;
+}
+
+.kings-setup .setup-note {
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
 .setup-note.warning {

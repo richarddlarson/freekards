@@ -4,6 +4,17 @@ What each working session did, newest first. The latest session is at the top of
 [14-roadmap.md](14-roadmap.md) ("Where we left off"); it moves here when the next session ends (D-132).
 Never edited after the fact, like the decision log.
 
+**2026-12-02 (thirteenth session):** Branch `session/2026-12-02-hero-install-steps`. Owner feedback:
+Mac users clicked the big download button at the top of the website and never saw the "Open Anyway"
+steps further down. The suggested installer's install steps now appear right under that button
+(D-135). The owner then asked for a new release so the checksums from the hardening (D-129) reach
+people: **v1.2.1** (D-136), with a "Checking a download" group on the website linking `SHA256SUMS`,
+checking steps for each system in SECURITY.md, and the README and CHANGELOG brought up to date. The
+PR was merged at the owner's request (PR #28), the v1.2.1 tag pushed, and the owner published
+v1.2.1 on 2026-12-03. The website's redeploy for the release did nothing, because the tag was on the
+same commit the merge had already deployed (D-137); a follow-up commit and a manual run of the
+`pages` workflow put v1.2.1 on the site. Nothing is waiting on the owner.
+
 **2026-12-01/02 (twelfth session, continued):** Blackjack (D-120 to D-124), Kings Corners pile dragging
 (D-125), and wider score panels (D-126) were merged as PR #21, and **v1.2.0 was released** (PR #22, published
 2026-12-01) after GitHub's Mac runners ran short twice. Then, at the owner's request, a security review and

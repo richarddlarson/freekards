@@ -252,6 +252,8 @@ export interface KingsPrefs {
   targetScore: 25 | 50 | null;
   draw: 'end' | 'start';
   mustPlay: boolean;
+  /** Draw: End of turn only. Drawing is required even after playing a card (D-138); false = optional. */
+  mustDraw: boolean;
   /** Character ids in seat order (1 to 3 of them), or null for Random. */
   opponents: string[] | null;
 }
@@ -262,6 +264,7 @@ export const DEFAULT_KINGS_PREFS: KingsPrefs = {
   targetScore: 25,
   draw: 'end',
   mustPlay: false,
+  mustDraw: false,
   opponents: null,
 };
 
@@ -537,7 +540,15 @@ function normalizeKingsPrefs(raw: unknown): KingsPrefs {
     Array.isArray(r.opponents) && r.opponents.length >= 1 && r.opponents.length <= 3 && r.opponents.every((x) => typeof x === 'string')
       ? [...r.opponents]
       : null;
-  return { difficulty, players, targetScore, draw: r.draw === 'start' ? 'start' : 'end', mustPlay: r.mustPlay === true, opponents };
+  return {
+    difficulty,
+    players,
+    targetScore,
+    draw: r.draw === 'start' ? 'start' : 'end',
+    mustPlay: r.mustPlay === true,
+    mustDraw: r.mustDraw === true,
+    opponents,
+  };
 }
 
 /** Trim, collapse spaces, and cap the length. Returns null if nothing usable remains. */

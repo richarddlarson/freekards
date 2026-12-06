@@ -34,7 +34,8 @@ build-provenance attestation ([SECURITY.md](SECURITY.md#checking-a-download)).
   - **Spades**, played with a partner, to 300 or 500 points.
   - **Rummy 500** and **Gin Rummy**, for two players.
   - **Kings Corners**, for 2 to 4 players: build down around a cross and fill the corners with
-    Kings. You choose when to draw and whether playable cards must be played.
+    Kings. You choose when to draw, whether a player who played a card must still draw, and whether
+    playable cards must be played.
   - **Five-Card Draw poker**, played with your KardCoins as chips, at three stakes from very casual
     (1-coin antes) up. Chips stack, slide, and pay out on the table.
   - **Blackjack** against the dealer, alone or with up to four of the regulars at the table, played
