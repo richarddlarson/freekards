@@ -7,7 +7,7 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, **Blackjack**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are
 playable. Coming later: more poker games.
 
-> **Status:** the current release is **v1.2.1**, a security update to v1.2.0 (which added Blackjack). Hearts, Spades, Rummy 500,
+> **Status:** the current release is **v1.3.0**, which makes the draw after playing a card optional in Kings Corners. Hearts, Spades, Rummy 500,
 > Gin Rummy, Kings Corners, Five-Card Draw, Blackjack, and five kinds of Solitaire are fully
 > playable, on Windows, Mac, and Linux. More games are coming.
 

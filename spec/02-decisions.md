@@ -158,6 +158,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-136](#d-136--v121-a-security-release-with-checksums-linked-on-the-website) v1.2.1: a security release, with checksums linked on the website
 - [D-137](#d-137--tag-releases-on-a-commit-the-website-wasnt-deployed-from) Tag releases on a commit the website wasn't deployed from
 - [D-138](#d-138--kings-corners-no-draw-needed-after-playing-a-card) Kings Corners: no draw needed after playing a card
+- [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1938,3 +1939,13 @@ entries below are in the order they were written, which is almost, but not quite
   a weaker player taking it now and then keeps Easy feeling different from Hard. With the draw optional,
   hands last longer (spec 21 §6 has the measurements). The label **Required** mirrors **Must be
   played** on the row below.
+
+## D-139 — v1.3.0: the Kings Corners optional draw
+- Date: 2026-12-06
+- Status: Accepted (the owner asked for the release; the version number chosen by the assistant)
+- Decision: Release **v1.3.0** with the Kings Corners **Draw after playing** option (D-138) and the
+  Blackjack setup's Who row hiding with Just me. The version bump rides in the session PR, and the tag
+  goes on its merge commit: the session didn't change the website, so D-137's separate release PR isn't
+  needed.
+- Why: Owner, 2026-12-06: "go ahead and merge the PR and generate a new release". A new setup option
+  is new functionality, so the minor number goes up (Semantic Versioning), not the patch number.

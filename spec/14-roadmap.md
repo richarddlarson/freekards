@@ -17,7 +17,8 @@ to draw, for Draw: End of turn only, on by default, with a button to end the tur
 beside **Draw a card** once a card is played; the computer players skip the optional draw, weaker ones
 sometimes drawing anyway (D-138). Hands now last longer by default (spec 21 §6). The setup panel's rows
 were tightened to keep it on a 3:2 screen, and hidden setup rows now really hide, which also fixes
-Blackjack's Who row with Just me. Committed locally, not pushed: waiting for the owner to play it.
+Blackjack's Who row with Just me. The owner asked to merge it (PR #30) and release it as **v1.3.0**
+(D-139), tagged on the merge commit; the owner publishes the draft release.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
