@@ -1963,7 +1963,9 @@ entries below are in the order they were written, which is almost, but not quite
   8: `electron-builder` unpacks its downloaded tools with `tar.extract({ file, cwd, strip })`, unchanged.
   Its `tar.create` is only for `.tar.*` targets, which we don't build, and `node-gyp`'s stream-style
   extract (gone in 8) only runs to rebuild native modules, which FreeKards has none of. A local Linux
-  build with an empty tool cache, and CI's five installers and Mac launch tests, check it. `tar` 8 has
+  build with an empty tool cache, and CI's five installers and Mac launch tests, check it. The owner
+  installed the CI-built Windows ARM and Linux x64 installers from PR #31 and both work (2026-12-06);
+  a Mac test by someone else is still to come, assumed fine meanwhile. `tar` 8 has
   the same BlueOak-1.0.0 license and no dependencies, so `chownr`, `minipass`, `minizlib`,
   `@isaacs/fs-minipass`, and `yallist` leave the build tree. When `electron-builder` moves to `tar` 8
   itself (version 27, R-015), the override comes out.

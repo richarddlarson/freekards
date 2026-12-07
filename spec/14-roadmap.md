@@ -15,8 +15,9 @@ remediation plan for the open Dependabot alerts, then approved all four steps. A
 tools under `electron-builder` 26. `tar` updated to 7.5.24, then overridden to 8.1.3, which fixes the
 other 13 `tar` alerts (D-140); a local Linux build with an empty tool cache passed. The `glob` alert was
 dismissed on GitHub with its reason (D-141), and R-015 tracks moving to `electron-builder` 27, which
-fixes both properly. Waiting for the owner to push and test the CI-built installers (step 2). The next
-release's CHANGELOG should list D-140 and D-141 under Changed.
+fixes both properly. Pushed as PR #31; CI passed, and the owner tested the CI-built Windows ARM and
+Linux x64 installers, which work. Someone else will test the Mac build later; assumed fine for now. The
+next release's CHANGELOG should list D-140 and D-141 under Changed.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
