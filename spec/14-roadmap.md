@@ -10,15 +10,14 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-06 (fourteenth session):** Branch `session/2026-12-06-kings-optional-draw`. The owner asked
-for a Kings Corners option where a player who played at least one card from their hand doesn't have
-to draw, for Draw: End of turn only, on by default, with a button to end the turn. Built as the
-**Draw after playing** setup row (Optional, the default, or Required) and a **Done with turn** button
-beside **Draw a card** once a card is played; the computer players skip the optional draw, weaker ones
-sometimes drawing anyway (D-138). Hands now last longer by default (spec 21 §6). The setup panel's rows
-were tightened to keep it on a 3:2 screen, and hidden setup rows now really hide, which also fixes
-Blackjack's Who row with Just me. The owner asked to merge it (PR #30) and release it as **v1.3.0**
-(D-139), tagged on the merge commit; the owner publishes the draft release.
+**2026-12-06 (fifteenth session):** Branch `session/2026-12-06-dependabot-tar`. The owner asked for a
+remediation plan for the open Dependabot alerts, then approved all four steps. All 15 were in build-only
+tools under `electron-builder` 26. `tar` updated to 7.5.24, then overridden to 8.1.3, which fixes the
+other 13 `tar` alerts (D-140); a local Linux build with an empty tool cache passed. The `glob` alert was
+dismissed on GitHub with its reason (D-141), and R-015 tracks moving to `electron-builder` 27, which
+fixes both properly. Pushed as PR #31; CI passed, and the owner tested the CI-built Windows ARM and
+Linux x64 installers, which work. Someone else will test the Mac build later; assumed fine for now. The
+next release's CHANGELOG should list D-140 and D-141 under Changed.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -326,3 +325,12 @@ About one session for a working APK, and another for polish, CI, and the spec.
 - **Details:** universal `.dmg`, ad-hoc signed, launch-tested in CI on both processors. Waiting on a
   test on a real Mac (download, Open Anyway, play with a mouse or trackpad), which the owner is
   arranging. Later: an Apple Developer ID and notarization to remove the first-run prompt (Q3).
+
+## R-015 — Move to electron-builder 27 when it is stable
+- **Status:** Idea. **Origin:** the Dependabot remediation, 2026-12-06 (D-140, D-141). The owner:
+  "please look at the dependabot alerts and show me a remediation plan", then "yes, please do all 4".
+- **Details:** `electron-builder` 27 (27.0.0-alpha.17 on 2026-12-06) moves to `tar` 8 and
+  `@electron/asar` 4 (`glob` 14), which fixes the build-only alerts that 26 can't. When a stable 27 is
+  out: update it, check the license gate and all installers in CI, remove any `tar` override from
+  `package.json` (D-140), and re-check the dismissed `glob` alert (D-141). Note that `@electron/asar` 4
+  is ESM-only and needs Node 22.12 or later.

@@ -159,6 +159,8 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-137](#d-137--tag-releases-on-a-commit-the-website-wasnt-deployed-from) Tag releases on a commit the website wasn't deployed from
 - [D-138](#d-138--kings-corners-no-draw-needed-after-playing-a-card) Kings Corners: no draw needed after playing a card
 - [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
+- [D-140](#d-140--dependabot-tar-alerts-the-build-tools-tar-updated-then-overridden-to-8) Dependabot tar alerts: the build tools' tar updated, then overridden to 8
+- [D-141](#d-141--a-build-only-glob-alert-dismissed-until-electron-builder-27) A build-only glob alert dismissed until electron-builder 27
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1949,3 +1951,43 @@ entries below are in the order they were written, which is almost, but not quite
   needed.
 - Why: Owner, 2026-12-06: "go ahead and merge the PR and generate a new release". A new setup option
   is new functionality, so the minor number goes up (Semantic Versioning), not the patch number.
+
+## D-140 — Dependabot tar alerts: the build tools' tar updated, then overridden to 8
+- Date: 2026-12-06
+- Status: Accepted (the owner approved the remediation plan)
+- Decision: Fourteen Dependabot alerts were open against `tar` 7.5.21, a build-only dependency of
+  `electron-builder` 26 (`app-builder-lib`, and `node-gyp` under `@electron/rebuild`). The lockfile
+  moves to `tar` **7.5.24**, the newest 7.x, which `electron-builder` already allows and which fixes
+  GHSA-ph3c-p786-j4rp. The other thirteen are fixed only in `tar` 8, a new API, so `package.json`
+  then **overrides `tar` to 8.1.3** for every package. The calls the build actually makes still work in
+  8: `electron-builder` unpacks its downloaded tools with `tar.extract({ file, cwd, strip })`, unchanged.
+  Its `tar.create` is only for `.tar.*` targets, which we don't build, and `node-gyp`'s stream-style
+  extract (gone in 8) only runs to rebuild native modules, which FreeKards has none of. A local Linux
+  build with an empty tool cache, and CI's five installers and Mac launch tests, check it. The owner
+  installed the CI-built Windows ARM and Linux x64 installers from PR #31 and both work (2026-12-06);
+  a Mac test by someone else is still to come, assumed fine meanwhile. `tar` 8 has
+  the same BlueOak-1.0.0 license and no dependencies, so `chownr`, `minipass`, `minizlib`,
+  `@isaacs/fs-minipass`, and `yallist` leave the build tree. When `electron-builder` moves to `tar` 8
+  itself (version 27, R-015), the override comes out.
+- Why: Owner, 2026-12-06: "please look at the dependabot alerts and show me a remediation plan", then
+  "yes, please do all 4". Nothing in the shipped app uses `tar`; it runs only on build machines, where
+  `electron-builder` unpacks the tool archives it downloads, so the risk is a tampered upstream
+  archive. Updating within 7.x changes no API and is the safe first step. The override is riskier (it
+  swaps the API under the build tools), so it went last, was checked by building, and is easy to drop:
+  if a build breaks, removing the override returns to 7.5.24, and the remaining alerts would be
+  dismissed like D-141's.
+
+## D-141 — A build-only glob alert dismissed until electron-builder 27
+- Date: 2026-12-06
+- Status: Accepted (the owner approved the remediation plan)
+- Decision: Dependabot alert #21 (`glob` ≤ 14.0.5, GHSA-c6wh-w8c3-cv3g) is **dismissed on GitHub as
+  "tolerable risk"**, with the reason written in the dismissal. `glob` 7.2.3 comes from `@electron/asar`
+  3.4.1, which `electron-builder` 26 pins exactly, and from an old `rimraf` under
+  `electron-winstaller`. The fix is in `glob` 14, which drops the callback API `@electron/asar` 3
+  uses, so it can't be overridden. The real fix is moving to **`electron-builder` 27** (which uses
+  `@electron/asar` 4 and `tar` 8) once it is stable: roadmap R-015. A build-tool alert that can't be
+  fixed or overridden is handled the same way: dismissed with its reason, and tracked in the roadmap
+  (runtimes/electron.md §Licensing and SBOM).
+- Why: The flaw needs an absolute `ignore` pattern while the folder path contains braces; our builds
+  pass neither, and `glob` never ships in the app. Leaving the alert open would hide new alerts among
+  ones nobody can act on.
