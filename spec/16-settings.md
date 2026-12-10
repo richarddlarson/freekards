@@ -2,10 +2,9 @@
 
 Status: **[Confirmed]** first version (D-053 to D-056), from roadmap R-005. Card deck added by
 D-062 (R-007). Table color added by D-086 (R-009). Commentator added by D-102 and D-106 (spec 20).
-Rearranging the hand (§2.1) added by D-142 and D-143 (R-016), **[Proposed]** until the owner has
-play-tested it. More settings will be
-added here as play-testing turns them up. Each new setting gets a decision entry, a section below,
-a default, and a repair rule.
+Rearranging the hand (§2.1) added by D-142 and D-143 (R-016), **[Confirmed]** after the owner's
+play-test. More settings will be added here as play-testing turns them up. Each new setting gets a
+decision entry, a section below, a default, and a repair rule.
 
 ## 1. The Settings panel (D-053)
 - **Belongs to the player.** Settings are stored in the active profile (spec 15), so each person on

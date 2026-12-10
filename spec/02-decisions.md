@@ -161,8 +161,8 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
 - [D-140](#d-140--dependabot-tar-alerts-the-build-tools-tar-updated-then-overridden-to-8) Dependabot tar alerts: the build tools' tar updated, then overridden to 8
 - [D-141](#d-141--a-build-only-glob-alert-dismissed-until-electron-builder-27) A build-only glob alert dismissed until electron-builder 27
-- [D-142](#d-142--rearranging-the-hand-drag-a-card-along-it-sort-puts-it-back) Rearranging the hand: drag a card along it, Sort puts it back *(proposed)*
-- [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine *(proposed)*
+- [D-142](#d-142--rearranging-the-hand-drag-a-card-along-it-sort-puts-it-back) Rearranging the hand: drag a card along it, Sort puts it back
+- [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1996,7 +1996,8 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-142 — Rearranging the hand: drag a card along it, Sort puts it back
 - Date: 2026-12-10
-- Status: Proposed (the owner asked the assistant to make the choices; to be play-tested)
+- Status: Accepted (the owner asked the assistant to make the choices, play-tested them, and accepted
+  them all on 2026-12-10)
 - Decision: The player can put the cards in their hand in any order (spec 16 §2.1, R-016):
   - **Where:** every game in which the player holds a hand: Hearts, Spades, Gin Rummy, Rummy 500,
     Kings Corners, and Five-Card Draw. Not Blackjack or solitaire.
@@ -2028,7 +2029,7 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-143 — Rummy: the player's own order is a fourth Arrange view, Mine
 - Date: 2026-12-10
-- Status: Proposed (with D-142)
+- Status: Accepted (with D-142)
 - Decision: In Gin Rummy and Rummy 500, rearranging the hand switches the Arrange button to a fourth
   view, **Mine** (spec 18 §4.3): the hand as one row in the player's order. The button then cycles
   Melds → Suit → Rank → Mine → Melds, with Mine included only while the player has an order of their

@@ -17,8 +17,8 @@ Rummy 500, Kings Corners, and Five-Card Draw: drag a card sideways along the han
 slide apart to show where it will land; new cards join beside their natural neighbours; a **Sort**
 button appears while the hand is in the player's own order (D-142, spec 16 §2.1). In the rummy games
 the order is a fourth Arrange view, **Mine** (D-143, spec 18 §4.3). Blackjack and solitaire are left
-out. The in-app rules for the six games say how. R-016 records the request. D-142 and D-143 are
-Proposed, waiting for the owner's play-test before a push.
+out. The in-app rules for the six games say how. R-016 records the request. The owner play-tested
+it and accepted D-142 and D-143; pushed for a pull request.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -337,7 +337,7 @@ About one session for a working APK, and another for polish, CI, and the spec.
   is ESM-only and needs Node 22.12 or later.
 
 ## R-016 — Rearrange the cards in your hand
-- **Status:** Done, awaiting the owner's play-test (built 2026-12-10; D-142, D-143; spec 16 §2.1,
+- **Status:** Done, accepted by the owner after a play-test (built 2026-12-10; D-142, D-143; spec 16 §2.1,
   spec 18 §4.3).
 - **Requested:** 2026-12-10, by the owner, passing on a request.
 - **Request (original wording):** "I have a request to allow users to freely rearrange their cards to
