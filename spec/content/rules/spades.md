@@ -54,4 +54,5 @@ A win earns **80** KardCoins and a loss **10**, multiplied by the difficulty (Ea
 
 - **Bidding:** on your turn the bid panel shows everyone's bids so far and a suggested bid. Tap a number (or **Nil**), then tap **Bid** to confirm.
 - **Playing:** each player's badge shows their bid and the tricks they have won. On your turn, cards you can't play are dimmed. Tap a card to play it, or drag it up onto the table.
+- **Your own order:** drag a card sideways along your hand and let go where you want it; the other cards make room. **Sort** puts them back in order. Each new hand starts sorted.
 - **☰** (or the Esc key) pauses the game. The **?** button opens these rules.

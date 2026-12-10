@@ -56,4 +56,5 @@ A game to 50 points pays **1.5 times** as much, and a one-hand game **half**. Ea
 - **Tap** a foundation pile to move it onto another pile; if there's a choice, tap one of the glowing places.
 - **Draw a card** (or tap the stock) ends your turn. When the stock is empty, or you drew at the start of your turn, the button reads **End turn**.
 - When drawing after playing is optional, a **Done with turn** button appears once you have played a card. It ends your turn without drawing.
+- **Your own order:** drag a card sideways along your hand and let go where you want it; the other cards make room. **Sort** puts them back in order. Each new hand starts sorted.
 - The score panel shows how many cards each player holds. **☰** (or the Esc key) pauses the game, and the **?** button opens these rules.

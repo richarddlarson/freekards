@@ -138,6 +138,9 @@ least the minimum. Leaving returns everyone's chips. Chips are saved after every
   Opponents' cards are face-down fans at their edge, as in Hearts.
 - **The player's cards:** five face-up cards along the bottom, centers **150** apart, sorted by rank
   (the Card order setting decides the direction), then suit. A card chosen to throw away lifts **44**.
+  The player can drag a card sideways to rearrange them at any time from the deal until they fold
+  (spec 16 §2.1, D-142); drawn cards join next to their neighbours in rank order. The **Sort** button
+  sits **110** left of the "You" plate (the player's action tag is above the plate).
 - **Chip stacks** (each player's chips) with the amount under them: the player's **600** right of the
   center and **88** below the hand's center line, with no amount under it (the chip meter shows it); West's and East's **230** below their portrait and **60** toward the
   center (clear of their cards and nameplates); North's **235** left of the portrait and **50** below

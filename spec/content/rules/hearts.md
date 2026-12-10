@@ -51,4 +51,5 @@ You earn KardCoins for where you finish: **100** for 1st, **40** for 2nd, **15**
 
 - **Passing:** tap 3 cards to lift them (tap again to put one back), then tap the **Pass** button.
 - **Playing:** on your turn, cards you can't play are dimmed. Tap a card to play it, or drag it up onto the table. Your **Card response** setting decides how quickly a touch plays a card.
+- **Your own order:** drag a card sideways along your hand and let go where you want it; the other cards make room. **Sort** puts them back in order. Each new hand starts sorted.
 - **☰** (or the Esc key) pauses the game. The **?** button opens these rules.

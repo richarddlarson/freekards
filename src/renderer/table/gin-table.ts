@@ -125,6 +125,11 @@ export class GinTable extends RummyTable {
     return out;
   }
 
+  /** At the reveal the hand is spread into melds; it can't be rearranged then (D-142). */
+  protected override handShown(): boolean {
+    return this.reveal === 0;
+  }
+
   protected cardTapped(card: Card): void {
     const s = this.state;
     if (!this.choose) return;

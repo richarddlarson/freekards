@@ -62,6 +62,7 @@ A win earns **80** KardCoins and a loss **10**, multiplied by the difficulty (Ea
 ## Playing on this table
 
 - Your hand is grouped into melds and leftover cards. The **Arrange** button switches between Melds, Suit, and Rank.
+- **Your own order:** drag a card sideways along your hand and let go where you want it. The hand then shows your order, and the button reads **Arrange: Mine**; tap it to go back to Melds, Suit, or Rank and on round to Mine again. Each new hand starts in the view you had before.
 - **Drawing:** tap the stock or the top discard to take it. Tap a card lower in the pile to take it and everything above it; you'll be asked to confirm.
 - **Melding:** tap cards to select them, then tap **Meld** or **Lay off**. A card you must use glows gold until you play it.
 - **Discarding:** select one card and tap **Discard**, or drag it onto the discard pile.

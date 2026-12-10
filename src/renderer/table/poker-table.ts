@@ -7,6 +7,7 @@
  */
 import {
   dialogue,
+  handOrder,
   layout,
   poker,
   pokerLayout,
@@ -21,6 +22,7 @@ import { preloadChipImages } from '../content.js';
 import { h, onTap } from '../stage.js';
 import { audio } from '../audio.js';
 import { CardSprite } from './card-sprite.js';
+import { HandArranger, REORDER_SLIDE } from './hand-arranger.js';
 import { ChipPile, flyChips } from './chips.js';
 import { ChipMeter } from './chip-meter.js';
 import { Cancelled, T, TableBase, type TableOptions } from './table-base.js';
@@ -78,6 +80,19 @@ export interface PokerTableOptions extends TableOptions {
 
 type Choice = { kind: BetKind } | { discards: Card[] };
 
+/** A press on one of the player's cards: a tap (throw away or keep), or a drag to a new place (D-142). */
+interface Gesture {
+  pointerId: number;
+  card: Card;
+  start: layout.Point;
+  grab: layout.Point;
+  dragging: boolean;
+  /** The press already acted (Card response: Instant); release does nothing. */
+  handled: boolean;
+  /** Undoes the press's throw-away choice if the press turns into a drag. */
+  undo: (() => void) | null;
+}
+
 export class PokerTable extends TableBase {
   protected readonly rulesGame = 'five-card-draw' as const;
   private state: DrawState;
@@ -97,6 +112,9 @@ export class PokerTable extends TableBase {
   /** Cards the player chose to throw away. */
   private readonly selected = new Set<Card>();
   private drawing = false;
+  /** The player's own order for their hand (D-142). */
+  private readonly arranger = new HandArranger(() => void this.syncCards(this.response().resort));
+  private gesture: Gesture | null = null;
   private choose: ((c: Choice) => void) | null = null;
   /** The stacks are built at the start (D-095); until then they stay empty. */
   private stacksBuilt = false;
@@ -174,14 +192,11 @@ export class PokerTable extends TableBase {
     this.chipLayer.append(this.dealerButton);
     this.actionBar.hidden = true;
     this.root.append(this.actionBar);
-    const tapEvent = () => (this.response().tapOn === 'press' ? 'pointerdown' : 'pointerup');
-    for (const type of ['pointerdown', 'pointerup'] as const) {
-      this.cardLayer.addEventListener(type, (e) => {
-        if (type !== tapEvent() || (e.pointerType === 'mouse' && e.button !== 0)) return;
-        const card = (e.target as HTMLElement).closest<HTMLElement>('.card')?.dataset['card'] as Card | undefined;
-        if (card) this.cardTapped(card);
-      });
-    }
+    this.cardLayer.addEventListener('pointerdown', (e) => this.onPointerDown(e));
+    this.cardLayer.addEventListener('pointermove', (e) => this.onPointerMove(e));
+    this.cardLayer.addEventListener('pointerup', (e) => this.onPointerUp(e));
+    this.cardLayer.addEventListener('pointercancel', () => this.cancelGesture());
+    this.root.append(this.arranger.sortBtn);
     this.syncChips();
   }
 
@@ -189,6 +204,8 @@ export class PokerTable extends TableBase {
     this.pl = pokerLayout.pokerLayout(this.stage.vp);
     const L = this.pl;
     this.place(this.youPlate, L.you);
+    // Left of the "You" plate: the player's action tag sits above it (D-142).
+    this.place(this.arranger.sortBtn, { x: L.you.x - PL.sortButtonLeft, y: L.you.y });
     this.place(this.actionBar, L.actionBar);
     this.place(this.meter.el, L.meter);
     for (const s of SEATS) {
@@ -217,6 +234,7 @@ export class PokerTable extends TableBase {
   protected override settingsChanged(): void {
     const deck = this.prefs().cardDeck;
     for (const sp of this.sprites.values()) sp.setDeck(deck);
+    this.arranger.checkSetting(this.prefs().cardOrder);
     void this.syncCards(this.response().resort);
   }
 
@@ -394,6 +412,92 @@ export class PokerTable extends TableBase {
     void this.syncCards(this.response().passToggle);
   }
 
+  // ------------------------------------------------------------------ touch, pen, and mouse
+
+  private toLogical(e: PointerEvent): layout.Point {
+    const r = this.stage.el.getBoundingClientRect();
+    const k = this.stage.vp.scale;
+    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };
+  }
+
+  /** The player still holds cards that can be moved around (dealt, not folded). */
+  private canArrange(card: Card): boolean {
+    const s = this.state;
+    return this.arranger.enabled && s.inHand[0]! && !s.folded[0] && s.hands[0]!.includes(card);
+  }
+
+  private onPointerDown(e: PointerEvent): void {
+    if (this.gesture || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const card = (e.target as HTMLElement).closest<HTMLElement>('.card')?.dataset['card'] as Card | undefined;
+    const sp = card ? this.sprites.get(card) : undefined;
+    if (!card || !sp || !this.state.hands[0]!.includes(card)) return;
+    const at = this.toLogical(e);
+    const g: Gesture = {
+      pointerId: e.pointerId,
+      card,
+      start: at,
+      grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
+      dragging: false,
+      handled: false,
+      undo: null,
+    };
+    this.gesture = g;
+    try {
+      this.cardLayer.setPointerCapture(e.pointerId);
+    } catch {
+      /* the gesture still works without capture */
+    }
+    if (this.response().tapOn === 'press') {
+      g.handled = true;
+      const was = this.selected.has(card);
+      this.cardTapped(card);
+      if (this.selected.has(card) !== was) g.undo = () => this.cardTapped(card);
+    }
+  }
+
+  private onPointerMove(e: PointerEvent): void {
+    const g = this.gesture;
+    if (!g || g.pointerId !== e.pointerId) return;
+    const at = this.toLogical(e);
+    if (!g.dragging) {
+      if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart || !this.canArrange(g.card)) return;
+      g.dragging = true;
+      g.undo?.();
+      g.undo = null;
+      this.arranger.start(g.card);
+      this.sprites.get(g.card)?.setZ(100);
+    }
+    const place = { x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 };
+    this.sprites.get(g.card)?.jumpTo(place);
+    if (this.arranger.hover(this.reorderSlot(place))) void this.syncCards(REORDER_SLIDE);
+  }
+
+  /** The slot a card dragged to `p` would land in, or null if it is held up out of the hand. */
+  private reorderSlot(p: layout.Point): number | null {
+    if (this.pl.handY - p.y >= layout.LAYOUT.dragPlayRise) return null;
+    const n = this.state.hands[0]!.length;
+    const xs = Array.from({ length: n }, (_, i) => pokerLayout.playerCardPlacement(this.pl, i, n, false).x);
+    return handOrder.nearestSlot(xs, p.x);
+  }
+
+  private onPointerUp(e: PointerEvent): void {
+    const g = this.gesture;
+    if (!g || g.pointerId !== e.pointerId) return;
+    this.gesture = null;
+    if (!g.dragging) {
+      if (!g.handled) this.cardTapped(g.card);
+      return;
+    }
+    if (this.arranger.drop(this.sortedHand(), this.prefs().cardOrder)) audio.play('card.select');
+    void this.syncCards(this.response().resort);
+  }
+
+  private cancelGesture(): void {
+    this.gesture = null;
+    this.arranger.cancel();
+    void this.syncCards(this.response().resort);
+  }
+
   private pick(c: Choice): void {
     const f = this.choose;
     this.choose = null;
@@ -420,11 +524,16 @@ export class PokerTable extends TableBase {
   // ------------------------------------------------------------------ cards
 
   /** The player's cards in display order: by rank (Card order decides the direction), then suit. */
-  private playerOrder(): Card[] {
+  private sortedHand(): Card[] {
     const dir = this.prefs().cardOrder === 'low-right' ? -1 : 1;
     return [...this.state.hands[0]!].sort(
       (a, b) => dir * (rankOf(a) - rankOf(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)),
     );
+  }
+
+  /** The player's cards as shown: the automatic order, or the player's own (D-142). */
+  private playerOrder(): Card[] {
+    return this.arranger.order(this.sortedHand());
   }
 
   /** Where a seat's cards belong now: the player's along the bottom, opponents' as face-down fans. */
@@ -437,13 +546,14 @@ export class PokerTable extends TableBase {
     const moves: Promise<void>[] = [];
     const s = this.state;
     const shown = s.phase === 'hand_over' ? s.lastHand?.shown : null;
+    const held = this.gesture?.dragging ? this.gesture.card : null;
     for (const seat of SEATS) {
       if (!s.inHand[seat] || s.folded[seat]) continue;
       const shownHand = seat !== 0 ? shown?.find((x) => x.seat === seat) : undefined;
       const cards = seat === 0 ? this.playerOrder() : s.hands[seat]!;
       cards.forEach((c, i) => {
         const sp = this.sprites.get(c);
-        if (!sp) return;
+        if (!sp || c === held) return;
         sp.setZ(10 + seat * 10 + i);
         const to = shownHand ? pokerLayout.shownCardPlacement(this.pl, seat, i, cards.length) : this.handSpot(seat, i, cards.length, c);
         moves.push(sp.moveTo(to, { duration: this.ms(duration) }));
@@ -543,6 +653,8 @@ export class PokerTable extends TableBase {
           for (const sp of this.sprites.values()) sp.remove();
           this.sprites.clear();
           this.selected.clear();
+          this.arranger.reset();
+          this.arranger.enabled = false;
           for (const seat of SEATS) {
             this.setTag(seat, null);
             this.showLabels[seat]!.hidden = true;
@@ -630,6 +742,7 @@ export class PokerTable extends TableBase {
     await Promise.all(moves);
     this.guard();
     if (s.inHand[0]) for (const c of s.hands[0]!) this.sprites.get(c)!.setFaceUp(true);
+    this.arranger.enabled = s.inHand[0]! && !this.opts.autoplay;
     await this.sleep(200);
   }
 

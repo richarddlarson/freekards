@@ -4,9 +4,10 @@
  * Every card has a sprite for the whole hand; after each action every card moves to its place for
  * the new state. Game state is only changed through engine actions.
  */
-import { DISPLAY_SUIT_ORDER, dialogue, kings, kingsLayout, layout, suitOf, type Card, type profile } from '../../logic/index.js';
+import { DISPLAY_SUIT_ORDER, dialogue, handOrder, kings, kingsLayout, layout, suitOf, type Card, type profile } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
+import { HandArranger, REORDER_SLIDE } from './hand-arranger.js';
 import { audio } from '../audio.js';
 import { Cancelled, DIFFICULTY_NAMES, T, TableBase, type AwardView, type TableOptions } from './table-base.js';
 import { cardName } from './gin-table.js';
@@ -51,6 +52,10 @@ interface Gesture {
   start: layout.Point;
   grab: layout.Point;
   dragging: boolean;
+  /** The press already acted (Card response: Instant); release does nothing. */
+  handled: boolean;
+  /** A dragged hand card that can be played: dropping it on a glowing pile plays it. */
+  play: boolean;
   /** Dragging a whole foundation pile (D-125): which one, and where its anchor sits relative to the pointer. */
   pile: PileIndex | null;
   pileGrab: layout.Point;
@@ -72,6 +77,8 @@ export class KingsTable extends TableBase {
   private targets = new Set<PileIndex>();
   private reveal = false;
   private gesture: Gesture | null = null;
+  /** The player's own order for their hand (D-142). */
+  private readonly arranger = new HandArranger(() => void this.sync(this.response().resort));
   private readonly rows: { name: HTMLElement; cards: HTMLElement; score: HTMLElement }[] = [];
   private readonly scoreInfo = h('div', 'score-info');
   private readonly stats = { handsWon: 0, kingsCornered: 0 };
@@ -143,12 +150,13 @@ export class KingsTable extends TableBase {
     this.cardLayer.addEventListener('pointermove', (e) => this.onPointerMove(e));
     this.cardLayer.addEventListener('pointerup', (e) => this.onPointerUp(e));
     this.cardLayer.addEventListener('pointercancel', () => this.cancelGesture());
-    this.root.append(this.actionBar);
+    this.root.append(this.actionBar, this.arranger.sortBtn);
   }
 
   protected relayoutTable(): void {
     this.kl = kingsLayout.kingsLayout(this.stage.vp);
     this.place(this.youPlate, this.kl.you);
+    this.place(this.arranger.sortBtn, { x: this.kl.you.x, y: this.kl.you.y - layout.LAYOUT.sortButtonAbove });
     this.place(this.actionBar, this.kl.actionBar);
     this.slots.forEach((slot, p) => this.place(slot, this.kl.piles[p]!));
     // Toasts sit in the gap between the stock and the south pile.
@@ -159,6 +167,7 @@ export class KingsTable extends TableBase {
   protected override settingsChanged(): void {
     const deck = this.prefs().cardDeck;
     for (const sp of this.sprites.values()) sp.setDeck(deck);
+    this.arranger.checkSetting(this.prefs().cardOrder);
     void this.sync(this.response().resort);
   }
 
@@ -212,7 +221,7 @@ export class KingsTable extends TableBase {
         out.set(c, { p: chosen ? { ...at, y: at.y - 18 } : at, up: true, z: 100 + i });
       });
     });
-    const hand = this.sortedHand();
+    const hand = this.arranger.order(this.sortedHand());
     const lifted = this.selection && 'card' in this.selection ? this.selection.card : null;
     hand.forEach((c, i) => out.set(c, { p: layout.handPlacement(this.lay, 0, i, hand.length, c === lifted), up: true, z: 400 + i }));
     for (let p = 1; p < s.players; p++) {
@@ -227,10 +236,11 @@ export class KingsTable extends TableBase {
   private sync(duration: number, stagger = 0): Promise<unknown> {
     const spots = this.layoutCards();
     const moves: Promise<void>[] = [];
+    const held = this.gesture?.dragging && this.gesture.pile === null ? this.gesture.card : null;
     let k = 0;
     for (const [card, spot] of spots) {
       const sp = this.sprites.get(card);
-      if (!sp) continue;
+      if (!sp || card === held) continue;
       sp.setZ(spot.z);
       sp.setFaceUp(spot.up);
       moves.push(sp.moveTo(spot.p, { duration: this.ms(duration), delay: stagger ? this.ms(k++ * stagger) : 0 }));
@@ -264,6 +274,8 @@ export class KingsTable extends TableBase {
   private async deal(): Promise<void> {
     this.reveal = false;
     this.clearSelection();
+    this.arranger.reset();
+    this.arranger.enabled = false;
     this.apply({ type: 'deal' });
     this.resetSprites();
     const s = this.state;
@@ -284,6 +296,7 @@ export class KingsTable extends TableBase {
     await Promise.all(moves);
     this.guard();
     await this.sync(T.resort);
+    this.arranger.enabled = !this.opts.autoplay;
     await this.sleep(300);
   }
 
@@ -500,13 +513,20 @@ export class KingsTable extends TableBase {
     const sp = card ? this.sprites.get(card) : undefined;
     if (!card || !sp) return;
     const at = this.toLogical(e);
-    if (this.response().tapOn === 'press') return this.cardTapped(card);
+    const instant = this.response().tapOn === 'press';
+    if (instant) {
+      // The press acts at once; a hand card it didn't play can still be dragged to a new place (D-142).
+      this.cardTapped(card);
+      if (!this.state.hands[0]!.includes(card) || !this.arranger.enabled) return;
+    }
     this.gesture = {
       pointerId: e.pointerId,
       card,
       start: at,
       grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
       dragging: false,
+      handled: instant,
+      play: false,
       pile: null,
       pileGrab: { x: 0, y: 0 },
     };
@@ -523,19 +543,25 @@ export class KingsTable extends TableBase {
     const at = this.toLogical(e);
     if (!g.dragging) {
       if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart) return;
-      if (!this.choose) return;
       if (this.state.hands[0]!.includes(g.card)) {
-        const targets = kings
-          .legalPlays(this.state, 0)
-          .filter((x) => x.card === g.card)
-          .map((x) => x.pile);
-        if (targets.length === 0) return;
+        const targets = this.choose
+          ? kings
+              .legalPlays(this.state, 0)
+              .filter((x) => x.card === g.card)
+              .map((x) => x.pile)
+          : [];
+        if (targets.length === 0 && !this.arranger.enabled) return;
         g.dragging = true;
-        this.selection = { card: g.card };
-        this.targets = new Set(targets);
-        this.showTargets();
+        if (targets.length > 0) {
+          g.play = true;
+          this.selection = { card: g.card };
+          this.targets = new Set(targets);
+          this.showTargets();
+        }
+        if (this.arranger.enabled) this.arranger.start(g.card);
         this.sprites.get(g.card)?.setZ(900);
       } else {
+        if (!this.choose || g.handled) return;
         // A foundation pile that can move: the whole pile follows the pointer (D-125).
         const p = this.state.piles.findIndex((pile) => pile.includes(g.card));
         if (p < 0) return;
@@ -565,14 +591,27 @@ export class KingsTable extends TableBase {
       });
       return;
     }
-    this.sprites.get(g.card)?.jumpTo({ x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 });
+    const place = { x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 };
+    this.sprites.get(g.card)?.jumpTo(place);
+    if (this.arranger.drag && this.arranger.hover(this.reorderSlot(place))) void this.sync(REORDER_SLIDE);
+  }
+
+  /** The slot a hand card dragged to `p` would land in, or null if it is held up out of the hand (D-142). */
+  private reorderSlot(p: layout.Point): number | null {
+    if (layout.handPlacement(this.lay, 0, 0, 1).y - p.y >= layout.LAYOUT.dragPlayRise) return null;
+    const n = this.state.hands[0]!.length;
+    const xs = Array.from({ length: n }, (_, i) => layout.handPlacement(this.lay, 0, i, n).x);
+    return handOrder.nearestSlot(xs, p.x);
   }
 
   private onPointerUp(e: PointerEvent): void {
     const g = this.gesture;
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
-    if (!g.dragging) return this.cardTapped(g.card);
+    if (!g.dragging) {
+      if (!g.handled) this.cardTapped(g.card);
+      return;
+    }
     if (g.pile !== null) {
       // Dropped near a glowing pile: move there; anywhere else: the pile goes back.
       const at = this.toLogical(e);
@@ -584,15 +623,22 @@ export class KingsTable extends TableBase {
     }
     const sp = this.sprites.get(g.card);
     const pile = sp ? kingsLayout.pileAt(this.kl, sp.place) : null;
-    if (pile !== null && this.targets.has(pile)) return this.pick({ type: 'play', player: 0, card: g.card, pile });
-    this.clearSelection();
-    this.afterSelect();
+    if (g.play && this.choose && pile !== null && this.targets.has(pile)) {
+      this.arranger.cancel();
+      return this.pick({ type: 'play', player: 0, card: g.card, pile });
+    }
+    if (this.arranger.drag && this.arranger.drop(this.sortedHand(), this.prefs().cardOrder)) audio.play('card.select');
+    if (g.play) {
+      this.clearSelection();
+      this.afterSelect();
+    } else void this.sync(this.response().resort);
   }
 
   private cancelGesture(): void {
-    const dragged = this.gesture?.dragging;
+    const played = this.gesture?.dragging && this.gesture.play;
     this.gesture = null;
-    if (dragged) {
+    this.arranger.cancel();
+    if (played) {
       this.clearSelection();
       this.refreshActions();
     }

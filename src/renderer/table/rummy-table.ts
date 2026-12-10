@@ -5,16 +5,17 @@
  * after each action the game lays all cards out again (`layoutCards`) and the sprites fly there.
  * Gin Rummy and Rummy 500 subclass it. Game state is only changed through engine actions.
  */
-import { DISPLAY_SUIT_ORDER, layout, rankOf, type rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
+import { DISPLAY_SUIT_ORDER, handOrder, layout, rankOf, type rummy, rummyLayout, suitOf, type Card } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
+import { HandArranger, REORDER_SLIDE } from './hand-arranger.js';
 import { audio } from '../audio.js';
 import { TableBase, T, type TableOptions } from './table-base.js';
 
-/** How the player's hand is arranged (spec 18 §4.3). */
-export type Arrange = 'melds' | 'suit' | 'rank';
-const ARRANGE_NEXT: Record<Arrange, Arrange> = { melds: 'suit', suit: 'rank', rank: 'melds' };
-const ARRANGE_NAME: Record<Arrange, string> = { melds: 'Melds', suit: 'Suit', rank: 'Rank' };
+/** How the player's hand is arranged (spec 18 §4.3); 'mine' is the player's own order (D-142). */
+export type Arrange = 'melds' | 'suit' | 'rank' | 'mine';
+type View = Exclude<Arrange, 'mine'>;
+const ARRANGE_NAME: Record<Arrange, string> = { melds: 'Melds', suit: 'Suit', rank: 'Rank', mine: 'Mine' };
 
 /** Where one card should be: placement, face up or down, and stacking order. */
 export interface CardSpot {
@@ -36,7 +37,12 @@ interface Gesture {
   start: layout.Point;
   grab: layout.Point;
   dragging: boolean;
+  /** The press already acted (Instant, or Quick on a hand card); release does nothing. */
   handled: boolean;
+  /** Dropping this card on the discard pile discards it. */
+  discard: boolean;
+  /** Undoes the press's selection if the press turns into a drag to rearrange the hand. */
+  undo: (() => void) | null;
 }
 
 /** Ace-low rank for sorting rummy hands. */
@@ -48,6 +54,12 @@ export abstract class RummyTable extends TableBase {
   /** Cards the player has selected (lifted) in their hand. */
   protected readonly lifted = new Set<Card>();
   protected arrange: Arrange = 'melds';
+  /** The view to go back to when the player's own order is forgotten (a new deal). */
+  private lastView: View = 'melds';
+  /** The player's own order (D-142); the Arrange button stands in for the Sort button. */
+  private readonly arranger = new HandArranger(() => undefined);
+  /** While a card is dragged along a grouped hand: the groups have been flattened into one row. */
+  private flatPreview = false;
   private readonly actionBar = h('div', 'rummy-actions');
   private readonly arrangeBtn = h('button', 'choice arrange-button');
   private gesture: Gesture | null = null;
@@ -88,7 +100,15 @@ export abstract class RummyTable extends TableBase {
     this.root.classList.add('rummy-table');
     this.actionBar.hidden = true;
     onTap(this.arrangeBtn, () => {
-      this.arrange = ARRANGE_NEXT[this.arrange];
+      // Melds → Suit → Rank → (Mine, if the player has made an order of their own) → Melds.
+      const next: Record<Arrange, Arrange> = {
+        melds: 'suit',
+        suit: 'rank',
+        rank: this.arranger.isCustom ? 'mine' : 'melds',
+        mine: 'melds',
+      };
+      this.arrange = next[this.arrange];
+      if (this.arrange !== 'mine') this.lastView = this.arrange;
       this.updateArrangeButton();
       audio.play('card.select');
       void this.sync(this.response().resort);
@@ -108,7 +128,7 @@ export abstract class RummyTable extends TableBase {
   protected relayoutTable(): void {
     this.rl = rummyLayout.tableLayout(this.stage.vp, this.game);
     this.place(this.youPlate, this.rl.you);
-    this.place(this.arrangeBtn, { x: this.rl.you.x, y: this.rl.you.y - 92 });
+    this.place(this.arrangeBtn, { x: this.rl.you.x, y: this.rl.you.y - layout.LAYOUT.sortButtonAbove });
     this.place(this.actionBar, this.rl.actionBar);
     // Toasts sit just below the stock and discard pile, clear of both meld rows.
     this.place(this.toast, { x: this.rl.center.x, y: this.rl.center.y + rummyLayout.RUMMY_LAYOUT.toastBelow });
@@ -118,7 +138,22 @@ export abstract class RummyTable extends TableBase {
   protected override settingsChanged(): void {
     const deck = this.prefs().cardDeck;
     for (const sp of this.sprites.values()) sp.setDeck(deck);
+    this.arranger.checkSetting(this.prefs().cardOrder);
+    this.leaveMineIfEmpty();
     void this.sync(this.response().resort);
+  }
+
+  /** Without an order of the player's own, the Mine view goes back to the last other view. */
+  private leaveMineIfEmpty(): void {
+    if (this.arrange === 'mine' && !this.arranger.isCustom) {
+      this.arrange = this.lastView;
+      this.updateArrangeButton();
+    }
+  }
+
+  /** Whether the player's hand is laid out in its row (not spread into melds for scoring). */
+  protected handShown(): boolean {
+    return true;
   }
 
   /** Show a prompt and buttons above the hand, or hide the bar (null). */
@@ -138,19 +173,29 @@ export abstract class RummyTable extends TableBase {
 
   // ------------------------------------------------------------------ layout helpers for subclasses
 
-  /** The player's hand in display groups, by the current arrangement (spec 18 §4.3). */
+  /**
+   * The player's hand in display groups, by the current arrangement (spec 18 §4.3). The player's own
+   * order is one row; a card being dragged to a new place shows there, in one row (D-142).
+   */
   protected handGroups(hand: readonly Card[]): Card[][] {
+    if (this.arrange === 'mine') return [this.arranger.order(this.viewGroups(hand, 'suit').flat())];
+    const view = this.viewGroups(hand, this.arrange);
+    if (this.flatPreview && this.arranger.drag?.index != null) return [this.arranger.order(view.flat(), false)];
+    return view;
+  }
+
+  private viewGroups(hand: readonly Card[], arrange: View): Card[][] {
     const order = this.prefs().cardOrder === 'low-right' ? -1 : 1;
     const bySuit = (a: Card, b: Card) =>
       DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)) || order * (lowRank(a) - lowRank(b));
-    if (this.arrange === 'rank') {
+    if (arrange === 'rank') {
       return [
         [...hand].sort(
           (a, b) => order * (lowRank(a) - lowRank(b)) || DISPLAY_SUIT_ORDER.indexOf(suitOf(a)) - DISPLAY_SUIT_ORDER.indexOf(suitOf(b)),
         ),
       ];
     }
-    if (this.arrange === 'suit') {
+    if (arrange === 'suit') {
       return DISPLAY_SUIT_ORDER.map((s) => hand.filter((c) => suitOf(c) === s).sort(bySuit));
     }
     const a = this.arrangement(hand);
@@ -193,6 +238,10 @@ export abstract class RummyTable extends TableBase {
     for (const sp of this.sprites.values()) sp.remove();
     this.sprites.clear();
     this.lifted.clear();
+    this.arranger.reset();
+    this.arranger.enabled = false;
+    this.flatPreview = false;
+    this.leaveMineIfEmpty();
     const at: layout.Placement = { ...this.rl.stock, rot: 0, scale: rummyLayout.RUMMY_LAYOUT.pileScale };
     for (const c of cards) this.sprites.set(c, new CardSprite(c, this.cardLayer, at, this.prefs().cardDeck));
   }
@@ -201,10 +250,11 @@ export abstract class RummyTable extends TableBase {
   protected sync(duration: number, opts: { stagger?: number; only?: ReadonlySet<Card> } = {}): Promise<unknown> {
     const spots = this.layoutCards();
     const moves: Promise<void>[] = [];
+    const held = this.gesture?.dragging ? this.gesture.card : null;
     let k = 0;
     for (const [card, spot] of spots) {
       const sp = this.sprites.get(card);
-      if (!sp) continue;
+      if (!sp || card === held) continue;
       if (opts.only && !opts.only.has(card)) continue;
       sp.setZ(spot.z);
       sp.setFaceUp(spot.up);
@@ -230,6 +280,7 @@ export abstract class RummyTable extends TableBase {
     await Promise.all(moves);
     this.guard();
     await this.sync(T.resort);
+    this.arranger.enabled = !this.base.autoplay;
     await this.sleep(250);
   }
 
@@ -254,6 +305,8 @@ export abstract class RummyTable extends TableBase {
       grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
       dragging: false,
       handled: false,
+      discard: false,
+      undo: null,
     };
     this.gesture = g;
     try {
@@ -262,42 +315,103 @@ export abstract class RummyTable extends TableBase {
       /* the gesture still works without capture */
     }
     const r = this.response();
+    const inHand = this.hand(0).includes(card);
     // Instant acts on press; Quick lifts a hand card on press (spec 16 §3).
-    if (r.tapOn === 'press' || (r.liftOnPress && this.hand(0).includes(card) && !this.canDragToDiscard(card))) {
+    if (r.tapOn === 'press' || (r.liftOnPress && inHand && !this.canDragToDiscard(card))) {
       g.handled = true;
+      const was = this.lifted.has(card);
       this.cardTapped(card);
+      if (inHand && this.lifted.has(card) !== was) g.undo = () => this.cardTapped(card);
     }
   }
 
   private onPointerMove(e: PointerEvent): void {
     const g = this.gesture;
-    if (!g || g.pointerId !== e.pointerId || g.handled) return;
+    if (!g || g.pointerId !== e.pointerId) return;
     const at = this.toLogical(e);
     if (!g.dragging) {
       if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart) return;
-      if (!this.hand(0).includes(g.card) || !this.canDragToDiscard(g.card)) return;
+      if (!this.hand(0).includes(g.card)) return;
+      const discard = !g.handled && this.canDragToDiscard(g.card);
+      const arrange = this.arranger.enabled && this.handShown();
+      if (!discard && !arrange) return;
       g.dragging = true;
+      g.discard = discard;
+      g.undo?.();
+      g.undo = null;
+      if (arrange) this.arranger.start(g.card);
       this.sprites.get(g.card)?.setZ(900);
     }
-    this.sprites.get(g.card)?.jumpTo({ x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 });
+    const place = { x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 };
+    this.sprites.get(g.card)?.jumpTo(place);
+    const d = this.arranger.drag;
+    if (!d) return;
+    const index = this.reorderSlot(place);
+    if (!this.arranger.hover(index)) return;
+    if (index === null) this.flatPreview = false;
+    else if (this.arrange !== 'mine' && this.viewGroups(this.hand(0), this.arrange).flat().indexOf(d.card) !== index)
+      this.flatPreview = true;
+    void this.sync(REORDER_SLIDE);
+  }
+
+  /**
+   * The slot a hand card dragged to `p` would land in, or null if it is held up out of the hand row
+   * (D-142). Slots are the cards' places as the hand is shown now.
+   */
+  private reorderSlot(p: layout.Point): number | null {
+    const groups = this.handGroups(this.hand(0));
+    const places = rummyLayout.groupedHandPlacements(this.rl, groups, new Set());
+    const flat = groups.flat();
+    if (flat.length === 0 || places.get(flat[0]!)!.y - p.y >= layout.LAYOUT.dragPlayRise) return null;
+    return handOrder.nearestSlot(
+      flat.map((c) => places.get(c)!.x),
+      p.x,
+    );
   }
 
   private onPointerUp(e: PointerEvent): void {
     const g = this.gesture;
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
-    if (g.handled) return;
     if (!g.dragging) {
-      this.cardTapped(g.card);
+      if (!g.handled) this.cardTapped(g.card);
       return;
     }
     const sp = this.sprites.get(g.card);
-    if (sp && this.canDragToDiscard(g.card) && this.overDiscard(sp.place)) this.droppedOnDiscard(g.card);
-    else void this.sync(this.response().resort);
+    if (sp && g.discard && this.canDragToDiscard(g.card) && this.overDiscard(sp.place)) {
+      this.endArranging(false);
+      this.droppedOnDiscard(g.card);
+      return;
+    }
+    if (this.endArranging(true)) audio.play('card.select');
+    void this.sync(this.response().resort);
+  }
+
+  /** Finish a drag along the hand: keep the new order (switching to the Mine view) or forget it. */
+  private endArranging(keep: boolean): boolean {
+    const flat = this.flatPreview;
+    this.flatPreview = false;
+    if (!this.arranger.drag) return false;
+    const opts = { keepIfSorted: true };
+    let changed = false;
+    if (!keep) this.arranger.cancel();
+    else if (this.arrange === 'mine')
+      changed = this.arranger.drop(this.viewGroups(this.hand(0), 'suit').flat(), this.prefs().cardOrder, opts);
+    else if (flat) {
+      const view = this.arrange;
+      changed = this.arranger.drop(this.viewGroups(this.hand(0), view).flat(), this.prefs().cardOrder, { ...opts, useCustom: false });
+      if (changed) {
+        this.lastView = view;
+        this.arrange = 'mine';
+        this.updateArrangeButton();
+      }
+    } else this.arranger.cancel();
+    return changed;
   }
 
   private cancelGesture(): void {
     this.gesture = null;
+    this.endArranging(false);
     void this.sync(this.response().resort);
   }
 

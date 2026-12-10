@@ -180,6 +180,12 @@ export class SpadesTable extends TrickTable<spades.SpadesEvent> {
     for (const team of [0, 1] as const) this.teamRows[team]!.row.classList.toggle('turn', seat !== null && spades.teamOf(seat) === team);
   }
 
+  /** Above the bid badge, which sits just above the "You" plate (D-142). */
+  protected override sortButtonSpot(): layout.Point {
+    const you = this.youPlateSpot();
+    return { x: you.x, y: you.y - 52 - 66 };
+  }
+
   protected override relayoutExtras(): void {
     for (const seat of COMPUTER_SEATS) {
       const p = this.lay.seats[seat].portrait;

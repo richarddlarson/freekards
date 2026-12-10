@@ -99,6 +99,9 @@ All card images are loaded and decoded before the first deal, so flips never sho
 - **Playing:** on her turn, the "You" nameplate glows and cards that can't legally be played are
   dimmed (brightness 60%). **A single tap plays a legal card**, or the player can **drag** a legal
   card up onto the table (spec 16 §3). Tapping an illegal card shakes it (240 ms) and does nothing else.
+- **Rearranging:** at any time after the deal, dragging any card sideways along the hand moves it to
+  a new place, and a **Sort** button above the "You" plate puts the hand back in order (spec 16 §2.1,
+  D-142). This holds for every game with a hand.
 - **Esc key** (D-058), for players with a keyboard: with no dialog open, it opens the pause menu
   (the same as ☰). While paused, it resumes, or, when Sound, Settings, or Rules is open on top of
   another dialog, it closes that panel (the same as its Done button). With Rules opened from the ?

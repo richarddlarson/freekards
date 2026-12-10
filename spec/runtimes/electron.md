@@ -52,6 +52,7 @@ tsconfig.test.json          Tests + logic + spec/content JSON (resolveJsonModule
                             tsconfig.logic.json still keeps Node out of the logic layer)
 src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node/Electron imports.
   core/cards.ts             Card ids, deck, sorting
+  core/hand-order.ts        The player's own hand order (spec 16 §2.1, D-142): new cards' places, moving a card, nearest slot
   core/rng.ts               Mulberry32 generator + Fisher–Yates shuffle
   core/skill.ts             Difficulty model (spec 08)
   core/seats.ts             Seats, clockwise order, nextSeat (spec 10 §2); shared by Hearts and Spades
@@ -118,6 +119,8 @@ src/renderer/               Presentation (DOM + CSS):
   settings-panel.ts         Per-player Settings panel (spec 16)
   rules-panel.ts            Rules panel (spec 12 §10, D-082): bundles spec/content/rules/*.md (?raw), contents list + scrolling text
   table/card-sprite.ts      One element per card, moved with the Web Animations API
+  table/hand-arranger.ts    HandArranger (D-142): the custom order, the card being dragged along the hand and its slot,
+                            the Sort button; used by the trick, rummy, Kings, and poker tables
   table/table-base.ts       What every table shares (D-081): portraits, bubbles, score panel, menu button, toasts,
                             pacing and pause, idle comments, dialogs, game-over dialog with coin award, pause menu
   table/trick-table.ts      Trick-taking table (D-072), extends TableBase: sprites, dealing, pointer gestures

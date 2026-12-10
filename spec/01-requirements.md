@@ -42,6 +42,8 @@ Status key: **[Confirmed]** = stated by the owner or settled in `02-decisions.md
 - **[Confirmed]** Comments appear in speech bubbles next to the character **and** are spoken aloud.
 - **[Confirmed]** Each player has their own settings for how the game looks and responds (card order,
   card response, game speed), so the game can suit different people on one device (spec 16, D-053).
+- **[Proposed]** In every game where the player holds a hand, they can rearrange its cards into their
+  own order by dragging, and put them back in order with one tap (R-016, spec 16 §2.1, D-142).
 - **[Confirmed]** Every game has a rules screen, reachable from its setup screen and from the table,
   explaining the basic rules, the order of play, and any special rules (R-008, spec 12 §10, D-082).
 - **[Confirmed]** Sound effects for shuffling and dealing, plus other basic card sounds.
