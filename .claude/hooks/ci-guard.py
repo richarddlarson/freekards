@@ -3,7 +3,10 @@
 
 Pushes, PR merges, and CI watches start or wait on GitHub Actions runs, so the main session hands
 them to the background `ci-shipper` agent. The agent marks each such command with the prefix
-FREEKARDS_CI_AGENT=1, which this hook lets through. Any other command is allowed unchanged.
+FREEKARDS_CI_AGENT=1, which this hook lets through. A merge is the exception: `.claude/settings.json`
+allows the marked merge command without the auto-mode check (D-144), so the marker alone is not
+enough for `gh pr merge`; only the `ci-shipper` agent itself may run it. Any other command is
+allowed unchanged.
 """
 import json
 import re
@@ -29,11 +32,11 @@ def main() -> int:
     if payload.get("agent_type") == "ci-shipper":
         return 0
     command = str((payload.get("tool_input") or {}).get("command", ""))
-    if MARKER in command:
-        return 0
-
     hits = [name for pattern, name in GUARDED if pattern.search(command)]
     if not hits:
+        return 0
+    # The marker lets the agent's pushes and CI waits through, but never a merge (D-144).
+    if MARKER in command and "gh pr merge" not in hits:
         return 0
 
     reason = (
@@ -43,6 +46,11 @@ def main() -> int:
         "(push / push and merge / tag), and the PR title and body if a new PR is needed. "
         "Keep working while it runs, and relay its report to the owner when it finishes."
     )
+    if "gh pr merge" in hits:
+        reason += (
+            " A merge needs the owner's OK: start a new ci-shipper task with the action "
+            "'push and merge' or 'merge' and quote the owner's words (D-144)."
+        )
     json.dump(
         {
             "hookSpecificOutput": {

@@ -163,6 +163,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-141](#d-141--a-build-only-glob-alert-dismissed-until-electron-builder-27) A build-only glob alert dismissed until electron-builder 27
 - [D-142](#d-142--rearranging-the-hand-drag-a-card-along-it-sort-puts-it-back) Rearranging the hand: drag a card along it, Sort puts it back
 - [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine
+- [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2041,3 +2042,20 @@ entries below are in the order they were written, which is almost, but not quite
   arrangement a tap away while they peek at Melds. One row (no group gaps) is used because the
   player's own order has no groups the game could know about. Waiting until the card leaves its place
   before regrouping means the common drag, straight up to the discard pile, doesn't shuffle the hand.
+
+## D-144 — The CI agent may merge on the owner's quoted OK
+- Date: 2026-12-10
+- Status: Accepted (the owner asked for it: "We should allow gh pr merge in the ci code as long as I
+  give the OK")
+- Decision: `.claude/settings.json` allows the one command `FREEKARDS_CI_AGENT=1 gh pr merge …`, so
+  Claude Code's auto-mode permission check no longer refuses the `ci-shipper` agent's merge. The OK
+  stays with the owner: the main session hands a merge to a new `ci-shipper` task only when the owner
+  asks for it, and the task quotes the owner's words. The agent merges only with that quote, after
+  every check has passed (spec 04 §CI hand-off item 7). A new action, `merge`, covers a PR that is
+  already pushed. The guard hook (D-101) now lets `gh pr merge` through only for the `ci-shipper`
+  agent itself, not for any command carrying the marker, so the main session still cannot merge.
+- Why: On PR #34 the owner said "merge it once CI is green", but the merge was refused twice by the
+  auto-mode check, which sees only the agent's task and treated a merge relayed by another agent as
+  skipping the owner's review. An allow rule for exactly the agent's marked merge command removes
+  that block without opening any other command; the owner's quoted words in the task keep the merge
+  tied to the owner's OK.

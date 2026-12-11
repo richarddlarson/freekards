@@ -92,8 +92,8 @@ waits on them.
    waiting for CI, and a merge the owner asked for, with the branch cleanup after it.
 2. **Who does it:** the background agent `ci-shipper`, defined in `.claude/agents/ci-shipper.md`
    (Haiku model, Bash tool only). The main session starts it in the background with the branch, the
-   action (`push`, `push and merge`, or `push tag vX.Y.Z`), and, for a new PR, the title and body,
-   written in full by the main session to the rules in §Git step 3. If that agent type is not loaded
+   action (`push`, `push and merge`, `merge`, or `push tag vX.Y.Z`), and, for a new PR, the title and
+   body, written in full by the main session to the rules in §Git step 3. If that agent type is not loaded
    (for example in a session started before the file existed), use a general-purpose agent on the
    Haiku model and give it the file's instructions.
 3. **What stays in the main session:** local commits and the commit gate (license check, tests,
@@ -112,7 +112,15 @@ waits on them.
    The agent starts those commands with `FREEKARDS_CI_AGENT=1`, which the hook allows. The hook
    matches the command text, so a command that merely mentions those words (for example in a
    commit message) is blocked too; reword it.
-7. **Reporting:** the agent's report is not shown to the owner. The main session relays it: PR link,
+7. **Merging with the owner's OK (D-144):** a merge happens only when the owner asks for it in this
+   session. The main session then starts a **new** `ci-shipper` task with the action `push and merge`
+   (or `merge` if the PR is already pushed) and the owner's own words quoted in the task. It never
+   adds "merge" to a task that is already running as a follow-up message. The agent refuses to merge
+   without the quote. Claude Code's automatic permission check (auto mode) does not see the owner's
+   messages to the main session, so `.claude/settings.json` allows exactly one merge command:
+   `FREEKARDS_CI_AGENT=1 gh pr merge …`. The guard hook (item 6) lets a merge through only when the
+   `ci-shipper` agent runs it; the marker alone is not enough, so the main session cannot merge.
+8. **Reporting:** the agent's report is not shown to the owner. The main session relays it: PR link,
    each CI job's result, whether it merged, and the cleanup done.
 
 ## Commit gate
