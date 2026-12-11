@@ -7,7 +7,7 @@ Games: **Hearts**, **Spades**, **Rummy 500**, **Gin Rummy**, **Kings Corners**, 
 poker**, **Blackjack**, and **Solitaire** (Klondike, FreeCell, Spider, Pyramid, and Golf) are
 playable. Coming later: more poker games.
 
-> **Status:** the current release is **v1.3.0**, which makes the draw after playing a card optional in Kings Corners. Hearts, Spades, Rummy 500,
+> **Status:** the current release is **v1.4.0**, which lets you arrange the cards in your hand in your own order. Hearts, Spades, Rummy 500,
 > Gin Rummy, Kings Corners, Five-Card Draw, Blackjack, and five kinds of Solitaire are fully
 > playable, on Windows, Mac, and Linux. More games are coming.
 
@@ -49,6 +49,9 @@ build-provenance attestation ([SECURITY.md](SECURITY.md#checking-a-download)).
   page.
 - **Made for touch screens** such as the Surface Pro: tap or drag cards, with animated dealing and
   play. A mouse works too.
+- **Your hand, your order:** in every game where you hold a hand (except Blackjack), drag a card
+  sideways to put it where you like. New cards join next to their neighbours, and **Sort** puts the
+  hand back in order.
 - **Six computer opponents with personalities.** They comment on the game in speech bubbles and out
   loud, and play at Easy, Medium, or Hard. Each has an original cartoon portrait whose face reacts
   as the game goes: happy, annoyed, smug, surprised, sad, or deep in thought, with a blink now and
