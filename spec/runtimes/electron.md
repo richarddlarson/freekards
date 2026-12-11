@@ -27,8 +27,10 @@ All versions are pinned exactly in `package.json` (no `^` or `~` ranges). `packa
 - There are no production npm dependencies so far. All app code is bundled by Vite or compiled by tsc.
 
 ## Developer toolchain (D-011)
-- **[Confirmed]** Node.js **26 LTS**, managed by nvm. The repo root `.nvmrc` contains `26`; run
-  `nvm use` in the repo before any npm command. (Node 22 also exists on the dev machine and is left alone.)
+- **[Confirmed]** Node.js **26 LTS**, managed by nvm. The repo root `.nvmrc` names an exact version
+  (now `26.15.0`, D-145), so CI and the dev machine run the same Node and npm; run `nvm use` in the
+  repo before any npm command. Moving to a newer Node is a commit of its own: change `.nvmrc`, run
+  `nvm install`, then the commit gate, which regenerates the SBOMs with the new npm version. (Node 22 also exists on the dev machine and is left alone.)
 - **[Confirmed]** GitHub CLI `gh`, installed as a single binary in `~/.local/bin` (no sudo), after
   checking its SHA-256 against the release checksums file.
 - Dev machine: Linux Mint 22.3, x86_64.
@@ -39,7 +41,7 @@ All versions are pinned exactly in `package.json` (no `^` or `~` ranges). `packa
 
 ## Source tree (D-018)
 ```
-.nvmrc                      Node major version (26)
+.nvmrc                      Exact Node version (26.15.0, D-145)
 package.json                Scripts, pinned dev dependencies, allowScripts
 electron-builder.yml        Installer configuration
 vite.config.ts              Renderer build (root src/renderer → dist/renderer)

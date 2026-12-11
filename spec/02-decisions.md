@@ -164,6 +164,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-142](#d-142--rearranging-the-hand-drag-a-card-along-it-sort-puts-it-back) Rearranging the hand: drag a card along it, Sort puts it back
 - [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine
 - [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
+- [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2059,3 +2060,16 @@ entries below are in the order they were written, which is almost, but not quite
   skipping the owner's review. An allow rule for exactly the agent's marked merge command removes
   that block without opening any other command; the owner's quoted words in the task keep the merge
   tied to the owner's OK.
+
+## D-145 — .nvmrc pins an exact Node version
+- Date: 2026-12-10
+- Status: Accepted (chosen by the assistant to get PR #34's CI green, as part of the merge the owner
+  asked for)
+- Decision: `.nvmrc` names an exact Node version, `26.15.0` (npm 11.21.3), instead of the major
+  version `26`. CI's setup-node and the dev machine's `nvm use` both read it. Updating Node is a
+  deliberate commit that also regenerates the SBOMs (spec runtimes/electron.md, Developer toolchain).
+- Why: With `26`, setup-node uses whichever Node 26 the runner image has cached, or downloads the
+  newest. On PR #34 the check job got 26.14.0 on one run and 26.13.1 on the next, while installer
+  jobs downloaded 26.15.0. The SBOMs record the npm version, so the "SBOMs must match" step failed
+  whenever the runner's npm differed from the one that generated the committed files. An exact
+  version makes every run use the same Node and npm.
