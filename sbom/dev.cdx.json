@@ -132,23 +132,23 @@
       "type": "library",
       "name": "biome",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/biome@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/biome@2.6.10",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0",
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/biome@2.6.9",
+      "purl": "pkg:npm/%40biomejs/biome@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "45e942043cd35eee03054f1cdf93f888cac33bcd125235b43a08c303b093d73dd470253921c9564d9d979cc7a52387eb40bfffc60d8ad8143102170e2b174f40"
+              "content": "7297641265629982943aef46b5a0d0b3b1c43cb927ab27c1ce504e35f908d3954647b5a42f4913750f45cbf765ed2ec3a3c2831377713bb049c78b5e590470a1"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -169,8 +169,8 @@
       "type": "library",
       "name": "cli-android-arm64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -178,15 +178,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-android-arm64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-android-arm64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ff7023e5a886f88cfcc8304925bfc6143b29b6bf4e364de7d7065420446e53ea555cc22c94168e9eb4d8248e505555d9f63138f789b2407888bc5ae340205879"
+              "content": "55278e89623a9c829fa949f04c4f4f200e69cf356dfc719e611f9747fb0a652d882ba3b0f17ac79d8af6d7f1bc82fe3da8ac89308546060ecb490fa16984cb11"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -207,8 +207,8 @@
       "type": "library",
       "name": "cli-android-x64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -216,15 +216,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-android-x64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-android-x64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "7ab8db5290fd2898734ec18763da12b49d5b4a2509d629145e076bd22385a0800c88aa96f86755744a80944caa89903a081885a9fd9f57e8340159778583ae62"
+              "content": "d9f0f3482917903dd074b3f729756b65df5963309fdd11787357c9f1e9d3741aa8f28b1de29c4480139575e99ae3939752a77611323dc4c0808f8fe376fd393f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -245,8 +245,8 @@
       "type": "library",
       "name": "cli-darwin-arm64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -254,15 +254,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-darwin-arm64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-darwin-arm64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "7ceebbb34485fa528684d3d0ee35178b3d325c697fd509b75d3227ff81ddd99db3ddec1032ba2d5883157483f164080b25d42d44b04ece0b134734e5f7cd7258"
+              "content": "047433d838973ccf15e41f8c8f6729f7e26f6b588c5c045fde7a30ede0b2efc82d2b078a59386fa01c46c169d145a1ad0a155ab1988a6cec0a29fb227bcb6504"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -283,8 +283,8 @@
       "type": "library",
       "name": "cli-darwin-x64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -292,15 +292,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-darwin-x64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-darwin-x64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "45d8d3dd9e9d2e58a2d31e84ae89dc4e9f63837f05331d91d5a79a694e016d9e3fff74c9da6036477f4a308ad96311dd1d771fbfd5f65798702a45e1834f30fe"
+              "content": "09b4efb16835bcee1dd4aaad8a4d7b46e45d90e92072a7cabcf7dd7d96b42f34a37b134daf827196abb44fcda1b45856c1f02934a0a6337073849053858fa3e5"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -321,8 +321,8 @@
       "type": "library",
       "name": "cli-linux-arm64-musl",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -330,15 +330,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-linux-arm64-musl@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64-musl@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "aa81b447932127c545a335456500b8d95dea088d532270e12ff61c3cf834a13cdfbf7bee8746435e3fb69cd6a1abc81ba0750cbfb316a468d10cb86941ab49f8"
+              "content": "ec54188b3473b7047710a1c1e4abd3e44b056aa9774118de6cecc8ef233cf7a2ade5d55af9b60da8af30117583fec49a42bd29f40723eb4c35d03c38ece49bfe"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -359,8 +359,8 @@
       "type": "library",
       "name": "cli-linux-arm64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -368,15 +368,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-linux-arm64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-linux-arm64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "c7bdcea504ae40bbaf35fcd75848dfd262bde4dc652505f8786fe39ae4ab1963b3fbf8dc2d413837fdb5c81bb79f45fec1af1b27736c58dbe635a70b9f273609"
+              "content": "9a074339b53d7ac9c1e0b1c34de1d6e6b358f7b2f4727481860cf76959f7c4de39da439427c6837c40d5758c73ac42f8de27e43c51bc2185efac94bddf3f5595"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -397,8 +397,8 @@
       "type": "library",
       "name": "cli-linux-x64-musl",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -406,15 +406,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-linux-x64-musl@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64-musl@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "a3bdd29358426c63853ab0e5c6da47188b9b9cbc0c5ec713df6fae8ccc14caaf68d1fe289f13bb3b39f390581c6466f02b2d51de886ba0e92a6435ea8f5bb6f6"
+              "content": "b2dc3479a98e904d8325cdd6c2e0b5284068f4f18f984e9325fff56473577d1ec959882ca5f440f568a69851b536e6b641640ff7eb76ce79097d114a6a60cb1b"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -435,8 +435,8 @@
       "type": "library",
       "name": "cli-linux-x64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -444,15 +444,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-linux-x64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-linux-x64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "b95aea4b41c38d1cc5971f3c6697e6959bc9fb12304d4fb5d74bee9f3ad8bd94393aa5e5ff5ba031336f02ceb585e8c7ee387b89eaae289c1a81155aaeb61c49"
+              "content": "19c549f52263581310520c27f954301333799a52a4fd741194af81ba7bb6e45a2164eb6bf70b72808290492fbd0a15a86ae51b37fe18fe715396d9e0e5782144"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -473,8 +473,8 @@
       "type": "library",
       "name": "cli-win32-arm64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -482,15 +482,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-win32-arm64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-win32-arm64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e32bcd1b89d0189b0903f3d3540b7c201157bd8ea15e4e14763b4f9537f84133088c7ef2b0ec017b0efc6ca4e1911bf57b24701f69862c8938940669f2d7c077"
+              "content": "166bf627141b4119b1eea48c159b25cf371055b42ae30a3ac1f5e6aa5d30f003faa1ae4414f0c3ba1d77d64886323766797cb1a5ce65d491a1593fad10eaa0b1"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -511,8 +511,8 @@
       "type": "library",
       "name": "cli-win32-x64",
       "group": "@biomejs",
-      "version": "2.6.9",
-      "bom-ref": "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.9",
+      "version": "2.6.10",
+      "bom-ref": "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.10",
       "scope": "optional",
       "licenses": [
         {
@@ -520,15 +520,15 @@
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/%40biomejs/cli-win32-x64@2.6.9",
+      "purl": "pkg:npm/%40biomejs/cli-win32-x64@2.6.10",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.9.tgz",
+          "url": "https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.6.10.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "9b06ab35ce06120e49927b116890f224316be242020fbb27b0633cc9814ea081e29925357a458d6dc678e100daebfdf47d4642f74efbc1b0695c4f1fa74ddaba"
+              "content": "271981ef159b309c5886e121ff71371ae572a74694d58cf0d9164317a22cb686ca025a57be1dc58c1c7517a83aeac113bea3ee07313a97608d196769b4820b3c"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7054,8 +7054,8 @@
     {
       "type": "library",
       "name": "electron",
-      "version": "45.5.0",
-      "bom-ref": "cardtable@1.3.0|electron@45.5.0",
+      "version": "45.6.1",
+      "bom-ref": "cardtable@1.3.0|electron@45.6.1",
       "licenses": [
         {
           "license": {
@@ -7064,15 +7064,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron@45.5.0",
+      "purl": "pkg:npm/electron@45.6.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/electron/-/electron-45.5.0.tgz",
+          "url": "https://registry.npmjs.org/electron/-/electron-45.6.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ac14340b3bb542bb6bb3a17282aed0b5f720921a6defd4b294c91a15bd4086d5c8b5dc61d16ab71114283df05810261ff85c69b4089728267ba7e1ffdfd09620"
+              "content": "1e03902c10460bb69d0db82b53f77be57733751fcc16579d428a2d13e9cb79789e8b338229a637d8b9926f9cb3cfc303ed1e082eff05178ca0925f1899793c2f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7094,7 +7094,7 @@
       "name": "node",
       "group": "@types",
       "version": "24.19.2",
-      "bom-ref": "cardtable@1.3.0|electron@45.5.0|@types/node@24.19.2",
+      "bom-ref": "cardtable@1.3.0|electron@45.6.1|@types/node@24.19.2",
       "licenses": [
         {
           "license": {
@@ -7132,7 +7132,7 @@
       "type": "library",
       "name": "undici-types",
       "version": "7.24.6",
-      "bom-ref": "cardtable@1.3.0|electron@45.5.0|undici-types@7.24.6",
+      "bom-ref": "cardtable@1.3.0|electron@45.6.1|undici-types@7.24.6",
       "licenses": [
         {
           "license": {
@@ -11826,8 +11826,8 @@
     {
       "type": "library",
       "name": "postcss",
-      "version": "8.5.33",
-      "bom-ref": "cardtable@1.3.0|postcss@8.5.33",
+      "version": "8.5.34",
+      "bom-ref": "cardtable@1.3.0|postcss@8.5.34",
       "licenses": [
         {
           "license": {
@@ -11836,15 +11836,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/postcss@8.5.33",
+      "purl": "pkg:npm/postcss@8.5.34",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.33.tgz",
+          "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "4551c453dfcfa751678ebfcca4026c668003ba408a85f222d793ae9c46221a4b489182e43d5bc2d6c8a85a89460d2ed7072313c7d9bf2066eba3426cd77ce19d"
+              "content": "3f54338f45d766331d6bbe02eea8959c11bdd1428d6f235400e7904415bc5fadd1b08315e7b81ebd1aa39e410b770b59fd2dbfb90164b09866c2e37cc5284b3f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -13083,8 +13083,8 @@
     {
       "type": "library",
       "name": "source-map-js",
-      "version": "1.2.4",
-      "bom-ref": "cardtable@1.3.0|source-map-js@1.2.4",
+      "version": "1.3.0",
+      "bom-ref": "cardtable@1.3.0|source-map-js@1.3.0",
       "licenses": [
         {
           "license": {
@@ -13093,15 +13093,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/source-map-js@1.2.4",
+      "purl": "pkg:npm/source-map-js@1.3.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.4.tgz",
+          "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "27b66332f1ddf4ed5f713ff9574f5059a69297605b5b1dc5e8ed3cb2975ef3635a99ff540741b145520f88d6d5b1d2a4a22cc7892a53a1da37be9d9b032f7530"
+              "content": "a5d5157c859c2b490280af37d626ea9190dc2fb23dce58e33aed134059c0f9f890eb2d4262a601ed19133871cee39146320e4ffccbe4ffee13a10ee001800be5"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14564,8 +14564,8 @@
     {
       "type": "library",
       "name": "vite",
-      "version": "8.4.0",
-      "bom-ref": "cardtable@1.3.0|vite@8.4.0",
+      "version": "8.4.1",
+      "bom-ref": "cardtable@1.3.0|vite@8.4.1",
       "licenses": [
         {
           "license": {
@@ -14574,15 +14574,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/vite@8.4.0",
+      "purl": "pkg:npm/vite@8.4.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+          "url": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5f69d4260fbd72eb65cf7873ab23baa7e593c24f47db9ec38f00047fd11061416b41b0c8b667ad69d8bd81899bfa5ed50f2e2bdd55cb52798b4f0b8f9b37a30f"
+              "content": "d9b97c9f7f8690a04a41047c0990beb7edcdbe358204d87d4b40db7eeee1afbf898de83bd6371993bb8a17a9a8f066578c8c2cf8d97a8e1bc07c750edf6d15b9"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -15136,62 +15136,62 @@
     {
       "ref": "cardtable@1.3.0",
       "dependsOn": [
-        "cardtable@1.3.0|@biomejs/biome@2.6.9",
+        "cardtable@1.3.0|@biomejs/biome@2.6.10",
         "cardtable@1.3.0|@cyclonedx/cyclonedx-npm@7.0.1",
         "cardtable@1.3.0|@types/node@26.6.11",
         "cardtable@1.3.0|electron-builder@26.18.0",
-        "cardtable@1.3.0|electron@45.5.0",
+        "cardtable@1.3.0|electron@45.6.1",
         "cardtable@1.3.0|happy-dom@21.0.4",
         "cardtable@1.3.0|opentype.js@2.0.0",
         "cardtable@1.3.0|typescript@7.0.2",
-        "cardtable@1.3.0|vite@8.4.0",
+        "cardtable@1.3.0|vite@8.4.1",
         "cardtable@1.3.0|vitest@5.1.2"
       ]
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/biome@2.6.9",
+      "ref": "cardtable@1.3.0|@biomejs/biome@2.6.10",
       "dependsOn": [
-        "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.9",
-        "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.9"
+        "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.10",
+        "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.10"
       ]
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-android-arm64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-android-x64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-darwin-arm64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-darwin-x64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64-musl@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-linux-arm64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-linux-x64-musl@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-linux-x64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-win32-arm64@2.6.10"
     },
     {
-      "ref": "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.9"
+      "ref": "cardtable@1.3.0|@biomejs/cli-win32-x64@2.6.10"
     },
     {
       "ref": "cardtable@1.3.0|@cyclonedx/cyclonedx-library@10.5.1",
@@ -15630,7 +15630,7 @@
         "cardtable@1.3.0|@vitest/spy@5.1.2",
         "cardtable@1.3.0|estree-walker@3.0.3",
         "cardtable@1.3.0|magic-string@1.4.5",
-        "cardtable@1.3.0|vite@8.4.0"
+        "cardtable@1.3.0|vite@8.4.1"
       ]
     },
     {
@@ -16114,21 +16114,21 @@
       "ref": "cardtable@1.3.0|electron-winstaller@5.4.0|universalify@0.1.2"
     },
     {
-      "ref": "cardtable@1.3.0|electron@45.5.0",
+      "ref": "cardtable@1.3.0|electron@45.6.1",
       "dependsOn": [
         "cardtable@1.3.0|@electron-internal/extract-zip@1.0.8",
         "cardtable@1.3.0|@electron/get@5.1.0",
-        "cardtable@1.3.0|electron@45.5.0|@types/node@24.19.2"
+        "cardtable@1.3.0|electron@45.6.1|@types/node@24.19.2"
       ]
     },
     {
-      "ref": "cardtable@1.3.0|electron@45.5.0|@types/node@24.19.2",
+      "ref": "cardtable@1.3.0|electron@45.6.1|@types/node@24.19.2",
       "dependsOn": [
-        "cardtable@1.3.0|electron@45.5.0|undici-types@7.24.6"
+        "cardtable@1.3.0|electron@45.6.1|undici-types@7.24.6"
       ]
     },
     {
-      "ref": "cardtable@1.3.0|electron@45.5.0|undici-types@7.24.6"
+      "ref": "cardtable@1.3.0|electron@45.6.1|undici-types@7.24.6"
     },
     {
       "ref": "cardtable@1.3.0|emoji-regex@8.0.0"
@@ -16727,11 +16727,11 @@
       ]
     },
     {
-      "ref": "cardtable@1.3.0|postcss@8.5.33",
+      "ref": "cardtable@1.3.0|postcss@8.5.34",
       "dependsOn": [
         "cardtable@1.3.0|nanoid@3.3.20",
         "cardtable@1.3.0|picocolors@1.1.1",
-        "cardtable@1.3.0|source-map-js@1.2.4"
+        "cardtable@1.3.0|source-map-js@1.3.0"
       ]
     },
     {
@@ -16911,7 +16911,7 @@
       ]
     },
     {
-      "ref": "cardtable@1.3.0|source-map-js@1.2.4"
+      "ref": "cardtable@1.3.0|source-map-js@1.3.0"
     },
     {
       "ref": "cardtable@1.3.0|source-map-support@0.5.21",
@@ -17124,7 +17124,7 @@
       ]
     },
     {
-      "ref": "cardtable@1.3.0|vite@8.4.0",
+      "ref": "cardtable@1.3.0|vite@8.4.1",
       "dependsOn": [
         "cardtable@1.3.0|@types/node@26.6.11",
         "cardtable@1.3.0|fsevents@2.3.3",
@@ -17132,7 +17132,7 @@
         "cardtable@1.3.0|lightningcss@1.33.0",
         "cardtable@1.3.0|napi-windows-process-start-time@0.1.0",
         "cardtable@1.3.0|picomatch@4.0.7",
-        "cardtable@1.3.0|postcss@8.5.33",
+        "cardtable@1.3.0|postcss@8.5.34",
         "cardtable@1.3.0|rolldown@1.3.4",
         "cardtable@1.3.0|tinyglobby@0.2.17"
       ]
@@ -17154,7 +17154,7 @@
         "cardtable@1.3.0|tinybench@6.2.5",
         "cardtable@1.3.0|tinyexec@1.3.1",
         "cardtable@1.3.0|tinyglobby@0.2.17",
-        "cardtable@1.3.0|vite@8.4.0",
+        "cardtable@1.3.0|vite@8.4.1",
         "cardtable@1.3.0|why-is-node-running@3.2.1"
       ]
     },
