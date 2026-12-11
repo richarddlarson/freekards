@@ -27,8 +27,10 @@ All versions are pinned exactly in `package.json` (no `^` or `~` ranges). `packa
 - There are no production npm dependencies so far. All app code is bundled by Vite or compiled by tsc.
 
 ## Developer toolchain (D-011)
-- **[Confirmed]** Node.js **26 LTS**, managed by nvm. The repo root `.nvmrc` contains `26`; run
-  `nvm use` in the repo before any npm command. (Node 22 also exists on the dev machine and is left alone.)
+- **[Confirmed]** Node.js **26 LTS**, managed by nvm. The repo root `.nvmrc` names an exact version
+  (now `26.15.0`, D-145), so CI and the dev machine run the same Node and npm; run `nvm use` in the
+  repo before any npm command. Moving to a newer Node is a commit of its own: change `.nvmrc`, run
+  `nvm install`, then the commit gate, which regenerates the SBOMs with the new npm version. (Node 22 also exists on the dev machine and is left alone.)
 - **[Confirmed]** GitHub CLI `gh`, installed as a single binary in `~/.local/bin` (no sudo), after
   checking its SHA-256 against the release checksums file.
 - Dev machine: Linux Mint 22.3, x86_64.
@@ -39,7 +41,7 @@ All versions are pinned exactly in `package.json` (no `^` or `~` ranges). `packa
 
 ## Source tree (D-018)
 ```
-.nvmrc                      Node major version (26)
+.nvmrc                      Exact Node version (26.15.0, D-145)
 package.json                Scripts, pinned dev dependencies, allowScripts
 electron-builder.yml        Installer configuration
 vite.config.ts              Renderer build (root src/renderer → dist/renderer)
@@ -52,6 +54,7 @@ tsconfig.test.json          Tests + logic + spec/content JSON (resolveJsonModule
                             tsconfig.logic.json still keeps Node out of the logic layer)
 src/logic/                  ENGINE-NEUTRAL game logic (spec 05, 10). No DOM/Node/Electron imports.
   core/cards.ts             Card ids, deck, sorting
+  core/hand-order.ts        The player's own hand order (spec 16 §2.1, D-142): new cards' places, moving a card, nearest slot
   core/rng.ts               Mulberry32 generator + Fisher–Yates shuffle
   core/skill.ts             Difficulty model (spec 08)
   core/seats.ts             Seats, clockwise order, nextSeat (spec 10 §2); shared by Hearts and Spades
@@ -118,6 +121,8 @@ src/renderer/               Presentation (DOM + CSS):
   settings-panel.ts         Per-player Settings panel (spec 16)
   rules-panel.ts            Rules panel (spec 12 §10, D-082): bundles spec/content/rules/*.md (?raw), contents list + scrolling text
   table/card-sprite.ts      One element per card, moved with the Web Animations API
+  table/hand-arranger.ts    HandArranger (D-142): the custom order, the card being dragged along the hand and its slot,
+                            the Sort button; used by the trick, rummy, Kings, and poker tables
   table/table-base.ts       What every table shares (D-081): portraits, bubbles, score panel, menu button, toasts,
                             pacing and pause, idle comments, dialogs, game-over dialog with coin award, pause menu
   table/trick-table.ts      Trick-taking table (D-072), extends TableBase: sprites, dealing, pointer gestures

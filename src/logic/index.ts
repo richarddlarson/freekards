@@ -1,5 +1,6 @@
 /** Engine-neutral game logic (spec 05). No UI, runtime, or platform dependencies allowed here. */
 export * from './core/cards.js';
+export * as handOrder from './core/hand-order.js';
 export * from './core/rng.js';
 export * from './core/skill.js';
 export * from './core/seats.js';

@@ -1,4 +1,9 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(FREEKARDS_CI_AGENT=1 gh pr merge *)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

@@ -10,6 +10,8 @@ export const POKER_LAYOUT = {
   handSpacing: 150,
   /** A card chosen to discard lifts this far. */
   discardLift: 44,
+  /** The Sort button sits this far left of the "You" plate (D-142). */
+  sortButtonLeft: 110,
   /** Chip stacks beside each player, relative to the portrait (computer seats). */
   stackBelowPortrait: 230,
   /** West's and East's stacks also move this far toward the center, clear of their cards. */

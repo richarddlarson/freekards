@@ -4,9 +4,10 @@
  * Each game (Hearts, Spades) subclasses it and adds its own phases, score panel, and dialogs.
  * Game state is only changed through engine actions.
  */
-import { type dialogue, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
+import { type dialogue, handOrder, layout, sortHand, type Card, type Seat } from '../../logic/index.js';
 import { h, onTap } from '../stage.js';
 import { CardSprite } from './card-sprite.js';
+import { HandArranger, REORDER_SLIDE } from './hand-arranger.js';
 import { audio } from '../audio.js';
 import { Cancelled, DIFFICULTY_NAMES, T, TableBase, type AwardView, type TableOptions } from './table-base.js';
 
@@ -18,7 +19,7 @@ export const COMPUTER_SEATS: readonly Seat[] = [1, 2, 3];
 /** Options for a trick-taking table; `opponents` are West, North, East. */
 export type TrickTableOptions = TableOptions;
 
-/** One finger, pen, or mouse press on a card in the player's hand (spec 16 §2). */
+/** One finger, pen, or mouse press on a card in the player's hand (spec 16 §3). */
 interface Gesture {
   pointerId: number;
   card: Card;
@@ -28,6 +29,8 @@ interface Gesture {
   dragging: boolean;
   /** The press already acted (Instant tap, Quick select toggle, illegal-card shake); release does nothing. */
   handled: boolean;
+  /** Undoes a selection the press made, if the press turns into a drag to rearrange the hand (D-142). */
+  undo: (() => void) | null;
 }
 
 export abstract class TrickTable<E> extends TableBase {
@@ -46,6 +49,8 @@ export abstract class TrickTable<E> extends TableBase {
   protected mode: 'idle' | 'select' | 'play' = 'idle';
   private legal = new Set<Card>();
   private pick: { resolve: (c: Card) => void } | null = null;
+  /** The player's own order for their hand (D-142). */
+  protected readonly arranger = new HandArranger(() => void this.syncHand(0, this.response().resort));
 
   constructor(stage: ConstructorParameters<typeof TableBase>[0], base: TrickTableOptions) {
     super(stage, base);
@@ -91,12 +96,24 @@ export abstract class TrickTable<E> extends TableBase {
     this.cardLayer.addEventListener('pointermove', (e) => this.onPointerMove(e));
     this.cardLayer.addEventListener('pointerup', (e) => this.onPointerUp(e));
     this.cardLayer.addEventListener('pointercancel', (e) => this.onPointerCancel(e));
-    this.root.append(this.actionBtn);
+    this.root.append(this.actionBtn, this.arranger.sortBtn);
+  }
+
+  /** Where the "You" plate sits: left of a full hand. */
+  protected youPlateSpot(): layout.Point {
+    const first = layout.handPlacement(this.lay, 0, 0, 13);
+    return { x: first.x - layout.CARD_W / 2 - 80, y: first.y };
+  }
+
+  /** Where the Sort button sits (D-142): above the "You" plate. */
+  protected sortButtonSpot(): layout.Point {
+    const you = this.youPlateSpot();
+    return { x: you.x, y: you.y - layout.LAYOUT.sortButtonAbove };
   }
 
   protected relayoutTable(): void {
-    const first = layout.handPlacement(this.lay, 0, 0, 13);
-    this.place(this.youPlate, { x: first.x - layout.CARD_W / 2 - 80, y: first.y });
+    this.place(this.youPlate, this.youPlateSpot());
+    this.place(this.arranger.sortBtn, this.sortButtonSpot());
     this.place(this.actionBtn, this.lay.actionButton);
     this.relayoutExtras();
     for (const seat of SEATS) void this.syncHand(seat, 0);
@@ -104,16 +121,22 @@ export abstract class TrickTable<E> extends TableBase {
 
   // ------------------------------------------------------------------ cards
 
+  /** The player's hand in the automatic order (the Card order setting). */
+  private sortedHand(): Card[] {
+    return sortHand(this.hand(0), this.prefs().cardOrder);
+  }
+
   protected displayHand(seat: Seat): Card[] {
-    return seat === 0 ? sortHand(this.hand(0), this.prefs().cardOrder) : [...this.hand(seat)];
+    return seat === 0 ? this.arranger.order(this.sortedHand()) : [...this.hand(seat)];
   }
 
   protected syncHand(seat: Seat, duration: number): Promise<unknown> {
     const hand = this.displayHand(seat);
+    const held = this.gesture?.dragging ? this.gesture.card : null;
     return Promise.all(
       hand.map((card, i) => {
         const sp = this.sprites.get(card);
-        if (!sp) return undefined;
+        if (!sp || card === held) return undefined;
         sp.setZ(10 + i);
         const lift = seat === 0 && (this.lifted.has(card) || this.pressed === card);
         return sp.moveTo(layout.handPlacement(this.lay, seat, i, hand.length, lift), { duration: this.ms(duration) });
@@ -178,6 +201,7 @@ export abstract class TrickTable<E> extends TableBase {
       grab: { x: at.x - sp.place.x, y: at.y - sp.place.y },
       dragging: false,
       handled: false,
+      undo: null,
     };
     this.gesture = g;
     try {
@@ -185,56 +209,90 @@ export abstract class TrickTable<E> extends TableBase {
     } catch {
       /* capture is a nicety; the gesture still works without it */
     }
-    if (r.tapOn === 'press') {
+    if (r.tapOn === 'press' || (r.liftOnPress && this.mode === 'select')) {
       g.handled = true;
+      g.undo = this.mode === 'select' ? this.selectionUndo(card) : null;
       this.onCardTap(card);
-    } else if (r.liftOnPress) {
-      if (this.mode === 'select') {
+    } else if (r.liftOnPress && this.mode === 'play' && this.pick) {
+      if (this.legal.has(card)) {
+        this.pressed = card;
+        void this.syncHand(0, r.passToggle);
+      } else {
         g.handled = true;
-        this.onCardTap(card);
-      } else if (this.mode === 'play' && this.pick) {
-        if (this.legal.has(card)) {
-          this.pressed = card;
-          void this.syncHand(0, r.passToggle);
-        } else {
-          g.handled = true;
-          sp.shake();
-        }
+        sp.shake();
       }
     }
   }
 
+  /** A function that puts a card's passing selection back as it is now. */
+  private selectionUndo(card: Card): () => void {
+    const was = this.lifted.has(card);
+    return () => {
+      if (was) this.lifted.add(card);
+      else this.lifted.delete(card);
+      this.actionBtn.disabled = this.lifted.size !== this.selectLimit;
+    };
+  }
+
+  /** How far a card's center is above its resting line in the hand. */
+  private rise(p: layout.Point): number {
+    return layout.handPlacement(this.lay, 0, 0, 1).y - p.y;
+  }
+
+  /** The slot a card dragged to `p` would land in, or null if it is held up out of the hand (D-142). */
+  private reorderSlot(p: layout.Point): number | null {
+    if (this.rise(p) >= layout.LAYOUT.dragPlayRise) return null;
+    const n = this.hand(0).length;
+    const xs = Array.from({ length: n }, (_, i) => layout.handPlacement(this.lay, 0, i, n).x);
+    return handOrder.nearestSlot(xs, p.x);
+  }
+
   private onPointerMove(e: PointerEvent): void {
     const g = this.gesture;
-    if (!g || g.pointerId !== e.pointerId || g.handled) return;
+    if (!g || g.pointerId !== e.pointerId) return;
     const at = this.toLogical(e);
     if (!g.dragging) {
-      if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart || !this.canDrag(g.card)) return;
+      if (Math.hypot(at.x - g.start.x, at.y - g.start.y) < layout.LAYOUT.dragStart) return;
+      if (!this.hand(0).includes(g.card)) return; // already played (Instant)
+      const play = !g.handled && this.canDrag(g.card);
+      if (!play && !this.arranger.enabled) return;
       g.dragging = true;
+      if (g.undo) {
+        g.undo();
+        g.undo = null;
+        void this.syncHand(0, this.response().passToggle);
+      }
+      if (this.arranger.enabled) this.arranger.start(g.card);
       this.sprites.get(g.card)?.setZ(300);
     }
-    this.sprites.get(g.card)?.jumpTo({ x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 });
+    const place = { x: at.x - g.grab.x, y: at.y - g.grab.y, rot: 0, scale: 1 };
+    this.sprites.get(g.card)?.jumpTo(place);
+    if (this.arranger.drag && this.arranger.hover(this.reorderSlot(place))) void this.syncHand(0, REORDER_SLIDE);
   }
 
   private onPointerUp(e: PointerEvent): void {
     const g = this.gesture;
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
-    if (g.handled) return;
     if (!g.dragging) {
-      this.onCardTap(g.card);
+      if (!g.handled) this.onCardTap(g.card);
       return;
     }
     const sp = this.sprites.get(g.card);
-    const rest = layout.handPlacement(this.lay, 0, 0, 1);
-    if (sp && this.canDrag(g.card) && rest.y - sp.place.y >= layout.LAYOUT.dragPlayRise) this.onCardTap(g.card);
-    else this.settleHand();
+    if (sp && this.canDrag(g.card) && this.rise(sp.place) >= layout.LAYOUT.dragPlayRise) {
+      this.arranger.cancel();
+      this.onCardTap(g.card);
+      return;
+    }
+    if (this.arranger.drag && this.arranger.drop(this.sortedHand(), this.prefs().cardOrder)) audio.play('card.select');
+    this.settleHand();
   }
 
   private onPointerCancel(e: PointerEvent): void {
     const g = this.gesture;
     if (!g || g.pointerId !== e.pointerId) return;
     this.gesture = null;
+    this.arranger.cancel();
     this.settleHand();
   }
 
@@ -248,6 +306,7 @@ export abstract class TrickTable<E> extends TableBase {
   protected override settingsChanged(): void {
     const deck = this.prefs().cardDeck;
     for (const sp of this.sprites.values()) sp.setDeck(deck);
+    this.arranger.checkSetting(this.prefs().cardOrder);
     void this.syncHand(0, this.response().resort);
   }
 
@@ -258,6 +317,8 @@ export abstract class TrickTable<E> extends TableBase {
     for (const sp of this.sprites.values()) sp.remove();
     this.sprites.clear();
     this.lifted.clear();
+    this.arranger.reset();
+    this.arranger.enabled = false;
     this.applyDeal();
     this.updateScores();
     const deck: layout.Placement = { ...this.lay.deck, rot: 0, scale: layout.LAYOUT.trickCardScale };
@@ -288,6 +349,7 @@ export abstract class TrickTable<E> extends TableBase {
     await Promise.all(moves);
     this.guard();
     for (const card of hands[0]!) this.sprites.get(card)!.setFaceUp(true);
+    this.arranger.enabled = !this.base.autoplay;
     await this.sleep(250);
   }
 

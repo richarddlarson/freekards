@@ -16,6 +16,11 @@ another runtime must reproduce them exactly, so that saved games, seeds, and tes
   come first), ascending rank within each suit. It is separate from the canonical deck order above,
   which stays C, D, S, H so seeded deals don't change. The player's **Card order** setting
   (spec 16 §2, D-054) can make it descending within each suit; the suit groups never move.
+- **The player's own order** (spec 16 §2.1, D-142): once the player rearranges their hand, it is
+  shown in their order. Given the hand in its automatic order and the player's last order, the shown
+  order is the player's order without the cards that have left, with each new card (taken in
+  automatic order) inserted just after the nearest card before it in the automatic order, or first if
+  there is none. Moving a card to slot *i* removes it and reinserts it at index *i*.
 
 ## 2. Seats
 - 4-player games use seats 0–3 in **clockwise play order**:

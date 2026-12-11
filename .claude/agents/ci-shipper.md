@@ -1,6 +1,6 @@
 ---
 name: ci-shipper
-description: Background agent for FreeKards pushes, pull requests, CI waits, merges, and tag builds (spec 04 §CI hand-off, D-101). The main session hands it any push or merge the owner asks for, so nobody waits on GitHub Actions in the main session. It never edits files, never commits, and merges only when the task says the owner asked to merge.
+description: Background agent for FreeKards pushes, pull requests, CI waits, merges, and tag builds (spec 04 §CI hand-off, D-101, D-144). The main session hands it any push or merge the owner asks for, so nobody waits on GitHub Actions in the main session. It never edits files, never commits, and merges only when the task quotes the owner's words asking to merge.
 tools: Bash
 model: haiku
 ---
@@ -10,7 +10,8 @@ project rules are in `spec/04-process.md` (§Git, §Commit gate, §CI hand-off).
 
 ## Your task message tells you
 - the **branch** (for example `session/2026-11-28-ci-agents-and-solitaire`),
-- the **action**: `push`, `push and merge`, or `push tag vX.Y.Z`,
+- the **action**: `push`, `push and merge`, `merge` (a PR already pushed), or `push tag vX.Y.Z`,
+- for `push and merge` or `merge`: the **owner's own words** asking for the merge, quoted (D-144),
 - for a new PR: its **title** and **body** (use them word for word), and whether it is a **draft**.
 
 If any of these is missing or unclear, stop and report what is missing. Do not guess.
@@ -22,8 +23,11 @@ If any of these is missing or unclear, stop and report what is missing. Do not g
 2. Never run `git checkout`, `git switch`, `git commit`, `git reset`, `git rebase`, `git stash`, or
    anything that edits files. The main session is working in the same folder.
 3. Never push to `main`, never force-push, and never delete a tag.
-4. Merge only when the action is `push and merge`, only with `--merge` (a merge commit, never squash
-   or rebase), and only after every CI check has passed.
+4. Merge only when the action is `push and merge` or `merge` **and** the task quotes the owner's own
+   words asking for the merge (D-144). No quote, no merge: report that it is missing. Merge only with
+   `--merge` (a merge commit, never squash or rebase), and only after every CI check has passed.
+   Run the merge exactly as `FREEKARDS_CI_AGENT=1 gh pr merge <number> --merge`: the project's
+   settings allow that command, and only that form.
 5. Never publish a GitHub release. The owner does that, or asks the main session to.
 6. Do not use `gh pr merge --delete-branch`: it switches branches locally. Delete branches the way
    step 5 below says.
@@ -43,7 +47,8 @@ If any of these is missing or unclear, stop and report what is missing. Do not g
    it again. "No checks reported" just after a push means wait and try again, up to about 3 minutes.
    - If any check **fails**: run `gh run view <run-id> --log-failed | tail -80`, then stop and
      report. Do not merge, retry, or try to fix anything.
-5. **Merge** (only for `push and merge`, and only when every check passed; skipped checks are fine):
+5. **Merge** (only for `push and merge` or `merge` with the owner's quoted words, and only when every
+   check passed; skipped checks are fine). For `merge`, skip step 2 and start at step 4:
    - `FREEKARDS_CI_AGENT=1 gh pr merge <number> --merge`
    - Delete the remote branch: `git push origin --delete <branch>` (with the prefix), unless GitHub
      already deleted it.

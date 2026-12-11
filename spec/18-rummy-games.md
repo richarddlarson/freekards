@@ -239,7 +239,8 @@ place for the new state (draws, discards, melds, and lay-offs all fly there), ta
 computer's moves and the player's Card response flight time for her own.
 
 ### 4.3 The player's hand: Arrange
-The **Arrange** button cycles three views. The choice lasts for the current table.
+The **Arrange** button cycles three views (and a fourth, Mine, below). The choice lasts for the
+current table.
 - **Melds** (the default): the best arrangement of the hand (§1), each meld as a group (sets in suit
   order, runs in rank order), and then the deadwood as one group in suit order. In Gin, this shows the
   player her melds and deadwood at a glance. In Rummy 500 it shows what she could put down.
@@ -247,6 +248,20 @@ The **Arrange** button cycles three views. The choice lasts for the current tabl
 - **Rank:** one group, by rank, then suit.
 In every view the **Ace sorts low** (next to the 2), and the player's **Card order** setting
 (spec 16 §2) decides whether ranks run low-to-high or high-to-low.
+
+**Mine: the player's own order (D-143).** Dragging a hand card sideways rearranges the hand (spec 16
+§2.1). In Melds, Suit, or Rank, the groups stay as they are while the dragged card is over its own
+place, so a straight drag up to the discard pile changes nothing. Once it is over a different place,
+the hand closes into **one row** (no group gaps) in the view's order with the card at that place,
+and stays one row for the rest of that drag (it regroups only if the card is held up out of the hand,
+over the discard pile). Dropped at a new place, the hand keeps that order as a fourth view, **Mine**:
+the button reads **Arrange: Mine**, and the hand is one row in the player's order (new cards join as
+spec 16 §2.1 says, using the Suit view's order). Dragging in Mine rearranges it further.
+- The button then cycles Melds → Suit → Rank → **Mine** → Melds. Mine is in the cycle only while the
+  player has an order of their own; leaving it keeps that order, to come back to.
+- Each new deal forgets the order and goes back to the view the player had before Mine (Melds if
+  none). So does changing the Card order setting while in Mine.
+- In Gin, once the hands are laid out in melds for scoring, the hand can't be rearranged.
 
 ### 4.4 Gin Rummy: playing
 - **Upcard:** the prompt reads "Take the 7♥, or pass?" with **Take 7♥** and **Pass** buttons (tapping the

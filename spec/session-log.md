@@ -4,6 +4,15 @@ What each working session did, newest first. The latest session is at the top of
 [14-roadmap.md](14-roadmap.md) ("Where we left off"); it moves here when the next session ends (D-132).
 Never edited after the fact, like the decision log.
 
+**2026-12-06 (fifteenth session):** Branch `session/2026-12-06-dependabot-tar`. The owner asked for a
+remediation plan for the open Dependabot alerts, then approved all four steps. All 15 were in build-only
+tools under `electron-builder` 26. `tar` updated to 7.5.24, then overridden to 8.1.3, which fixes the
+other 13 `tar` alerts (D-140); a local Linux build with an empty tool cache passed. The `glob` alert was
+dismissed on GitHub with its reason (D-141), and R-015 tracks moving to `electron-builder` 27, which
+fixes both properly. Pushed as PR #31; CI passed, and the owner tested the CI-built Windows ARM and
+Linux x64 installers, which work. Someone else will test the Mac build later; assumed fine for now. The
+next release's CHANGELOG should list D-140 and D-141 under Changed.
+
 **2026-12-06 (fourteenth session):** Branch `session/2026-12-06-kings-optional-draw`. The owner asked
 for a Kings Corners option where a player who played at least one card from their hand doesn't have
 to draw, for Draw: End of turn only, on by default, with a button to end the turn. Built as the

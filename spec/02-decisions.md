@@ -161,6 +161,10 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-139](#d-139--v130-the-kings-corners-optional-draw) v1.3.0: the Kings Corners optional draw
 - [D-140](#d-140--dependabot-tar-alerts-the-build-tools-tar-updated-then-overridden-to-8) Dependabot tar alerts: the build tools' tar updated, then overridden to 8
 - [D-141](#d-141--a-build-only-glob-alert-dismissed-until-electron-builder-27) A build-only glob alert dismissed until electron-builder 27
+- [D-142](#d-142--rearranging-the-hand-drag-a-card-along-it-sort-puts-it-back) Rearranging the hand: drag a card along it, Sort puts it back
+- [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine
+- [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
+- [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -1991,3 +1995,81 @@ entries below are in the order they were written, which is almost, but not quite
 - Why: The flaw needs an absolute `ignore` pattern while the folder path contains braces; our builds
   pass neither, and `glob` never ships in the app. Leaving the alert open would hide new alerts among
   ones nobody can act on.
+
+## D-142 — Rearranging the hand: drag a card along it, Sort puts it back
+- Date: 2026-12-10
+- Status: Accepted (the owner asked the assistant to make the choices, play-tested them, and accepted
+  them all on 2026-12-10)
+- Decision: The player can put the cards in their hand in any order (spec 16 §2.1, R-016):
+  - **Where:** every game in which the player holds a hand: Hearts, Spades, Gin Rummy, Rummy 500,
+    Kings Corners, and Five-Card Draw. Not Blackjack or solitaire.
+  - **How:** drag a card sideways along the hand and let go. While it is held low (less than the
+    105 units that play a dragged card), the other cards slide apart (120 ms) to show the slot it
+    would land in, the one whose center is nearest the card's. Drags that play a card (up to the
+    trick, onto a Kings pile, onto the rummy discard pile) work as before and take precedence.
+  - **When:** any time after the deal, on the player's turn or not. Taps are unchanged; a press that
+    already acted (Instant, or Quick while choosing cards) and only selected the card is undone when
+    it turns into a drag.
+  - **New cards** go next to the card they would follow in the automatic order (just after the
+    nearest earlier card in that order, wherever it now is); departed cards drop out.
+  - **Lasts** for the current hand. A new deal, or a new Card order setting, re-sorts the hand.
+  - A **Sort** button (rummy: the Arrange button, D-143) appears only while the hand is in the
+    player's own order, above the "You" plate (Spades: above the bid badge; poker: left of the plate).
+  - The order logic is engine-neutral (`hand-order` in the core logic, spec 10 §1), so another
+    runtime places cards the same way.
+- Why: Owner, 2026-12-10: "I have a request to allow users to freely rearrange their cards to suit
+  their own personal ordering. Let's go build that functionality into as many of the games as
+  possible." Sideways dragging is the gesture players expect from physical cards and most card apps,
+  and it doesn't collide with the existing gestures: tap stays tap, and dragging up still plays.
+  Blackjack is left out because its hands are short rows dealt one card at a time, where the deal
+  order is the information (and split hands are separate rows); solitaire has no hand.
+  Inserting new cards beside their natural neighbours keeps a passed or drawn card where the player
+  would look for it, without undoing their arrangement. Keeping the order for one hand only (rather
+  than saving a preferred suit order) is the simplest reading of the request; a saved suit order
+  could be added later as a setting. A Sort button that appears only when needed keeps the table
+  uncluttered and gives a one-tap way back.
+
+## D-143 — Rummy: the player's own order is a fourth Arrange view, Mine
+- Date: 2026-12-10
+- Status: Accepted (with D-142)
+- Decision: In Gin Rummy and Rummy 500, rearranging the hand switches the Arrange button to a fourth
+  view, **Mine** (spec 18 §4.3): the hand as one row in the player's order. The button then cycles
+  Melds → Suit → Rank → Mine → Melds, with Mine included only while the player has an order of their
+  own. While a card is dragged in a grouped view, the groups stay put until the card is over a
+  different place; then the hand closes into one row for the rest of the drag. A new deal goes back to
+  the view the player had before Mine.
+- Why: The rummy games already have a button for "how my hand is shown", so a separate Sort button
+  would be a second control for the same job. Making the player's order one of the views keeps their
+  arrangement a tap away while they peek at Melds. One row (no group gaps) is used because the
+  player's own order has no groups the game could know about. Waiting until the card leaves its place
+  before regrouping means the common drag, straight up to the discard pile, doesn't shuffle the hand.
+
+## D-144 — The CI agent may merge on the owner's quoted OK
+- Date: 2026-12-10
+- Status: Accepted (the owner asked for it: "We should allow gh pr merge in the ci code as long as I
+  give the OK")
+- Decision: `.claude/settings.json` allows the one command `FREEKARDS_CI_AGENT=1 gh pr merge …`, so
+  Claude Code's auto-mode permission check no longer refuses the `ci-shipper` agent's merge. The OK
+  stays with the owner: the main session hands a merge to a new `ci-shipper` task only when the owner
+  asks for it, and the task quotes the owner's words. The agent merges only with that quote, after
+  every check has passed (spec 04 §CI hand-off item 7). A new action, `merge`, covers a PR that is
+  already pushed. The guard hook (D-101) now lets `gh pr merge` through only for the `ci-shipper`
+  agent itself, not for any command carrying the marker, so the main session still cannot merge.
+- Why: On PR #34 the owner said "merge it once CI is green", but the merge was refused twice by the
+  auto-mode check, which sees only the agent's task and treated a merge relayed by another agent as
+  skipping the owner's review. An allow rule for exactly the agent's marked merge command removes
+  that block without opening any other command; the owner's quoted words in the task keep the merge
+  tied to the owner's OK.
+
+## D-145 — .nvmrc pins an exact Node version
+- Date: 2026-12-10
+- Status: Accepted (chosen by the assistant to get PR #34's CI green, as part of the merge the owner
+  asked for)
+- Decision: `.nvmrc` names an exact Node version, `26.15.0` (npm 11.21.3), instead of the major
+  version `26`. CI's setup-node and the dev machine's `nvm use` both read it. Updating Node is a
+  deliberate commit that also regenerates the SBOMs (spec runtimes/electron.md, Developer toolchain).
+- Why: With `26`, setup-node uses whichever Node 26 the runner image has cached, or downloads the
+  newest. On PR #34 the check job got 26.14.0 on one run and 26.13.1 on the next, while installer
+  jobs downloaded 26.15.0. The SBOMs record the npm version, so the "SBOMs must match" step failed
+  whenever the runner's npm differed from the one that generated the committed files. An exact
+  version makes every run use the same Node and npm.

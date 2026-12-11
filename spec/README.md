@@ -28,7 +28,7 @@ look, feel, behavior, build, packaging, install, runtime, or development process
 | [13-audio.md](13-audio.md) | Audio channels, volume, sound cues, music playlist, sources. |
 | [14-roadmap.md](14-roadmap.md) | Enhancement backlog / to-do list (R-NNN items), including profiles, stats, and KardCoins. |
 | [15-profiles-and-coins.md](15-profiles-and-coins.md) | Player profiles, statistics, KardCoins, and their screens. |
-| [16-settings.md](16-settings.md) | Per-player Settings panel: card order, card response (drag to play), game speed. |
+| [16-settings.md](16-settings.md) | Per-player Settings panel: card order, card response (drag to play), game speed; rearranging the hand (§2.1). |
 | [17-spades.md](17-spades.md) | Spades rules, phases, events, AI, and screens. |
 | [18-rummy-games.md](18-rummy-games.md) | Gin Rummy and Rummy 500: melds, rules, phases, events, AI, and screens. |
 | [19-poker.md](19-poker.md) | Poker: hand ranking, Five-Card Draw rules, betting and pots, stakes and buy-ins, AI, chips, and screens. |

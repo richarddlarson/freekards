@@ -61,6 +61,7 @@ A win earns **80** KardCoins and a loss **10**, multiplied by the difficulty (Ea
 ## Playing on this table
 
 - Your hand is grouped into melds and deadwood. The **Arrange** button switches between Melds, Suit, and Rank.
+- **Your own order:** drag a card sideways along your hand and let go where you want it. The hand then shows your order, and the button reads **Arrange: Mine**; tap it to go back to Melds, Suit, or Rank and on round to Mine again. Each new hand starts in the view you had before.
 - **Drawing:** tap the stock or the top discard (at the start of a hand, use the **Take** or **Pass** buttons for the upcard).
 - **Discarding:** tap a card to select it, then tap **Discard**, or drag it onto the discard pile. When you can knock, the **Knock** button (or **Gin!**) lights up for a card that allows it.
 - **☰** (or the Esc key) pauses the game. The **?** button opens these rules.

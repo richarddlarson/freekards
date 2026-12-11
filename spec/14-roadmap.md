@@ -10,14 +10,15 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-06 (fifteenth session):** Branch `session/2026-12-06-dependabot-tar`. The owner asked for a
-remediation plan for the open Dependabot alerts, then approved all four steps. All 15 were in build-only
-tools under `electron-builder` 26. `tar` updated to 7.5.24, then overridden to 8.1.3, which fixes the
-other 13 `tar` alerts (D-140); a local Linux build with an empty tool cache passed. The `glob` alert was
-dismissed on GitHub with its reason (D-141), and R-015 tracks moving to `electron-builder` 27, which
-fixes both properly. Pushed as PR #31; CI passed, and the owner tested the CI-built Windows ARM and
-Linux x64 installers, which work. Someone else will test the Mac build later; assumed fine for now. The
-next release's CHANGELOG should list D-140 and D-141 under Changed.
+**2026-12-10 (sixteenth session):** Branch `session/2026-12-10-hand-reorder` (not pushed). The owner
+passed on a request to let players rearrange their cards, asked for it in as many games as possible,
+and left the choices to the assistant (overnight, no questions). Built in Hearts, Spades, Gin Rummy,
+Rummy 500, Kings Corners, and Five-Card Draw: drag a card sideways along the hand; the other cards
+slide apart to show where it will land; new cards join beside their natural neighbours; a **Sort**
+button appears while the hand is in the player's own order (D-142, spec 16 §2.1). In the rummy games
+the order is a fourth Arrange view, **Mine** (D-143, spec 18 §4.3). Blackjack and solitaire are left
+out. The in-app rules for the six games say how. R-016 records the request. The owner play-tested
+it and accepted D-142 and D-143; pushed for a pull request.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -334,3 +335,16 @@ About one session for a working APK, and another for polish, CI, and the spec.
   out: update it, check the license gate and all installers in CI, remove any `tar` override from
   `package.json` (D-140), and re-check the dismissed `glob` alert (D-141). Note that `@electron/asar` 4
   is ESM-only and needs Node 22.12 or later.
+
+## R-016 — Rearrange the cards in your hand
+- **Status:** Done, accepted by the owner after a play-test (built 2026-12-10; D-142, D-143; spec 16 §2.1,
+  spec 18 §4.3).
+- **Requested:** 2026-12-10, by the owner, passing on a request.
+- **Request (original wording):** "I have a request to allow users to freely rearrange their cards to
+  suit their own personal ordering. Let's go build that functionality into as many of the games as
+  possible."
+- **Built:** drag a card sideways along the hand in Hearts, Spades, Gin Rummy, Rummy 500, Kings
+  Corners, and Five-Card Draw; Sort button (rummy: Arrange: Mine). Blackjack and solitaire are left
+  out (D-142 says why).
+- **Possible follow-up (not asked for):** a saved preference, such as a favourite suit order, that
+  every new hand starts in.

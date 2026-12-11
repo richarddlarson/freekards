@@ -174,7 +174,11 @@ button, score panel, portraits, and the computer players' face-down hands are as
   (the pulsing white of spec 20 §8.3); the prompt reads "Where does the 10♠ go? Tap a glowing pile".
   Tap a glowing pile or space to play, the card again to put it back.
 - **Drag** a hand card onto a pile (dropped within 170 of its place) to play it there; the places it
-  fits glow while dragging.
+  fits glow while dragging. Dropped back among the hand's cards instead, it rearranges the hand
+  (spec 16 §2.1, D-142); a card that can't be played can be dragged that way at any time, and a hand
+  card can be rearranged on the computer players' turns too. The **Sort** button sits 92 above the
+  "You" plate. With Card response Instant, the press still acts at once (it may play the card); a
+  hand card still in the hand after the press can then be dragged to a pile or a new place.
 - **Tap a foundation pile** to move it: with one place it moves at once; otherwise it rises, the places
   glow, and the prompt reads "Move this pile where? Tap a glowing pile". A pile that can't move
   shakes, with "This pile can't move anywhere right now" (or "Corner piles stay put…").

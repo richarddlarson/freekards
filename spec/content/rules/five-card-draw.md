@@ -62,4 +62,5 @@ Your chips are your KardCoins. When you leave the table, every chip in front of 
 - **Betting:** use the buttons above your cards: **Fold**, **Check** or **Call**, and **Bet** or **Raise**. Each button shows how many chips it puts in.
 - **Drawing:** tap the cards you want to throw away (they lift up), then tap **Draw**. Tap **Stand pat** to keep all five.
 - The **D** chip shows the dealer. The name of your hand is shown above your cards.
+- **Your own order:** drag a card sideways along your hand and let go where you want it; the other cards make room. **Sort** puts them back in order. Each new hand starts sorted.
 - **☰** (or the Esc key) pauses the game and has **Leave table**. The **?** button opens these rules.

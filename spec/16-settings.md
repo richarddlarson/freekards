@@ -1,9 +1,10 @@
 # 16 — Player Settings (core spec, engine-neutral)
 
 Status: **[Confirmed]** first version (D-053 to D-056), from roadmap R-005. Card deck added by
-D-062 (R-007). Table color added by D-086 (R-009). Commentator added by D-102 and D-106 (spec 20). More settings will be
-added here as play-testing turns them up. Each new setting gets a decision entry, a section below,
-a default, and a repair rule.
+D-062 (R-007). Table color added by D-086 (R-009). Commentator added by D-102 and D-106 (spec 20).
+Rearranging the hand (§2.1) added by D-142 and D-143 (R-016), **[Confirmed]** after the owner's
+play-test. More settings will be added here as play-testing turns them up. Each new setting gets a
+decision entry, a section below, a default, and a repair rule.
 
 ## 1. The Settings panel (D-053)
 - **Belongs to the player.** Settings are stored in the active profile (spec 15), so each person on
@@ -45,6 +46,48 @@ field's default. Profiles saved before settings existed simply get all the defau
   each group runs low-to-high or high-to-low.
 - Under the row, a preview shows a sample hand (2♣ 9♣ K♣ 4♦ J♦ 5♠ Q♠ A♠ 3♥ 10♥) as small
   overlapping card faces (80 × 112, 44 apart) in the chosen order, drawn in the chosen deck.
+- Card order is the hand's **automatic order**. The player can also put the cards in an order of
+  their own on the table (§2.1).
+
+### 2.1 Your own order: rearranging the hand (D-142, D-143)
+Not a setting: a gesture on the table. The player can put the cards in their hand in any order.
+- **Games:** Hearts, Spades, Gin Rummy, Rummy 500, Kings Corners, and Five-Card Draw, the games where
+  the player holds a hand. Not Blackjack (a hand's cards stay in the order dealt, and each split
+  hand is its own small row) or the solitaire games (no hand).
+- **The gesture:** press a card in the hand and drag it sideways (a press becomes a drag after the
+  usual **12** units). The card follows the pointer as in drag to play (§3). While its center is less
+  than **105** units (`dragPlayRise`) above the hand's resting line, the hand shows where it would
+  land: the **slot** is the card place in the hand, as it is shown now, whose center is nearest the
+  dragged card's center, and the other cards slide apart (**120** ms) to open it. Held higher than
+  that, no slot is chosen and the hand shows the card's old place.
+- **On release:** if the drag would play the card (Hearts and Spades: a legal card on the player's
+  turn released at least 105 up; Kings Corners: dropped on a glowing pile; the rummy games: dropped
+  on the discard pile when a discard is allowed), it plays, as before. Otherwise, if a slot is
+  chosen, the card moves there (with the card-select sound when the order changes) and the hand keeps
+  that order. Otherwise it settles back. A cancelled gesture always settles back.
+- **When:** at any time once the deal has finished and the cards are face up in the hand, on the
+  player's turn or not, and while a dialog that leaves the hand uncovered is up (the Spades bid). Not
+  while cards are being dealt, in Gin while the hands are laid out in melds for scoring, or in poker
+  after folding. Demo autoplay never rearranges.
+- **Taps are unchanged.** A press that never moves 12 units is a tap, as before. Where the press
+  acts at once (Card response Instant; Quick in Hearts' and Spades' passing and in the rummy games), a
+  press that then becomes a drag undoes what the press did, if it only selected or lifted the card,
+  and rearranges instead. A press that played the card (Instant) leaves nothing to drag.
+- **Cards that join the hand** (Hearts' passed cards, rummy and Kings draws, poker draws) go next to
+  the card they would follow in the automatic order: just after the nearest card before them in that
+  order, wherever the player has put it; a card with none before it goes first. Several new cards are
+  placed in automatic order, so they keep together. Cards that leave the hand simply drop out.
+- **How long it lasts:** the current hand. Each deal starts in the automatic order. Changing the
+  **Card order** setting mid-hand re-sorts the hand (the panel's promise, §1); other settings keep
+  the player's order. An order dropped back into exactly the automatic order is forgotten.
+- **Sort button** (Hearts, Spades, Kings Corners, poker): shown only while the hand is in the player's
+  own order. It puts the hand back in the automatic order (card-select sound, the hand's close-up
+  time). Same look as the rummy Arrange button (`.arrange-button`: panel color, 22 px text, at least
+  52 tall). It sits **92** units (`sortButtonAbove`) above the "You" plate; in Spades **118**, above
+  the player's bid badge; in poker beside the plate instead, **110** to its left, because the
+  player's action tag sits above the plate.
+- **The rummy games** use the **Arrange** button instead of Sort (spec 18 §4.3, D-143): rearranging
+  switches the hand to a fourth view, **Mine**.
 
 ## 3. Card response (D-055)
 How quickly the player's own cards react to a touch, pen, or mouse press. The opponents' cards are
@@ -60,6 +103,7 @@ unaffected.
 | Your hand closing up after a play (ms) | 220 | 110 | 80 |
 | Passing lift/lower animation (ms) | 140 | 80 | 60 |
 | Drag to play | yes | yes | no (the press already played it) |
+| Drag to rearrange the hand (§2.1) | yes | yes | yes, for a card the press didn't play |
 
 Descriptions shown under the row:
 - Standard: "A card plays when you lift your finger. You can also drag it onto the table."
@@ -74,7 +118,9 @@ Descriptions shown under the row:
 - On release, if the card's center is at least **105** units (half a card height) above its resting
   place in the hand, it is played. It flies from where it was let go to the trick slot. Otherwise it
   settles back into the hand (the hand's close-up time).
+- Any card in the hand, legal or not, can also be dragged along the hand to rearrange it (§2.1).
 - An interrupted gesture (pointer cancelled by the system) settles the card back.
+- Released lower than that, the card goes to the slot it was over, rearranging the hand (§2.1).
 - A press that never becomes a drag is a tap. Only one pointer is tracked at a time.
 
 ## 4. Game speed (D-056)

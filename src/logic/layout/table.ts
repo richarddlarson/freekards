@@ -90,6 +90,8 @@ export const LAYOUT = {
   dragStart: 12,
   /** A dragged card plays if released with its center at least this far above its place in the hand. */
   dragPlayRise: 105,
+  /** The Sort button (and the rummy Arrange button) sits this far above the "You" plate (D-142). */
+  sortButtonAbove: 92,
 };
 
 export function tableLayout(vp: Viewport): TableLayout {
