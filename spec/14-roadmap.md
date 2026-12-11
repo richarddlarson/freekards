@@ -23,7 +23,9 @@ when its task quotes the owner's OK; a project allow rule and a tighter guard ho
 (`.nvmrc` pins Node 26.15.0, because CI's cached Node 26 varied and broke the SBOM check). Then
 branch `session/2026-12-10-dependabot-updates` (not pushed) finished Dependabot PRs #32
 (actions/setup-node 7.2.0, with its `sbom/build-tools.json` pin) and #33 (Biome 2.6.10, Electron
-45.6.1, Vite 8.4.1) with regenerated SBOMs (D-134); Dependabot closes both once main has them.
+45.6.1, Vite 8.4.1) with regenerated SBOMs (D-134), merged as PR #35 (#32 and #33 closed). Then the
+owner asked for a release: branch `session/2026-12-10-release-v1.4.0` bumps to **v1.4.0** (D-146), in a
+release PR of its own because PR #35 changed `pages.yml` (D-137).
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -343,7 +345,7 @@ About one session for a working APK, and another for polish, CI, and the spec.
 
 ## R-016 — Rearrange the cards in your hand
 - **Status:** Done, accepted by the owner after a play-test (built 2026-12-10; D-142, D-143; spec 16 §2.1,
-  spec 18 §4.3).
+  spec 18 §4.3). Released in v1.4.0 (D-146).
 - **Requested:** 2026-12-10, by the owner, passing on a request.
 - **Request (original wording):** "I have a request to allow users to freely rearrange their cards to
   suit their own personal ordering. Let's go build that functionality into as many of the games as

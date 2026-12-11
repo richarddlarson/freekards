@@ -4,6 +4,17 @@ What's new in each FreeKards release, newest first. Each release's full notes an
 [GitHub release page](https://github.com/richarddlarson/freekards/releases). Version numbers follow
 [Semantic Versioning](https://semver.org/); `0.x` releases were pre-releases.
 
+## [1.4.0] — 2026-12-10
+### Added
+- **Arrange your hand your way.** In Hearts, Spades, Gin Rummy, Rummy 500, Kings Corners, and
+  Five-Card Draw, drag a card sideways along your hand to put it where you like; the other cards
+  slide apart to show where it will land. Cards you're passed or draw join next to their neighbours,
+  and a **Sort** button puts the hand back in order. In Gin Rummy and Rummy 500 your order is a
+  fourth Arrange view, **Mine**.
+### Changed
+- Electron updated to 45.6.1.
+- Security and version updates for the tools that build FreeKards (not part of the app itself).
+
 ## [1.3.0] — 2026-12-06
 ### Added
 - **Kings Corners: Draw after playing.** A new setup option, for when you draw at the end of your

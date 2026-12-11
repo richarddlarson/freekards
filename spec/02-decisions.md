@@ -165,6 +165,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-143](#d-143--rummy-the-players-own-order-is-a-fourth-arrange-view-mine) Rummy: the player's own order is a fourth Arrange view, Mine
 - [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
 - [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
+- [D-146](#d-146--v140-rearranging-the-hand) v1.4.0: rearranging the hand
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2073,3 +2074,13 @@ entries below are in the order they were written, which is almost, but not quite
   jobs downloaded 26.15.0. The SBOMs record the npm version, so the "SBOMs must match" step failed
   whenever the runner's npm differed from the one that generated the committed files. An exact
   version makes every run use the same Node and npm.
+
+## D-146 — v1.4.0: rearranging the hand
+- Date: 2026-12-10
+- Status: Accepted (the owner asked for the release; the version number chosen by the assistant)
+- Decision: Release **v1.4.0** with hand rearranging (D-142, D-143), Electron 45.6.1, and the build
+  tools' updates since v1.3.0 (D-140, D-141, PR #35). The version bump goes in a release PR of its
+  own, and the tag goes on that PR's merge commit (D-137), because PR #35 changed `pages.yml` and so
+  already redeployed the website while v1.3.0 was the latest release.
+- Why: Owner, 2026-12-10: "let's go ahead and cut a new release now". Rearranging the hand is new
+  functionality, so the minor number goes up (Semantic Versioning).
