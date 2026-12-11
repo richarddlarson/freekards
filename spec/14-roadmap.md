@@ -10,7 +10,7 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-10 (sixteenth session):** Branch `session/2026-12-10-hand-reorder` (not pushed). The owner
+**2026-12-10 (sixteenth session):** Merged as PR #34. The owner
 passed on a request to let players rearrange their cards, asked for it in as many games as possible,
 and left the choices to the assistant (overnight, no questions). Built in Hearts, Spades, Gin Rummy,
 Rummy 500, Kings Corners, and Five-Card Draw: drag a card sideways along the hand; the other cards
@@ -18,7 +18,12 @@ slide apart to show where it will land; new cards join beside their natural neig
 button appears while the hand is in the player's own order (D-142, spec 16 §2.1). In the rummy games
 the order is a fourth Arrange view, **Mine** (D-143, spec 18 §4.3). Blackjack and solitaire are left
 out. The in-app rules for the six games say how. R-016 records the request. The owner play-tested
-it and accepted D-142 and D-143; pushed for a pull request.
+it and accepted D-142 and D-143. Getting PR #34 merged also brought D-144 (the CI agent may merge
+when its task quotes the owner's OK; a project allow rule and a tighter guard hook) and D-145
+(`.nvmrc` pins Node 26.15.0, because CI's cached Node 26 varied and broke the SBOM check). Then
+branch `session/2026-12-10-dependabot-updates` (not pushed) finished Dependabot PRs #32
+(actions/setup-node 7.2.0, with its `sbom/build-tools.json` pin) and #33 (Biome 2.6.10, Electron
+45.6.1, Vite 8.4.1) with regenerated SBOMs (D-134); Dependabot closes both once main has them.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
