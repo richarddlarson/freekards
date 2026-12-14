@@ -166,6 +166,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
 - [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
 - [D-146](#d-146--v140-rearranging-the-hand) v1.4.0: rearranging the hand
+- [D-147](#d-147--kings-corners-undo-takes-back-the-players-moves-this-turn) Kings Corners: Undo takes back the player's moves this turn
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2084,3 +2085,39 @@ entries below are in the order they were written, which is almost, but not quite
   already redeployed the website while v1.3.0 was the latest release.
 - Why: Owner, 2026-12-10: "let's go ahead and cut a new release now". Rearranging the hand is new
   functionality, so the minor number goes up (Semantic Versioning).
+
+## D-147 — Kings Corners: Undo takes back the player's moves this turn
+- Date: 2026-12-14
+- Status: Accepted (the owner set the rule: undo during the player's own turn, only that turn's plays;
+  the details below were chosen by the assistant, and the owner play-tested and accepted them all on
+  2026-12-14: "this works perfectly and the choices are all good")
+- Decision: In Kings Corners the player can take back what they did on their turn (spec 21 §7.3,
+  R-017):
+  - **What:** every card the player played from their hand **and every pile they moved** this turn,
+    one at a time, newest first, as many as they made. Each Undo puts the table back exactly as it was
+    before that move: the card returns to the hand (to its old place, if the player had arranged the
+    hand, D-142), the piles, the score panel's card count, the "played a card this turn" state (so
+    **Done with turn** disappears again once nothing played is left), and the Kings-cornered count in
+    the statistics.
+  - **Not undone:** drawing a card (it ends the turn, or with Draw: Start of turn it was taken for the
+    player before they could move, and it shows a card that was hidden); going out (the hand is over
+    at once, spec 21 §4); ending the turn. Once the turn passes, nothing from it can be undone, and
+    the next turn starts with nothing to undo.
+  - **The button:** **Undo**, in the action bar after the other buttons, styled as a secondary button
+    (panel colour, not gold), shown only while there is something to undo. It works while a card or
+    pile is lifted (the lift is dropped first), but not in the middle of a drag. Sound: `card.select`
+    (as Solitaire's Undo); the cards fly back at the play speed. No dialogue line is said.
+  - **Engine-neutral shape:** the rules engine is unchanged. The table keeps the game state from
+    before each of the player's plays and moves (the state is plain data, spec 10 §4) and restores the
+    newest one; the list is emptied when the player's turn starts (after a start-of-turn draw) and
+    when it ends.
+- Why: Owner, 2026-12-14: "While it's the player's turn, they should be able to undo the card plays
+  they have made. Once they complete their turn they can no longer undo the plays they have made
+  during that turn". Moving a pile is part of the same plan of play (it is usually done to free a space
+  for a card), so leaving it out would make some plays impossible to take back cleanly; nothing hidden
+  is revealed by undoing either. One step at a time matches Solitaire's Undo (D-104) and lets the
+  player keep the good part of a turn. A draw stays final because it reveals a card from the stock.
+  A secondary button that appears only when useful keeps the bar quiet, and at 3:2 the widest bar
+  (prompt, Draw a card, Done with turn, Undo) still fits with room to spare. No computer-player
+  comment, because new lines would all need voicing, and the comment a corner King prompted is
+  harmless if the King is taken back.
