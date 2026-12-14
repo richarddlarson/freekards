@@ -13,9 +13,9 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **2026-12-14 (seventeenth session):** Branch `session/2026-12-14-kings-undo` (not pushed). v1.4.0
 (D-146) was published by the owner on 2026-12-11. The owner asked for **Undo in Kings Corners**: during
 the player's turn, an Undo button takes back their plays from the hand and their pile moves, newest
-first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147
-Proposed, spec 21 §7.3, R-017). The details beyond the owner's rule (pile moves included, one step per
-tap, the secondary button after the others, no dialogue) await the owner's play-test.
+first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147,
+spec 21 §7.3, R-017). The owner play-tested it and accepted the assistant's details (pile moves
+included, one step per tap, the secondary button after the others, no dialogue), then asked to push.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -347,7 +347,7 @@ About one session for a working APK, and another for polish, CI, and the spec.
   every new hand starts in.
 
 ## R-017 — Undo in Kings Corners
-- **Status:** Done, pending the owner's play-test (built 2026-12-14; D-147; spec 21 §7.3).
+- **Status:** Done, accepted by the owner after a play-test (built 2026-12-14; D-147; spec 21 §7.3).
 - **Requested:** 2026-12-14, by the owner.
 - **Request (original wording):** "Let's add an "undo" feature to the kings corners game. While it's
   the player's turn, they should be able to undo the card plays they have made. Once they complete

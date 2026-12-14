@@ -1,7 +1,7 @@
 # 21 — Kings Corners (core spec, engine-neutral)
 
 Status: rules **[Confirmed]** by the owner (D-113, and the optional draw after playing, D-138); Undo (§7.3, D-147)
-**[Proposed]**, pending the owner's play-test; the computer player, screens, stats, KardCoins,
+**[Confirmed]** after the owner's play-test; the computer player, screens, stats, KardCoins,
 and dialogue were chosen by the assistant and **[Confirmed]** by the owner after play-testing
 (D-114 to D-116, 2026-11-30). Shared conventions (card ids,
 seats, random numbers, state-machine shape) are in `10-core-logic.md`.

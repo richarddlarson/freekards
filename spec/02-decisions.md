@@ -166,7 +166,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-144](#d-144--the-ci-agent-may-merge-on-the-owners-quoted-ok) The CI agent may merge on the owner's quoted OK
 - [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
 - [D-146](#d-146--v140-rearranging-the-hand) v1.4.0: rearranging the hand
-- [D-147](#d-147--kings-corners-undo-takes-back-the-players-moves-this-turn) Kings Corners: Undo takes back the player's moves this turn *(proposed)*
+- [D-147](#d-147--kings-corners-undo-takes-back-the-players-moves-this-turn) Kings Corners: Undo takes back the player's moves this turn
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2088,8 +2088,9 @@ entries below are in the order they were written, which is almost, but not quite
 
 ## D-147 — Kings Corners: Undo takes back the player's moves this turn
 - Date: 2026-12-14
-- Status: Proposed (the owner set the rule: undo during the player's own turn, only that turn's plays;
-  the details below were chosen by the assistant, pending the owner's play-test)
+- Status: Accepted (the owner set the rule: undo during the player's own turn, only that turn's plays;
+  the details below were chosen by the assistant, and the owner play-tested and accepted them all on
+  2026-12-14: "this works perfectly and the choices are all good")
 - Decision: In Kings Corners the player can take back what they did on their turn (spec 21 §7.3,
   R-017):
   - **What:** every card the player played from their hand **and every pile they moved** this turn,
