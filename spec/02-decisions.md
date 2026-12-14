@@ -167,6 +167,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-145](#d-145--nvmrc-pins-an-exact-node-version) .nvmrc pins an exact Node version
 - [D-146](#d-146--v140-rearranging-the-hand) v1.4.0: rearranging the hand
 - [D-147](#d-147--kings-corners-undo-takes-back-the-players-moves-this-turn) Kings Corners: Undo takes back the player's moves this turn
+- [D-148](#d-148--v141-undo-in-kings-corners) v1.4.1: Undo in Kings Corners
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2121,3 +2122,14 @@ entries below are in the order they were written, which is almost, but not quite
   (prompt, Draw a card, Done with turn, Undo) still fits with room to spare. No computer-player
   comment, because new lines would all need voicing, and the comment a corner King prompted is
   harmless if the King is taken back.
+
+## D-148 — v1.4.1: Undo in Kings Corners
+- Date: 2026-12-14
+- Status: Accepted (the owner asked for the release and chose the version number)
+- Decision: Release **v1.4.1** with Undo in Kings Corners (D-147). The version bump goes in a release
+  PR of its own, and the tag goes on that PR's merge commit, as for v1.4.0 (D-146). PR #37 did not
+  change `site/` or `pages.yml`, so D-137 doesn't require the separate PR; it is kept separate anyway,
+  so the tag lands on a merge that holds exactly the released version.
+- Why: Owner, 2026-12-14: "Let's make it 1.4.1 and build the new release". Semantic Versioning would
+  usually raise the minor number for a new feature (as D-146 did); the owner chose a patch number,
+  since Undo is a small addition to one game.

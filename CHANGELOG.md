@@ -4,6 +4,12 @@ What's new in each FreeKards release, newest first. Each release's full notes an
 [GitHub release page](https://github.com/richarddlarson/freekards/releases). Version numbers follow
 [Semantic Versioning](https://semver.org/); `0.x` releases were pre-releases.
 
+## [1.4.1] — 2026-12-14
+### Added
+- **Kings Corners: Undo.** While it's your turn, an **Undo** button takes back the cards you played
+  and the piles you moved, one at a time, newest first. Drawing a card can't be undone, and once your
+  turn ends its moves are final.
+
 ## [1.4.0] — 2026-12-10
 ### Added
 - **Arrange your hand your way.** In Hearts, Spades, Gin Rummy, Rummy 500, Kings Corners, and
