@@ -10,22 +10,12 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-10 (sixteenth session):** Merged as PR #34. The owner
-passed on a request to let players rearrange their cards, asked for it in as many games as possible,
-and left the choices to the assistant (overnight, no questions). Built in Hearts, Spades, Gin Rummy,
-Rummy 500, Kings Corners, and Five-Card Draw: drag a card sideways along the hand; the other cards
-slide apart to show where it will land; new cards join beside their natural neighbours; a **Sort**
-button appears while the hand is in the player's own order (D-142, spec 16 §2.1). In the rummy games
-the order is a fourth Arrange view, **Mine** (D-143, spec 18 §4.3). Blackjack and solitaire are left
-out. The in-app rules for the six games say how. R-016 records the request. The owner play-tested
-it and accepted D-142 and D-143. Getting PR #34 merged also brought D-144 (the CI agent may merge
-when its task quotes the owner's OK; a project allow rule and a tighter guard hook) and D-145
-(`.nvmrc` pins Node 26.15.0, because CI's cached Node 26 varied and broke the SBOM check). Then
-branch `session/2026-12-10-dependabot-updates` (not pushed) finished Dependabot PRs #32
-(actions/setup-node 7.2.0, with its `sbom/build-tools.json` pin) and #33 (Biome 2.6.10, Electron
-45.6.1, Vite 8.4.1) with regenerated SBOMs (D-134), merged as PR #35 (#32 and #33 closed). Then the
-owner asked for a release: branch `session/2026-12-10-release-v1.4.0` bumps to **v1.4.0** (D-146), in a
-release PR of its own because PR #35 changed `pages.yml` (D-137).
+**2026-12-14 (seventeenth session):** Branch `session/2026-12-14-kings-undo` (not pushed). v1.4.0
+(D-146) was published by the owner on 2026-12-11. The owner asked for **Undo in Kings Corners**: during
+the player's turn, an Undo button takes back their plays from the hand and their pile moves, newest
+first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147
+Proposed, spec 21 §7.3, R-017). The details beyond the owner's rule (pile moves included, one step per
+tap, the secondary button after the others, no dialogue) await the owner's play-test.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -355,3 +345,14 @@ About one session for a working APK, and another for polish, CI, and the spec.
   out (D-142 says why).
 - **Possible follow-up (not asked for):** a saved preference, such as a favourite suit order, that
   every new hand starts in.
+
+## R-017 — Undo in Kings Corners
+- **Status:** Done, pending the owner's play-test (built 2026-12-14; D-147; spec 21 §7.3).
+- **Requested:** 2026-12-14, by the owner.
+- **Request (original wording):** "Let's add an "undo" feature to the kings corners game. While it's
+  the player's turn, they should be able to undo the card plays they have made. Once they complete
+  their turn they can no longer undo the plays they have made during that turn and undo is not
+  available until the next turn when they play again, at which point they can only undo the plays
+  they made during the new turn. etc."
+- **Built:** an Undo button in the action bar during the player's turn; it takes back plays from the
+  hand and pile moves, newest first. Draws are final.

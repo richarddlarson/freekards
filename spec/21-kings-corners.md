@@ -1,6 +1,7 @@
 # 21 — Kings Corners (core spec, engine-neutral)
 
-Status: rules **[Confirmed]** by the owner (D-113, and the optional draw after playing, D-138); the computer player, screens, stats, KardCoins,
+Status: rules **[Confirmed]** by the owner (D-113, and the optional draw after playing, D-138); Undo (§7.3, D-147)
+**[Proposed]**, pending the owner's play-test; the computer player, screens, stats, KardCoins,
 and dialogue were chosen by the assistant and **[Confirmed]** by the owner after play-testing
 (D-114 to D-116, 2026-11-30). Shared conventions (card ids,
 seats, random numbers, state-machine shape) are in `10-core-logic.md`.
@@ -194,6 +195,14 @@ button, score panel, portraits, and the computer players' face-down hands are as
   appears beside Draw a card and ends the turn without drawing. With **Must be played**, tapping
   either while a card can still be played shakes that card ("Play the 7♥ first: every card that can be
   played must be"), or makes the empty spaces glow.
+- **Undo** (D-147): while it's the player's turn, an **Undo** button (a secondary button, panel
+  coloured) follows the others in the action bar whenever the player has played a card from their
+  hand or moved a pile this turn. Each tap takes back the newest of those moves, one at a time, as
+  many as were made: the table returns exactly as it was before that move (the card goes back to its
+  place in the hand, flying at the play speed, with `card.select`). A draw, going out, and ending the
+  turn can't be undone, and once the turn passes nothing from it can be. The next turn starts with
+  nothing to undo; with Draw: Start of turn, the draw taken for the player is not undoable either.
+  A lifted card or pile is put down first; Undo does nothing during a drag.
 - **Prompt:** with the draw optional, "Play cards onto the piles, or draw a card to end your turn",
   then, once a card is played, "Keep playing, or tap Done with turn. Drawing a card is up to you";
   with it required, "Play cards onto the piles, then draw a card to end your turn"; otherwise "Play

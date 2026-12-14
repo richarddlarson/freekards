@@ -46,6 +46,15 @@ interface CardSpot {
 
 type Selection = { card: Card } | { pile: PileIndex } | null;
 
+/** What the player chose on their turn: an engine action, or taking back their last play or pile move (D-147). */
+type Choice = kings.KingsAction | { type: 'undo' };
+
+/** The table as it was before one of the player's plays or pile moves this turn (D-147). */
+interface UndoPoint {
+  state: kings.KingsState;
+  kingsCornered: number;
+}
+
 interface Gesture {
   pointerId: number;
   card: Card;
@@ -72,7 +81,9 @@ export class KingsTable extends TableBase {
   private readonly sprites = new Map<Card, CardSprite>();
   private readonly slots: HTMLDivElement[] = [];
   private readonly actionBar = h('div', 'rummy-actions');
-  private choose: ((a: kings.KingsAction) => void) | null = null;
+  private choose: ((a: Choice) => void) | null = null;
+  /** The player's plays and pile moves this turn, newest last; emptied when their turn starts and ends (D-147). */
+  private undoPoints: UndoPoint[] = [];
   private selection: Selection = null;
   private targets = new Set<PileIndex>();
   private reveal = false;
@@ -328,14 +339,33 @@ export class KingsTable extends TableBase {
       await this.sleep(this.paced(250));
       await this.animate(this.apply({ type: 'draw', player: 0 }), this.response().playFlight);
     }
+    // Only this turn's plays and pile moves can be taken back, never the start-of-turn draw (D-147).
+    this.undoPoints = [];
     while (this.state.phase === 'play' && this.state.turn === 0) {
       this.refreshActions();
-      const a = await this.waitForPlayer<kings.KingsAction>((resolve) => (this.choose = resolve));
+      const a = await this.waitForPlayer<Choice>((resolve) => (this.choose = resolve));
       this.clearSelection();
       this.setActions(null);
+      if (a.type === 'undo') {
+        await this.undo();
+        continue;
+      }
+      if (a.type === 'play' || a.type === 'move') this.undoPoints.push({ state: this.state, kingsCornered: this.stats.kingsCornered });
       await this.animate(this.apply(a), this.response().playFlight);
     }
+    this.undoPoints = [];
     this.setActions(null);
+  }
+
+  /** Put the table back as it was before the player's last play or pile move this turn (D-147). */
+  private async undo(): Promise<void> {
+    const back = this.undoPoints.pop();
+    if (!back) return;
+    this.state = back.state;
+    this.stats.kingsCornered = back.kingsCornered;
+    this.updateScores();
+    audio.play('card.select');
+    await this.sync(this.response().playFlight, 12);
   }
 
   /** Sounds and toasts for one action, then every card to its place. */
@@ -350,7 +380,7 @@ export class KingsTable extends TableBase {
 
   // ------------------------------------------------------------------ the player's turn
 
-  private pick(a: kings.KingsAction): void {
+  private pick(a: Choice): void {
     const f = this.choose;
     this.choose = null;
     f?.(a);
@@ -361,12 +391,12 @@ export class KingsTable extends TableBase {
     this.targets = new Set();
   }
 
-  private setActions(prompt: string | null, buttons: { label: string; onTap(): void }[] = []): void {
+  private setActions(prompt: string | null, buttons: { label: string; secondary?: boolean; onTap(): void }[] = []): void {
     this.actionBar.replaceChildren();
     this.actionBar.hidden = prompt === null && buttons.length === 0;
     if (prompt !== null) this.actionBar.append(h('div', 'rummy-prompt', prompt));
     for (const b of buttons) {
-      const el = h('button', 'action-button inline', b.label);
+      const el = h('button', `action-button inline${b.secondary ? ' secondary' : ''}`, b.label);
       onTap(el, b.onTap);
       this.actionBar.append(el);
     }
@@ -387,8 +417,11 @@ export class KingsTable extends TableBase {
     else if (finish === 'draw') prompt = 'Play cards onto the piles, then draw a card to end your turn';
     else
       prompt = s.stock.length === 0 ? 'The stock is empty. Play what you can, then end your turn' : 'Play what you can, then end your turn';
-    const buttons = [{ label: finish === 'draw' ? 'Draw a card' : 'End turn', onTap: () => this.tryFinish(finish) }];
+    const buttons: { label: string; secondary?: boolean; onTap(): void }[] = [
+      { label: finish === 'draw' ? 'Draw a card' : 'End turn', onTap: () => this.tryFinish(finish) },
+    ];
     if (done) buttons.push({ label: 'Done with turn', onTap: () => this.tryFinish('end_turn') });
+    if (this.undoPoints.length > 0) buttons.push({ label: 'Undo', secondary: true, onTap: () => this.tryUndo() });
     this.setActions(prompt, buttons);
   }
 
@@ -414,6 +447,13 @@ export class KingsTable extends TableBase {
       return;
     }
     this.pick({ type: how, player: 0 });
+  }
+
+  /** The Undo button: take back the last play or pile move (not while a card or pile is being dragged). */
+  private tryUndo(): void {
+    if (!this.choose || this.gesture?.dragging || this.undoPoints.length === 0) return;
+    this.arranger.cancel();
+    this.pick({ type: 'undo' });
   }
 
   /** A pile's targets, with several empty corners counted as one choice (any empty corner will do). */
