@@ -16,6 +16,8 @@ the player's turn, an Undo button takes back their plays from the hand and their
 first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147,
 spec 21 §7.3, R-017). The owner play-tested it and accepted the assistant's details (pile moves
 included, one step per tap, the secondary button after the others, no dialogue), then asked to push.
+Merged as PR #37. Then the owner asked for a release: branch `session/2026-12-14-release-v1.4.1`
+bumps to **v1.4.1** (D-148, the owner's choice of number), in a release PR of its own.
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
@@ -348,6 +350,7 @@ About one session for a working APK, and another for polish, CI, and the spec.
 
 ## R-017 — Undo in Kings Corners
 - **Status:** Done, accepted by the owner after a play-test (built 2026-12-14; D-147; spec 21 §7.3).
+  Released in v1.4.1 (D-148).
 - **Requested:** 2026-12-14, by the owner.
 - **Request (original wording):** "Let's add an "undo" feature to the kings corners game. While it's
   the player's turn, they should be able to undo the card plays they have made. Once they complete
