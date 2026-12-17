@@ -4,6 +4,17 @@ What each working session did, newest first. The latest session is at the top of
 [14-roadmap.md](14-roadmap.md) ("Where we left off"); it moves here when the next session ends (D-132).
 Never edited after the fact, like the decision log.
 
+**2026-12-14 (seventeenth session):** Branch `session/2026-12-14-kings-undo`. v1.4.0
+(D-146) was published by the owner on 2026-12-11. The owner asked for **Undo in Kings Corners**: during
+the player's turn, an Undo button takes back their plays from the hand and their pile moves, newest
+first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147,
+spec 21 §7.3, R-017). The owner play-tested it and accepted the assistant's details (pile moves
+included, one step per tap, the secondary button after the others, no dialogue), then asked to push.
+Merged as PR #37. Then the owner asked for a release: branch `session/2026-12-14-release-v1.4.1`
+bumps to **v1.4.1** (D-148, the owner's choice of number), in a release PR of its own, merged as
+PR #38. Tag `v1.4.1` went on its merge commit; the tag build passed, and the owner published v1.4.1
+on 2026-12-14 (the Latest release). The website redeployed with the 1.4.1 download links.
+
 **2026-12-10 (sixteenth session):** Merged as PR #34. The owner
 passed on a request to let players rearrange their cards, asked for it in as many games as possible,
 and left the choices to the assistant (overnight, no questions). Built in Hearts, Spades, Gin Rummy,

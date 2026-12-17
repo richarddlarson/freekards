@@ -10,16 +10,13 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-14 (seventeenth session):** Branch `session/2026-12-14-kings-undo`. v1.4.0
-(D-146) was published by the owner on 2026-12-11. The owner asked for **Undo in Kings Corners**: during
-the player's turn, an Undo button takes back their plays from the hand and their pile moves, newest
-first, one per tap; draws are final, and once the turn passes nothing from it can be undone (D-147,
-spec 21 §7.3, R-017). The owner play-tested it and accepted the assistant's details (pile moves
-included, one step per tap, the secondary button after the others, no dialogue), then asked to push.
-Merged as PR #37. Then the owner asked for a release: branch `session/2026-12-14-release-v1.4.1`
-bumps to **v1.4.1** (D-148, the owner's choice of number), in a release PR of its own, merged as
-PR #38. Tag `v1.4.1` went on its merge commit; the tag build passed, and the owner published v1.4.1
-on 2026-12-14 (the Latest release). The website redeployed with the 1.4.1 download links.
+**2026-12-17 (eighteenth session):** Branch `session/2026-12-17-dependabot-updates` (not pushed).
+The owner asked to bring the project up to date with Dependabot. This finishes Dependabot PR #40
+(Electron 45.7.0, Vite 8.4.2, opentype.js 2.0.1, @types/node 26.6.12) with regenerated SBOMs
+(D-134); the licenses are unchanged, and the card, chip and portrait generators give the same
+output on opentype.js 2.0.1. The Stack table in `runtimes/electron.md` had fallen behind earlier
+updates and now lists the pinned versions. The branch `dependabot/github_actions/actions-321546ba53`
+was left behind by PR #32 (closed; its setup-node 7.2.0 pin reached main in PR #35).
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
