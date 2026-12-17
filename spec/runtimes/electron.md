@@ -10,14 +10,14 @@ All versions are pinned exactly in `package.json` (no `^` or `~` ranges). `packa
 
 | Tool | Version | License | Role |
 |------|---------|---------|------|
-| Electron | 45.4.1 | MIT | App runtime (bundles Chromium). Installed as a dev dependency, as electron-builder requires; it is the shipped runtime. |
+| Electron | 45.7.0 | MIT | App runtime (bundles Chromium). Installed as a dev dependency, as electron-builder requires; it is the shipped runtime. |
 | TypeScript | 7.0.2 | Apache-2.0 | Language; strict mode. |
-| Vite | 8.3.8 | MIT | Renderer bundler and dev server. |
-| Vitest | 5.1.1 | MIT | Unit tests for the logic layer. |
+| Vite | 8.4.2 | MIT | Renderer bundler and dev server. |
+| Vitest | 5.1.2 | MIT | Unit tests for the logic layer. |
 | electron-builder | 26.18.0 | MIT | Installers. |
 | @cyclonedx/cyclonedx-npm | 7.0.1 | Apache-2.0 | SBOM generation. |
-| @types/node | 26.6.6 | MIT | Types for the main and preload processes, and for tests (which run in Node). |
-| opentype.js | 2.0.0 | MIT | Dev tool only: the card generator converts index lettering to outlines with it (D-060). No dependencies of its own. |
+| @types/node | 26.6.12 | MIT | Types for the main and preload processes, and for tests (which run in Node). |
+| opentype.js | 2.0.1 | MIT | Dev tool only: the card generator converts index lettering to outlines with it (D-060). No dependencies of its own. |
 
 - **[Confirmed]** Electron bundles its own Chromium, so rendering and audio behave the same on every OS.
 - **[Confirmed]** TypeScript throughout, strict mode plus `noUncheckedIndexedAccess`.
@@ -163,7 +163,8 @@ scripts/render-icon.cjs     Renders build/icon.svg to build/icon.png (1024×1024
                             tests/repo/app-icon.test.ts checks that the icon's border is transparent
 scripts/generate-cards.mjs  Classic Casino deck generator → assets/themes/classic-casino/decks/<deck> (D-027, D-062);
                             outlines each deck's index font from assets/fonts with opentype.js (D-060); near-zero
-                            coordinates are snapped to 0 because opentype.js 2.0.0 writes values like 3.5e-15 as "NaN" (D-075).
+                            coordinates are snapped to 0 because opentype.js 2.0.0 writes values like 3.5e-15 as "NaN" (D-075);
+                            2.0.1 fixes that, and the snap stays (the output is the same).
                             --font <ttf> --out <dir> writes a trial deck for font auditions
 scripts/generate-chips.mjs  Classic Casino poker chips → assets/themes/classic-casino/chips/<value>.svg (spec 07 §Poker
                             chips, D-091); values outlined from Fira Sans Condensed Bold with opentype.js

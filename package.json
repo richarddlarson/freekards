@@ -33,13 +33,13 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@cyclonedx/cyclonedx-npm": "7.0.1",
-    "@types/node": "26.6.11",
-    "electron": "45.6.1",
+    "@types/node": "26.6.12",
+    "electron": "45.7.0",
     "electron-builder": "26.18.0",
     "happy-dom": "21.0.4",
-    "opentype.js": "2.0.0",
+    "opentype.js": "2.0.1",
     "typescript": "7.0.2",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "allowScripts": {
