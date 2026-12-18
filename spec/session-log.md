@@ -4,6 +4,14 @@ What each working session did, newest first. The latest session is at the top of
 [14-roadmap.md](14-roadmap.md) ("Where we left off"); it moves here when the next session ends (D-132).
 Never edited after the fact, like the decision log.
 
+**2026-12-17 (eighteenth session):** Branch `session/2026-12-17-dependabot-updates`. Merged as PR #41.
+The owner asked to bring the project up to date with Dependabot. This finishes Dependabot PR #40
+(Electron 45.7.0, Vite 8.4.2, opentype.js 2.0.1, @types/node 26.6.12) with regenerated SBOMs
+(D-134); the licenses are unchanged, and the card, chip and portrait generators give the same
+output on opentype.js 2.0.1. The Stack table in `runtimes/electron.md` had fallen behind earlier
+updates and now lists the pinned versions. The branch `dependabot/github_actions/actions-321546ba53`
+was left behind by PR #32 (closed; its setup-node 7.2.0 pin reached main in PR #35).
+
 **2026-12-14 (seventeenth session):** Branch `session/2026-12-14-kings-undo`. v1.4.0
 (D-146) was published by the owner on 2026-12-11. The owner asked for **Undo in Kings Corners**: during
 the player's turn, an Undo button takes back their plays from the hand and their pile moves, newest

@@ -168,6 +168,7 @@ entries below are in the order they were written, which is almost, but not quite
 - [D-146](#d-146--v140-rearranging-the-hand) v1.4.0: rearranging the hand
 - [D-147](#d-147--kings-corners-undo-takes-back-the-players-moves-this-turn) Kings Corners: Undo takes back the player's moves this turn
 - [D-148](#d-148--v141-undo-in-kings-corners) v1.4.1: Undo in Kings Corners
+- [D-149](#d-149--readme-badges) README badges
 
 ## D-001 — Project location and version control
 - Date: 2026-11-23
@@ -2133,3 +2134,18 @@ entries below are in the order they were written, which is almost, but not quite
 - Why: Owner, 2026-12-14: "Let's make it 1.4.1 and build the new release". Semantic Versioning would
   usually raise the minor number for a new feature (as D-146 did); the owner chose a patch number,
   since Undo is a small addition to one game.
+
+## D-149 — README badges
+- Date: 2026-12-17
+- Status: Accepted (the owner chose it)
+- Decision: A row of badges goes under the README's title: **CI** (the `build.yml` workflow's status on
+  `main`, linking to its runs), **License: MIT** (linking to `LICENSE`), **Latest release** (from
+  shields.io, which reads the newest published release, so it needs no edit when a release is cut;
+  linking to the latest release), and a fixed one, **Platforms: Windows | macOS | Linux** (x64 and
+  ARM64 are named in the README's first sentence). No "status" badge: the app is past 1.0, and the
+  release badge says more. OpenSSF Scorecard and Best Practices badges are left out for now;
+  Scorecard would need a new workflow and action of its own (spec 09 §6).
+- Why: Owner, 2026-12-17, after seeing them in another project: "yes, add those four badges". They
+  tell a visitor to the repository at a glance that the build passes, the license, the current
+  version, and where it runs. The badge images come from GitHub and shields.io and appear only on
+  the repository page, never in the app.
