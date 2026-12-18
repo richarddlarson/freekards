@@ -32,8 +32,9 @@ These rules apply to everyone working on FreeKards, including the AI coding assi
 - Commits made by the AI assistant end with its `Co-Authored-By` attribution line.
 
 ### Repository files (D-130)
-The root has the usual files for an open-source project: `README.md` (what it is, downloads,
-features), `CHANGELOG.md` (each release, newest first; updated when a release is cut),
+The root has the usual files for an open-source project: `README.md` (badges for CI, license,
+latest release and platforms (D-149); what it is, downloads, features), `CHANGELOG.md` (each
+release, newest first; updated when a release is cut),
 `CONTRIBUTING.md` (how to build, the commit gate, and the rules that matter, pointing here),
 `SECURITY.md` (private reporting and checking a download), and `LICENSE`. `.github/` holds issue forms
 (bug report, idea; blank issues off, with a link to private security reporting) and a pull request

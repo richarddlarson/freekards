@@ -1,5 +1,10 @@
 # FreeKards
 
+[![CI](https://github.com/richarddlarson/freekards/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/richarddlarson/freekards/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/richarddlarson/freekards)](https://github.com/richarddlarson/freekards/releases/latest)
+![Platforms: Windows | macOS | Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-informational.svg)
+
 Free, open-source classic card games with friendly computer opponents, for Windows, Mac, and Linux
 on both x64 and ARM64.
 

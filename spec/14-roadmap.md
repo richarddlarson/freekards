@@ -10,13 +10,11 @@ Status values: **Idea** (captured, not designed) · **Planned** (designed, sched
 **In progress** · **Done**.
 
 ## Where we left off (updated at the end of each working session)
-**2026-12-17 (eighteenth session):** Branch `session/2026-12-17-dependabot-updates` (not pushed).
-The owner asked to bring the project up to date with Dependabot. This finishes Dependabot PR #40
-(Electron 45.7.0, Vite 8.4.2, opentype.js 2.0.1, @types/node 26.6.12) with regenerated SBOMs
-(D-134); the licenses are unchanged, and the card, chip and portrait generators give the same
-output on opentype.js 2.0.1. The Stack table in `runtimes/electron.md` had fallen behind earlier
-updates and now lists the pinned versions. The branch `dependabot/github_actions/actions-321546ba53`
-was left behind by PR #32 (closed; its setup-node 7.2.0 pin reached main in PR #35).
+**2026-12-17 (nineteenth session):** Branch `session/2026-12-17-readme-badges` (not pushed). The
+owner asked whether README badges, like those in another of their projects, suit FreeKards, then
+asked for four: CI, License: MIT, Latest release, and Platforms (D-149). OpenSSF Scorecard and Best
+Practices were left out for now. The first sentence of `spec/README.md` now names Mac as a platform
+and points to the website (spec 22) in place of "no site yet".
 
 Earlier sessions are in [session-log.md](session-log.md). At the end of a session, the entry above
 moves there (newest first) and is replaced by the new one (D-132).
